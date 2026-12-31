@@ -55,3 +55,35 @@ func FuzzDamagedProgram(f *testing.F) {
 		}
 	})
 }
+
+// Damaged archives: the parser refuses most of them. What it lets through goes into every question about a package.
+func FuzzDamagedArchive(f *testing.F) {
+	tc := lcLocal(f)
+	dir := lcModule(f, map[string]string{"main.go": plainSrc + "\nvar list = [][]byte{[]byte(\"a\"), []byte(\"b\")}\n\nfunc init() { println(list) }\n"})
+	good := tc.compiled(f, opts{arch: "amd64"}, dir)["main"].data
+	for i := range 40 {
+		var seed []byte
+		for j := range 3 {
+			seed = binary.LittleEndian.AppendUint32(seed, uint32(len(good)/41*i+j*97))
+			seed = append(seed, byte(i*31+j))
+		}
+		f.Add(seed)
+	}
+	f.Add([]byte{})
+	f.Fuzz(func(t *testing.T, edits []byte) {
+		data := append([]byte(nil), good...)
+		for ; len(edits) >= 5; edits = edits[5:] {
+			data[int(binary.LittleEndian.Uint32(edits))%len(data)] = edits[4]
+		}
+		a, err := ParseArchive(data, nil)
+		if err != nil {
+			return
+		}
+		a.SharedAnon()
+		for _, s := range a.Syms {
+			a.Unmistakable(s.Key.Name)
+			a.Users(s.Key.Name)
+			s.MethodWrapper()
+		}
+	})
+}

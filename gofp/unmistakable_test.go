@@ -2,6 +2,9 @@ package gofp
 
 import (
 	"testing"
+	"time"
+
+	"fixcheck/internal/objfile"
 )
 
 func TestUnmistakable(t *testing.T) {
@@ -74,6 +77,51 @@ func main() {
 		if pkg.Unmistakable("main.main") {
 			t.Errorf("%s: a function is no variable", tc.name)
 		}
+	}
+}
+
+// Pieces of data as a damaged or crafted archive can hold them.
+func TestMayEqualOfDamage(t *testing.T) {
+	steps := 1000
+	ask := func(o, x *objfile.Sym) bool { return mayEqual(o, x, 0, &steps) }
+	fn := func(name string) objfile.Target { return objfile.Target{Name: name, Known: true} }
+	at := func(off int32, size uint8, name string) objfile.Reloc {
+		return objfile.Reloc{Off: off, Size: size, Target: fn(name)}
+	}
+	bytes := &objfile.Sym{Size: 4, Data: []byte{1, 2, 3, 4}}
+	for name, c := range map[string]struct {
+		o, x *objfile.Sym
+		want bool
+	}{
+		"equal":           {bytes, &objfile.Sym{Size: 4, Data: []byte{1, 2, 3, 4}}, true},
+		"last byte":       {bytes, &objfile.Sym{Size: 4, Data: []byte{1, 2, 3, 5}}, false},
+		"zeros left out":  {bytes, &objfile.Sym{Size: 4, Data: []byte{1, 2, 3}}, false},
+		"start":           {bytes, &objfile.Sym{Size: 2, Data: []byte{1, 2}}, true},
+		"negative size":   {bytes, &objfile.Sym{Size: -5, Data: []byte{9}}, true},
+		"negative offset": {&objfile.Sym{Size: 4, Data: []byte{1, 2, 3, 4}, Relocs: []objfile.Reloc{at(-3, 4, "a\u00b7f")}}, bytes, false},
+		"huge":            {&objfile.Sym{Size: 1 << 50}, &objfile.Sym{Size: 1 << 50}, true},
+		"pointer far out": {&objfile.Sym{Size: 1 << 40, Relocs: []objfile.Reloc{at(1<<30, 8, "a\u00b7f")}}, &objfile.Sym{Size: 1 << 40}, false},
+		"a mark at the place of a pointer": {&objfile.Sym{Size: 8, Relocs: []objfile.Reloc{at(0, 8, "a\u00b7f"), at(0, 0, "x")}},
+			&objfile.Sym{Size: 8, Relocs: []objfile.Reloc{at(0, 0, "x"), at(0, 8, "b\u00b7f")}}, false},
+	} {
+		if got := ask(c.o, c.x); got != c.want {
+			t.Errorf("%s: %v", name, got)
+		}
+	}
+	// With no steps left everything may be the same.
+	if steps = 3; !ask(bytes, &objfile.Sym{Size: 4, Data: []byte{9, 9, 9, 9}}) {
+		t.Error("an answer after the last step")
+	}
+	// Two lists that hold themselves many times: each level would multiply the work.
+	list := &objfile.Sym{Size: 8 * 1000}
+	for i := range int32(1000) {
+		list.Relocs = append(list.Relocs, objfile.Reloc{Off: 8 * i, Size: 8, Target: objfile.Target{Name: "l", Known: true, Local: list}})
+	}
+	copied := *list
+	steps = alikeSteps
+	start := time.Now()
+	if !ask(list, &copied) || time.Since(start) > 10*time.Second {
+		t.Errorf("a list of itself: %v", time.Since(start))
 	}
 }
 
