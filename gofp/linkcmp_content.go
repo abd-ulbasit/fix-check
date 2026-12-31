@@ -8,6 +8,9 @@ import (
 
 // content compares the data at it.addr with the definition, and queues what the definition points at.
 func (c *linkCmp) content(it dataItem, def *objfile.Sym) {
+	if def.Size == 0 && len(def.Data) == 0 {
+		return // it can lie at the end of a segment, where nothing can be read
+	}
 	got, ok := c.read(it.addr, def.Size)
 	if !ok || int64(len(def.Data)) > def.Size {
 		c.doubt(it.code(), it.off, "cannot read %d bytes of %s", def.Size, it.t.Name)
@@ -32,7 +35,7 @@ func (c *linkCmp) content(it dataItem, def *objfile.Sym) {
 		clear(shown[ptrToThisOff : ptrToThisOff+4])
 	}
 	if !slices.Equal(shown, want) {
-		if len(def.Data) == 0 && isVariable(it.t) {
+		if len(def.Data) == 0 && isVariable(it.t) && !c.settable(it, def) {
 			// Two packages may define one variable with go:linkname, and the linker takes the definition that has a
 			// value (loader.go, checkdup and addSym: "the one with content wins"). Only this one is at hand.
 			c.doubt("data-content", it.off, "%s has a value that this package does not give it", it.t.Name)

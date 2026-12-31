@@ -121,7 +121,9 @@ var (
 func lcModule(t testing.TB, files map[string]string) string {
 	t.Helper()
 	dir := t.TempDir()
-	files["go.mod"] = "module main\n\ngo 1.18\n"
+	if files["go.mod"] == "" {
+		files["go.mod"] = "module main\n\ngo 1.18\n"
+	}
 	for name, text := range files {
 		path := filepath.Join(dir, name)
 		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {

@@ -10,9 +10,11 @@ import (
 // The linker flag -X gives a string variable another start value (cmd/link/internal/ld/data.go, addstrdata). That is no
 // difference of the source. What the program records about its build says whether that may have happened.
 
-// settable says whether the variable of it can have been set.
+// settable says whether the variable of it can have been set. The go command gives the runtime its GODEBUG settings,
+// from go.mod and from //go:debug lines, in the same way (go/internal/load, defaultGODEBUG). It does not show that flag
+// among the settings.
 func (c *linkCmp) settable(it dataItem, def *objfile.Sym) bool {
-	return stringVariable(it.t, def) && maySet(c.p.Build(), it.t.Name)
+	return stringVariable(it.t, def) && (it.t.Name == "runtime.godebugDefault" || maySet(c.p.Build(), it.t.Name))
 }
 
 // stringVariable says whether def is what -X can set: a variable of type string and no other. If the type is not known,

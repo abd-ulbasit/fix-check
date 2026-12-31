@@ -55,10 +55,11 @@ func (c *linkCmp) drain() {
 	}
 }
 
-// Variables that the linker fills in, whatever the source says (ld/main.go, ld/lib.go).
-var linkerSet = []string{"runtime.modinfo", "runtime.buildVersion", "runtime.defaultGOROOT", "runtime.godebugDefault",
-	"runtime.disableMemoryProfiling", "runtime.isarchive", "runtime.islibrary", "runtime.goarm", "runtime.goarmsoftfp",
-	"runtime.iscgo", "crypto/internal/fips140/check.Linkinfo", "runtime.firstmoduledata", "runtime.runtime_inittasks",
+// Variables that the linker fills in, whatever the source says (ld/main.go, ld/lib.go). They describe the build and
+// not the program. runtime.godebugDefault is not among them: it changes what the program does, see settable.
+var linkerSet = []string{"runtime.modinfo", "runtime.buildVersion", "runtime.defaultGOROOT", "runtime.disableMemoryProfiling",
+	"runtime.isarchive", "runtime.islibrary", "runtime.goarm", "runtime.goarmsoftfp", "runtime.iscgo",
+	"crypto/internal/fips140/check.Linkinfo", "runtime.firstmoduledata", "runtime.runtime_inittasks",
 	"go:main.inittasks", "runtime.lastmoduledatap"}
 
 // isVariable says whether the name of a definition identifies it. Everything else is named after its content, or by a
