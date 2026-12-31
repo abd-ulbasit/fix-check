@@ -113,7 +113,8 @@ func TestSameSource(t *testing.T) {
 		t.Run("local/"+o.String(), func(t *testing.T) { sameSource(t, lcLocal(t), o) })
 	}
 	for _, tc := range lcToolchains(t)[1:] {
-		for _, o := range []opts{{arch: "amd64"}, {arch: "arm64", strip: true}} {
+		for _, o := range []opts{{arch: "amd64"}, {arch: "amd64", strip: true}, {arch: "arm64"},
+			{arch: "arm64", strip: true}} {
 			t.Run(tc.name+"/"+o.String(), func(t *testing.T) { sameSource(t, tc, o) })
 		}
 	}

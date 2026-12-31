@@ -37,8 +37,12 @@ func toolchains(t *testing.T) map[string]string {
 		v := p[strings.Index(p, "-go1.")+1:]
 		out[v[:strings.Index(v[4:], ".")+4]] = p
 	}
-	// Older releases, where a project keeps them in .lab/tc.
-	lab, _ := filepath.Glob("../../.lab/tc/go1.*/bin/go")
+	// Older releases, where a project keeps them: in .lab/tc, or where FIXCHECK_TOOLCHAINS says.
+	dir := os.Getenv("FIXCHECK_TOOLCHAINS")
+	if dir == "" {
+		dir = "../../.lab/tc"
+	}
+	lab, _ := filepath.Glob(filepath.Join(dir, "go1.*", "bin", "go"))
 	for _, p := range lab {
 		abs, err := filepath.Abs(p)
 		if err != nil {

@@ -15,7 +15,15 @@ import (
 
 type toolchain struct{ name, goroot string }
 
-// lcToolchains are the local go and whatever is in .lab/tc.
+// toolchainDir holds other releases of Go, one folder each: .lab/tc, or what FIXCHECK_TOOLCHAINS says.
+func toolchainDir() string {
+	if dir := os.Getenv("FIXCHECK_TOOLCHAINS"); dir != "" {
+		return dir
+	}
+	return "../.lab/tc"
+}
+
+// lcToolchains are the local go and whatever is in toolchainDir.
 func lcToolchains(t testing.TB) []toolchain {
 	all := allToolchains(t)
 	if !slow() {
@@ -30,7 +38,7 @@ func allToolchains(t testing.TB) []toolchain {
 		t.Fatal(err)
 	}
 	res := []toolchain{{"local", strings.TrimSpace(string(out))}}
-	dirs, _ := filepath.Glob("../.lab/tc/go1.*")
+	dirs, _ := filepath.Glob(filepath.Join(toolchainDir(), "go1.*"))
 	sort.Strings(dirs)
 	for _, d := range dirs {
 		abs, err := filepath.Abs(d)
@@ -42,7 +50,7 @@ func allToolchains(t testing.TB) []toolchain {
 		}
 	}
 	if len(res) == 1 {
-		t.Log("no toolchains in .lab/tc: only the local one is tested")
+		t.Log("no toolchains in " + toolchainDir() + ": only the local one is tested")
 	}
 	return res
 }
