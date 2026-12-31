@@ -81,13 +81,42 @@ def build(ver, overlay, pkgs, st, cwd='/'):
     if any(p not in m for p in pkgs): return None, 'build: ' + r.stdout[-300:].replace('\n', ' ')
     DEPS.update({m[p]: m for p in pkgs})   # the other packages of the same build, for names that an archive holds only as a number
     return [f'{p}={m[p]}' for p in pkgs], ''   # Go 1.18 and 1.19 archives do not hold their own import path
+@functools.lru_cache(None)
+def gofiles(ver, overlay, pkgs, tags, cgo, cwd='/'):
+    """package -> the Go files that are compiled into it, with the overlay applied"""
+    e = dict(ENV, GOROOT=f'{L}/tc/go{ver}', GOOS='linux', GOARCH='amd64', CGO_ENABLED=cgo)
+    c = [f'{L}/tc/go{ver}/bin/go', 'list', '-f', '{{.ImportPath}}|{{.Dir}}|{{join .GoFiles " "}}'] + (['-overlay', overlay] if overlay else []) + (['-tags', tags] if tags else [])
+    new = json.load(open(overlay))['Replace'] if overlay else {}; res = {}
+    for l in sh(c + list(pkgs), env=e, cwd=cwd).stdout.splitlines():
+        if l.count('|') == 2: p, d, fs = l.split('|'); res[p] = [new.get(f'{d}/{f}', f'{d}/{f}') for f in fs.split()]
+    if set(pkgs) - set(res): raise RuntimeError(f'go list found no source of {set(pkgs) - set(res)} for Go {ver}, {overlay}')
+    return res
+def sources(ver, o1, o2, exist, pk, st, cwd='/'):
+    """the source files of the changed packages without and with the fix"""
+    f = lambda o, ps: gofiles(ver, o or '', tuple(ps), st.get('-tags', ''), st.get('CGO_ENABLED', '0'), cwd) if ps else {}
+    return dict(sourceBefore=f(o1, exist), sourceAfter=f(o2, pk))
+def question(cve, ctx, pk):
+    """what the tool gets to read: see judge/main.go"""
+    systems, others = database(cve); files = {x.split('=', 1)[1] for c in ctx for w in ('before', 'after') for x in c[w]}
+    return dict(id=cve, packages=pk, systems=systems, otherCopies=sorted(set(others) - set(pk)), contexts=ctx, deps={f: DEPS[f] for f in files})
+def folders(sha): return {os.path.dirname(f) for f in parts(sha)}
 def contexts(ver, b, fix):
-    """other upstream commits on the same branch that touch the same files and are newer than the program's version"""
-    fs = {f for c in fix for f in parts(c[0])}; ids = {c[0] for c in fix}; k = []
+    """other upstream commits on the same branch that touch the same packages and are newer than the program's version"""
+    ds = {d for c in fix for d in folders(c[0])}; ids = {c[0] for c in fix}; k = []
     for c in branch(b):
         if c[0] in ids or c[1] < BASE[ver] or not os.path.exists(f'{L}/patches/{c[0]}.patch'): continue
-        if fs & set(parts(c[0])) and tree(ver, [c[0]])[1].find('already in') < 0: k.append(c[0])
+        if ds & folders(c[0]) and tree(ver, [c[0]])[1].find('already in') < 0: k.append(c[0])
     return k
+def security(ver, fix):
+    """the fixes of all other flaws in the same packages, each from the oldest branch that has it, in order of date. A vendor
+    who backports security fixes stacks them in this order"""
+    ds = {d for c in fix for d in folders(c[0])}; ids = {c[0] for c in fix}; found = {}
+    for b in BRANCH[ver.rsplit('.', 1)[0]]:
+        for i, c in enumerate(branch(b)):
+            for cve in c[3]:
+                fb, cs = fix_of(ver, cve)
+                if fb == b and c[0] in {x[0] for x in cs} and c[0] not in ids and ds & folders(c[0]): found[c[0]] = (c[1], b, i)
+    return [s for s in sorted(found, key=found.get) if tree(ver, [s])[1].find('already in') < 0]
 K8S = {'1.22.5': 'src', '1.21.9': 'src14'}   # Go version of the kubelet -> its official Kubernetes source (v1.27.16, v1.27.14)
 def kubelet(ver, st):
     """the one Kubernetes claim. The upstream fix on release-1.28 is 6622b002f70a. No other commit there touches the file after 1.27"""
@@ -99,7 +128,7 @@ def kubelet(ver, st):
     json.dump({'Replace': {f'{src}/{f}': f'{d}/{f}'}}, open(d + '/overlay.json', 'w'))
     o1, r1 = build(ver, '', [pkg], st, src); o2, r2 = build(ver, d + '/overlay.json', [pkg], st, src)
     if not o1 or not o2: return [], [pkg], log + [(r1 or r2)[:300], '0 of 1 contexts built']
-    return [dict(name='official source', before=o1, after=o2)], [pkg], log + ['1 of 1 contexts built, 0 other commits']
+    return [dict(name='official source', before=o1, after=o2, **sources(ver, '', d + '/overlay.json', [pkg], [pkg], st, src))], [pkg], log + ['1 of 1 contexts built, 0 other commits']
 def variants(ver, cve, st):
     """-> (contexts, packages, log). A context is dict(name, before archives, after archives)"""
     if cve == 'CVE-2024-10220': return kubelet(ver, st)
@@ -107,7 +136,8 @@ def variants(ver, cve, st):
     if not fix: return [], [], ['no upstream fix on a tested branch']
     fs = {f for c in fix for f in parts(c[0])}; pk = sorted({os.path.dirname(f)[4:] for f in fs}); log = [b + ' ' + ' '.join(c[0][:10] for c in fix)]
     if not fs: return [], [], log + ['the fix only touches cmd/']
-    order = {c[0]: i for i, c in enumerate(branch(b))}; K = contexts(ver, b, fix); sets = [[]] + [[k] for k in K] + [K[:i] for i in range(2, len(K) + 1)]
+    order = {c[0]: (c[1], x, i) for x in BRANCH[ver.rsplit('.', 1)[0]] for i, c in enumerate(branch(x))}   # by date, then by place on the branch
+    K = contexts(ver, b, fix); S = security(ver, fix); sets = [[]] + [[k] for k in K] + [K[:i] for i in range(2, len(K) + 1)] + [S[:i] for i in range(1, len(S) + 1)]
     near = importers(ver, tuple(pk)); seen, C = set(), []; exist = [p for p in pk if os.path.isdir(f'{L}/tc/go{ver}/src/{p}')]
     for s in sets:
         w = sorted(s + [c[0] for c in fix], key=order.get)
@@ -116,5 +146,5 @@ def variants(ver, cve, st):
         if o1 is None or o2 is None: log.append(f'context {[x[:8] for x in s]}: {e1 or e2}'); continue
         x, r1 = build(ver, o1, exist + near, st); y, r2 = build(ver, o2, pk + near, st)
         if not x or not y: log.append(f'context {[q[:8] for q in s]}: {(r1 or r2)[:200]}'); continue
-        C.append(dict(name='+'.join(q[:8] for q in s) or 'official source', before=x, after=y))
-    log.append(f'{len(C)} of {len(seen)} contexts built, {len(K)} other commits'); return C, pk, log
+        C.append(dict(name='+'.join(q[:8] for q in s) or 'official source', before=x, after=y, **sources(ver, o1, o2, exist, pk, st)))
+    log.append(f'{len(C)} of {len(seen)} contexts built, {len(K)} other commits, {len(S)} other security fixes'); return C, pk, log

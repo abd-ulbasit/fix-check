@@ -46,14 +46,24 @@ The linker replaces names by addresses. The same function has other bytes in eve
 
 A fix is a public upstream patch plus its entry in the Go vulnerability database. The reference is built from source with the Go version and settings that the program itself records.
 
+The earlier rule looked only at the functions that the fix changes. A second agent built 27 programs that it answered wrongly (`docs/review/answer-rule.md`). The new rule asks another question: **which known version of the whole package is this?**
+
 1. **System.** If the database says that the flaw counts only on other systems: **not in this program**.
-2. **Contexts.** Vendors stack patches. So a package is built many times: plain source, plus each upstream change to the same files, one at a time and in order of date. Each of these exists **without** and **with** the fix.
-3. **What changed**, for each context on its own. Functions of the fixed packages whose code differs between without and with. Also functions that use a variable whose start value differs, and such a variable itself if other packages can use it. Shared generated helpers do not count: one of them once gave a wrong "fixed".
-4. **Sides.** If the program's copy equals versions **with** the fix only, it says "after". **Without** only: "before". Both: "undecided". None: "neither". If it equals a version in a context where the fix leaves this function alone: "neutral", it says nothing. A name that a stripped program does not hold is no contradiction, but the other side has to be contradicted for certain.
-5. **Fixed** needs all of this: at least one "after"; no "before", "neither" or "undecided"; every place where a changed function was inlined is itself decided; no second copy of the flawed code (a module next to the standard library) that was not judged; no setting in the program that switches the fix off (a GODEBUG name that the fixed code reads).
-6. **Vulnerable**: at least one "before", no "after", no "neither". It means "the upstream fix is not in this program". A vendor who solved it in another way, or in another place, cannot be seen. The reason says so.
-7. **Not in this program**: none of the changed functions is there, not even inlined. Some code can be there without its name, and then the answer is "cannot tell", also in place of "fixed": a function of at most 80 bytes that other packages can call (it can shrink to a constant), a closure in a function that can be inlined (it gets another name), a generic function compiled in another package, a changed variable that other packages can use. Planted programs showed a wrong answer for each of these. **One hole stays:** a changed constant that only another package uses. If the fix changes functions too, nothing shows it.
+2. **Contexts.** Vendors stack patches. So a package is built many times: plain source, plus other upstream changes to the same packages, one at a time and in order of date, plus the security fixes for these packages in order of date. Each of these exists **without** and **with** the fix.
+3. **A context explains the program** if every function of the changed packages in the program is one of its versions, all without or with the fix. One function that matches neither is enough to drop the context. Functions of other packages that took in changed code are held to the same. Start-up functions (`init`) that are missing count too: the linker never drops one. Functions must also agree with each other: in a stripped program the names of variables are gone, but two functions cannot disagree about where a variable is.
+4. **Open questions.** Anything that the fix changes and that the program may hold without showing it: a small function that was inlined away, a variable that other packages use directly, a constant, a struct tag, a generic function made elsewhere, a record that cannot be read. `internal/source` finds the ones that leave no trace by comparing the source files.
+5. **Fixed**: at least one context explains the program, all that do say "with the fix", there is no open question, no second copy of the code was left unjudged (a module next to the standard library, a fork under another path), and no setting in the program switches the fix off.
+6. **Vulnerable**: the same with "without the fix". It means "the upstream fix is not in this program". A vendor who solved it in another way gives a function that matches nothing, so the answer is "cannot tell".
+7. **Not in this program**: no function of the changed packages is there, not even inlined, and there is no open question. A changed constant or a small function is an open question, unless the package has a start-up function: then it would show.
 8. **Cannot tell**: everything else, with the reason.
+
+### What this rule cannot see
+
+`internal/verdict/limits_test.go` has a program for each of these where the answer is "fixed" and the truth is "vulnerable". If one of them changes, the test fails.
+
+- **Packages outside of the fix are taken as they are.** A vendor who changes a helper in another package so that the fix has no effect is not found out.
+- **Settings.** The program can be told to use the old behaviour from outside (the `GODEBUG` variable), or by a setting that a package outside of the fix reads.
+- **Swapped fields.** If a vendor swaps two fields of a struct and takes half of the fix, the machine code is that of the full fix.
 
 ## Stop rules
 

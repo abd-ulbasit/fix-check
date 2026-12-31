@@ -1,10 +1,9 @@
 // Command judge asks the library about one fix in some programs that were built with the same Go. It prints one line per
 // program. run.py calls it. It is a lab tool, not the product.
 //
-//	judge GOROOT CONTEXTS.json PROGRAM...
+//	judge GOROOT QUESTION.json PROGRAM...
 //
-// CONTEXTS.json: {"id": CVE, "packages": [...], "systems": [...], "otherCopies": [...], "contexts": [{"name": ..., "before": ["pkg=/x.a"], "after": [...]}],
-// "deps": {"/x.a": {"other/pkg": "/y.a"}}}. deps are the other packages of the same build.
+// QUESTION.json is the type question below; reference.py writes it.
 package main
 
 import (
@@ -13,62 +12,74 @@ import (
 	"fmt"
 	"os"
 	"strings"
+	"unicode"
 
 	"fixcheck/gofp"
+	"fixcheck/internal/source"
 	"fixcheck/internal/verdict"
 )
 
-type input struct {
+type question struct {
 	ID          string
 	Packages    []string
 	Systems     []string
 	OtherCopies []string
 	Contexts    []struct {
-		Name          string
-		Before, After []string
+		Name                      string
+		Before, After             []string            // import/path=archive
+		SourceBefore, SourceAfter map[string][]string // import path -> Go files
 	}
-	Deps map[string]map[string]string
+	Deps map[string]map[string]string // archive -> the archives of the other packages of its build
 }
 
 func main() {
-	programs := os.Args[3:]
 	fix, err := load(os.Args[1], os.Args[2])
-	for _, path := range programs {
-		if err != nil {
-			fmt.Printf("CANNOT-TELL error: %v\n", err)
-			continue
-		}
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "judge: %v\n", err)
+		os.Exit(1)
+	}
+	for _, path := range os.Args[3:] {
 		p, err := gofp.OpenProgram(path)
 		if err != nil {
-			fmt.Printf("CANNOT-TELL error: %v\n", err)
-			continue
+			fmt.Fprintf(os.Stderr, "judge: %v\n", err)
+			os.Exit(1)
 		}
 		show(verdict.Judge(p, fix))
 	}
 }
 
-func load(goroot, contexts string) (fix verdict.Fix, err error) {
-	data, err := os.ReadFile(contexts)
+func load(goroot, file string) (fix verdict.Fix, err error) {
+	data, err := os.ReadFile(file)
 	if err != nil {
 		return fix, err
 	}
-	var in input
-	if err := json.Unmarshal(data, &in); err != nil {
-		return fix, err
+	var q question
+	if err := json.Unmarshal(data, &q); err != nil {
+		return fix, fmt.Errorf("reading %s: %w", file, err)
 	}
 	builtins, err := gofp.LoadBuiltins(goroot)
 	if err != nil {
 		return fix, err
 	}
-	fix = verdict.Fix{ID: in.ID, Packages: in.Packages, Systems: in.Systems, OtherCopies: in.OtherCopies}
-	l := loader{builtins, in.Deps, map[string]*gofp.Archive{}}
-	for _, c := range in.Contexts {
-		x := verdict.Context{Name: c.Name}
+	fix = verdict.Fix{ID: q.ID, Packages: q.Packages, Systems: q.Systems, OtherCopies: q.OtherCopies}
+	l := loader{builtins, q.Deps, map[string]*gofp.Archive{}}
+	for _, c := range q.Contexts {
+		x := verdict.Context{Name: c.Name, SourceRead: true}
 		if x.Before, err = l.judged(c.Before); err != nil {
 			return fix, err
 		}
 		if x.After, err = l.judged(c.After); err != nil {
 			return fix, err
+		}
+		for _, k := range q.Packages {
+			if len(c.SourceAfter[k]) == 0 {
+				return fix, fmt.Errorf("context %s has no source of %s", c.Name, k)
+			}
+			unseen, err := source.Unseen(k, c.SourceBefore[k], c.SourceAfter[k])
+			if err != nil {
+				return fix, err
+			}
+			x.Unseen = append(x.Unseen, unseen...)
 		}
 		fix.Contexts = append(fix.Contexts, x)
 	}
@@ -126,11 +137,16 @@ func (l loader) judged(files []string) ([]*gofp.Archive, error) {
 
 func show(r verdict.Report) {
 	word := map[verdict.Answer]string{verdict.CannotTell: "CANNOT-TELL", verdict.Fixed: "FIXED", verdict.Vulnerable: "VULNERABLE", verdict.NotInProgram: "NOT-IN-PROGRAM"}[r.Answer]
-	fmt.Printf("%s %s", word, r.Reason)
-	for _, e := range r.Evidence {
-		if e.Side != verdict.Absent {
-			fmt.Printf(" | %s: %s %s", e.Func, e.Side, e.Detail)
-		}
+	var b strings.Builder
+	fmt.Fprintf(&b, "%s %s", word, r.Reason)
+	for _, e := range r.Evidence[:min(len(r.Evidence), 12)] {
+		fmt.Fprintf(&b, " | %s: %s: %s", e.Func, e.Side, e.Detail)
 	}
-	fmt.Println()
+	// One line per program: names of functions come from the file.
+	fmt.Println(strings.Map(func(r rune) rune {
+		if unicode.IsControl(r) {
+			return ' '
+		}
+		return r
+	}, b.String()))
 }

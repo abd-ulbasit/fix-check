@@ -5,7 +5,7 @@ For each CVE: a program from the official source (truth: vulnerable) and one fro
 (truth: fixed). Both without symbol table. No vendor program is used. One Go version per call, so calls can run side by side."""
 import sys, os, json, tempfile, shutil, subprocess
 E = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, E)
-from reference import variants, database, fix_of, tree, parts, ENV, L, DEPS, sh, branch
+from reference import variants, question, fix_of, tree, parts, ENV, L, sh
 tool, out, ver, only = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]
 gr = f'{L}/tc/go{ver}'; w = tempfile.mkdtemp(prefix='selfcheck-', dir=L); st = {}
 shutil.copy(E + '/selfcheck/main.go.txt', w + '/main.go'); open(w + '/go.mod', 'w').write('module selfcheck\n\ngo 1.18\n')
@@ -14,8 +14,7 @@ def program(name, overlay):
     r = sh([gr + '/bin/go', 'build', '-trimpath', '-ldflags=-s -w', '-o', f'{w}/{name}'] + (['-overlay', overlay] if overlay else []) + ['.'], env=e, cwd=w)
     return '' if r.returncode else f'{w}/{name}'
 def ask(p, cve, ctx, pk):
-    sy, ot = database(cve); j = f'{w}/ctx.json'
-    json.dump(dict(id=cve, packages=pk, systems=sy, otherCopies=ot, contexts=ctx, deps={x.split('=', 1)[1]: DEPS[x.split('=', 1)[1]] for c in ctx for k in ('before', 'after') for x in c[k]}), open(j, 'w'))
+    j = f'{w}/question.json'; json.dump(question(cve, ctx, pk), open(j, 'w'))
     return sh([tool, gr, j, p], env=ENV).stdout.strip()[:1500].replace('\t', ' ').replace('\n', ' ')
 cves = only or sorted({l.split('\t')[3] for l in open(E + '/claims.tsv')} - {'cve', 'CVE-2024-10220'}); base = program('base', '')
 with open(out, 'w') as fh:
