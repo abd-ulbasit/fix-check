@@ -5,7 +5,6 @@ import (
 	"go/parser"
 	"go/token"
 	"path/filepath"
-	"runtime/debug"
 	"slices"
 	"strings"
 	"testing"
@@ -156,25 +155,6 @@ func TestNamesOfThings(t *testing.T) {
 			t.Errorf("isVariable(%q) = %v", name, !want)
 		}
 	}
-}
-
-func TestMayBeSet(t *testing.T) {
-	info := &debug.BuildInfo{}
-	check := func(flags, trim string, want bool) {
-		t.Helper()
-		info.Settings = []debug.BuildSetting{{Key: "-ldflags", Value: flags}, {Key: "-trimpath", Value: trim}}
-		if got := maySet(info, "a/b%2ev1.x"); got != want {
-			t.Errorf("-ldflags=%q -trimpath=%q: %v", flags, trim, got)
-		}
-	}
-	check("", "", false)
-	check("", "true", true)
-	check("-s -w", "true", false)
-	check("-X a/b.v1.x=1", "", true)
-	check("-X=a/b.v1.x=1", "", true)
-	check(`-X 'a/b.v1.x=one two'`, "", true)
-	check(`-X="a/b.v1.x=1"`, "", true)
-	check("-X a/b.v1.xy=1", "", false)
 }
 
 func TestNotComparable(t *testing.T) {

@@ -14,6 +14,7 @@ type dataItem struct {
 	off  int32  // the field of the function that led here
 	meta bool   // reached from the metadata of the function, not from its code
 	base uint64 // with meta: what the offsets in it count from. 0: not known
+	set  bool   // reached from a string variable that -X may have set
 }
 
 // code is the reason code for content that differs or cannot be read.
@@ -28,13 +29,14 @@ type seenKey struct {
 	name string
 	def  *objfile.Sym
 	addr uint64
+	set  bool
 }
 
 // maxData bounds the data that hangs on one function.
 const maxData = 20000
 
 func (c *linkCmp) data(it dataItem) {
-	k := seenKey{it.t.Name, definitionOf(it.t), it.addr}
+	k := seenKey{it.t.Name, definitionOf(it.t), it.addr, it.set}
 	if !c.seen[k] {
 		c.seen[k] = true
 		c.queue = append(c.queue, it)

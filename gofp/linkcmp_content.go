@@ -1,9 +1,7 @@
 package gofp
 
 import (
-	"runtime/debug"
 	"slices"
-	"strings"
 
 	"fixcheck/internal/objfile"
 )
@@ -122,7 +120,8 @@ func (c *linkCmp) dataReloc(it dataItem, def *objfile.Sym, r objfile.Reloc, v ui
 	case !t.Known:
 		c.doubt(it.code(), it.off, "%s points at something without a name", it.t.Name)
 	default:
-		c.data(dataItem{t: t, addr: at - uint64(r.Add), off: it.off, meta: it.meta})
+		// The text behind a string that was set is another one too, and it can have the same length.
+		c.data(dataItem{t: t, addr: at - uint64(r.Add), off: it.off, meta: it.meta, set: it.set || c.settable(it, def)})
 	}
 }
 
@@ -134,39 +133,9 @@ func (c *linkCmp) dropped(at uint64) bool {
 
 // contentDiffers records a difference, unless the linker may have made it.
 func (c *linkCmp) contentDiffers(it dataItem, def *objfile.Sym, why string) {
-	if stringVariable(it.t, def) && c.p.mayBeSet(it.t.Name) {
+	if it.set || c.settable(it, def) {
 		c.doubt("x-flag", it.off, "%s, and -X may have set it", why)
 		return
 	}
 	c.differ(it.code(), it.off, "%s", why)
-}
-
-// stringVariable says whether def has the shape of a string variable: what -X can set.
-func stringVariable(t objfile.Target, def *objfile.Sym) bool {
-	return def.Size == 16 && writable(def) && isVariable(t) &&
-		(len(def.Relocs) == 0 || len(def.Relocs) == 1 && def.Relocs[0].Off == 0)
-}
-
-// mayBeSet says whether the build set, or may have set, a variable with -X.
-func (p *Program) mayBeSet(name string) bool { return maySet(p.Build(), name) }
-
-// maySet reads the flags from the build information. The go command leaves -ldflags out of it with -trimpath.
-func maySet(info *debug.BuildInfo, name string) bool {
-	flags := setting(info, "-ldflags")
-	if flags == "" {
-		return setting(info, "-trimpath") == "true"
-	}
-	name = strings.ReplaceAll(name, "%2e", ".")
-	words := strings.Fields(flags)
-	for i, w := range words {
-		w = strings.Trim(w, `"'`)
-		rest, ok := strings.CutPrefix(w, "-X=")
-		if !ok && (w == "-X" || w == "--X") && i+1 < len(words) {
-			rest, ok = words[i+1], true
-		}
-		if ok && strings.HasPrefix(strings.Trim(rest, `"'`), name+"=") {
-			return true
-		}
-	}
-	return false
 }
