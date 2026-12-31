@@ -62,7 +62,7 @@ var linkerSet = []string{"runtime.modinfo", "runtime.buildVersion", "runtime.def
 // isVariable says whether the name of a definition identifies it. Everything else is named after its content, or by a
 // counter that an unrelated edit changes.
 func isVariable(t objfile.Target) bool {
-	if d := definitionOf(t); d != nil && d.ContentAddressed {
+	if d := definitionOf(t); d != nil && (d.ContentAddressed || isUnnamed(d)) {
 		return false
 	}
 	n := t.Name

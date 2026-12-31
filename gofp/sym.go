@@ -45,7 +45,7 @@ func (a *Archive) build(data []byte) {
 		case s.Kind == objfile.KindDWARF || b.debug[s]:
 			scratch = appendDebug(scratch[:0], s)
 			dwarf.Write(scratch)
-		case !isPositional(s.Name, s.ContentAddressed):
+		case !isUnnamed(s):
 			a.Syms = append(a.Syms, b.sym(s))
 		}
 	}
@@ -116,7 +116,7 @@ func (b *builder) anon(s *objfile.Sym) int {
 
 func (b *builder) sym(s *objfile.Sym) *Sym {
 	res := &Sym{Kind: kindOf(s, b.minor < 20), Size: s.Size, def: s, from: b.a}
-	if !isPositional(s.Name, s.ContentAddressed) {
+	if !isUnnamed(s) {
 		res.Key = Key{Name: s.Name, ABI: abiOf(s.ABI)}
 		if s.Static {
 			res.Key.Pkg = b.a.path

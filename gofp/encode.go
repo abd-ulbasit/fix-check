@@ -12,7 +12,7 @@ import (
 // A string is written once; later uses give its number.
 const (
 	encodeMagic   = "gofp-arc"
-	encodeVersion = 2
+	encodeVersion = 3
 )
 
 type encoder struct {

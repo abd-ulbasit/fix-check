@@ -151,20 +151,18 @@ func TestManyInstances(t *testing.T) {
 	eachHidden(t, func(tc toolchain, o opts, link func(string) *Program) {
 		dir := lcModule(t, map[string]string{"main.go": manySrc(n)})
 		b := built{pkgs: tc.compiled(t, o, dir), p: link(dir)}
-		done := make(chan int, 1)
+		done := make(chan map[Answer]int, 1)
 		go func() {
-			same := 0
+			n := map[Answer]int{}
 			for _, s := range b.pkgs["main"].instances("main.f0[...]") {
-				if CompareLinked(b.p, b.p.Named("main.f0[...]")[0], s).Answer == Same {
-					same++
-				}
+				n[CompareLinked(b.p, b.p.Named("main.f0[...]")[0], s).Answer]++
 			}
-			done <- same
+			done <- n
 		}()
 		select {
-		case same := <-done: // their code is equal, and only the last function of each chain tells them apart
-			if same > 1 {
-				t.Errorf("%s %s: the program has one instance here, and %d definitions are the same", tc.name, o, same)
+		case n := <-done:
+			if n[Same] > 1 || n[Same]+n[Unknown] == 0 {
+				t.Errorf("%s %s: one body against all instances: %v", tc.name, o, n)
 			}
 		case <-time.After(time.Minute): // it takes a tenth of a second, or years
 			t.Fatalf("%s %s: no answer", tc.name, o)

@@ -217,7 +217,7 @@ func (r *ranges) symbolData(name string, from, to, index int, syms []*objfile.Sy
 		switch {
 		case s.Kind == objfile.KindDWARF || b.debug[s]:
 			r.take(name+":debug data bytes", true, a, z)
-		case !isPositional(s.Name, s.ContentAddressed):
+		case !isUnnamed(s):
 			r.claim(a, z) // a definition has them
 		case b.used[s]:
 			r.take(name+":unnamed object data", true, a, z)

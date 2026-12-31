@@ -142,7 +142,7 @@ func (w *walk) target(t objfile.Target, code string, off int32) {
 	case !t.Known:
 		w.buf = append(w.buf, '?')
 		w.res.doubt(w.part, code, off, t.Why)
-	case def != nil && isPositional(def.Name, def.ContentAddressed) || isPositional(t.Name, false):
+	case def != nil && isUnnamed(def) || isPositional(t.Name, false):
 		w.buf = append(w.buf, 'p')
 		if def == nil {
 			w.res.doubt(w.part, "data-content", off, "the content of "+t.Name+" is not in this archive")
@@ -206,7 +206,7 @@ func (b *builder) refs(s *objfile.Sym) []Ref {
 		}
 		switch {
 		case !t.Known:
-		case def != nil && isPositional(def.Name, def.ContentAddressed):
+		case def != nil && isUnnamed(def):
 			ref.Anon = b.anon(def)
 		case isPositional(t.Name, false):
 			ref.Known = false
