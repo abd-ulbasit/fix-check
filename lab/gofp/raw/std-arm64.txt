@@ -1,0 +1,13 @@
+=== RUN   TestStd
+    archive_std_test.go:49: read 351 packages in 3.715291543s
+    archive_std_test.go:88: functions with a doubt: 10 of 39574 (0.025%)
+    archive_std_test.go:89: definitions with a doubt: 220 of 309058
+    archive_std_test.go:91:   8 inline (symbol of another package without a name in this archive) e.g. reflect.rtypeOf
+    archive_std_test.go:91:   2 file (the name of a file number cannot be told) e.g. internal/runtime/sys.init
+    archive_std_test.go:135: cpu time of reading and encoding them: 5.283096s
+    archive_std_test.go:143: 200 packages: read 3.197522187s, encode 216.511552ms, decode 155.75214ms; 151 MB of archives, 41 MB stored
+    archive_std_test.go:230: records by kind, in packages: map[:702 autolib:404 aux entries:377 aux index:404 block offsets:404 data index:404 data nobody points at:74 debug data bytes:395 export data:351 file table:397 files:404 flags:404 function records and pc tables:375 hash list:383 hash64 list:316 hashed definitions:383 hashed64 definitions:316 header:755 import table:307 member headers:351 named definitions:397 named references:389 package table:404 packages:404 padding:270 reference names:278 refflags:404 relocation index:404 relocations:391 string table:397 symbol definitions:391 unnamed object data:230]
+    archive_std_test.go:215: inline names: 23239 checked against Resolve, 0 wrong, 12 rows left unnamed
+--- PASS: TestStd (30.89s)
+PASS
+ok  	fixcheck/gofp	31.105s

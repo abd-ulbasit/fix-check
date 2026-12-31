@@ -1,0 +1,55 @@
+GitHub run 52994805699, commit 4b00d43, linux/amd64, 31 December 2026: go test ./gofp with FIXCHECK_SLOW=1. TestSameSource failed there only because its minimum number of functions was set too high for Go 1.18 and 1.19.
+--- PASS: TestSwappedValues (0.07s)
+--- PASS: TestGenericInstances (26.64s)
+--- PASS: TestPointerToThis (17.52s)
+    linkcmp_same_test.go:106: local amd64: 2058 functions: same 2049, unknown 9, different 0, unknown by code [data-content,data-name=1 data-content=8]
+    linkcmp_same_test.go:106: local amd64/stripped: 2058 functions: same 1117, unknown 941, different 0, unknown by code [abi,data-name=64 abi=49 data-content,data-name=9 data-name=819]
+    linkcmp_same_test.go:106: local amd64/pie: 2058 functions: same 2049, unknown 9, different 0, unknown by code [data-content,data-name=1 data-content=8]
+    linkcmp_same_test.go:106: local amd64/pie/stripped: 2058 functions: same 1117, unknown 941, different 0, unknown by code [abi,data-name=64 abi=49 data-content,data-name=9 data-name=819]
+    linkcmp_same_test.go:106: local arm64: 2020 functions: same 2010, unknown 10, different 0, unknown by code [data-content,data-name=1 data-content=8 data-name=1]
+    linkcmp_same_test.go:106: local arm64/stripped: 2020 functions: same 1022, unknown 998, different 0, unknown by code [abi,data-name=61 abi=44 data-content,data-name=9 data-name=884]
+    linkcmp_same_test.go:106: local arm64/pie: 2020 functions: same 2010, unknown 10, different 0, unknown by code [data-content,data-name=1 data-content=8 data-name=1]
+    linkcmp_same_test.go:106: local arm64/pie/stripped: 2020 functions: same 1022, unknown 998, different 0, unknown by code [abi,data-name=61 abi=44 data-content,data-name=9 data-name=884]
+    linkcmp_same_test.go:99: go1.18.10 amd64: only 1448 functions compared
+    linkcmp_same_test.go:106: go1.18.10 amd64: 1448 functions: same 1399, unknown 49, different 0, unknown by code [data-content,type=2 data-content=2 type=45]
+    linkcmp_same_test.go:99: go1.18.10 arm64/stripped: only 1438 functions compared
+    linkcmp_same_test.go:106: go1.18.10 arm64/stripped: 1438 functions: same 700, unknown 738, different 0, unknown by code [abi,data-name,type=2 abi,data-name=42 abi=48 data-content,data-name,type=2 data-content,data-name=2 data-name,type=40 data-name=599 type=3]
+    linkcmp_same_test.go:99: go1.19.12 amd64: only 1489 functions compared
+    linkcmp_same_test.go:106: go1.19.12 amd64: 1489 functions: same 1485, unknown 4, different 0, unknown by code [data-content=4]
+    linkcmp_same_test.go:99: go1.19.12 arm64/stripped: only 1487 functions compared
+    linkcmp_same_test.go:106: go1.19.12 arm64/stripped: 1487 functions: same 722, unknown 765, different 0, unknown by code [abi,data-name=58 abi=43 data-content,data-name=4 data-name,generic=1 data-name=659]
+    linkcmp_same_test.go:99: go1.19.13 amd64: only 1489 functions compared
+    linkcmp_same_test.go:106: go1.19.13 amd64: 1489 functions: same 1485, unknown 4, different 0, unknown by code [data-content=4]
+    linkcmp_same_test.go:99: go1.19.13 arm64/stripped: only 1487 functions compared
+    linkcmp_same_test.go:106: go1.19.13 arm64/stripped: 1487 functions: same 722, unknown 765, different 0, unknown by code [abi,data-name=58 abi=43 data-content,data-name=4 data-name,generic=1 data-name=659]
+    linkcmp_same_test.go:106: go1.20.14 amd64: 1519 functions: same 1515, unknown 4, different 0, unknown by code [data-content=4]
+    linkcmp_same_test.go:106: go1.20.14 arm64/stripped: 1515 functions: same 739, unknown 776, different 0, unknown by code [abi,data-name=61 abi=43 data-content,data-name=4 data-name,generic=10 data-name=658]
+    linkcmp_same_test.go:106: go1.21.9 amd64: 1639 functions: same 1635, unknown 4, different 0, unknown by code [data-content,data-name=1 data-content=3]
+    linkcmp_same_test.go:106: go1.21.9 arm64/stripped: 1638 functions: same 830, unknown 808, different 0, unknown by code [abi,data-name=63 abi=43 data-content,data-name=4 data-name=698]
+    linkcmp_same_test.go:106: go1.22.5 amd64: 1703 functions: same 1699, unknown 4, different 0, unknown by code [data-content,data-name=1 data-content=3]
+    linkcmp_same_test.go:106: go1.22.5 arm64/stripped: 1701 functions: same 868, unknown 833, different 0, unknown by code [abi,data-name=59 abi=44 data-content,data-name=4 data-name=726]
+--- FAIL: TestSameSource (30.58s)
+    linkcmp_speed_test.go:48: amd64: open 30ms, compare 263ms: same 1194, unknown 15, different 0
+    linkcmp_speed_test.go:48: amd64/stripped: open 37ms, compare 614ms: same 731, unknown 478, different 0
+--- PASS: TestSpeedNetHTTP (8.82s)
+--- PASS: TestSwappedVariables (6.72s)
+=== RUN   TestTraps/only_inlining
+--- PASS: TestTraps (37.68s)
+    --- PASS: TestTraps/only_inlining (2.77s)
+=== RUN   TestTrapsOldToolchains/go1.18.10/only_inlining
+=== RUN   TestTrapsOldToolchains/go1.19.12/only_inlining
+=== RUN   TestTrapsOldToolchains/go1.19.13/only_inlining
+=== RUN   TestTrapsOldToolchains/go1.20.14/only_inlining
+=== RUN   TestTrapsOldToolchains/go1.21.9/only_inlining
+=== RUN   TestTrapsOldToolchains/go1.22.5/only_inlining
+--- PASS: TestTrapsOldToolchains (38.87s)
+        --- PASS: TestTrapsOldToolchains/go1.18.10/only_inlining (0.49s)
+        --- PASS: TestTrapsOldToolchains/go1.19.12/only_inlining (0.74s)
+        --- PASS: TestTrapsOldToolchains/go1.19.13/only_inlining (0.46s)
+        --- PASS: TestTrapsOldToolchains/go1.20.14/only_inlining (0.51s)
+        --- PASS: TestTrapsOldToolchains/go1.21.9/only_inlining (0.50s)
+        --- PASS: TestTrapsOldToolchains/go1.22.5/only_inlining (0.54s)
+--- PASS: TestUnnamedCycleAndSharingInside (0.01s)
+FAIL
+FAIL	fixcheck/gofp	167.195s
+FAIL

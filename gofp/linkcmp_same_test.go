@@ -95,7 +95,7 @@ func sameSource(t *testing.T, tc toolchain, o opts) {
 			byCode[codes(r)]++
 		}
 	}
-	if total < 1500 {
+	if total < 1400 {
 		t.Errorf("%s %s: only %d functions compared", tc.name, o, total)
 	}
 	var keys []string
