@@ -12,8 +12,7 @@ shutil.copy(E + '/selfcheck/main.go.txt', w + '/main.go'); open(w + '/go.mod', '
 def program(name, overlay):
     e = dict(ENV, GOROOT=gr, GOOS='linux', GOARCH='amd64', CGO_ENABLED='0', GOAMD64='v1')
     r = sh([gr + '/bin/go', 'build', '-trimpath', '-ldflags=-s -w', '-o', f'{w}/{name}'] + (['-overlay', overlay] if overlay else []) + ['.'], env=e, cwd=w)
-    if r.returncode: raise SystemExit(f'build {name}: {r.stdout[-500:]}')
-    return f'{w}/{name}'
+    return '' if r.returncode else f'{w}/{name}'
 def ask(p, cve, ctx, pk):
     sy, ot = database(cve); j = f'{w}/ctx.json'
     json.dump(dict(id=cve, packages=pk, systems=sy, otherCopies=ot, contexts=ctx, deps={x.split('=', 1)[1]: DEPS[x.split('=', 1)[1]] for c in ctx for k in ('before', 'after') for x in c[k]}), open(j, 'w'))
@@ -22,8 +21,9 @@ cves = only or sorted({l.split('\t')[3] for l in open(E + '/claims.tsv')} - {'cv
 with open(out, 'w') as fh:
     for cve in cves:
         b, fix = fix_of(ver, cve); o = tree(ver, [c[0] for c in fix])[0] if fix and any(parts(c[0]) for c in fix) else None
-        if not o: fh.write(f'{ver}\t{cve}\t-\tno reference: the fix does not apply to this version\n'); continue
+        p = program('fixed', o) if o else ''
+        if not p: fh.write(f'{ver}\t{cve}\t-\tno reference: the fix does not apply to this version, or does not compile\n'); continue
         ctx, pk, log = variants(ver, cve, st)
-        fh.write(f'{ver}\t{cve}\tvulnerable\t{ask(base, cve, ctx, pk)}\n'); p = program('fixed', o)
+        fh.write(f'{ver}\t{cve}\tvulnerable\t{ask(base, cve, ctx, pk)}\n')
         fh.write(f'{ver}\t{cve}\tfixed\t{ask(p, cve, ctx, pk)}\n'); fh.flush()
 shutil.rmtree(w)

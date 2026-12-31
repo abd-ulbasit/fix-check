@@ -87,6 +87,7 @@ Allowed only for a mistake that can be shown on a program built here. The first 
   3. **Second source for every row.** `lab/eksd/crosscheck.py` compares each row with the version ranges of the Go vulnerability database. Every applicable row agrees.
   4. **Controls that can fail.** In most controls the vendor changed nothing near the fix, so "vulnerable" is easy. The rows where the vendor did change the same files are reported on their own. Programs built here cover the cases that no vendor program covers (see `internal/verdict`): half of a fix, a fix switched off by a setting, a second old copy, a changed constant used in another package, a flaw of another system.
   5. **The rule of the tool** is stricter, see `DESIGN.md`, "From functions to an answer". Each change closes a mistake that can be shown on a program built here.
+- 31 December 2026, before the counting run, with the library working and no vendor program compared with it: programs with planted cases (`internal/verdict`, tests) gave seven wrong answers of the kinds "fixed" and "not in this program". The rule was made stricter for all seven. One change goes the other way: a function that the fix changes only in some contexts no longer blocks an answer if it equals a context where the fix leaves it alone. This was found on a program built here (Go 1.19.13, CVE-2023-39318), not on a vendor program. `lab/eksd/selfcheck` runs the judge on programs built here from official source, without and with each fix.
 
 ## Second set, fixed on 31 December 2026 before any of its programs was compared
 

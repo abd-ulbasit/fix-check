@@ -223,69 +223,87 @@ func (j *job) missing(name string, judged map[string]bool) Evidence {
 }
 
 func (j *job) sideOf(name string, f *gofp.LinkedFunc) (Side, string) {
-	var before, after, neutral, whyB, whyA string
-	for _, c := range j.deltas {
-		b, bad := j.matches(f, name, c.Before)
-		if b == "" {
-			whyB = bad
+	var before, after, neutral match
+	var whyB, whyA string
+	for _, d := range j.deltas {
+		b := j.matches(f, name, d.Context, d.Before)
+		if !b.ok {
+			whyB = b.text
 		}
-		if !c.changed[name] { // both sides are the same here
-			if b != "" {
-				neutral = c.Name
-			}
+		if !d.changed[name] { // both sides are the same here
+			neutral = neutral.or(b)
 			continue
 		}
-		if b != "" {
-			before = c.Name + b
+		before = before.or(b)
+		a := j.matches(f, name, d.Context, d.After)
+		if !a.ok {
+			whyA = a.text
 		}
-		if a, bad := j.matches(f, name, c.After); a != "" {
-			after = c.Name + a
-		} else {
-			whyA = bad
-		}
+		after = after.or(a)
 	}
 	switch {
-	case before != "" && after != "":
+	case before.ok && after.ok:
 		return Undecided, "the difference cannot be seen in this program"
-	case neutral != "" && before != "":
-		return Undecided, "the old version, but also the one of context " + neutral + ", which the fix does not change"
-	case neutral != "":
-		return Neutral, "context " + neutral
-	case before != "":
-		return Before, "context " + before + "; against the fixed version: " + whyA
-	case after != "":
-		return After, "context " + after + "; against the old version: " + whyB
+	case neutral.ok && before.ok:
+		return Undecided, "the old version, but also one that the fix does not change: " + neutral.text
+	case neutral.ok:
+		return Neutral, neutral.text
+	case before.ok:
+		return Before, before.text + "; against the fixed version: " + whyA
+	case after.ok && !after.solid:
+		return Undecided, "perhaps the fixed version, but too little could be checked: " + after.text
+	case after.ok:
+		return After, after.text + "; against the old version: " + whyB
 	}
 	return Neither, "against the old version: " + whyB + "; against the fixed version: " + whyA
 }
 
-// matches says whether f can be one of these definitions: nothing contradicts it. The first text is not empty then, and
-// tells what could not be checked. A name that a stripped program does not hold is no contradiction. The other side must
-// be contradicted for certain before a function counts as evidence.
-func (j *job) matches(f *gofp.LinkedFunc, name string, as []*gofp.Archive) (yes, no string) {
-	no = "not there"
+// match says whether a function can be one of some definitions: nothing contradicts it. A name that a stripped program
+// does not hold is no contradiction. The other side must be contradicted for certain before a function counts as
+// evidence. A match is solid if it can carry the answer "fixed".
+type match struct {
+	ok, solid bool
+	text      string // the context and what could not be checked, or why it does not match
+}
+
+// or keeps the better of two matches.
+func (m match) or(o match) match {
+	if !o.ok || m.ok && (m.solid || !o.solid) {
+		return m
+	}
+	return o
+}
+
+func (j *job) matches(f *gofp.LinkedFunc, name string, c Context, as []*gofp.Archive) match {
+	best := match{text: "not there"}
 	for _, a := range as {
 		for _, s := range definitions(a, name) {
 			switch r := gofp.CompareLinked(j.p, f, s); r.Answer {
 			case gofp.Same:
-				return " (all checked)", ""
+				return match{true, true, "context " + c.Name + " (all checked)"}
 			case gofp.Unknown:
-				yes = " (not checked: " + codes(r) + ", for example " + r.Why[0].String() + ")"
+				codes, solid := doubts(r)
+				best = best.or(match{true, solid, "context " + c.Name + " (not checked: " + codes + ", for example " + r.Why[0].String() + ")"})
 			default:
-				no = r.Why[0].String()
+				if !best.ok {
+					best.text = r.Why[0].String()
+				}
 			}
 		}
 	}
-	return yes, no
+	return best
 }
 
-// codes lists the kinds of doubt in a result.
-func codes(r gofp.Result) string {
-	var cs []string
+// doubts lists the kinds of doubt in a result. In a stripped program the names of variables and types are gone, and the
+// instances of a generic function share one name. A match can carry these. Any other doubt is about the code itself.
+func doubts(r gofp.Result) (list string, solid bool) {
+	var codes []string
+	solid = true
 	for _, w := range r.Why {
-		if !slices.Contains(cs, w.Code) {
-			cs = append(cs, w.Code)
+		if !slices.Contains(codes, w.Code) {
+			codes = append(codes, w.Code)
+			solid = solid && slices.Contains([]string{"data-name", "type", "generic"}, w.Code)
 		}
 	}
-	return strings.Join(cs, "+")
+	return strings.Join(codes, "+"), solid
 }
