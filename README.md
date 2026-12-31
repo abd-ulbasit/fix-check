@@ -1,0 +1,49 @@
+# fix-check
+
+A vendor says "this CVE is fixed in our build", but the version number in the program is still the old one. Is the fix really in the compiled Go program?
+
+This repository holds a Go library that compares compiled Go functions by meaning instead of by address, and a measurement that decides whether a command built on it would be worth having. `fix-check` is a working name.
+
+**Status: being built. There is no command yet.** Whether there will be one depends on a [stop rule](docs/EKSD-PLAN.md#the-stop-rule) that was written down before any result.
+
+The code is written and reviewed by Claude, an AI model, under the direction of the owner of this repository.
+
+## What works
+
+- `gofp` reads the compiled packages (`go list -export`) of one build of Go code and turns every function and variable into a record: its code with the addresses taken out, and next to it the name and content of everything it refers to. Two records compare as *same*, *different* or *unknown*, with a reason. Unknown is never equal to anything, not even to the same unknown.
+- `internal/objfile`, `internal/linked` and `internal/decode` read compiled packages, finished programs with or without a symbol table, and the places in machine code that hold an address.
+- `internal/verdict` holds the answer rule: given builds of the official source with and without a fix, is a program *fixed*, *vulnerable*, *not in this program*, or can it *not be told*?
+
+linux/amd64 and linux/arm64, programs built with Go 1.18 or later. See [docs/DESIGN.md](docs/DESIGN.md).
+
+## What does not work, or was not tested
+
+- Comparing a finished program with compiled packages is being finished. Its interface can still change.
+- Programs for macOS and Windows, C code inside a Go program, and other languages.
+- A changed constant that another package uses leaves no name in that package. The tool cannot see that such code is there.
+- Compiled packages were tested in depth with Go 1.26.2. Older versions were tested less.
+- It does not say whether a fix is good, or whether an attacker can reach the code. It never runs exploit code.
+
+## The measurement
+
+[EKS Distro](https://github.com/aws/eks-distro) is a public build of Kubernetes. Amazon built parts of its 1.27 channel with old Go versions plus backported security fixes. The patch files are public and the programs still record the plain old Go version, so the truth can be known without the tool and without version numbers.
+
+- [docs/EKSD-PLAN.md](docs/EKSD-PLAN.md): the question, the truth and the stop rule, and every later change to them with its reason.
+- `lab/eksd/claims.tsv` and `claims2.tsv`: the rows with their right answers. The second set was fixed later and has not been compared with anything yet.
+- `lab/eksd/raw/`: raw output, also of an early run with a throwaway tool that fails the stop rule.
+
+There is no result that counts yet.
+
+To repeat it on linux/amd64 (needs Go 1.26, `git`, `jq`, `curl`, `python3` and a logged-in `gh`): `lab/toolchains.sh`, then `lab/eksd/setup.sh patches`, `osv`, `kubernetes` and `programs`, then `lab/eksd/run.py`. The steps are in [.github/workflows/eksd.yml](.github/workflows/eksd.yml). The programs are downloaded from Amazon, checked against `lab/eksd/programs.tsv`, and only read, never run.
+
+## About the history of this repository
+
+The history was cleaned once before it was published: paths of the computer it was written on, two compiled Python files and a draft of a letter to another project were taken out. One commit is empty because of that. The order, messages and dates of the commits were kept, because they show that claims, truth table and stop rule were written before any comparison. Nobody outside can check those local dates. The dates of the pushes are GitHub's.
+
+## Earlier work
+
+[govulncheck](https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck), [Trivy](https://github.com/aquasecurity/trivy) and [Grype](https://github.com/anchore/grype) match versions and names. [ixdiff](https://github.com/loov/ixdiff) compares two Go builds function by function. [fnprint](https://github.com/1rhino2/fnprint) asks whether a stripped C function is closer to the vulnerable or the patched build. [FIBER](https://github.com/fiberx/fiber), [PDiff](https://github.com/seclab-fudan/PDiff) and [PS3](https://github.com/Qi-Zhan/ps3) are research on the same question for C. More in [docs/RIVALS.md](docs/RIVALS.md).
+
+## Licence
+
+[Apache-2.0](LICENSE). The vendor's patches in `lab/eksd/vendor` are copies with their own notes, see [there](lab/eksd/vendor/README.md).

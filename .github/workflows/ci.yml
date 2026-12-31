@@ -1,0 +1,44 @@
+name: ci
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    name: test ${{ matrix.pkg }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        pkg: [internal/objfile/..., internal/decode, internal/linked, internal/verdict, gofp]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.26.2
+          cache: false
+      - name: Old Go versions
+        run: |
+          lab/toolchains.sh
+          echo "OBJFILE_TOOLCHAINS=$(ls -d "$PWD"/.lab/tc/go1.* | paste -sd:)" >> "$GITHUB_ENV"
+      - run: go vet ./${{ matrix.pkg }}
+      - run: go test ./${{ matrix.pkg }} -count=1 -timeout 28m -coverprofile=cover.out
+      - name: At least 85% of the statements
+        run: go tool cover -func=cover.out | awk '/^total:/ {print; if ($3+0 < 85) exit 1}'
+  style:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.26.2
+          cache: false
+      - run: test -z "$(gofmt -l .)"
+      - run: go vet ./...
+      - run: bash -n lab/toolchains.sh && bash -n lab/eksd/setup.sh && python3 -m compileall -q lab

@@ -108,7 +108,7 @@ def texts(p):
 def inside(data, fn): return fn in data
 def recorded(p):
     """what the program says about itself: Go version, and for each module its version and checksum"""
-    t = sh(['/opt/homebrew/bin/go', 'version', '-m', p]).stdout; mods = {}; last = None
+    t = sh(['go', 'version', '-m', p]).stdout; mods = {}; last = None
     for l in t.split('\n'):
         c = l.strip().split('\t')
         if c[0] == 'dep': last = c[1]; mods[last] = (c[2], c[3] if len(c) > 3 else '')

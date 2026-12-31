@@ -14,7 +14,7 @@ import (
 	"fixcheck/gofp"
 )
 
-const goTool = "/opt/homebrew/bin/go"
+const goTool = "go"
 
 // files is one version of the sources of a module "m", by path below the module. main.go is given apart.
 type files map[string]string
