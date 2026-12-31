@@ -20,6 +20,7 @@ func TestNewMethodThatNobodyCalls(t *testing.T) {
 		"the package asks":            {small, "func Ask(x any) bool {\n\t_, ok := x.(interface{ limit() int })\n\treturn ok\n}\n", false},
 		"another method is asked for": {small, "type other interface{ limits() int }\n", true},
 		"everybody can ask":           {large, "", false},
+		"of a pointer, everybody":     {"//go:noinline\nfunc (t *T) Limit() int { return t.n }\n", "", false}, // no wrapper leads to it
 	} {
 		before, after := ver("100", c.both), ver("10", c.both+"\n"+c.more)
 		fixed, open := Fixed, Vulnerable

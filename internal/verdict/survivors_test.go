@@ -182,3 +182,17 @@ func TestVariableOfAnotherPackage(t *testing.T) {
 	other := files{"dep/dep.go": strings.Replace(dep(""), "A = n }", "A = n * 3 }", 1), "lib/lib.go": fixed["lib/lib.go"]}
 	expect(t, "an unknown function shows it", one(old, fixed, other, main("dep.SetA(n)")), Fixed, CannotTell)
 }
+
+// The fix changes Check and the start value of a private variable. Under uses the variable. It is not changed itself, but it
+// is so small that nothing of it is left except in main, where nobody compares it.
+func TestSmallUserOfAChangedVariable(t *testing.T) {
+	t.Parallel()
+	ver := func(check, limit string) files {
+		return lib("var limit = " + limit + "\n\n//go:noinline\nfunc Check(n int) bool { return n < " + check + " }\n\n" +
+			"func Under(n int) bool { return n < limit }\n")
+	}
+	old, fixed := ver("100", "100"), ver("10", "10")
+	main := mainWith("println(lib.Check(n), lib.Under(n))")
+	expect(t, "old variable", one(old, fixed, ver("10", "100"), main), CannotTell, CannotTell)
+	expect(t, "new variable", one(old, fixed, ver("100", "10"), main), CannotTell, CannotTell)
+}
