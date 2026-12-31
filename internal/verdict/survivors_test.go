@@ -196,3 +196,12 @@ func TestSmallUserOfAChangedVariable(t *testing.T) {
 	expect(t, "old variable", one(old, fixed, ver("10", "100"), main), CannotTell, CannotTell)
 	expect(t, "new variable", one(old, fixed, ver("100", "10"), main), CannotTell, CannotTell)
 }
+
+// The program has a function in the changed package that no version has. Everything else fits. Nobody knows what the vendor
+// did there, so no version explains the program.
+func TestFunctionThatNoVersionHas(t *testing.T) {
+	t.Parallel()
+	more := files{"lib/lib.go": newCheck["lib/lib.go"] + "\n//go:noinline\nfunc Extra(n int) bool { return n < 100 }\n"}
+	main := mainWith("println(lib.Check(n), lib.Extra(n))")
+	expect(t, "fixed and more", one(oldCheck, newCheck, more, main), CannotTell, CannotTell)
+}
