@@ -41,6 +41,7 @@ type Reason struct {
 	Code   string // a short fixed word, for machines: "code", "call", "data-name", "data-content", "inline", "count", ...
 	Off    int32  // offset in the function, -1 if it does not apply
 	Detail string // for people
+	Name   string // the variable, for a data-name that another function could settle: see Names. Else empty
 }
 
 func (r Reason) String() string {

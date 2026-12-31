@@ -1,9 +1,14 @@
 package gofp
 
 import (
+	"errors"
 	"fmt"
 	"slices"
 )
+
+// ErrConflict says that what one function says about variables contradicts what others said. One of them is not the
+// compiled function. It does not say which.
+var ErrConflict = errors.New("two functions do not agree where a variable is")
 
 // Names holds what is known about where the variables of one program are. Inside one program a variable has one
 // address and two variables have two, so functions that are already trusted say something about all others. This is
@@ -11,7 +16,8 @@ import (
 type Names struct {
 	p    *Program
 	addr map[string]uint64
-	name map[uint64]string // only variables that are known to take up room
+	name map[uint64]string        // only variables that are known to take up room
+	from map[string][]*LinkedFunc // who said so: at most two, that is enough to know whether another one agrees
 }
 
 // varRef is one reference to a variable. sized is false if the size of the variable is not known: a variable without
@@ -25,7 +31,7 @@ type varRef struct {
 
 // NewNames returns an empty collection for this program.
 func (p *Program) NewNames() *Names {
-	return &Names{p: p, addr: map[string]uint64{}, name: map[uint64]string{}}
+	return &Names{p: p, addr: map[string]uint64{}, name: map[uint64]string{}, from: map[string][]*LinkedFunc{}}
 }
 
 // add records one pair and returns what contradicts it.
@@ -44,13 +50,15 @@ func (n *Names) add(x varRef) error {
 	return nil
 }
 
-// Learn takes the addresses of the variables that f uses, on the word of the caller that f is s. It refuses, and
-// learns nothing, if the two are Different, if anything but the names of variables is in doubt, or if what f says
-// contradicts what was learned before.
+// Learn takes the addresses of the variables that f uses, on the word of the caller that f is s. It refuses if the two
+// are Different or if anything but the names of variables is in doubt. If what f says contradicts what was learned
+// before, the error is ErrConflict, and f may still have taught some names: this collection is not to be trusted then.
+//
+// What f taught never settles a doubt about f itself. That takes another function that agrees.
 func (n *Names) Learn(f *LinkedFunc, s *Sym) error {
 	c := &linkCmp{p: n.p, f: f, s: s, seen: map[seenKey]bool{}}
 	c.run()
-	c.checkNames(n)
+	c.checkNames(nil)
 	res := c.result()
 	if res.Answer == Different {
 		return fmt.Errorf("learning from %s: it is not the compiled function: %s", f.Name, res.Why[0])
@@ -62,10 +70,18 @@ func (n *Names) Learn(f *LinkedFunc, s *Sym) error {
 	}
 	for _, x := range c.pairs {
 		if err := n.add(x); err != nil {
-			return fmt.Errorf("learning from %s: %w", f.Name, err)
+			return fmt.Errorf("learning from %s: %w: %w", f.Name, ErrConflict, err)
+		}
+		if by := n.from[x.name]; len(by) < 2 && !slices.Contains(by, f) {
+			n.from[x.name] = append(by, f)
 		}
 	}
 	return nil
+}
+
+// agreed says whether a function other than f said where the variable is.
+func (n *Names) agreed(name string, f *LinkedFunc) bool {
+	return slices.ContainsFunc(n.from[name], func(by *LinkedFunc) bool { return by != f })
 }
 
 // checkNames holds the references of one function against each other and against n, and drops the doubts that n
@@ -89,9 +105,8 @@ func (c *linkCmp) checkNames(n *Names) {
 		}
 	}
 	if n != nil {
-		c.doubts = slices.DeleteFunc(c.doubts, func(d finding) bool {
-			_, known := n.addr[d.sym]
-			return d.sym != "" && known
+		c.doubts = slices.DeleteFunc(c.doubts, func(d Reason) bool {
+			return d.Name != "" && n.agreed(d.Name, c.f)
 		})
 	}
 }

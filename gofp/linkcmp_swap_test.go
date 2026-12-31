@@ -1,6 +1,7 @@
 package gofp
 
 import (
+	"errors"
 	"strings"
 	"testing"
 )
@@ -90,5 +91,36 @@ func TestSwappedVariables(t *testing.T) {
 		for _, o := range []opts{{arch: "amd64", strip: true}, {arch: "arm64", strip: true}} {
 			swapped(t, tc, o)
 		}
+	}
+}
+
+// Found in review: a swapped function was taught to Names, and its own lesson then settled its own doubt.
+func TestOwnLessonProvesNothing(t *testing.T) {
+	before := lcModule(t, map[string]string{"main.go": twoVarsSrc})
+	after := lcModule(t, map[string]string{"main.go": strings.Replace(twoVarsSrc, "return left }", "return right }", 1)})
+	tc, o := lcLocal(t), opts{arch: "amd64", strip: true}
+	b := built{pkgs: tc.compiled(t, o, before)}
+	b.p, _ = tc.link(t, o, after)
+	learn := func(names *Names, fn string) error {
+		return names.Learn(b.p.Named(fn)[0], b.pkgs["main"].Named(fn)[0])
+	}
+	names := b.p.NewNames()
+	if err := learn(names, "main.get"); err != nil {
+		t.Fatal(err) // nothing contradicts it yet
+	}
+	r := b.named(t, b.pkgs["main"], "main.get", names)
+	if r.Answer != Unknown || r.Why[0].Name != "main.left" {
+		t.Errorf("the swapped function after its own lesson: %v %v", r.Answer, r.Why)
+	}
+	conflicts := 0
+	for _, fn := range []string{"main.setLeft", "main.setRight", "main.both"} {
+		if err := learn(names, fn); errors.Is(err, ErrConflict) {
+			conflicts++
+		} else if err != nil {
+			t.Error(err)
+		}
+	}
+	if conflicts == 0 {
+		t.Error("nobody contradicts the swapped function")
 	}
 }

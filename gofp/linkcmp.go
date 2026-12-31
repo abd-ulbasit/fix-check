@@ -27,11 +27,6 @@ import (
 //	version        U  program and package were built by different Go minor versions, or for another system
 //	no-bytes       U  the Sym has no bytes: it is not a function, or it came from DecodeArchive or Describe
 //	limit          U  too much data hangs on the function
-type finding struct {
-	Reason
-	sym string // for a data-name doubt: the variable that Names may still prove
-}
-
 type linkCmp struct {
 	p *Program
 	f *LinkedFunc
@@ -40,7 +35,7 @@ type linkCmp struct {
 	got, want []byte // the function as linked and as compiled, both s.Size long
 	covered   []bool // bytes that a relocation accounts for
 
-	diffs, doubts []finding
+	diffs, doubts []Reason
 	queue         []dataItem
 	seen          map[seenKey]bool
 	pairs         []varRef
@@ -61,11 +56,11 @@ func CompareLinkedNames(p *Program, f *LinkedFunc, s *Sym, n *Names) Result {
 }
 
 func (c *linkCmp) differ(code string, off int32, format string, args ...any) {
-	c.diffs = append(c.diffs, finding{Reason: Reason{code, off, fmt.Sprintf(format, args...)}})
+	c.diffs = append(c.diffs, Reason{Code: code, Off: off, Detail: fmt.Sprintf(format, args...)})
 }
 
 func (c *linkCmp) doubt(code string, off int32, format string, args ...any) {
-	c.doubts = append(c.doubts, finding{Reason: Reason{code, off, fmt.Sprintf(format, args...)}})
+	c.doubts = append(c.doubts, Reason{Code: code, Off: off, Detail: fmt.Sprintf(format, args...)})
 }
 
 func (c *linkCmp) run() {
@@ -176,8 +171,8 @@ func (c *linkCmp) result() Result {
 		res.Answer = Unknown
 	}
 	for _, x := range list {
-		if !slices.Contains(res.Why, x.Reason) {
-			res.Why = append(res.Why, x.Reason)
+		if !slices.Contains(res.Why, x) {
+			res.Why = append(res.Why, x)
 		}
 	}
 	return res

@@ -127,8 +127,8 @@ func (c *linkCmp) variable(it dataItem) {
 		c.content(it, def)
 	}
 	if !named && (def == nil || writable(def)) {
-		c.doubts = append(c.doubts, finding{Reason{"data-name", it.off,
-			"the program does not say that this is " + t.Name}, t.Name})
+		c.doubts = append(c.doubts, Reason{Code: "data-name", Off: it.off, Name: t.Name,
+			Detail: "the program does not say that this is " + t.Name})
 	}
 }
 
