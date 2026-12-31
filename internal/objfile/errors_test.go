@@ -267,3 +267,28 @@ func TestTrailingBytesAreReported(t *testing.T) {
 		t.Error("no hash")
 	}
 }
+
+func TestOwner(t *testing.T) {
+	for name, want := range map[string]string{
+		"runtime.writeBarrier": "runtime", "a.b/c%2ed.V": "a.b/c.d", "a/b.F[c.d/e.T].x": "a/b", "_cgo_init": "",
+		"type:a.T": "", "go:string.\"a.b\"": "", "": "", ".x": "", "a/b": "", "a%zz.V": "a%zz", "a%.V": "a%",
+	} {
+		if got := Owner(name); got != want {
+			t.Errorf("Owner(%q) = %q, want %q", name, got, want)
+		}
+	}
+}
+
+func TestExported(t *testing.T) {
+	empty, full, twin := &Sym{Name: "v"}, &Sym{Name: "v", Data: []byte{1}}, &Sym{Name: "v", Data: []byte{2}}
+	hidden, hashed := &Sym{Name: "s", Static: true}, &Sym{Name: "h", ContentAddressed: true}
+	for i, x := range []struct {
+		syms []*Sym
+		want *Sym
+	}{{[]*Sym{empty, full}, full}, {[]*Sym{full, empty}, full}, {[]*Sym{full, twin}, nil}, {[]*Sym{full, twin, empty}, nil},
+		{[]*Sym{hidden, hashed}, nil}} {
+		if got := exported(&Archive{Syms: x.syms}); got[nameKey{"v", 0}] != x.want || got[nameKey{"s", 0}] != nil || got[nameKey{"h", 0}] != nil {
+			t.Errorf("case %d: %v", i, got)
+		}
+	}
+}

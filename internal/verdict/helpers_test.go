@@ -101,7 +101,8 @@ func archives(t *testing.T, src files, pkgs []string, v variant) []*gofp.Archive
 	key := fmt.Sprint(src, v.list)
 	got, ok := exports.Load(key)
 	if !ok {
-		var targets []string
+		// The compiler refers to variables of the runtime, also in a package that imports nothing.
+		targets := []string{"runtime"}
 		for name := range src {
 			targets = append(targets, "./"+filepath.Dir(name))
 		}

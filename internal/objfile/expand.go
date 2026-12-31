@@ -2,6 +2,7 @@ package objfile
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
 )
 
@@ -65,6 +66,23 @@ func pathToPrefix(s string) string {
 		} else {
 			b.WriteByte(c)
 		}
+	}
+	return b.String()
+}
+
+// PlainPath undoes pathToPrefix: example.com/yaml%2ev2 becomes example.com/yaml.v2. The package table of an object holds
+// the escaped form and its import list the plain one, and callers know only the plain one.
+func PlainPath(s string) string {
+	var b strings.Builder
+	for i := 0; i < len(s); i++ {
+		if s[i] == '%' && i+2 < len(s) {
+			if v, err := strconv.ParseUint(s[i+1:i+3], 16, 8); err == nil {
+				b.WriteByte(byte(v))
+				i += 2
+				continue
+			}
+		}
+		b.WriteByte(s[i])
 	}
 	return b.String()
 }

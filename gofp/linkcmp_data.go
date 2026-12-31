@@ -100,7 +100,7 @@ func (c *linkCmp) judge(it dataItem) {
 // memory in the Go file and with its content in the assembly file.
 func (c *linkCmp) dataDef(t objfile.Target) *objfile.Sym {
 	d := definitionOf(t)
-	if d == nil || len(d.Data) > 0 || len(d.Relocs) > 0 || t.Static || d.ContentAddressed {
+	if t.Static || d != nil && (len(d.Data) > 0 || len(d.Relocs) > 0 || d.ContentAddressed) {
 		return d
 	}
 	for _, s := range c.s.from.Named(t.Name) {
@@ -108,9 +108,12 @@ func (c *linkCmp) dataDef(t objfile.Target) *objfile.Sym {
 			return s.def
 		}
 	}
-	// Empty memory for the name of another package is only a declaration (go:linkname): it says nothing.
-	if t.Local == d && !strings.HasPrefix(strings.ReplaceAll(t.Name, "%2e", "."), c.s.from.path+".") {
+	if d == nil {
 		return nil
+	}
+	// Empty memory for the name of another package is only a declaration (go:linkname): that package has the value.
+	if owner := objfile.Owner(t.Name); t.Local == d && owner != "" && owner != c.s.from.path {
+		return t.Dep
 	}
 	return d
 }
@@ -149,8 +152,12 @@ func (c *linkCmp) variable(it dataItem) {
 	}
 	// Two names of one address, or one name at two, can only be told across references: see Names.
 	c.pairs = append(c.pairs, varRef{varID{name: t.Name}, c.s.from, t.Name, it.addr, it.off, def != nil && def.Size > 0})
-	if def != nil && !slices.Contains(linkerSet, t.Name) {
+	switch {
+	case slices.Contains(linkerSet, t.Name):
+	case def != nil:
 		c.content(it, def)
+	default:
+		c.doubt(it.code(), it.off, "the start value of %s is not at hand", t.Name)
 	}
 	if !named && (def == nil || writable(def)) {
 		c.doubts = append(c.doubts, Reason{Code: "data-name", Off: it.off, Name: t.Name,

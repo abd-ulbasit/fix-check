@@ -81,7 +81,7 @@ func (r *reader) indexed(o *object, ref goobj.Ref) (Target, error) {
 	if uint64(ref.Pkg) >= uint64(len(o.pkgs)) {
 		return Target{}, fmt.Errorf("reference to package %d of %d", ref.Pkg, len(o.pkgs))
 	}
-	t := Target{Name: o.refNames[ref], Pkg: o.pkgs[ref.Pkg], Index: ref.Idx, Known: true}
+	t := Target{Name: o.refNames[ref], Pkg: PlainPath(o.pkgs[ref.Pkg]), Index: ref.Idx, Known: true}
 	if t.Name == "" {
 		t.Known, t.Why = false, whyNoEntry
 	}

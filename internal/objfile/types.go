@@ -107,12 +107,13 @@ type Target struct {
 	ABIKnown bool // false for a reference by number into another package: the file does not say
 	Static   bool
 	// Pkg and Index are set for a reference by number into another package:
-	// its import path and the number of the definition there. The archive
+	// its import path (plain, not as it is written in names) and the
+	// number of the definition there. The archive
 	// holds a name for most of these but not all (inlined functions, some
 	// debug data), and never the ABI. See Archive.Resolve.
 	Pkg     string
 	Index   uint32
-	Dep     *Sym // the definition in the other package, set by Resolve
+	Dep     *Sym // the definition in the other package, set by Resolve. With Local too: Local only declares the name
 	Local   *Sym // the definition, nil if it is not in this archive (or see Several)
 	Several bool // named reference and more than one definition here: see Archive.Syms
 	Anon    int  // Local.Anon

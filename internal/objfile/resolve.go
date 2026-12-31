@@ -1,18 +1,25 @@
 package objfile
 
-import "fmt"
+import (
+	"fmt"
+	"strings"
+)
 
 // Resolve follows the references by number into other packages. It gives them
 // their definition (Dep), ABI and name, and makes the ones known that had no
 // name here. dep returns the archive of an import path, built by the same
 // build as a, or nil.
 //
+// References by name into other packages (from assembly, go:linkname, or to
+// variables of the runtime that the compiler knows) get their definition too.
+//
 // A number only means something against the very build that the package was
 // compiled against, so the fingerprints of the imports are compared and a
 // difference is an error. A name that the archive holds and that disagrees
 // with the definition is an error too.
 func (a *Archive) Resolve(dep func(path string) *Archive) error {
-	r := &resolver{dep: dep, defs: map[*Archive]map[uint32]*Sym{}, checked: map[*Archive]bool{}}
+	r := &resolver{a: a, dep: dep, defs: map[*Archive]map[uint32]*Sym{}, named: map[*Archive]map[nameKey]*Sym{},
+		checked: map[*Archive]bool{}}
 	if err := r.check(a); err != nil {
 		return err
 	}
@@ -25,7 +32,9 @@ func (a *Archive) Resolve(dep func(path string) *Archive) error {
 }
 
 type resolver struct {
+	a       *Archive
 	dep     func(string) *Archive
+	named   map[*Archive]map[nameKey]*Sym
 	defs    map[*Archive]map[uint32]*Sym
 	checked map[*Archive]bool
 }
@@ -54,7 +63,11 @@ func (r *resolver) check(a *Archive) error {
 
 // target resolves one reference. A missing package leaves it as it was.
 func (r *resolver) target(t *Target) error {
-	if t.Pkg == "" || t.Dep != nil {
+	if t.Dep != nil {
+		return nil
+	}
+	if t.Pkg == "" {
+		t.Dep = r.byName(t)
 		return nil
 	}
 	d := r.dep(t.Pkg)
@@ -102,4 +115,58 @@ func (r *resolver) sym(a *Archive, s *Sym) error {
 		}
 	}
 	return nil
+}
+
+// Owner returns the import path of the package that a symbol name belongs to,
+// "" if the name does not say.
+func Owner(name string) string {
+	if i := strings.IndexByte(name, '['); i >= 0 {
+		name = name[:i] // type arguments hold paths too
+	}
+	slash := strings.LastIndexByte(name, '/') + 1
+	dot := strings.IndexByte(name[slash:], '.')
+	if dot <= 0 || strings.IndexByte(name[:slash+dot], ':') >= 0 {
+		return ""
+	}
+	return PlainPath(name[:slash+dot])
+}
+
+// byName finds the definition behind a name of another package. A definition
+// here without content is only a declaration of that name (go:linkname).
+func (r *resolver) byName(t *Target) *Sym {
+	if !t.Known || t.Nil || t.Static || t.Several || t.Local != nil && (t.Local.Func != nil || len(t.Local.Data) > 0) {
+		return nil
+	}
+	owner := Owner(t.Name)
+	if owner == "" {
+		return nil
+	}
+	d := r.dep(owner)
+	if d == nil || d == r.a || d.GoVersion != r.a.GoVersion || d.GOARCH != r.a.GOARCH {
+		return nil
+	}
+	if r.named[d] == nil {
+		r.named[d] = exported(d)
+	}
+	return r.named[d][nameKey{t.Name, t.ABI}]
+}
+
+// exported lists what other packages can name. A variable that is filled in
+// assembly is defined twice, and the definition with content counts. A name
+// with two of those is left out.
+func exported(a *Archive) map[nameKey]*Sym {
+	res := map[nameKey]*Sym{}
+	for _, s := range a.Syms {
+		if s.Name == "" || s.Static || s.ContentAddressed {
+			continue
+		}
+		k := nameKey{s.Name, s.ABI}
+		switch old, ok := res[k]; {
+		case !ok || old != nil && len(old.Data) == 0:
+			res[k] = s
+		case len(s.Data) > 0:
+			res[k] = nil
+		}
+	}
+	return res
 }
