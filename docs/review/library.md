@@ -165,7 +165,7 @@ Added later by the agent that fixed the findings. The numbers of `TestSameSource
 | 8. Copy of another package | No instance fits: a `generic` doubt. A difference needs the wanted instance elsewhere in the program | `TestGenericCopyWithOtherFlags`, `TestInstanceByBody` |
 | 9. Hostile file | `debug/elf` is gone. `internal/linked` gives both fields, for Go 1.27 too | `TestHostileSections`, `TestFakeLayouts` in `internal/linked` |
 | 10. Time of the instance search | One result per function and definition | `TestManyInstances` |
-| 11. Memory and time | Tighter bounds in `DecodeArchive`. Each unnamed object is hashed once. **Not done:** long names that are inlined many times | `TestDecodeIsBounded`, `TestObjectIsHashedOnce` |
+| 11. Memory and time | Tighter bounds in `DecodeArchive`. Each unnamed object is hashed once. Inline tables are compared as lists (added later, by the owner of the library) | `TestDecodeIsBounded`, `TestObjectIsHashedOnce`, `TestLongInlinedName` |
 | 12. Default GODEBUG | An `x-flag` doubt in the functions that read `runtime.godebugDefault`. `main.main` and `runtime.gopanic` do not read it and stay "same" | `TestDefaultGODEBUG` |
 | 13. Empty objects | Nothing is read | `TestEmptyObject` |
 | Planted mistakes | Three traps, each seen failing with its mistake planted | `TestTraps/constant_after_an_address`, `/register_beside_an_address`, `/place_in_a_variable` |
