@@ -92,9 +92,15 @@ Allowed only for a mistake that can be shown on a program built here. The first 
 
 Why: the rule of the tool and the truth table changed after the early run on the first set. So the first set alone is no longer a fair test.
 
-- **Programs:** EKS-D channel 1.25, only components that the first set does not have: kube-apiserver, kube-controller-manager, kube-scheduler, kube-proxy, go-runner, csi-snapshotter, snapshot-validation-webhook, external-attacher, external-provisioner, external-resizer, node-driver-registrar, livenessprobe. linux/amd64.
-- **Releases:** for each of the vendor's Go builds that hold patches and that the first set uses, 1.18.10-5 (2023-05-04), 1.19.13-14 (2023-12-11) and 1.20.14-16 (2024-03-07), the first release of the channel that is at least 7 days younger. Controls: for each kept program, the last release before the vendor's first patch on that Go line, if it records the same Go version.
-- **Kept:** programs that record exactly Go 1.18.10, 1.19.13 or 1.20.14. The others are dropped by this rule and listed.
-- **Claims, truth, second copies, scoring:** as above, by the same script. No row is changed by hand. If a row turns out to be wrong, it is reported as such, next to the result.
+A first version of this section took other components of channel 1.25 (kube-apiserver and so on). It was replaced before any comparison, after looking only at the Go version and the creation date that each file records: those programs hold Go 1.20.10 or 1.21.8, not a patched Go. In EKS-D the first set already has every component with a patched Go. What it does not have are the **other patch levels**.
+
+- **Programs:** EKS-D channel 1.25, linux/amd64: coredns, etcd, snapshot-controller, aws-iam-authenticator, metrics-server, go-runner and the CNI plugins (only `dhcp`, the one with the most code).
+- **Releases:** for each Go build of the vendor that holds patches (1.18.10-4 to -8, 1.19.12-10, 1.19.13-12, -13, -14, 1.20.14-16), the first release of the channel that is at least 7 days younger.
+- **Kept:** programs that record Go 1.18.10, 1.19.12, 1.19.13 or 1.20.14 and whose file differs from every program of the first set and from the earlier ones here.
+- **Patch level:** from the creation date that the image (or the file in the archive) records, not from the release date. The program has the newest Go build of its line that was published at least 3 days before. If a newer one was published in the 3 days before, the timing is unclear and the program is dropped.
+- **Claims, truth, second copies, scoring:** as above, by the same script. No row is changed by hand. A row that turns out to be wrong is reported as such, next to the result.
+- **What is new here:** the same component exists with some of the vendor's patches and without others, often in the same files. So most "vulnerable" rows are hard controls.
 - **When:** run once, with the finished library, after the counting run on the first set. No change to the tool in between.
 - **How it counts:** the stop rule holds for both sets. A single wrong answer in the second set also means "do not build the command".
+
+For the first set, the same creation dates were read afterwards (`lab/eksd/raw/build-dates-first-set.tsv`). Every "fixed" program was built after the patched Go it is said to hold: 2 days for coredns release 12, 3 days for coredns release 2, a week or more for the others.

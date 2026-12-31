@@ -1,0 +1,1 @@
+kubelet-40	kubelet	CVE-2024-10220	FIXED	release-1.28 6622b002f7; 1 of 1 contexts built, 0 other commits	FIXED before=0 after=1 neither=0 notlinked=0 either=0 | B:  | A: k8s.io/kubernetes/pkg/volume/git_repo.validateVolume | N:
