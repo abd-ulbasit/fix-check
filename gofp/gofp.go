@@ -12,6 +12,7 @@ package gofp
 
 import (
 	"fmt"
+	"strings"
 
 	"fixcheck/internal/objfile"
 )
@@ -145,6 +146,13 @@ type Sym struct {
 	// with DecodeArchive.
 	def  *objfile.Sym
 	from *Archive
+}
+
+// MethodWrapper says whether the compiler made this function for a method that a type has from one of its fields, or for
+// the pointer to a type. It is made after inlining, so no other function ever takes it in. An Archive that was read back
+// with DecodeArchive does not know this and says no.
+func (s *Sym) MethodWrapper() bool {
+	return s.Kind == Func && s.def != nil && s.def.Dup && !s.Wrapper && !strings.Contains(s.Key.Name, "[")
 }
 
 // Doubt is something unknown in one or more parts of a Sym.

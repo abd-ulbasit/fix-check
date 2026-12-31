@@ -1,7 +1,7 @@
 package gofp
 
 import (
-	"encoding/binary"
+	"regexp"
 	"slices"
 	"strings"
 
@@ -23,26 +23,32 @@ func cutType(name string) (string, bool) {
 }
 
 // typeData judges a type descriptor. With its definition at hand everything that the compiler wrote is compared,
-// including the hash of the full type name, and the name strings behind the offsets. Without it only a type whose
-// name has no package in it can be identified, by the string that the program keeps for it.
+// including the hash of the full type name, and the name strings behind the offsets. Without it the name of the type that
+// the program has there is compared: like a function of another package, the type is taken as it is.
 func (c *linkCmp) typeData(it dataItem) {
 	if def := definitionOf(it.t); def != nil {
 		c.content(it, def)
 		return
 	}
 	want, _ := cutType(it.t.Name)
-	if !plainType(want) {
-		c.doubt("type", it.off, "the definition of %s is not at hand", it.t.Name)
-		return
-	}
-	got, ok := c.p.typeString(it.addr)
+	got, ok := c.p.typeName(it.addr)
 	switch {
-	case !ok:
-		c.doubt("type", it.off, "the name of the type at %#x cannot be read", it.addr)
-	case got != want:
+	case got == want && ok:
+	case ok && tellable(want):
 		c.differ("data-content", it.off, "type %s where %s belongs", got, want)
+	default:
+		c.doubt("type", it.off, "the definition of %s is not at hand", it.t.Name)
 	}
 }
+
+// tellable says whether typeName can put this name together. If not, another name in the program proves nothing.
+func tellable(name string) bool {
+	rest := strings.NewReplacer("interface {}", "", "map[", "", "[]", "").Replace(name)
+	return name != "" && plainType(name) || !strings.ContainsAny(rest, "{\u00b7") && !strings.Contains(rest, "chan ") && !typeArguments.MatchString(rest)
+}
+
+// typeArguments matches pkg.List[int], and not the length of an array.
+var typeArguments = regexp.MustCompile(`[\pL\d_]\[`)
 
 // plainType says whether a type name means the same type everywhere: no package, no unexported field or method.
 func plainType(name string) bool {
@@ -80,33 +86,4 @@ func (c *linkCmp) ptrToThis(it dataItem, got []byte) {
 	default:
 		c.differ("data-content", it.off, "%s names something else as its pointer type", it.t.Name)
 	}
-}
-
-// typeString reads rtype.str (internal/abi.Type): the offset at byte 40 leads to a flag byte, a length and the text.
-// The flag 2 of rtype.tflag, at byte 20, says that the text starts with a star that is not part of the name.
-func (p *Program) typeString(addr uint64) (string, bool) {
-	head, ok := p.lp.Bytes(addr, 48)
-	if !ok || p.types == 0 {
-		return "", false
-	}
-	at := p.types + uint64(int64(int32(le.Uint32(head[40:]))))
-	start, ok := p.lp.Bytes(at, 2)
-	if !ok {
-		return "", false
-	}
-	if long, ok := p.lp.Bytes(at+1, binary.MaxVarintLen32); ok {
-		start = append(start[:1], long...)
-	}
-	n, used := binary.Uvarint(start[1:])
-	if used <= 0 || n > 1<<12 {
-		return "", false
-	}
-	text, ok := p.lp.Bytes(at+1+uint64(used), int(n))
-	if !ok {
-		return "", false
-	}
-	if head[20]&2 != 0 {
-		return strings.TrimPrefix(string(text), "*"), true
-	}
-	return string(text), true
 }

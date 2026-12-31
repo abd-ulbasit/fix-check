@@ -69,7 +69,7 @@ func TestJudgements(t *testing.T) {
 	if intType == 0 {
 		t.Fatalf("main.box does not use type:int: %v", c.queue)
 	}
-	for name, want := range map[string]string{"type:int": "", "type:string": "data-content", "type:main.T": "type"} {
+	for name, want := range map[string]string{"type:int": "", "type:string": "data-content", "type:main.T": "data-content", "type:main.T[int]": "type"} {
 		check(name, ask(func(c *linkCmp) { c.typeData(dataItem{t: target(name), addr: intType}) }), want)
 	}
 }

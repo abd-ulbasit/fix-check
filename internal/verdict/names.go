@@ -3,6 +3,7 @@ package verdict
 import (
 	"fmt"
 	"regexp"
+	"slices"
 	"strings"
 	"unicode"
 	"unicode/utf8"
@@ -23,7 +24,7 @@ var closure = regexp.MustCompile(`^(.+?)(\.func\d+|\.gowrap\d+|\.deferwrap\d+|-r
 func (j *job) leavesNoTrace(name string, before, after map[string][]*gofp.Sym) string {
 	// Either version may be the one that was inlined, so the smaller one counts. 0: neither side has it.
 	size := func(n string) (least int64) {
-		for _, s := range append(append([]*gofp.Sym(nil), before[n]...), after[n]...) {
+		for _, s := range slices.Concat(before[n], after[n]) {
 			if least == 0 || s.Size < least {
 				least = s.Size
 			}
@@ -32,6 +33,8 @@ func (j *job) leavesNoTrace(name string, before, after map[string][]*gofp.Sym) s
 	}
 	m := closure.FindStringSubmatch(name)
 	switch {
+	case !slices.ContainsFunc(slices.Concat(before[name], after[name]), func(s *gofp.Sym) bool { return !s.MethodWrapper() }):
+		// Callers go to the method behind the wrapper, and that one is judged.
 	case m != nil && strings.HasSuffix(m[1], ".glob."): // a closure in the start value of a variable stays where it is
 	case m != nil:
 		// pkg.G.f.func1 is the closure of f after f was inlined into G: the function around it is G then.
