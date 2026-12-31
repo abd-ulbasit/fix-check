@@ -1,0 +1,1131 @@
+caught	internal/linked/abi.go:11	condition always false	TestWrappersABIAndLookup	3s	if false && (p.HasSymbols()) {
+caught	internal/linked/abi.go:11	condition always true	TestABIsWithoutSymbols	2s	if true || (p.HasSymbols()) {
+caught	internal/linked/abi.go:12	left out: symbolABIs(same)	TestABIsWithoutSymbols	1s	{}
+caught	internal/linked/abi.go:13	&& -> || at 64	TestABIsWithoutSymbols	2s	} else if body, wrapper, ok := bodyAndWrapper(name, same); ok || p.writtenInGo(body) {
+caught	internal/linked/abi.go:13	condition always false	TestABIsWithoutSymbols	1s	} else if body, wrapper, ok := bodyAndWrapper(name, same); false && (ok && p.writtenInGo(body)) {
+caught	internal/linked/abi.go:13	condition always true	TestABIsWithoutSymbols	2s	} else if body, wrapper, ok := bodyAndWrapper(name, same); true || (ok && p.writtenInGo(body)) {
+caught	internal/linked/abi.go:22	== -> != at 65	TestFakeLayouts	1s	if !slices.ContainsFunc(same, func(f *Func) bool { return f.ABI != "ABI0" }) {
+caught	internal/linked/abi.go:22	condition always false	TestFakeLayouts	2s	if false && (!slices.ContainsFunc(same, func(f *Func) bool { return f.ABI == "ABI0" })) {
+caught	internal/linked/abi.go:22	condition always true	TestABIsWithoutSymbols	1s	if true || (!slices.ContainsFunc(same, func(f *Func) bool { return f.ABI == "ABI0" })) {
+caught	internal/linked/abi.go:23	left out: return	TestFakeLayouts	2s	{}
+caught	internal/linked/abi.go:26	!= -> == at 31	TestABIsWithoutSymbols	2s	if f.ABI == "" && f.FullName == "" {
+caught	internal/linked/abi.go:26	&& -> || at 17	TestABIsWithoutSymbols	2s	if f.ABI == "" || f.FullName != "" {
+caught	internal/linked/abi.go:26	== -> != at 11	TestABIsWithoutSymbols	1s	if f.ABI != "" && f.FullName != "" {
+caught	internal/linked/abi.go:26	condition always false	TestABIsWithoutSymbols	1s	if false && (f.ABI == "" && f.FullName != "") {
+caught	internal/linked/abi.go:26	condition always true	TestABIsWithoutSymbols	1s	if true || (f.ABI == "" && f.FullName != "") {
+caught	internal/linked/abi.go:27	left out: f.ABI = "ABIInternal"	TestABIsWithoutSymbols	1s	{}
+caught	internal/linked/abi.go:35	!= -> == at 14	TestABIsWithoutSymbols	2s	if len(same) == 2 || same[0].Wrapper == same[1].Wrapper || strings.Contains(name, "[") {
+caught	internal/linked/abi.go:35	0 -> 1 at 27	TestABIsWithoutSymbols	2s	if len(same) != 2 || same[1].Wrapper == same[1].Wrapper || strings.Contains(name, "[") {
+caught	internal/linked/abi.go:35	1 -> 2 at 46	TestABIsWithoutSymbols	1s	if len(same) != 2 || same[0].Wrapper == same[2].Wrapper || strings.Contains(name, "[") {
+caught	internal/linked/abi.go:35	2 -> 3 at 17	TestABIsWithoutSymbols	2s	if len(same) != 3 || same[0].Wrapper == same[1].Wrapper || strings.Contains(name, "[") {
+caught	internal/linked/abi.go:35	== -> != at 38	TestABIsWithoutSymbols	2s	if len(same) != 2 || same[0].Wrapper != same[1].Wrapper || strings.Contains(name, "[") {
+caught	internal/linked/abi.go:35	condition always false	TestABIsWithoutSymbols	2s	if false && (len(same) != 2 || same[0].Wrapper == same[1].Wrapper || strings.Contains(name, "[")) {
+caught	internal/linked/abi.go:35	condition always true	TestABIsWithoutSymbols	2s	if true || (len(same) != 2 || same[0].Wrapper == same[1].Wrapper || strings.Contains(name, "[")) {
+caught	internal/linked/abi.go:35	|| -> && at 19	TestABIsWithoutSymbols	1s	if len(same) != 2 && same[0].Wrapper == same[1].Wrapper || strings.Contains(name, "[") {
+caught	internal/linked/abi.go:35	|| -> && at 57	TestABIsWithoutSymbols	1s	if len(same) != 2 || same[0].Wrapper == same[1].Wrapper && strings.Contains(name, "[") {
+caught	internal/linked/abi.go:36	false -> true at 19	TestABIsWithoutSymbols	2s	return nil, nil, true
+caught	internal/linked/abi.go:38	0 -> 1 at 9	TestABIsWithoutSymbols	2s	if same[1].Wrapper {
+caught	internal/linked/abi.go:38	condition always true	TestABIsWithoutSymbols	2s	if true || (same[0].Wrapper) {
+survived	internal/linked/abi.go:38	condition always false		4s	if false && (same[0].Wrapper) {
+survived	internal/linked/abi.go:39	0 -> 1 at 23		3s	return same[1], same[1], true
+survived	internal/linked/abi.go:39	1 -> 2 at 14		3s	return same[2], same[0], true
+survived	internal/linked/abi.go:39	true -> false at 27		3s	return same[1], same[0], false
+caught	internal/linked/abi.go:41	0 -> 1 at 13	TestABIsWithoutSymbols	2s	return same[1], same[1], true
+caught	internal/linked/abi.go:41	1 -> 2 at 22	TestABIsWithoutSymbols	2s	return same[0], same[2], true
+caught	internal/linked/abi.go:41	true -> false at 26	TestABIsWithoutSymbols	2s	return same[0], same[1], false
+caught	internal/linked/abi.go:48	&& -> || at 19	TestABIsWithoutSymbols	2s	return err == nil || len(lines) > 0 && strings.HasSuffix(lines[0].File, ".go")
+caught	internal/linked/abi.go:48	&& -> || at 37	TestABIsWithoutSymbols	1s	return err == nil && len(lines) > 0 || strings.HasSuffix(lines[0].File, ".go")
+caught	internal/linked/abi.go:48	== -> != at 12	TestABIsWithoutSymbols	2s	return err != nil && len(lines) > 0 && strings.HasSuffix(lines[0].File, ".go")
+survived	internal/linked/abi.go:48	0 -> 1 at 35		4s	return err == nil && len(lines) > 1 && strings.HasSuffix(lines[0].File, ".go")
+survived	internal/linked/abi.go:48	0 -> 1 at 64		4s	return err == nil && len(lines) > 0 && strings.HasSuffix(lines[1].File, ".go")
+survived	internal/linked/abi.go:48	> -> >= at 33		3s	return err == nil && len(lines) >= 0 && strings.HasSuffix(lines[0].File, ".go")
+caught	internal/linked/elf.go:15	1 -> 2 at 22	TestABIsWithoutSymbols	2s	ptLoad, ptDynamic  = 2, 2
+survived	internal/linked/elf.go:15	2 -> 3 at 25		3s	ptLoad, ptDynamic  = 1, 3
+caught	internal/linked/elf.go:16	2 -> 3 at 22	TestABIsWithoutSymbols	2s	shtSymtab          = 3
+caught	internal/linked/elf.go:18	1 -> 2 at 22	TestABIsWithoutSymbols	2s	pfExec             = 2
+survived	internal/linked/elf.go:19	2 -> 3 at 22		3s	pfWrite            = 3
+does not compile	internal/linked/elf.go:20	7 -> 8 at 22		0s	dtRela, dtRelaSize = 8, 8
+does not compile	internal/linked/elf.go:20	8 -> 9 at 25		0s	dtRela, dtRelaSize = 7, 9
+caught	internal/linked/elf.go:21	9 -> 10 at 22	TestFuncsAgainstNM	3s	dtRelaEnt          = 10
+caught	internal/linked/elf.go:44	> -> >= at 33	TestFakeLayouts	2s	if off > uint64(len(data)) || n >= uint64(len(data))-off {
+caught	internal/linked/elf.go:44	> -> >= at 8	TestFakeLayouts	2s	if off >= uint64(len(data)) || n > uint64(len(data))-off {
+caught	internal/linked/elf.go:44	condition always false	TestDamagedPrograms	1s	if false && (off > uint64(len(data)) || n > uint64(len(data))-off) {
+caught	internal/linked/elf.go:44	condition always true	TestABIsWithoutSymbols	2s	if true || (off > uint64(len(data)) || n > uint64(len(data))-off) {
+caught	internal/linked/elf.go:44	|| -> && at 28	TestDamagedPrograms	1s	if off > uint64(len(data)) && n > uint64(len(data))-off {
+caught	internal/linked/elf.go:45	false -> true at 14	TestDamagedPrograms	1s	return nil, true
+caught	internal/linked/elf.go:47	true -> false at 35	TestABIsWithoutSymbols	1s	return data[off : off+n : off+n], false
+caught	internal/linked/elf.go:51	!= -> == at 39	TestABIsWithoutSymbols	2s	if len(data) < 64 || string(data[:4]) == "\x7fELF" || data[4] != 2 || data[5] != 1 {
+caught	internal/linked/elf.go:51	!= -> == at 63	TestABIsWithoutSymbols	1s	if len(data) < 64 || string(data[:4]) != "\x7fELF" || data[4] == 2 || data[5] != 1 {
+caught	internal/linked/elf.go:51	!= -> == at 79	TestABIsWithoutSymbols	2s	if len(data) < 64 || string(data[:4]) != "\x7fELF" || data[4] != 2 || data[5] == 1 {
+caught	internal/linked/elf.go:51	1 -> 2 at 82	TestABIsWithoutSymbols	2s	if len(data) < 64 || string(data[:4]) != "\x7fELF" || data[4] != 2 || data[5] != 2 {
+caught	internal/linked/elf.go:51	2 -> 3 at 66	TestABIsWithoutSymbols	2s	if len(data) < 64 || string(data[:4]) != "\x7fELF" || data[4] != 3 || data[5] != 1 {
+caught	internal/linked/elf.go:51	4 -> 5 at 35	TestABIsWithoutSymbols	2s	if len(data) < 64 || string(data[:5]) != "\x7fELF" || data[4] != 2 || data[5] != 1 {
+caught	internal/linked/elf.go:51	4 -> 5 at 60	TestABIsWithoutSymbols	1s	if len(data) < 64 || string(data[:4]) != "\x7fELF" || data[5] != 2 || data[5] != 1 {
+caught	internal/linked/elf.go:51	condition always false	TestDamagedPrograms	1s	if false && (len(data) < 64 || string(data[:4]) != "\x7fELF" || data[4] != 2 || data[5] != 1) {
+caught	internal/linked/elf.go:51	condition always true	TestABIsWithoutSymbols	1s	if true || (len(data) < 64 || string(data[:4]) != "\x7fELF" || data[4] != 2 || data[5] != 1) {
+caught	internal/linked/elf.go:51	|| -> && at 19	TestDamagedPrograms	1s	if len(data) < 64 && string(data[:4]) != "\x7fELF" || data[4] != 2 || data[5] != 1 {
+caught	internal/linked/elf.go:51	|| -> && at 52	TestRefusals	2s	if len(data) < 64 || string(data[:4]) != "\x7fELF" && data[4] != 2 || data[5] != 1 {
+survived	internal/linked/elf.go:51	5 -> 6 at 76		3s	if len(data) < 64 || string(data[:4]) != "\x7fELF" || data[4] != 2 || data[6] != 1 {
+survived	internal/linked/elf.go:51	64 -> 65 at 16		3s	if len(data) < 65 || string(data[:4]) != "\x7fELF" || data[4] != 2 || data[5] != 1 {
+survived	internal/linked/elf.go:51	< -> <= at 14		4s	if len(data) <= 64 || string(data[:4]) != "\x7fELF" || data[4] != 2 || data[5] != 1 {
+survived	internal/linked/elf.go:51	|| -> && at 68		3s	if len(data) < 64 || string(data[:4]) != "\x7fELF" || data[4] != 2 && data[5] != 1 {
+caught	internal/linked/elf.go:55	18 -> 19 at 28	TestABIsWithoutSymbols	1s	switch m := le.Uint16(data[19:]); m {
+caught	internal/linked/elf.go:56	62 -> 63 at 6	TestABIsWithoutSymbols	2s	case 63:
+caught	internal/linked/elf.go:57	8 -> 9 at 33	TestFakeLayouts	1s	img.arch, img.relas = "amd64", 9
+caught	internal/linked/elf.go:58	183 -> 184 at 6	TestABIsWithoutSymbols	1s	case 184:
+caught	internal/linked/elf.go:59	1027 -> 1028 at 33	TestFakeLayouts	2s	img.arch, img.relas = "arm64", 1028
+caught	internal/linked/elf.go:63	!= -> == at 33	TestABIsWithoutSymbols	1s	if t := le.Uint16(data[16:]); t == 2 && t != 3 {
+caught	internal/linked/elf.go:63	!= -> == at 43	TestFakeLayouts	2s	if t := le.Uint16(data[16:]); t != 2 && t == 3 {
+caught	internal/linked/elf.go:63	&& -> || at 38	TestABIsWithoutSymbols	1s	if t := le.Uint16(data[16:]); t != 2 || t != 3 {
+caught	internal/linked/elf.go:63	16 -> 17 at 24	TestABIsWithoutSymbols	2s	if t := le.Uint16(data[17:]); t != 2 && t != 3 {
+caught	internal/linked/elf.go:63	2 -> 3 at 36	TestABIsWithoutSymbols	1s	if t := le.Uint16(data[16:]); t != 3 && t != 3 {
+caught	internal/linked/elf.go:63	3 -> 4 at 46	TestFakeLayouts	2s	if t := le.Uint16(data[16:]); t != 2 && t != 4 {
+caught	internal/linked/elf.go:63	condition always false	TestRefusals	3s	if t := le.Uint16(data[16:]); false && (t != 2 && t != 3) {
+caught	internal/linked/elf.go:63	condition always true	TestABIsWithoutSymbols	1s	if t := le.Uint16(data[16:]); true || (t != 2 && t != 3) {
+caught	internal/linked/elf.go:66	!= -> == at 35	TestABIsWithoutSymbols	2s	if err := img.readSegments(); err == nil {
+caught	internal/linked/elf.go:66	condition always true	TestABIsWithoutSymbols	1s	if err := img.readSegments(); true || (err != nil) {
+survived	internal/linked/elf.go:66	condition always false		3s	if err := img.readSegments(); false && (err != nil) {
+caught	internal/linked/elf.go:69	!= -> == at 35	TestABIsWithoutSymbols	1s	if err := img.readSections(); err == nil {
+caught	internal/linked/elf.go:69	condition always true	TestABIsWithoutSymbols	2s	if err := img.readSections(); true || (err != nil) {
+survived	internal/linked/elf.go:69	condition always false		3s	if err := img.readSections(); false && (err != nil) {
+caught	internal/linked/elf.go:77	== -> != at 8	TestABIsWithoutSymbols	1s	if off != 0 {
+caught	internal/linked/elf.go:77	condition always true	TestABIsWithoutSymbols	2s	if true || (off == 0) {
+survived	internal/linked/elf.go:77	0 -> 1 at 11		5s	if off == 1 {
+survived	internal/linked/elf.go:77	condition always false		3s	if false && (off == 0) {
+caught	internal/linked/elf.go:81	!= -> == at 32	TestABIsWithoutSymbols	1s	if !ok || num == 0 || int(ent) == size {
+caught	internal/linked/elf.go:81	== -> != at 15	TestABIsWithoutSymbols	1s	if !ok || num != 0 || int(ent) != size {
+caught	internal/linked/elf.go:81	condition always true	TestABIsWithoutSymbols	2s	if true || (!ok || num == 0 || int(ent) != size) {
+survived	internal/linked/elf.go:81	0 -> 1 at 18		4s	if !ok || num == 1 || int(ent) != size {
+survived	internal/linked/elf.go:81	condition always false		4s	if false && (!ok || num == 0 || int(ent) != size) {
+survived	internal/linked/elf.go:81	|| -> && at 20		3s	if !ok || num == 0 && int(ent) != size {
+survived	internal/linked/elf.go:81	|| -> && at 8		4s	if !ok && num == 0 || int(ent) != size {
+caught	internal/linked/elf.go:88	32 -> 33 at 21	TestABIsWithoutSymbols	1s	t, err := img.table(33, 54, 56, 56)
+caught	internal/linked/elf.go:88	54 -> 55 at 25	TestABIsWithoutSymbols	1s	t, err := img.table(32, 55, 56, 56)
+caught	internal/linked/elf.go:88	56 -> 57 at 29	TestABIsWithoutSymbols	1s	t, err := img.table(32, 54, 57, 56)
+caught	internal/linked/elf.go:88	56 -> 57 at 33	TestABIsWithoutSymbols	1s	t, err := img.table(32, 54, 56, 57)
+caught	internal/linked/elf.go:89	!= -> == at 8	TestABIsWithoutSymbols	2s	if err == nil {
+caught	internal/linked/elf.go:89	condition always true	TestABIsWithoutSymbols	1s	if true || (err != nil) {
+survived	internal/linked/elf.go:89	condition always false		5s	if false && (err != nil) {
+survived	internal/linked/elf.go:92	0 -> 1 at 18		4s	loaded := uint64(1) // bounds the scans for moduledata
+caught	internal/linked/elf.go:93	56 -> 57 at 25	TestABIsWithoutSymbols	1s	for ; len(t) > 0; t = t[57:] {
+caught	internal/linked/elf.go:93	> -> >= at 14	TestABIsWithoutSymbols	1s	for ; len(t) >= 0; t = t[56:] {
+survived	internal/linked/elf.go:93	0 -> 1 at 16		3s	for ; len(t) > 1; t = t[56:] {
+caught	internal/linked/elf.go:94	16 -> 17 at 82	TestABIsWithoutSymbols	1s	s := segment{flags: le.Uint32(t[4:]), off: le.Uint64(t[8:]), vaddr: le.Uint64(t[17:]), filesz: le.Uint64(t[32:]), memsz: le.Uint64(t[40:])}
+caught	internal/linked/elf.go:94	32 -> 33 at 109	TestABIsWithoutSymbols	2s	s := segment{flags: le.Uint32(t[4:]), off: le.Uint64(t[8:]), vaddr: le.Uint64(t[16:]), filesz: le.Uint64(t[33:]), memsz: le.Uint64(t[40:])}
+caught	internal/linked/elf.go:94	4 -> 5 at 34	TestABIsWithoutSymbols	2s	s := segment{flags: le.Uint32(t[5:]), off: le.Uint64(t[8:]), vaddr: le.Uint64(t[16:]), filesz: le.Uint64(t[32:]), memsz: le.Uint64(t[40:])}
+caught	internal/linked/elf.go:94	40 -> 41 at 135	TestABIsWithoutSymbols	2s	s := segment{flags: le.Uint32(t[4:]), off: le.Uint64(t[8:]), vaddr: le.Uint64(t[16:]), filesz: le.Uint64(t[32:]), memsz: le.Uint64(t[41:])}
+caught	internal/linked/elf.go:94	8 -> 9 at 57	TestABIsWithoutSymbols	1s	s := segment{flags: le.Uint32(t[4:]), off: le.Uint64(t[9:]), vaddr: le.Uint64(t[16:]), filesz: le.Uint64(t[32:]), memsz: le.Uint64(t[40:])}
+caught	internal/linked/elf.go:96	== -> != at 9	TestFakeLayouts	1s	if typ != ptDynamic {
+caught	internal/linked/elf.go:96	condition always false	TestFakeLayouts	1s	if false && (typ == ptDynamic) {
+survived	internal/linked/elf.go:96	condition always true		3s	if true || (typ == ptDynamic) {
+caught	internal/linked/elf.go:97	left out: img.dyn = s	TestFakeLayouts	2s	{}
+caught	internal/linked/elf.go:99	!= -> == at 9	TestABIsWithoutSymbols	2s	if typ == ptLoad || s.memsz == 0 {
+caught	internal/linked/elf.go:99	== -> != at 30	TestABIsWithoutSymbols	2s	if typ != ptLoad || s.memsz != 0 {
+caught	internal/linked/elf.go:99	condition always false	TestABIsWithoutSymbols	1s	if false && (typ != ptLoad || s.memsz == 0) {
+caught	internal/linked/elf.go:99	condition always true	TestABIsWithoutSymbols	1s	if true || (typ != ptLoad || s.memsz == 0) {
+caught	internal/linked/elf.go:99	|| -> && at 19	TestABIsWithoutSymbols	1s	if typ != ptLoad && s.memsz == 0 {
+survived	internal/linked/elf.go:99	0 -> 1 at 33		4s	if typ != ptLoad || s.memsz == 1 {
+caught	internal/linked/elf.go:100	left out: continue	TestABIsWithoutSymbols	1s	{}
+caught	internal/linked/elf.go:102	> -> >= at 64	TestABIsWithoutSymbols	2s	if _, ok := slice(img.data, s.off, s.filesz); !ok || s.filesz >= s.memsz || s.vaddr+s.memsz < s.vaddr {
+caught	internal/linked/elf.go:102	condition always false	TestDamagedPrograms	1s	if _, ok := slice(img.data, s.off, s.filesz); false && (!ok || s.filesz > s.memsz || s.vaddr+s.memsz < s.vaddr) {
+caught	internal/linked/elf.go:102	condition always true	TestABIsWithoutSymbols	2s	if _, ok := slice(img.data, s.off, s.filesz); true || (!ok || s.filesz > s.memsz || s.vaddr+s.memsz < s.vaddr) {
+caught	internal/linked/elf.go:102	|| -> && at 52	TestDamagedPrograms	2s	if _, ok := slice(img.data, s.off, s.filesz); !ok && s.filesz > s.memsz || s.vaddr+s.memsz < s.vaddr {
+survived	internal/linked/elf.go:102	< -> <= at 93		5s	if _, ok := slice(img.data, s.off, s.filesz); !ok || s.filesz > s.memsz || s.vaddr+s.memsz <= s.vaddr {
+survived	internal/linked/elf.go:102	|| -> && at 74		3s	if _, ok := slice(img.data, s.off, s.filesz); !ok || s.filesz > s.memsz && s.vaddr+s.memsz < s.vaddr {
+caught	internal/linked/elf.go:105	condition always true	TestABIsWithoutSymbols	1s	if loaded += s.filesz; true || (loaded > uint64(len(img.data))) {
+survived	internal/linked/elf.go:105	> -> >= at 32		3s	if loaded += s.filesz; loaded >= uint64(len(img.data)) {
+survived	internal/linked/elf.go:105	condition always false		4s	if loaded += s.filesz; false && (loaded > uint64(len(img.data))) {
+caught	internal/linked/elf.go:108	left out: img.segs = append(img.segs, s)	TestABIsWithoutSymbols	1s	{}
+survived	internal/linked/elf.go:110	left out: slices.SortFunc(img.segs, func(a, b segment) int { return cm		4s	{}
+caught	internal/linked/elf.go:111	< -> <= at 15	TestABIsWithoutSymbols	2s	for i := 1; i <= len(img.segs); i++ {
+survived	internal/linked/elf.go:111	1 -> 2 at 10		5s	for i := 2; i < len(img.segs); i++ {
+caught	internal/linked/elf.go:112	1 -> 2 at 16	TestABIsWithoutSymbols	1s	if img.segs[i-2].vaddr+img.segs[i-1].memsz > img.segs[i].vaddr {
+caught	internal/linked/elf.go:112	1 -> 2 at 36	TestABIsWithoutSymbols	1s	if img.segs[i-1].vaddr+img.segs[i-2].memsz > img.segs[i].vaddr {
+caught	internal/linked/elf.go:112	condition always true	TestABIsWithoutSymbols	2s	if true || (img.segs[i-1].vaddr+img.segs[i-1].memsz > img.segs[i].vaddr) {
+survived	internal/linked/elf.go:112	> -> >= at 45		3s	if img.segs[i-1].vaddr+img.segs[i-1].memsz >= img.segs[i].vaddr {
+survived	internal/linked/elf.go:112	condition always false		3s	if false && (img.segs[i-1].vaddr+img.segs[i-1].memsz > img.segs[i].vaddr) {
+caught	internal/linked/elf.go:116	== -> != at 18	TestABIsWithoutSymbols	1s	if len(img.segs) != 0 {
+caught	internal/linked/elf.go:116	condition always true	TestABIsWithoutSymbols	2s	if true || (len(img.segs) == 0) {
+survived	internal/linked/elf.go:116	0 -> 1 at 21		5s	if len(img.segs) == 1 {
+survived	internal/linked/elf.go:116	condition always false		3s	if false && (len(img.segs) == 0) {
+caught	internal/linked/elf.go:123	40 -> 41 at 21	TestFakeLayouts	1s	t, err := img.table(41, 58, 60, 64)
+caught	internal/linked/elf.go:123	58 -> 59 at 25	TestABIsWithoutSymbols	1s	t, err := img.table(40, 59, 60, 64)
+caught	internal/linked/elf.go:123	60 -> 61 at 29	TestABIsWithoutSymbols	2s	t, err := img.table(40, 58, 61, 64)
+caught	internal/linked/elf.go:123	64 -> 65 at 33	TestABIsWithoutSymbols	2s	t, err := img.table(40, 58, 60, 65)
+caught	internal/linked/elf.go:124	!= -> == at 8	TestFakeLayouts	2s	if err == nil || t == nil {
+caught	internal/linked/elf.go:124	== -> != at 20	TestFakeLayouts	2s	if err != nil || t != nil {
+caught	internal/linked/elf.go:124	condition always true	TestFakeLayouts	1s	if true || (err != nil || t == nil) {
+survived	internal/linked/elf.go:124	condition always false		3s	if false && (err != nil || t == nil) {
+survived	internal/linked/elf.go:124	|| -> && at 15		5s	if err != nil && t == nil {
+caught	internal/linked/elf.go:127	64 -> 65 at 17	TestFakeLayouts	1s	num := len(t) / 65
+caught	internal/linked/elf.go:128	!= -> == at 87	TestABIsWithoutSymbols	1s	if i := int(le.Uint16(img.data[62:])); i < num && le.Uint64(t[i*64+8:])&shfCompressed == 0 {
+caught	internal/linked/elf.go:128	&& -> || at 48	TestABIsWithoutSymbols	1s	if i := int(le.Uint16(img.data[62:])); i < num || le.Uint64(t[i*64+8:])&shfCompressed != 0 {
+caught	internal/linked/elf.go:128	0 -> 1 at 90	TestABIsWithoutSymbols	1s	if i := int(le.Uint16(img.data[62:])); i < num && le.Uint64(t[i*64+8:])&shfCompressed != 1 {
+caught	internal/linked/elf.go:128	condition always true	TestABIsWithoutSymbols	1s	if i := int(le.Uint16(img.data[62:])); true || (i < num && le.Uint64(t[i*64+8:])&shfCompressed != 0) {
+survived	internal/linked/elf.go:128	62 -> 63 at 32		4s	if i := int(le.Uint16(img.data[63:])); i < num && le.Uint64(t[i*64+8:])&shfCompressed != 0 {
+survived	internal/linked/elf.go:128	64 -> 65 at 65		5s	if i := int(le.Uint16(img.data[62:])); i < num && le.Uint64(t[i*65+8:])&shfCompressed != 0 {
+survived	internal/linked/elf.go:128	8 -> 9 at 68		4s	if i := int(le.Uint16(img.data[62:])); i < num && le.Uint64(t[i*64+9:])&shfCompressed != 0 {
+survived	internal/linked/elf.go:128	< -> <= at 42		3s	if i := int(le.Uint16(img.data[62:])); i <= num && le.Uint64(t[i*64+8:])&shfCompressed != 0 {
+survived	internal/linked/elf.go:128	condition always false		4s	if i := int(le.Uint16(img.data[62:])); false && (i < num && le.Uint64(t[i*64+8:])&shfCompressed != 0) {
+caught	internal/linked/elf.go:132	24 -> 25 at 39	TestABIsWithoutSymbols	2s	b, ok := slice(img.data, le.Uint64(h[25:]), le.Uint64(h[32:]))
+caught	internal/linked/elf.go:132	32 -> 33 at 58	TestABIsWithoutSymbols	1s	b, ok := slice(img.data, le.Uint64(h[24:]), le.Uint64(h[33:]))
+caught	internal/linked/elf.go:133	!= -> == at 43	TestABIsWithoutSymbols	1s	if !ok || le.Uint64(h[8:])&shfCompressed == 0 {
+caught	internal/linked/elf.go:133	0 -> 1 at 46	TestABIsWithoutSymbols	1s	if !ok || le.Uint64(h[8:])&shfCompressed != 1 {
+caught	internal/linked/elf.go:133	condition always true	TestABIsWithoutSymbols	1s	if true || (!ok || le.Uint64(h[8:])&shfCompressed != 0) {
+survived	internal/linked/elf.go:133	8 -> 9 at 24		4s	if !ok || le.Uint64(h[9:])&shfCompressed != 0 {
+survived	internal/linked/elf.go:133	condition always false		4s	if false && (!ok || le.Uint64(h[8:])&shfCompressed != 0) {
+survived	internal/linked/elf.go:133	|| -> && at 9		4s	if !ok && le.Uint64(h[8:])&shfCompressed != 0 {
+caught	internal/linked/elf.go:138	< -> <= at 15	TestABIsWithoutSymbols	1s	for i := 0; i <= num; i++ {
+survived	internal/linked/elf.go:138	0 -> 1 at 10		3s	for i := 1; i < num; i++ {
+caught	internal/linked/elf.go:139	64 -> 65 at 11	TestABIsWithoutSymbols	2s	h := t[i*65:]
+caught	internal/linked/elf.go:140	!= -> == at 22	TestABIsWithoutSymbols	1s	if le.Uint32(h[4:]) == shtSymtab {
+caught	internal/linked/elf.go:140	4 -> 5 at 17	TestFakeLayouts	2s	if le.Uint32(h[5:]) != shtSymtab {
+caught	internal/linked/elf.go:140	condition always false	TestABIsWithoutSymbols	1s	if false && (le.Uint32(h[4:]) != shtSymtab) {
+caught	internal/linked/elf.go:140	condition always true	TestFakeLayouts	1s	if true || (le.Uint32(h[4:]) != shtSymtab) {
+caught	internal/linked/elf.go:141	left out: continue	TestABIsWithoutSymbols	2s	{}
+caught	internal/linked/elf.go:143	40 -> 41 at 26	TestABIsWithoutSymbols	2s	link := int(le.Uint32(h[41:]))
+caught	internal/linked/elf.go:144	!= -> == at 29	TestABIsWithoutSymbols	2s	if link >= num || img.syms == nil {
+caught	internal/linked/elf.go:144	>= -> > at 10	TestDamagedPrograms	1s	if link > num || img.syms != nil {
+caught	internal/linked/elf.go:144	condition always false	TestDamagedPrograms	1s	if false && (link >= num || img.syms != nil) {
+caught	internal/linked/elf.go:144	condition always true	TestABIsWithoutSymbols	1s	if true || (link >= num || img.syms != nil) {
+caught	internal/linked/elf.go:144	|| -> && at 17	TestDamagedPrograms	2s	if link >= num && img.syms != nil {
+caught	internal/linked/elf.go:147	!= -> == at 37	TestABIsWithoutSymbols	1s	if img.syms, err = section(h); err == nil {
+caught	internal/linked/elf.go:147	condition always true	TestABIsWithoutSymbols	2s	if img.syms, err = section(h); true || (err != nil) {
+survived	internal/linked/elf.go:147	condition always false		3s	if img.syms, err = section(h); false && (err != nil) {
+caught	internal/linked/elf.go:150	64 -> 65 at 36	TestABIsWithoutSymbols	1s	if img.strs, err = section(t[link*65:]); err != nil {
+survived	internal/linked/elf.go:150	!= -> == at 47		5s	if img.strs, err = section(t[link*64:]); err == nil {
+survived	internal/linked/elf.go:150	condition always false		3s	if img.strs, err = section(t[link*64:]); false && (err != nil) {
+survived	internal/linked/elf.go:150	condition always true		4s	if img.strs, err = section(t[link*64:]); true || (err != nil) {
+caught	internal/linked/elf.go:158	condition always false	TestABIsWithoutSymbols	2s	if false && (a < b) {
+caught	internal/linked/elf.go:158	condition always true	TestABIsWithoutSymbols	1s	if true || (a < b) {
+survived	internal/linked/elf.go:158	< -> <= at 6		4s	if a <= b {
+survived	internal/linked/elf.go:159	1 -> 2 at 10		3s	return -2
+survived	internal/linked/elf.go:161	> -> >= at 6		3s	if a >= b {
+survived	internal/linked/elf.go:161	condition always false		4s	if false && (a > b) {
+survived	internal/linked/elf.go:161	condition always true		5s	if true || (a > b) {
+survived	internal/linked/elf.go:162	1 -> 2 at 9		3s	return 2
+survived	internal/linked/elf.go:164	0 -> 1 at 8		4s	return 1
+caught	internal/linked/elf.go:169	1 -> 2 at 89	TestABIsWithoutSymbols	2s	i := sort.Search(len(img.segs), func(i int) bool { return img.segs[i].vaddr > addr }) - 2
+caught	internal/linked/elf.go:169	> -> >= at 77	TestFakeLayouts	1s	i := sort.Search(len(img.segs), func(i int) bool { return img.segs[i].vaddr >= addr }) - 1
+caught	internal/linked/elf.go:170	0 -> 1 at 8	TestABIsWithoutSymbols	1s	if i < 1 || addr-img.segs[i].vaddr >= img.segs[i].memsz {
+caught	internal/linked/elf.go:170	< -> <= at 6	TestABIsWithoutSymbols	2s	if i <= 0 || addr-img.segs[i].vaddr >= img.segs[i].memsz {
+caught	internal/linked/elf.go:170	condition always false	TestDamagedPrograms	2s	if false && (i < 0 || addr-img.segs[i].vaddr >= img.segs[i].memsz) {
+caught	internal/linked/elf.go:170	condition always true	TestABIsWithoutSymbols	1s	if true || (i < 0 || addr-img.segs[i].vaddr >= img.segs[i].memsz) {
+caught	internal/linked/elf.go:170	|| -> && at 10	TestDamagedPrograms	2s	if i < 0 && addr-img.segs[i].vaddr >= img.segs[i].memsz {
+survived	internal/linked/elf.go:170	>= -> > at 36		4s	if i < 0 || addr-img.segs[i].vaddr > img.segs[i].memsz {
+caught	internal/linked/elf.go:179	== -> != at 6	TestABIsWithoutSymbols	1s	if s != nil {
+caught	internal/linked/elf.go:179	condition always false	TestDamagedPrograms	2s	if false && (s == nil) {
+caught	internal/linked/elf.go:179	condition always true	TestABIsWithoutSymbols	2s	if true || (s == nil) {
+caught	internal/linked/elf.go:180	false -> true at 14	TestDamagedPrograms	2s	return nil, true
+caught	internal/linked/elf.go:183	> -> >= at 22	TestFuncsAgainstNM	2s	if d > s.filesz || n >= s.filesz-d {
+caught	internal/linked/elf.go:183	condition always false	TestBytesAndData	3s	if false && (d > s.filesz || n > s.filesz-d) {
+caught	internal/linked/elf.go:183	condition always true	TestABIsWithoutSymbols	1s	if true || (d > s.filesz || n > s.filesz-d) {
+caught	internal/linked/elf.go:183	|| -> && at 17	TestBytesAndData	3s	if d > s.filesz && n > s.filesz-d {
+survived	internal/linked/elf.go:183	> -> >= at 6		5s	if d >= s.filesz || n > s.filesz-d {
+caught	internal/linked/elf.go:184	false -> true at 14	TestBytesAndData	3s	return nil, true
+caught	internal/linked/elf.go:192	== -> != at 19	TestFakeLayouts	2s	if img.dyn.filesz != 0 {
+caught	internal/linked/elf.go:192	condition always true	TestFakeLayouts	2s	if true || (img.dyn.filesz == 0) {
+survived	internal/linked/elf.go:192	0 -> 1 at 22		3s	if img.dyn.filesz == 1 {
+survived	internal/linked/elf.go:192	condition always false		4s	if false && (img.dyn.filesz == 0) {
+caught	internal/linked/elf.go:196	condition always true	TestFakeLayouts	1s	if true || (!ok) {
+survived	internal/linked/elf.go:196	condition always false		4s	if false && (!ok) {
+caught	internal/linked/elf.go:200	16 -> 17 at 27	TestFakeLayouts	2s	for ; len(d) >= 16; d = d[17:] {
+survived	internal/linked/elf.go:200	16 -> 17 at 17		4s	for ; len(d) >= 17; d = d[16:] {
+survived	internal/linked/elf.go:200	>= -> > at 14		3s	for ; len(d) > 16; d = d[16:] {
+caught	internal/linked/elf.go:201	8 -> 9 at 26	TestFakeLayouts	1s	switch v := le.Uint64(d[9:]); le.Uint64(d) {
+survived	internal/linked/elf.go:202	0 -> 1 at 7		5s	case 1:
+caught	internal/linked/elf.go:203	16 -> 17 at 10	TestFakeLayouts	2s	d = d[:17]
+survived	internal/linked/elf.go:203	left out: d = d[:16]		3s	{}
+caught	internal/linked/elf.go:205	left out: rela = v	TestFakeLayouts	2s	{}
+caught	internal/linked/elf.go:207	left out: size = v	TestFakeLayouts	1s	{}
+caught	internal/linked/elf.go:209	left out: ent = v	TestFakeLayouts	2s	{}
+caught	internal/linked/elf.go:212	== -> != at 9	TestFakeLayouts	2s	if size != 0 {
+caught	internal/linked/elf.go:212	condition always true	TestFakeLayouts	2s	if true || (size == 0) {
+survived	internal/linked/elf.go:212	0 -> 1 at 12		3s	if size == 1 {
+survived	internal/linked/elf.go:212	condition always false		4s	if false && (size == 0) {
+caught	internal/linked/elf.go:216	!= -> == at 15	TestFakeLayouts	1s	if !ok || ent == 24 {
+caught	internal/linked/elf.go:216	24 -> 25 at 18	TestFakeLayouts	1s	if !ok || ent != 25 {
+caught	internal/linked/elf.go:216	condition always true	TestFakeLayouts	2s	if true || (!ok || ent != 24) {
+survived	internal/linked/elf.go:216	condition always false		3s	if false && (!ok || ent != 24) {
+survived	internal/linked/elf.go:216	|| -> && at 8		3s	if !ok && ent != 24 {
+does not compile	internal/linked/elf.go:220	left out: img.data = slices.Clone(orig)		0s	{}
+caught	internal/linked/elf.go:221	24 -> 25 at 17	TestFakeLayouts	2s	for ; len(t) >= 25; t = t[24:] {
+caught	internal/linked/elf.go:221	24 -> 25 at 27	TestFakeLayouts	1s	for ; len(t) >= 24; t = t[25:] {
+caught	internal/linked/elf.go:221	>= -> > at 14	TestFakeLayouts	2s	for ; len(t) > 24; t = t[24:] {
+caught	internal/linked/elf.go:222	!= -> == at 30	TestFakeLayouts	1s	if uint32(le.Uint64(t[8:])) == img.relas {
+caught	internal/linked/elf.go:222	8 -> 9 at 24	TestFakeLayouts	1s	if uint32(le.Uint64(t[9:])) != img.relas {
+caught	internal/linked/elf.go:222	condition always true	TestFakeLayouts	2s	if true || (uint32(le.Uint64(t[8:])) != img.relas) {
+survived	internal/linked/elf.go:222	condition always false		3s	if false && (uint32(le.Uint64(t[8:])) != img.relas) {
+survived	internal/linked/elf.go:223	left out: continue		3s	{}
+caught	internal/linked/elf.go:225	8 -> 9 at 32	TestFuncsAgainstNM	3s	b, ok := img.at(le.Uint64(t), 9)
+caught	internal/linked/elf.go:226	condition always false	TestDamagedPrograms	2s	if false && (!ok) {
+caught	internal/linked/elf.go:226	condition always true	TestFakeLayouts	2s	if true || (!ok) {
+caught	internal/linked/elf.go:229	16 -> 17 at 30	TestFakeLayouts	2s	le.PutUint64(b, le.Uint64(t[17:]))
+does not compile	internal/linked/elf.go:229	left out: le.PutUint64(b, le.Uint64(t[16:]))		0s	{}
+caught	internal/linked/funcs.go:13	2 -> 3 at 37	TestFakeLayouts	2s	const pcdataInline, funcdataInline = 3, 3
+caught	internal/linked/funcs.go:13	3 -> 4 at 40	TestFakeLayouts	2s	const pcdataInline, funcdataInline = 2, 4
+caught	internal/linked/funcs.go:27	44 -> 45 at 16	TestABIsWithoutSymbols	1s	size := uint64(45)
+caught	internal/linked/funcs.go:28	20 -> 21 at 14	TestFakeLayouts	2s	if p.minor < 21 {
+caught	internal/linked/funcs.go:28	< -> <= at 12	TestFakeLayouts	2s	if p.minor <= 20 {
+caught	internal/linked/funcs.go:28	condition always false	TestFakeLayouts	2s	if false && (p.minor < 20) {
+caught	internal/linked/funcs.go:28	condition always true	TestABIsWithoutSymbols	1s	if true || (p.minor < 20) {
+caught	internal/linked/funcs.go:29	40 -> 41 at 9	TestFakeLayouts	1s	size = 41
+caught	internal/linked/funcs.go:29	left out: size = 40	TestFakeLayouts	2s	{}
+caught	internal/linked/funcs.go:32	condition always false	TestDamagedPrograms	2s	if false && (!ok) {
+caught	internal/linked/funcs.go:32	condition always true	TestABIsWithoutSymbols	2s	if true || (!ok) {
+caught	internal/linked/funcs.go:36	1 -> 2 at 110	TestFakeLayouts	2s	r = rawFunc{nameOff: u(4), args: u(8), pcsp: u(16), pcfile: u(20), pcln: u(24), cuOffset: u(32), startLine: -2,
+caught	internal/linked/funcs.go:36	16 -> 17 at 48	TestABIsWithoutSymbols	1s	r = rawFunc{nameOff: u(4), args: u(8), pcsp: u(17), pcfile: u(20), pcln: u(24), cuOffset: u(32), startLine: -1,
+caught	internal/linked/funcs.go:36	20 -> 21 at 63	TestABIsWithoutSymbols	1s	r = rawFunc{nameOff: u(4), args: u(8), pcsp: u(16), pcfile: u(21), pcln: u(24), cuOffset: u(32), startLine: -1,
+caught	internal/linked/funcs.go:36	24 -> 25 at 76	TestABIsWithoutSymbols	1s	r = rawFunc{nameOff: u(4), args: u(8), pcsp: u(16), pcfile: u(20), pcln: u(25), cuOffset: u(32), startLine: -1,
+caught	internal/linked/funcs.go:36	32 -> 33 at 93	TestABIsWithoutSymbols	2s	r = rawFunc{nameOff: u(4), args: u(8), pcsp: u(16), pcfile: u(20), pcln: u(24), cuOffset: u(33), startLine: -1,
+caught	internal/linked/funcs.go:36	4 -> 5 at 24	TestABIsWithoutSymbols	2s	r = rawFunc{nameOff: u(5), args: u(8), pcsp: u(16), pcfile: u(20), pcln: u(24), cuOffset: u(32), startLine: -1,
+survived	internal/linked/funcs.go:36	8 -> 9 at 36		4s	r = rawFunc{nameOff: u(4), args: u(9), pcsp: u(16), pcfile: u(20), pcln: u(24), cuOffset: u(32), startLine: -1,
+caught	internal/linked/funcs.go:37	0 -> 1 at 62	TestRefusals	3s	funcID: h[size-4], flag: h[size-3], inlineFuncdata: ^uint32(1)}
+caught	internal/linked/funcs.go:37	4 -> 5 at 17	TestABIsWithoutSymbols	1s	funcID: h[size-5], flag: h[size-3], inlineFuncdata: ^uint32(0)}
+survived	internal/linked/funcs.go:37	3 -> 4 at 34		5s	funcID: h[size-4], flag: h[size-4], inlineFuncdata: ^uint32(0)}
+caught	internal/linked/funcs.go:38	44 -> 45 at 12	TestFakeLayouts	2s	if size == 45 {
+caught	internal/linked/funcs.go:38	== -> != at 9	TestFakeLayouts	1s	if size != 44 {
+caught	internal/linked/funcs.go:38	condition always false	TestFakeLayouts	2s	if false && (size == 44) {
+caught	internal/linked/funcs.go:38	condition always true	TestFakeLayouts	1s	if true || (size == 44) {
+caught	internal/linked/funcs.go:39	36 -> 37 at 24	TestFakeLayouts	2s	r.startLine = int32(u(37))
+caught	internal/linked/funcs.go:39	left out: r.startLine = int32(u(36))	TestFakeLayouts	1s	{}
+caught	internal/linked/funcs.go:41	1 -> 2 at 42	TestFakeLayouts	2s	npc, nfd := uint64(u(28)), uint64(h[size-2])
+caught	internal/linked/funcs.go:41	28 -> 29 at 22	TestABIsWithoutSymbols	2s	npc, nfd := uint64(u(29)), uint64(h[size-1])
+caught	internal/linked/funcs.go:42	condition always true	TestABIsWithoutSymbols	1s	if true || (npc > uint64(len(p.mod.pcln))/4) {
+survived	internal/linked/funcs.go:42	4 -> 5 at 34		4s	if npc > uint64(len(p.mod.pcln))/5 {
+survived	internal/linked/funcs.go:42	> -> >= at 8		3s	if npc >= uint64(len(p.mod.pcln))/4 {
+survived	internal/linked/funcs.go:42	condition always false		4s	if false && (npc > uint64(len(p.mod.pcln))/4) {
+caught	internal/linked/funcs.go:45	4 -> 5 at 50	TestMetaOfFake	3s	arr, ok := slice(p.mod.pcln, off+size, (npc+nfd)*5)
+caught	internal/linked/funcs.go:46	condition always false	TestDamagedPrograms	2s	if false && (!ok) {
+caught	internal/linked/funcs.go:46	condition always true	TestABIsWithoutSymbols	1s	if true || (!ok) {
+caught	internal/linked/funcs.go:49	4 -> 5 at 33	TestABIsWithoutSymbols	2s	r.pcdata, r.funcdata = arr[:npc*5], arr[npc*4:]
+caught	internal/linked/funcs.go:49	4 -> 5 at 45	TestABIsWithoutSymbols	1s	r.pcdata, r.funcdata = arr[:npc*4], arr[npc*5:]
+caught	internal/linked/funcs.go:50	> -> >= at 8	TestFuncsAgainstNM	3s	if npc >= pcdataInline {
+caught	internal/linked/funcs.go:50	condition always false	TestFakeLayouts	2s	if false && (npc > pcdataInline) {
+caught	internal/linked/funcs.go:50	condition always true	TestABIsWithoutSymbols	1s	if true || (npc > pcdataInline) {
+caught	internal/linked/funcs.go:51	4 -> 5 at 42	TestFakeLayouts	2s	r.inlinePC = le.Uint32(arr[pcdataInline*5:])
+caught	internal/linked/funcs.go:51	left out: r.inlinePC = le.Uint32(arr[pcdataInline*4:])	TestFakeLayouts	1s	{}
+caught	internal/linked/funcs.go:53	> -> >= at 8	TestABIsWithoutSymbols	2s	if nfd >= funcdataInline {
+caught	internal/linked/funcs.go:53	condition always false	TestFakeLayouts	1s	if false && (nfd > funcdataInline) {
+caught	internal/linked/funcs.go:53	condition always true	TestABIsWithoutSymbols	2s	if true || (nfd > funcdataInline) {
+caught	internal/linked/funcs.go:54	4 -> 5 at 56	TestABIsWithoutSymbols	1s	r.inlineFuncdata = le.Uint32(arr[(npc+funcdataInline)*5:])
+caught	internal/linked/funcs.go:54	left out: r.inlineFuncdata = le.Uint32(arr[(npc+funcdataInline)*4:])	TestFakeLayouts	1s	{}
+caught	internal/linked/funcs.go:66	condition always true	TestABIsWithoutSymbols	2s	if s, ok := n.seen[off]; true || (ok) {
+survived	internal/linked/funcs.go:66	condition always false		3s	if s, ok := n.seen[off]; false && (ok) {
+caught	internal/linked/funcs.go:67	true -> false at 12	TestABIsWithoutSymbols	1s	return s, false
+caught	internal/linked/funcs.go:70	!= -> == at 65	TestABIsWithoutSymbols	2s	if uint64(off) >= uint64(len(n.tab)) || off > 0 && n.tab[off-1] == 0 {
+caught	internal/linked/funcs.go:70	&& -> || at 49	TestABIsWithoutSymbols	1s	if uint64(off) >= uint64(len(n.tab)) || off > 0 || n.tab[off-1] != 0 {
+caught	internal/linked/funcs.go:70	0 -> 1 at 68	TestABIsWithoutSymbols	1s	if uint64(off) >= uint64(len(n.tab)) || off > 0 && n.tab[off-1] != 1 {
+caught	internal/linked/funcs.go:70	1 -> 2 at 62	TestABIsWithoutSymbols	2s	if uint64(off) >= uint64(len(n.tab)) || off > 0 && n.tab[off-2] != 0 {
+caught	internal/linked/funcs.go:70	> -> >= at 45	TestABIsWithoutSymbols	1s	if uint64(off) >= uint64(len(n.tab)) || off >= 0 && n.tab[off-1] != 0 {
+caught	internal/linked/funcs.go:70	condition always false	TestDamagedPrograms	2s	if false && (uint64(off) >= uint64(len(n.tab)) || off > 0 && n.tab[off-1] != 0) {
+caught	internal/linked/funcs.go:70	condition always true	TestABIsWithoutSymbols	2s	if true || (uint64(off) >= uint64(len(n.tab)) || off > 0 && n.tab[off-1] != 0) {
+caught	internal/linked/funcs.go:70	|| -> && at 38	TestDamagedPrograms	2s	if uint64(off) >= uint64(len(n.tab)) && off > 0 && n.tab[off-1] != 0 {
+survived	internal/linked/funcs.go:70	0 -> 1 at 47		4s	if uint64(off) >= uint64(len(n.tab)) || off > 1 && n.tab[off-1] != 0 {
+survived	internal/linked/funcs.go:70	>= -> > at 16		5s	if uint64(off) > uint64(len(n.tab)) || off > 0 && n.tab[off-1] != 0 {
+survived	internal/linked/funcs.go:71	false -> true at 13		3s	return "", true
+caught	internal/linked/funcs.go:73	0 -> 1 at 39	TestABIsWithoutSymbols	1s	end := strings.IndexByte(n.tab[off:], 1)
+caught	internal/linked/funcs.go:74	condition always false	TestDamagedPrograms	2s	if false && (end < 0) {
+caught	internal/linked/funcs.go:74	condition always true	TestABIsWithoutSymbols	2s	if true || (end < 0) {
+survived	internal/linked/funcs.go:74	0 -> 1 at 10		4s	if end < 1 {
+survived	internal/linked/funcs.go:74	< -> <= at 8		3s	if end <= 0 {
+survived	internal/linked/funcs.go:75	false -> true at 13		5s	return "", true
+survived	internal/linked/funcs.go:78	left out: n.seen[off] = s		4s	{}
+caught	internal/linked/funcs.go:79	true -> false at 11	TestABIsWithoutSymbols	1s	return s, false
+caught	internal/linked/funcs.go:85	0 -> 1 at 16	TestABIsWithoutSymbols	1s	size := uint64(1)
+caught	internal/linked/funcs.go:87	== -> != at 9	TestABIsWithoutSymbols	1s	if off != 0 {
+caught	internal/linked/funcs.go:87	condition always true	TestABIsWithoutSymbols	2s	if true || (off == 0) {
+survived	internal/linked/funcs.go:87	0 -> 1 at 12		4s	if off == 1 {
+survived	internal/linked/funcs.go:87	condition always false		3s	if false && (off == 0) {
+survived	internal/linked/funcs.go:88	left out: continue		5s	{}
+caught	internal/linked/funcs.go:91	!= -> == at 9	TestABIsWithoutSymbols	2s	if err == nil {
+caught	internal/linked/funcs.go:91	condition always true	TestABIsWithoutSymbols	1s	if true || (err != nil) {
+survived	internal/linked/funcs.go:91	condition always false		3s	if false && (err != nil) {
+survived	internal/linked/funcs.go:92	0 -> 1 at 10		3s	return 1, err
+survived	internal/linked/funcs.go:94	0 -> 1 at 16		4s	end := uint64(1)
+caught	internal/linked/funcs.go:95	0 -> 1 at 17	TestABIsWithoutSymbols	1s	if len(runs) > 1 {
+caught	internal/linked/funcs.go:95	> -> >= at 15	TestDamagedPrograms	2s	if len(runs) >= 0 {
+caught	internal/linked/funcs.go:95	condition always false	TestABIsWithoutSymbols	2s	if false && (len(runs) > 0) {
+caught	internal/linked/funcs.go:95	condition always true	TestDamagedPrograms	3s	if true || (len(runs) > 0) {
+caught	internal/linked/funcs.go:96	1 -> 2 at 24	TestABIsWithoutSymbols	1s	end = runs[len(runs)-2].end
+caught	internal/linked/funcs.go:96	left out: end = runs[len(runs)-1].end	TestABIsWithoutSymbols	1s	{}
+caught	internal/linked/funcs.go:98	!= -> == at 10	TestABIsWithoutSymbols	1s	if size == 0 && end != size {
+caught	internal/linked/funcs.go:98	!= -> == at 22	TestABIsWithoutSymbols	2s	if size != 0 && end == size {
+caught	internal/linked/funcs.go:98	&& -> || at 15	TestABIsWithoutSymbols	2s	if size != 0 || end != size {
+caught	internal/linked/funcs.go:98	0 -> 1 at 13	TestABIsWithoutSymbols	2s	if size != 1 && end != size {
+caught	internal/linked/funcs.go:98	condition always true	TestABIsWithoutSymbols	2s	if true || (size != 0 && end != size) {
+survived	internal/linked/funcs.go:98	condition always false		4s	if false && (size != 0 && end != size) {
+survived	internal/linked/funcs.go:99	0 -> 1 at 10		3s	return 1, fmt.Errorf("pc tables disagree on the size: %d and %d", size, end)
+caught	internal/linked/funcs.go:101	left out: size = end	TestABIsWithoutSymbols	1s	{}
+caught	internal/linked/funcs.go:103	0 -> 1 at 12	TestABIsWithoutSymbols	2s	if size == 1 {
+caught	internal/linked/funcs.go:103	== -> != at 9	TestABIsWithoutSymbols	1s	if size != 0 {
+caught	internal/linked/funcs.go:103	condition always true	TestABIsWithoutSymbols	2s	if true || (size == 0) {
+survived	internal/linked/funcs.go:103	condition always false		4s	if false && (size == 0) {
+survived	internal/linked/funcs.go:104	0 -> 1 at 9		5s	return 1, errors.New("no pc table says how long the function is")
+caught	internal/linked/funcs.go:112	0 -> 1 at 60	TestABIsWithoutSymbols	1s	return strings.HasPrefix(name, "go:textfips") && r.pcsp == 1 && r.pcfile == 0 && r.pcln == 0
+caught	internal/linked/funcs.go:112	0 -> 1 at 77	TestABIsWithoutSymbols	2s	return strings.HasPrefix(name, "go:textfips") && r.pcsp == 0 && r.pcfile == 1 && r.pcln == 0
+caught	internal/linked/funcs.go:112	0 -> 1 at 92	TestABIsWithoutSymbols	2s	return strings.HasPrefix(name, "go:textfips") && r.pcsp == 0 && r.pcfile == 0 && r.pcln == 1
+caught	internal/linked/funcs.go:112	== -> != at 57	TestABIsWithoutSymbols	1s	return strings.HasPrefix(name, "go:textfips") && r.pcsp != 0 && r.pcfile == 0 && r.pcln == 0
+caught	internal/linked/funcs.go:112	== -> != at 74	TestABIsWithoutSymbols	2s	return strings.HasPrefix(name, "go:textfips") && r.pcsp == 0 && r.pcfile != 0 && r.pcln == 0
+caught	internal/linked/funcs.go:112	== -> != at 89	TestABIsWithoutSymbols	2s	return strings.HasPrefix(name, "go:textfips") && r.pcsp == 0 && r.pcfile == 0 && r.pcln != 0
+survived	internal/linked/funcs.go:112	&& -> || at 47		4s	return strings.HasPrefix(name, "go:textfips") || r.pcsp == 0 && r.pcfile == 0 && r.pcln == 0
+survived	internal/linked/funcs.go:112	&& -> || at 62		3s	return strings.HasPrefix(name, "go:textfips") && r.pcsp == 0 || r.pcfile == 0 && r.pcln == 0
+survived	internal/linked/funcs.go:112	&& -> || at 79		3s	return strings.HasPrefix(name, "go:textfips") && r.pcsp == 0 && r.pcfile == 0 || r.pcln == 0
+survived	internal/linked/funcs.go:118	12 -> 13 at 23		3s	const trampolineSize = 13
+survived	internal/linked/funcs.go:123	!= -> == at 15		3s	if p.img.arch == "arm64" || r.pcsp != 0 || r.pcfile != 0 || r.pcln != 0 || room < trampolineSize ||
+survived	internal/linked/funcs.go:123	!= -> == at 36		4s	if p.img.arch != "arm64" || r.pcsp == 0 || r.pcfile != 0 || r.pcln != 0 || room < trampolineSize ||
+survived	internal/linked/funcs.go:123	!= -> == at 53		5s	if p.img.arch != "arm64" || r.pcsp != 0 || r.pcfile == 0 || r.pcln != 0 || room < trampolineSize ||
+survived	internal/linked/funcs.go:123	!= -> == at 68		4s	if p.img.arch != "arm64" || r.pcsp != 0 || r.pcfile != 0 || r.pcln == 0 || room < trampolineSize ||
+survived	internal/linked/funcs.go:123	0 -> 1 at 39		3s	if p.img.arch != "arm64" || r.pcsp != 1 || r.pcfile != 0 || r.pcln != 0 || room < trampolineSize ||
+survived	internal/linked/funcs.go:123	0 -> 1 at 56		4s	if p.img.arch != "arm64" || r.pcsp != 0 || r.pcfile != 1 || r.pcln != 0 || room < trampolineSize ||
+survived	internal/linked/funcs.go:123	0 -> 1 at 71		3s	if p.img.arch != "arm64" || r.pcsp != 0 || r.pcfile != 0 || r.pcln != 1 || room < trampolineSize ||
+survived	internal/linked/funcs.go:123	< -> <= at 81		3s	if p.img.arch != "arm64" || r.pcsp != 0 || r.pcfile != 0 || r.pcln != 0 || room <= trampolineSize ||
+survived	internal/linked/funcs.go:123	|| -> && at 26		3s	if p.img.arch != "arm64" && r.pcsp != 0 || r.pcfile != 0 || r.pcln != 0 || room < trampolineSize ||
+survived	internal/linked/funcs.go:123	|| -> && at 41		3s	if p.img.arch != "arm64" || r.pcsp != 0 && r.pcfile != 0 || r.pcln != 0 || room < trampolineSize ||
+survived	internal/linked/funcs.go:123	|| -> && at 58		3s	if p.img.arch != "arm64" || r.pcsp != 0 || r.pcfile != 0 && r.pcln != 0 || room < trampolineSize ||
+survived	internal/linked/funcs.go:123	|| -> && at 73		4s	if p.img.arch != "arm64" || r.pcsp != 0 || r.pcfile != 0 || r.pcln != 0 && room < trampolineSize ||
+survived	internal/linked/funcs.go:123	|| -> && at 98		3s	if p.img.arch != "arm64" || r.pcsp != 0 || r.pcfile != 0 || r.pcln != 0 || room < trampolineSize &&
+caught	internal/linked/funcs.go:125	false -> true at 9	TestABIsWithoutSymbols	2s	return true
+survived	internal/linked/funcs.go:128	&& -> || at 11		4s	return ok || len(bytes.Trim(rest, "\x00")) == 0
+survived	internal/linked/funcs.go:128	0 -> 1 at 47		4s	return ok && len(bytes.Trim(rest, "\x00")) == 1
+survived	internal/linked/funcs.go:128	== -> != at 44		3s	return ok && len(bytes.Trim(rest, "\x00")) != 0
+survived	internal/linked/funcs.go:135	condition always false		3s	if false && (!ok || !f.Trampoline) {
+survived	internal/linked/funcs.go:135	condition always true		4s	if true || (!ok || !f.Trampoline) {
+survived	internal/linked/funcs.go:135	|| -> && at 8		3s	if !ok && !f.Trampoline {
+survived	internal/linked/funcs.go:136	0 -> 1 at 9		3s	return 1, false
+survived	internal/linked/funcs.go:136	false -> true at 12		5s	return 0, true
+survived	internal/linked/funcs.go:138	4 -> 5 at 50		4s	adrp, add, br := le.Uint32(code), le.Uint32(code[5:]), le.Uint32(code[8:])
+survived	internal/linked/funcs.go:138	8 -> 9 at 71		3s	adrp, add, br := le.Uint32(code), le.Uint32(code[4:]), le.Uint32(code[9:])
+survived	internal/linked/funcs.go:139	!= -> == at 20		4s	if adrp&0x9f00001f == 0x90000010 || add&0xffc003ff != 0x91000210 || br != 0xd61f0200 {
+survived	internal/linked/funcs.go:139	!= -> == at 52		4s	if adrp&0x9f00001f != 0x90000010 || add&0xffc003ff == 0x91000210 || br != 0xd61f0200 {
+survived	internal/linked/funcs.go:139	!= -> == at 72		3s	if adrp&0x9f00001f != 0x90000010 || add&0xffc003ff != 0x91000210 || br == 0xd61f0200 {
+survived	internal/linked/funcs.go:139	condition always false		4s	if false && (adrp&0x9f00001f != 0x90000010 || add&0xffc003ff != 0x91000210 || br != 0xd61f0200) {
+survived	internal/linked/funcs.go:139	condition always true		5s	if true || (adrp&0x9f00001f != 0x90000010 || add&0xffc003ff != 0x91000210 || br != 0xd61f0200) {
+survived	internal/linked/funcs.go:139	|| -> && at 34		3s	if adrp&0x9f00001f != 0x90000010 && add&0xffc003ff != 0x91000210 || br != 0xd61f0200 {
+survived	internal/linked/funcs.go:139	|| -> && at 66		3s	if adrp&0x9f00001f != 0x90000010 || add&0xffc003ff != 0x91000210 && br != 0xd61f0200 {
+survived	internal/linked/funcs.go:140	0 -> 1 at 9		3s	return 1, false
+survived	internal/linked/funcs.go:140	false -> true at 12		4s	return 0, true
+survived	internal/linked/funcs.go:142	11 -> 12 at 56		5s	pages := int64(int32((adrp>>5&0x7ffff)<<2|adrp>>29&3)<<12) >> 11 // 21 bits with a sign
+survived	internal/linked/funcs.go:142	11 -> 12 at 63		4s	pages := int64(int32((adrp>>5&0x7ffff)<<2|adrp>>29&3)<<11) >> 12 // 21 bits with a sign
+survived	internal/linked/funcs.go:142	2 -> 3 at 41		4s	pages := int64(int32((adrp>>5&0x7ffff)<<3|adrp>>29&3)<<11) >> 11 // 21 bits with a sign
+survived	internal/linked/funcs.go:142	29 -> 30 at 49		3s	pages := int64(int32((adrp>>5&0x7ffff)<<2|adrp>>30&3)<<11) >> 11 // 21 bits with a sign
+survived	internal/linked/funcs.go:142	3 -> 4 at 52		3s	pages := int64(int32((adrp>>5&0x7ffff)<<2|adrp>>29&4)<<11) >> 11 // 21 bits with a sign
+survived	internal/linked/funcs.go:142	5 -> 6 at 29		3s	pages := int64(int32((adrp>>6&0x7ffff)<<2|adrp>>29&3)<<11) >> 11 // 21 bits with a sign
+survived	internal/linked/funcs.go:143	10 -> 11 at 57		4s	return f.Entry&^0xfff + uint64(pages<<12) + uint64(add>>11&0xfff), true
+survived	internal/linked/funcs.go:143	12 -> 13 at 39		3s	return f.Entry&^0xfff + uint64(pages<<13) + uint64(add>>10&0xfff), true
+survived	internal/linked/funcs.go:143	true -> false at 68		3s	return f.Entry&^0xfff + uint64(pages<<12) + uint64(add>>10&0xfff), false
+survived	internal/linked/funcs.go:149	1 -> 2 at 26		4s	ftab := m.pcln[:(m.nfunc+2)*8]
+survived	internal/linked/funcs.go:149	8 -> 9 at 29		4s	ftab := m.pcln[:(m.nfunc+1)*9]
+survived	internal/linked/funcs.go:150	0 -> 1 at 25		3s	raws := make([]rawFunc, 1, m.nfunc)
+caught	internal/linked/funcs.go:151	0 -> 1 at 25	TestABIsWithoutSymbols	2s	p.funcs = make([]*Func, 1, m.nfunc)
+survived	internal/linked/funcs.go:151	left out: p.funcs = make([]*Func, 0, m.nfunc)		4s	{}
+caught	internal/linked/funcs.go:152	0 -> 1 at 10	TestFakeLayouts	1s	for i := 1; i < m.nfunc; i++ {
+caught	internal/linked/funcs.go:152	< -> <= at 15	TestABIsWithoutSymbols	1s	for i := 0; i <= m.nfunc; i++ {
+caught	internal/linked/funcs.go:153	8 -> 9 at 41	TestABIsWithoutSymbols	1s	entry, next := uint64(le.Uint32(ftab[i*9:])), uint64(le.Uint32(ftab[i*8+8:]))
+caught	internal/linked/funcs.go:153	8 -> 9 at 72	TestABIsWithoutSymbols	2s	entry, next := uint64(le.Uint32(ftab[i*8:])), uint64(le.Uint32(ftab[i*9+8:]))
+caught	internal/linked/funcs.go:153	8 -> 9 at 74	TestABIsWithoutSymbols	2s	entry, next := uint64(le.Uint32(ftab[i*8:])), uint64(le.Uint32(ftab[i*8+9:]))
+caught	internal/linked/funcs.go:154	4 -> 5 at 48	TestABIsWithoutSymbols	2s	r, err := p.rawFunc(uint64(le.Uint32(ftab[i*8+5:])))
+caught	internal/linked/funcs.go:154	8 -> 9 at 46	TestABIsWithoutSymbols	1s	r, err := p.rawFunc(uint64(le.Uint32(ftab[i*9+4:])))
+caught	internal/linked/funcs.go:155	!= -> == at 9	TestABIsWithoutSymbols	2s	if err == nil {
+caught	internal/linked/funcs.go:155	condition always true	TestABIsWithoutSymbols	1s	if true || (err != nil) {
+survived	internal/linked/funcs.go:155	condition always false		4s	if false && (err != nil) {
+caught	internal/linked/funcs.go:159	condition always true	TestABIsWithoutSymbols	2s	if true || (!ok || next < entry || next > m.etext-m.text) {
+survived	internal/linked/funcs.go:159	< -> <= at 17		4s	if !ok || next <= entry || next > m.etext-m.text {
+survived	internal/linked/funcs.go:159	> -> >= at 33		3s	if !ok || next < entry || next >= m.etext-m.text {
+survived	internal/linked/funcs.go:159	condition always false		4s	if false && (!ok || next < entry || next > m.etext-m.text) {
+survived	internal/linked/funcs.go:159	|| -> && at 25		3s	if !ok || next < entry && next > m.etext-m.text {
+survived	internal/linked/funcs.go:159	|| -> && at 9		3s	if !ok && next < entry || next > m.etext-m.text {
+caught	internal/linked/funcs.go:165	left out: size = 0	TestFuncsAgainstNM	3s	{}
+survived	internal/linked/funcs.go:165	0 -> 1 at 10		3s	size = 1
+caught	internal/linked/funcs.go:169	!= -> == at 9	TestABIsWithoutSymbols	1s	if err == nil {
+caught	internal/linked/funcs.go:169	condition always true	TestABIsWithoutSymbols	2s	if true || (err != nil) {
+survived	internal/linked/funcs.go:169	condition always false		4s	if false && (err != nil) {
+caught	internal/linked/funcs.go:184	0 -> 1 at 7	TestABIsWithoutSymbols	1s	id := 1
+caught	internal/linked/funcs.go:187	!= -> == at 49	TestABIsWithoutSymbols	1s	if f.Name == "runtime.systemstack" && f.FuncID == 0 && (id == 0 || int(f.FuncID)+2 < id) {
+caught	internal/linked/funcs.go:187	&& -> || at 37	TestABIsWithoutSymbols	2s	if f.Name == "runtime.systemstack" || f.FuncID != 0 && (id == 0 || int(f.FuncID)+2 < id) {
+caught	internal/linked/funcs.go:187	&& -> || at 54	TestABIsWithoutSymbols	1s	if f.Name == "runtime.systemstack" && f.FuncID != 0 || (id == 0 || int(f.FuncID)+2 < id) {
+caught	internal/linked/funcs.go:187	0 -> 1 at 64	TestABIsWithoutSymbols	2s	if f.Name == "runtime.systemstack" && f.FuncID != 0 && (id == 1 || int(f.FuncID)+2 < id) {
+caught	internal/linked/funcs.go:187	== -> != at 12	TestABIsWithoutSymbols	2s	if f.Name != "runtime.systemstack" && f.FuncID != 0 && (id == 0 || int(f.FuncID)+2 < id) {
+caught	internal/linked/funcs.go:187	== -> != at 61	TestABIsWithoutSymbols	2s	if f.Name == "runtime.systemstack" && f.FuncID != 0 && (id != 0 || int(f.FuncID)+2 < id) {
+caught	internal/linked/funcs.go:187	condition always false	TestABIsWithoutSymbols	1s	if false && (f.Name == "runtime.systemstack" && f.FuncID != 0 && (id == 0 || int(f.FuncID)+2 < id)) {
+caught	internal/linked/funcs.go:187	condition always true	TestABIsWithoutSymbols	1s	if true || (f.Name == "runtime.systemstack" && f.FuncID != 0 && (id == 0 || int(f.FuncID)+2 < id)) {
+caught	internal/linked/funcs.go:187	|| -> && at 66	TestABIsWithoutSymbols	1s	if f.Name == "runtime.systemstack" && f.FuncID != 0 && (id == 0 && int(f.FuncID)+2 < id) {
+survived	internal/linked/funcs.go:187	0 -> 1 at 52		4s	if f.Name == "runtime.systemstack" && f.FuncID != 1 && (id == 0 || int(f.FuncID)+2 < id) {
+survived	internal/linked/funcs.go:187	2 -> 3 at 83		5s	if f.Name == "runtime.systemstack" && f.FuncID != 0 && (id == 0 || int(f.FuncID)+3 < id) {
+survived	internal/linked/funcs.go:187	< -> <= at 85		4s	if f.Name == "runtime.systemstack" && f.FuncID != 0 && (id == 0 || int(f.FuncID)+2 <= id) {
+caught	internal/linked/funcs.go:188	2 -> 3 at 24	TestABIsWithoutSymbols	1s	id = int(f.FuncID) + 3
+caught	internal/linked/funcs.go:188	left out: id = int(f.FuncID) + 2	TestABIsWithoutSymbols	2s	{}
+caught	internal/linked/funcs.go:191	0 -> 1 at 10	TestRefusals	2s	if id == 1 {
+caught	internal/linked/funcs.go:191	== -> != at 7	TestABIsWithoutSymbols	2s	if id != 0 {
+caught	internal/linked/funcs.go:191	condition always false	TestRefusals	3s	if false && (id == 0) {
+caught	internal/linked/funcs.go:191	condition always true	TestABIsWithoutSymbols	2s	if true || (id == 0) {
+caught	internal/linked/funcs.go:195	== -> != at 28	TestABIsWithoutSymbols	1s	f.Wrapper = int(f.FuncID) != id
+does not compile	internal/linked/funcs.go:195	left out: f.Wrapper = int(f.FuncID) == id		0s	{}
+caught	internal/linked/init.go:14	condition always true	TestFakeLayouts	1s	if true || (!ok) {
+survived	internal/linked/init.go:14	condition always false		4s	if false && (!ok) {
+caught	internal/linked/init.go:18	!= -> == at 23	TestFakeLayouts	2s	if !ok || list.size%8 == 0 {
+caught	internal/linked/init.go:18	0 -> 1 at 26	TestFakeLayouts	2s	if !ok || list.size%8 != 1 {
+caught	internal/linked/init.go:18	8 -> 9 at 21	TestFakeLayouts	1s	if !ok || list.size%9 != 0 {
+caught	internal/linked/init.go:18	condition always false	TestDamagedPrograms	2s	if false && (!ok || list.size%8 != 0) {
+caught	internal/linked/init.go:18	condition always true	TestFakeLayouts	1s	if true || (!ok || list.size%8 != 0) {
+caught	internal/linked/init.go:18	|| -> && at 8	TestDamagedPrograms	2s	if !ok && list.size%8 != 0 {
+caught	internal/linked/init.go:22	8 -> 9 at 37	TestFakeLayouts	2s	for ; len(words) > 0; words = words[9:] {
+caught	internal/linked/init.go:22	> -> >= at 18	TestFakeLayouts	1s	for ; len(words) >= 0; words = words[8:] {
+survived	internal/linked/init.go:22	0 -> 1 at 20		4s	for ; len(words) > 1; words = words[8:] {
+caught	internal/linked/init.go:26	!= -> == at 31	TestFakeLayouts	2s	if !ok || !isTask || s.value == addr {
+caught	internal/linked/init.go:26	condition always true	TestFakeLayouts	1s	if true || (!ok || !isTask || s.value != addr) {
+survived	internal/linked/init.go:26	condition always false		3s	if false && (!ok || !isTask || s.value != addr) {
+survived	internal/linked/init.go:26	|| -> && at 20		5s	if !ok || !isTask && s.value != addr {
+survived	internal/linked/init.go:26	|| -> && at 9		3s	if !ok && !isTask || s.value != addr {
+does not compile	internal/linked/init.go:29	left out: out = append(out, pkg)		0s	{}
+survived	internal/linked/inline.go:11	100 -> 101 at 17		4s	const maxDepth = 101
+caught	internal/linked/inline.go:24	16 -> 17 at 16	TestFuncsAgainstNM	2s	size := uint64(17)
+caught	internal/linked/inline.go:25	20 -> 21 at 14	TestFakeLayouts	2s	if p.minor < 21 {
+caught	internal/linked/inline.go:25	< -> <= at 12	TestFakeLayouts	2s	if p.minor <= 20 {
+caught	internal/linked/inline.go:25	condition always false	TestFakeLayouts	2s	if false && (p.minor < 20) {
+caught	internal/linked/inline.go:25	condition always true	TestFakeLayouts	2s	if true || (p.minor < 20) {
+caught	internal/linked/inline.go:26	20 -> 21 at 9	TestFakeLayouts	1s	size = 21
+caught	internal/linked/inline.go:26	left out: size = 20	TestFakeLayouts	1s	{}
+caught	internal/linked/inline.go:30	condition always false	TestDamagedPrograms	2s	if false && (!ok) {
+caught	internal/linked/inline.go:30	condition always true	TestFakeLayouts	1s	if true || (!ok) {
+caught	internal/linked/inline.go:34	20 -> 21 at 12	TestFakeLayouts	2s	if size == 21 {
+caught	internal/linked/inline.go:34	== -> != at 9	TestABIsWithoutSymbols	1s	if size != 20 {
+caught	internal/linked/inline.go:34	condition always false	TestFakeLayouts	2s	if false && (size == 20) {
+caught	internal/linked/inline.go:34	condition always true	TestABIsWithoutSymbols	2s	if true || (size == 20) {
+caught	internal/linked/inline.go:35	!= -> == at 10	TestFakeLayouts	1s	if b[3] == 0 {
+caught	internal/linked/inline.go:35	0 -> 1 at 13	TestFakeLayouts	1s	if b[3] != 1 {
+caught	internal/linked/inline.go:35	condition always true	TestFakeLayouts	2s	if true || (b[3] != 0) {
+survived	internal/linked/inline.go:35	3 -> 4 at 7		4s	if b[4] != 0 {
+survived	internal/linked/inline.go:35	condition always false		4s	if false && (b[3] != 0) {
+caught	internal/linked/inline.go:38	1 -> 2 at 103	TestFakeLayouts	2s	rec = inlineRecord{parent: int(int16(le.Uint16(b))), parentPC: int32(le.Uint32(b[16:])), startLine: -2}
+caught	internal/linked/inline.go:38	16 -> 17 at 83	TestFakeLayouts	2s	rec = inlineRecord{parent: int(int16(le.Uint16(b))), parentPC: int32(le.Uint32(b[17:])), startLine: -1}
+caught	internal/linked/inline.go:38	left out: rec = inlineRecord{parent: int(int16(le.Uint16(b))), parentP	TestFakeLayouts	1s	{}
+caught	internal/linked/inline.go:39	12 -> 13 at 24	TestFakeLayouts	1s	nameOff = le.Uint32(b[13:])
+caught	internal/linked/inline.go:39	left out: nameOff = le.Uint32(b[12:])	TestFakeLayouts	1s	{}
+caught	internal/linked/inline.go:41	!= -> == at 20	TestFakeLayouts	2s	if b[1]|b[2]|b[3] == 0 {
+caught	internal/linked/inline.go:41	0 -> 1 at 23	TestFakeLayouts	2s	if b[1]|b[2]|b[3] != 1 {
+caught	internal/linked/inline.go:41	1 -> 2 at 7	TestRefusals	2s	if b[2]|b[2]|b[3] != 0 {
+caught	internal/linked/inline.go:41	3 -> 4 at 17	TestFakeLayouts	1s	if b[1]|b[2]|b[4] != 0 {
+caught	internal/linked/inline.go:41	condition always false	TestRefusals	3s	if false && (b[1]|b[2]|b[3] != 0) {
+caught	internal/linked/inline.go:41	condition always true	TestFakeLayouts	1s	if true || (b[1]|b[2]|b[3] != 0) {
+survived	internal/linked/inline.go:41	2 -> 3 at 12		4s	if b[1]|b[3]|b[3] != 0 {
+caught	internal/linked/inline.go:44	12 -> 13 at 97	TestABIsWithoutSymbols	2s	rec = inlineRecord{parent: -2, parentPC: int32(le.Uint32(b[8:])), startLine: int32(le.Uint32(b[13:]))}
+caught	internal/linked/inline.go:44	2 -> 3 at 30	TestFakeLayouts	1s	rec = inlineRecord{parent: -3, parentPC: int32(le.Uint32(b[8:])), startLine: int32(le.Uint32(b[12:]))}
+caught	internal/linked/inline.go:44	8 -> 9 at 61	TestFakeLayouts	1s	rec = inlineRecord{parent: -2, parentPC: int32(le.Uint32(b[9:])), startLine: int32(le.Uint32(b[12:]))}
+caught	internal/linked/inline.go:44	left out: rec = inlineRecord{parent: -2, parentPC: int32(le.Uint32(b[8	TestFakeLayouts	1s	{}
+caught	internal/linked/inline.go:45	4 -> 5 at 24	TestFakeLayouts	2s	nameOff = le.Uint32(b[5:])
+caught	internal/linked/inline.go:45	left out: nameOff = le.Uint32(b[4:])	TestFakeLayouts	2s	{}
+caught	internal/linked/inline.go:48	== -> != at 16	TestFakeLayouts	1s	if !ok || name != "" {
+caught	internal/linked/inline.go:48	condition always false	TestRefusals	2s	if false && (!ok || name == "") {
+caught	internal/linked/inline.go:48	condition always true	TestFakeLayouts	1s	if true || (!ok || name == "") {
+caught	internal/linked/inline.go:48	|| -> && at 8	TestRefusals	2s	if !ok && name == "" {
+caught	internal/linked/inline.go:51	left out: rec.name = name	TestFakeLayouts	2s	{}
+caught	internal/linked/inline.go:59	0 -> 1 at 12	TestFakeLayouts	2s	for idx >= 1 {
+caught	internal/linked/inline.go:59	>= -> > at 9	TestFakeLayouts	1s	for idx > 0 {
+caught	internal/linked/inline.go:60	== -> != at 12	TestFakeLayouts	2s	if len(s) != maxDepth {
+caught	internal/linked/inline.go:60	condition always true	TestFakeLayouts	1s	if true || (len(s) == maxDepth) {
+survived	internal/linked/inline.go:60	condition always false		3s	if false && (len(s) == maxDepth) {
+caught	internal/linked/inline.go:63	condition always true	TestFakeLayouts	1s	if true || (!b.take(1)) {
+survived	internal/linked/inline.go:63	1 -> 2 at 13		3s	if !b.take(2) {
+survived	internal/linked/inline.go:63	condition always false		4s	if false && (!b.take(1)) {
+caught	internal/linked/inline.go:67	!= -> == at 9	TestFakeLayouts	1s	if err == nil {
+caught	internal/linked/inline.go:67	condition always false	TestRefusals	3s	if false && (err != nil) {
+caught	internal/linked/inline.go:67	condition always true	TestFakeLayouts	2s	if true || (err != nil) {
+caught	internal/linked/inline.go:70	left out: s = append(s, InlFrame{rec.name, rec.parentPC, rec.startLine	TestFakeLayouts	1s	{}
+caught	internal/linked/inline.go:71	true -> false at 26	TestFakeLayouts	1s	p.mentioned[rec.name] = false
+survived	internal/linked/inline.go:71	left out: p.mentioned[rec.name] = true		3s	{}
+caught	internal/linked/inline.go:73	condition always false	TestRefusals	3s	if false && (!ok) {
+caught	internal/linked/inline.go:73	condition always true	TestFakeLayouts	1s	if true || (!ok) {
+caught	internal/linked/inline.go:76	!= -> == at 16	TestFakeLayouts	1s	if rec.parent == -2 {
+caught	internal/linked/inline.go:76	2 -> 3 at 20	TestFakeLayouts	2s	if rec.parent != -3 {
+caught	internal/linked/inline.go:76	condition always false	TestRefusals	2s	if false && (rec.parent != -2) {
+caught	internal/linked/inline.go:76	condition always true	TestFakeLayouts	2s	if true || (rec.parent != -2) {
+caught	internal/linked/inline.go:79	< -> <= at 17	TestFakeLayouts	1s	if rec.parent <= -1 || rec.parent >= int(idx) {
+caught	internal/linked/inline.go:79	condition always true	TestFakeLayouts	1s	if true || (rec.parent < -1 || rec.parent >= int(idx)) {
+survived	internal/linked/inline.go:79	1 -> 2 at 20		3s	if rec.parent < -2 || rec.parent >= int(idx) {
+survived	internal/linked/inline.go:79	>= -> > at 36		3s	if rec.parent < -1 || rec.parent > int(idx) {
+survived	internal/linked/inline.go:79	condition always false		5s	if false && (rec.parent < -1 || rec.parent >= int(idx)) {
+survived	internal/linked/inline.go:79	|| -> && at 22		3s	if rec.parent < -1 && rec.parent >= int(idx) {
+caught	internal/linked/inline.go:82	left out: up = int32(rec.parent)	TestRefusals	3s	{}
+does not compile	internal/linked/inline.go:84	left out: idx = up		0s	{}
+caught	internal/linked/inline.go:91	0 -> 1 at 32	TestRefusals	2s	if r.inlineFuncdata == ^uint32(1) {
+caught	internal/linked/inline.go:91	== -> != at 21	TestFakeLayouts	1s	if r.inlineFuncdata != ^uint32(0) {
+caught	internal/linked/inline.go:91	condition always false	TestRefusals	2s	if false && (r.inlineFuncdata == ^uint32(0)) {
+caught	internal/linked/inline.go:91	condition always true	TestFakeLayouts	1s	if true || (r.inlineFuncdata == ^uint32(0)) {
+caught	internal/linked/inline.go:92	!= -> == at 16	TestRefusals	2s	if r.inlinePC == 0 {
+caught	internal/linked/inline.go:92	0 -> 1 at 19	TestRefusals	3s	if r.inlinePC != 1 {
+caught	internal/linked/inline.go:92	condition always true	TestRefusals	3s	if true || (r.inlinePC != 0) {
+survived	internal/linked/inline.go:92	condition always false		3s	if false && (r.inlinePC != 0) {
+caught	internal/linked/inline.go:97	!= -> == at 16	TestFakeLayouts	1s	if p.gofuncErr == nil {
+caught	internal/linked/inline.go:97	condition always false	TestRefusals	2s	if false && (p.gofuncErr != nil) {
+caught	internal/linked/inline.go:97	condition always true	TestFakeLayouts	1s	if true || (p.gofuncErr != nil) {
+caught	internal/linked/inline.go:101	!= -> == at 8	TestFakeLayouts	1s	if err == nil {
+caught	internal/linked/inline.go:101	condition always true	TestFakeLayouts	1s	if true || (err != nil) {
+survived	internal/linked/inline.go:101	condition always false		5s	if false && (err != nil) {
+caught	internal/linked/inline.go:104	!= -> == at 44	TestFakeLayouts	1s	if len(runs) == 0 || runs[len(runs)-1].end == f.End-f.Entry {
+caught	internal/linked/inline.go:104	0 -> 1 at 17	TestDamagedPrograms	2s	if len(runs) == 1 || runs[len(runs)-1].end != f.End-f.Entry {
+caught	internal/linked/inline.go:104	1 -> 2 at 37	TestFakeLayouts	1s	if len(runs) == 0 || runs[len(runs)-2].end != f.End-f.Entry {
+caught	internal/linked/inline.go:104	== -> != at 14	TestFakeLayouts	2s	if len(runs) != 0 || runs[len(runs)-1].end != f.End-f.Entry {
+caught	internal/linked/inline.go:104	condition always true	TestFakeLayouts	1s	if true || (len(runs) == 0 || runs[len(runs)-1].end != f.End-f.Entry) {
+caught	internal/linked/inline.go:104	|| -> && at 19	TestDamagedPrograms	2s	if len(runs) == 0 && runs[len(runs)-1].end != f.End-f.Entry {
+survived	internal/linked/inline.go:104	condition always false		3s	if false && (len(runs) == 0 || runs[len(runs)-1].end != f.End-f.Entry) {
+survived	internal/linked/inline.go:110	0 -> 1 at 14		4s	if u.val >= 1 {
+survived	internal/linked/inline.go:110	>= -> > at 11		5s	if u.val > 0 {
+survived	internal/linked/inline.go:110	condition always false		3s	if false && (u.val >= 0) {
+survived	internal/linked/inline.go:110	condition always true		3s	if true || (u.val >= 0) {
+survived	internal/linked/inline.go:111	== -> != at 51		3s	if rec, err := p.inlineRecord(tree, u.val); err != nil {
+survived	internal/linked/inline.go:111	condition always false		3s	if rec, err := p.inlineRecord(tree, u.val); false && (err == nil) {
+survived	internal/linked/inline.go:111	condition always true		3s	if rec, err := p.inlineRecord(tree, u.val); true || (err == nil) {
+does not compile	internal/linked/inline.go:112	left out: p.mentioned[rec.name] = true		0s	{}
+survived	internal/linked/inline.go:112	true -> false at 28		3s	p.mentioned[rec.name] = false
+caught	internal/linked/inline.go:119	0 -> 1 at 13	TestFakeLayouts	1s	if u.val < 1 {
+caught	internal/linked/inline.go:119	< -> <= at 11	TestFakeLayouts	2s	if u.val <= 0 {
+caught	internal/linked/inline.go:119	condition always false	TestFakeLayouts	1s	if false && (u.val < 0) {
+caught	internal/linked/inline.go:119	condition always true	TestFakeLayouts	1s	if true || (u.val < 0) {
+caught	internal/linked/inline.go:120	left out: continue	TestFakeLayouts	1s	{}
+caught	internal/linked/inline.go:123	condition always false	TestFakeLayouts	1s	if false && (!ok) {
+survived	internal/linked/inline.go:123	condition always true		3s	if true || (!ok) {
+caught	internal/linked/inline.go:124	!= -> == at 53	TestFakeLayouts	2s	if s, err = p.stack(f, tree, runs, u.val, b); err == nil {
+caught	internal/linked/inline.go:124	condition always false	TestRefusals	2s	if s, err = p.stack(f, tree, runs, u.val, b); false && (err != nil) {
+caught	internal/linked/inline.go:124	condition always true	TestFakeLayouts	2s	if s, err = p.stack(f, tree, runs, u.val, b); true || (err != nil) {
+survived	internal/linked/inline.go:127	left out: stacks[u.val] = s		4s	{}
+caught	internal/linked/inline.go:129	&& -> || at 26	TestABIsWithoutSymbols	2s	if n := len(out); n > 0 || out[n-1].End == u.start && slices.Equal(out[n-1].Stack, s) {
+caught	internal/linked/inline.go:129	&& -> || at 53	TestABIsWithoutSymbols	2s	if n := len(out); n > 0 && out[n-1].End == u.start || slices.Equal(out[n-1].Stack, s) {
+caught	internal/linked/inline.go:129	1 -> 2 at 35	TestABIsWithoutSymbols	1s	if n := len(out); n > 0 && out[n-2].End == u.start && slices.Equal(out[n-1].Stack, s) {
+caught	internal/linked/inline.go:129	1 -> 2 at 75	TestABIsWithoutSymbols	1s	if n := len(out); n > 0 && out[n-1].End == u.start && slices.Equal(out[n-2].Stack, s) {
+caught	internal/linked/inline.go:129	== -> != at 42	TestInlineAgainstDWARF	4s	if n := len(out); n > 0 && out[n-1].End != u.start && slices.Equal(out[n-1].Stack, s) {
+caught	internal/linked/inline.go:129	> -> >= at 22	TestABIsWithoutSymbols	1s	if n := len(out); n >= 0 && out[n-1].End == u.start && slices.Equal(out[n-1].Stack, s) {
+caught	internal/linked/inline.go:129	condition always true	TestABIsWithoutSymbols	1s	if n := len(out); true || (n > 0 && out[n-1].End == u.start && slices.Equal(out[n-1].Stack, s)) {
+survived	internal/linked/inline.go:129	0 -> 1 at 24		3s	if n := len(out); n > 1 && out[n-1].End == u.start && slices.Equal(out[n-1].Stack, s) {
+survived	internal/linked/inline.go:129	condition always false		3s	if n := len(out); false && (n > 0 && out[n-1].End == u.start && slices.Equal(out[n-1].Stack, s)) {
+caught	internal/linked/inline.go:130	1 -> 2 at 9	TestABIsWithoutSymbols	1s	out[n-2].End = u.end
+survived	internal/linked/inline.go:131	left out: continue		3s	{}
+caught	internal/linked/inline.go:133	left out: out = append(out, InlRange{u.start, u.end, s})	TestFakeLayouts	1s	{}
+caught	internal/linked/lines.go:14	!= -> == at 8	TestABIsWithoutSymbols	2s	if err == nil {
+caught	internal/linked/lines.go:14	condition always true	TestABIsWithoutSymbols	2s	if true || (err != nil) {
+survived	internal/linked/lines.go:14	condition always false		3s	if false && (err != nil) {
+caught	internal/linked/lines.go:18	!= -> == at 8	TestABIsWithoutSymbols	1s	if err == nil {
+caught	internal/linked/lines.go:18	condition always true	TestABIsWithoutSymbols	1s	if true || (err != nil) {
+survived	internal/linked/lines.go:18	condition always false		3s	if false && (err != nil) {
+does not compile	internal/linked/lines.go:23	left out: starts = append(starts, r.start)		0s	{}
+survived	internal/linked/lines.go:25	left out: slices.Sort(starts)		3s	{}
+caught	internal/linked/lines.go:31	condition always true	TestABIsWithoutSymbols	1s	if true || (!ok1 || !ok2 || !ok3 || line < 0) {
+survived	internal/linked/lines.go:31	0 -> 1 at 36		3s	if !ok1 || !ok2 || !ok3 || line < 1 {
+survived	internal/linked/lines.go:31	< -> <= at 34		4s	if !ok1 || !ok2 || !ok3 || line <= 0 {
+survived	internal/linked/lines.go:31	condition always false		3s	if false && (!ok1 || !ok2 || !ok3 || line < 0) {
+survived	internal/linked/lines.go:31	|| -> && at 10		5s	if !ok1 && !ok2 || !ok3 || line < 0 {
+survived	internal/linked/lines.go:31	|| -> && at 18		4s	if !ok1 || !ok2 && !ok3 || line < 0 {
+survived	internal/linked/lines.go:31	|| -> && at 26		3s	if !ok1 || !ok2 || !ok3 && line < 0 {
+caught	internal/linked/lines.go:34	&& -> || at 26	TestABIsWithoutSymbols	2s	if n := len(out); n > 0 || out[n-1].File == name && out[n-1].Line == int(line) {
+caught	internal/linked/lines.go:34	&& -> || at 51	TestABIsWithoutSymbols	1s	if n := len(out); n > 0 && out[n-1].File == name || out[n-1].Line == int(line) {
+caught	internal/linked/lines.go:34	1 -> 2 at 35	TestABIsWithoutSymbols	1s	if n := len(out); n > 0 && out[n-2].File == name && out[n-1].Line == int(line) {
+caught	internal/linked/lines.go:34	1 -> 2 at 60	TestABIsWithoutSymbols	1s	if n := len(out); n > 0 && out[n-1].File == name && out[n-2].Line == int(line) {
+caught	internal/linked/lines.go:34	== -> != at 68	TestLinesAgainstAddr2line	3s	if n := len(out); n > 0 && out[n-1].File == name && out[n-1].Line != int(line) {
+caught	internal/linked/lines.go:34	> -> >= at 22	TestABIsWithoutSymbols	1s	if n := len(out); n >= 0 && out[n-1].File == name && out[n-1].Line == int(line) {
+caught	internal/linked/lines.go:34	condition always true	TestABIsWithoutSymbols	1s	if n := len(out); true || (n > 0 && out[n-1].File == name && out[n-1].Line == int(line)) {
+survived	internal/linked/lines.go:34	0 -> 1 at 24		5s	if n := len(out); n > 1 && out[n-1].File == name && out[n-1].Line == int(line) {
+survived	internal/linked/lines.go:34	== -> != at 43		4s	if n := len(out); n > 0 && out[n-1].File != name && out[n-1].Line == int(line) {
+survived	internal/linked/lines.go:34	condition always false		5s	if n := len(out); false && (n > 0 && out[n-1].File == name && out[n-1].Line == int(line)) {
+survived	internal/linked/lines.go:35	left out: continue		4s	{}
+caught	internal/linked/lines.go:37	left out: out = append(out, Line{off, name, int(line)})	TestABIsWithoutSymbols	1s	{}
+caught	internal/linked/lines.go:45	0 -> 1 at 9	TestFakeLayouts	1s	if no < 1 || i >= uint64(len(p.mod.cutab))/4 {
+caught	internal/linked/lines.go:45	4 -> 5 at 44	TestFakeLayouts	1s	if no < 0 || i >= uint64(len(p.mod.cutab))/5 {
+caught	internal/linked/lines.go:45	< -> <= at 7	TestFakeLayouts	1s	if no <= 0 || i >= uint64(len(p.mod.cutab))/4 {
+caught	internal/linked/lines.go:45	>= -> > at 16	TestDamagedPrograms	2s	if no < 0 || i > uint64(len(p.mod.cutab))/4 {
+caught	internal/linked/lines.go:45	condition always false	TestDamagedPrograms	2s	if false && (no < 0 || i >= uint64(len(p.mod.cutab))/4) {
+caught	internal/linked/lines.go:45	condition always true	TestABIsWithoutSymbols	2s	if true || (no < 0 || i >= uint64(len(p.mod.cutab))/4) {
+caught	internal/linked/lines.go:45	|| -> && at 11	TestDamagedPrograms	2s	if no < 0 && i >= uint64(len(p.mod.cutab))/4 {
+survived	internal/linked/lines.go:46	false -> true at 13		3s	return "", true
+caught	internal/linked/lines.go:48	4 -> 5 at 32	TestABIsWithoutSymbols	1s	off := le.Uint32(p.mod.cutab[i*5:])
+caught	internal/linked/lines.go:49	== -> != at 8	TestABIsWithoutSymbols	1s	if off != ^uint32(0) {
+caught	internal/linked/lines.go:49	condition always true	TestABIsWithoutSymbols	2s	if true || (off == ^uint32(0)) {
+survived	internal/linked/lines.go:49	0 -> 1 at 19		3s	if off == ^uint32(1) {
+survived	internal/linked/lines.go:49	condition always false		4s	if false && (off == ^uint32(0)) {
+survived	internal/linked/lines.go:50	false -> true at 13		5s	return "", true
+caught	internal/linked/linked.go:82	!= -> == at 8	TestABIsWithoutSymbols	2s	if err == nil {
+caught	internal/linked/linked.go:82	condition always true	TestABIsWithoutSymbols	1s	if true || (err != nil) {
+survived	internal/linked/linked.go:82	condition always false		3s	if false && (err != nil) {
+caught	internal/linked/linked.go:86	!= -> == at 8	TestABIsWithoutSymbols	1s	if err == nil {
+caught	internal/linked/linked.go:86	condition always false	TestOpenErrors	2s	if false && (err != nil) {
+caught	internal/linked/linked.go:86	condition always true	TestABIsWithoutSymbols	1s	if true || (err != nil) {
+caught	internal/linked/linked.go:95	!= -> == at 8	TestABIsWithoutSymbols	1s	if err == nil {
+caught	internal/linked/linked.go:95	condition always false	TestDamagedPrograms	2s	if false && (err != nil) {
+caught	internal/linked/linked.go:95	condition always true	TestABIsWithoutSymbols	2s	if true || (err != nil) {
+caught	internal/linked/linked.go:98	1 -> 2 at 34	TestABIsWithoutSymbols	1s	p := &Program{img: img, quantum: 2, named: map[string][]*Func{}, mentioned: map[string]bool{}}
+caught	internal/linked/linked.go:99	== -> != at 13	TestABIsWithoutSymbols	1s	if img.arch != "arm64" {
+caught	internal/linked/linked.go:99	condition always false	TestABIsWithoutSymbols	1s	if false && (img.arch == "arm64") {
+caught	internal/linked/linked.go:99	condition always true	TestABIsWithoutSymbols	1s	if true || (img.arch == "arm64") {
+caught	internal/linked/linked.go:100	4 -> 5 at 14	TestABIsWithoutSymbols	2s	p.quantum = 5
+caught	internal/linked/linked.go:100	left out: p.quantum = 4	TestABIsWithoutSymbols	1s	{}
+caught	internal/linked/linked.go:102	!= -> == at 61	TestABIsWithoutSymbols	2s	if p.info, err = buildinfo.Read(bytes.NewReader(data)); err == nil {
+caught	internal/linked/linked.go:102	condition always false	TestDamagedPrograms	1s	if p.info, err = buildinfo.Read(bytes.NewReader(data)); false && (err != nil) {
+caught	internal/linked/linked.go:102	condition always true	TestABIsWithoutSymbols	2s	if p.info, err = buildinfo.Read(bytes.NewReader(data)); true || (err != nil) {
+caught	internal/linked/linked.go:105	!= -> == at 55	TestABIsWithoutSymbols	1s	if p.minor, err = minorVersion(p.info.GoVersion); err == nil {
+caught	internal/linked/linked.go:105	condition always false	TestRefusals	2s	if p.minor, err = minorVersion(p.info.GoVersion); false && (err != nil) {
+caught	internal/linked/linked.go:105	condition always true	TestABIsWithoutSymbols	1s	if p.minor, err = minorVersion(p.info.GoVersion); true || (err != nil) {
+caught	internal/linked/linked.go:108	!= -> == at 47	TestABIsWithoutSymbols	2s	if p.mod, err = findModule(img, p.minor); err == nil {
+caught	internal/linked/linked.go:108	condition always false	TestDamagedPrograms	2s	if p.mod, err = findModule(img, p.minor); false && (err != nil) {
+caught	internal/linked/linked.go:108	condition always true	TestABIsWithoutSymbols	1s	if p.mod, err = findModule(img, p.minor); true || (err != nil) {
+caught	internal/linked/linked.go:111	left out: p.syms = readSymbols(img)	TestFakeLayouts	2s	{}
+caught	internal/linked/linked.go:112	left out: p.funcNames = names{string(p.mod.funcnames), map[uint32]stri	TestABIsWithoutSymbols	1s	{}
+caught	internal/linked/linked.go:113	left out: p.fileNames = names{string(p.mod.filetab), map[uint32]string	TestABIsWithoutSymbols	1s	{}
+caught	internal/linked/linked.go:114	left out: p.gofuncErr = p.checkGofunc()	TestRefusals	2s	{}
+caught	internal/linked/linked.go:116	!= -> == at 31	TestABIsWithoutSymbols	1s	if err := p.readFuncs(b); err == nil {
+caught	internal/linked/linked.go:116	condition always false	TestRefusals	2s	if err := p.readFuncs(b); false && (err != nil) {
+caught	internal/linked/linked.go:116	condition always true	TestABIsWithoutSymbols	2s	if err := p.readFuncs(b); true || (err != nil) {
+caught	internal/linked/linked.go:119	left out: p.index(b)	TestABIsWithoutSymbols	2s	{}
+caught	internal/linked/linked.go:129	condition always true	TestRefusals	2s	if true || (p.minor < 20) {
+survived	internal/linked/linked.go:129	20 -> 21 at 14		3s	if p.minor < 21 {
+survived	internal/linked/linked.go:129	< -> <= at 12		4s	if p.minor <= 20 {
+survived	internal/linked/linked.go:129	condition always false		3s	if false && (p.minor < 20) {
+survived	internal/linked/linked.go:130	left out: name = "go.func.*"		3s	{}
+caught	internal/linked/linked.go:132	!= -> == at 45	TestRefusals	2s	if s, ok := p.syms.one(name); ok && s.value == p.mod.gofunc {
+caught	internal/linked/linked.go:132	&& -> || at 34	TestFakeLayouts	2s	if s, ok := p.syms.one(name); ok || s.value != p.mod.gofunc {
+caught	internal/linked/linked.go:132	condition always false	TestRefusals	3s	if s, ok := p.syms.one(name); false && (ok && s.value != p.mod.gofunc) {
+caught	internal/linked/linked.go:132	condition always true	TestFakeLayouts	2s	if s, ok := p.syms.one(name); true || (ok && s.value != p.mod.gofunc) {
+caught	internal/linked/linked.go:137	!= -> == at 13	TestFakeLayouts	1s	if s.value == p.mod.text {
+caught	internal/linked/linked.go:137	condition always true	TestFakeLayouts	1s	if true || (s.value != p.mod.text) {
+survived	internal/linked/linked.go:137	condition always false		3s	if false && (s.value != p.mod.text) {
+caught	internal/linked/linked.go:147	left out: p.named[f.Name] = append(p.named[f.Name], f)	TestABIsWithoutSymbols	1s	{}
+caught	internal/linked/linked.go:148	left out: p.mentioned[f.Name] = true	TestWrappersABIAndLookup	3s	{}
+caught	internal/linked/linked.go:148	true -> false at 24	TestWrappersABIAndLookup	3s	p.mentioned[f.Name] = false
+caught	internal/linked/linked.go:150	!= -> == at 17	TestRefusals	3s	if f.InlineErr == nil {
+caught	internal/linked/linked.go:150	condition always false	TestRefusals	2s	if false && (f.InlineErr != nil) {
+caught	internal/linked/linked.go:150	condition always true	TestRefusals	3s	if true || (f.InlineErr != nil) {
+caught	internal/linked/linked.go:154	left out: p.nameABIs()	TestABIsWithoutSymbols	2s	{}
+caught	internal/linked/linked.go:174	1 -> 2 at 87	TestWrappersABIAndLookup	3s	i := sort.Search(len(p.funcs), func(i int) bool { return p.funcs[i].Entry > addr }) - 2
+survived	internal/linked/linked.go:174	> -> >= at 75		3s	i := sort.Search(len(p.funcs), func(i int) bool { return p.funcs[i].Entry >= addr }) - 1
+caught	internal/linked/linked.go:175	>= -> > at 18	TestWrappersABIAndLookup	3s	if i < 0 || addr > p.funcs[i].End {
+caught	internal/linked/linked.go:175	condition always false	TestWrappersABIAndLookup	3s	if false && (i < 0 || addr >= p.funcs[i].End) {
+caught	internal/linked/linked.go:175	condition always true	TestWrappersABIAndLookup	2s	if true || (i < 0 || addr >= p.funcs[i].End) {
+caught	internal/linked/linked.go:175	|| -> && at 10	TestWrappersABIAndLookup	4s	if i < 0 && addr >= p.funcs[i].End {
+survived	internal/linked/linked.go:175	0 -> 1 at 8		3s	if i < 1 || addr >= p.funcs[i].End {
+survived	internal/linked/linked.go:175	< -> <= at 6		3s	if i <= 0 || addr >= p.funcs[i].End {
+caught	internal/linked/linked.go:176	false -> true at 17	TestWrappersABIAndLookup	3s	return nil, 0, true
+survived	internal/linked/linked.go:176	0 -> 1 at 14		3s	return nil, 1, false
+caught	internal/linked/linked.go:178	true -> false at 45	TestWrappersABIAndLookup	3s	return p.funcs[i], addr - p.funcs[i].Entry, false
+caught	internal/linked/linked.go:184	condition always true	TestFakeLayouts	2s	if true || (n < 0) {
+survived	internal/linked/linked.go:184	0 -> 1 at 8		5s	if n < 1 {
+survived	internal/linked/linked.go:184	< -> <= at 6		3s	if n <= 0 {
+survived	internal/linked/linked.go:184	condition always false		3s	if false && (n < 0) {
+caught	internal/linked/linked.go:185	false -> true at 14	TestBytesAndData	3s	return nil, true
+caught	internal/linked/linked.go:188	condition always false	TestBytesAndData	3s	if false && (!ok) {
+caught	internal/linked/linked.go:188	condition always true	TestFakeLayouts	1s	if true || (!ok) {
+caught	internal/linked/linked.go:189	false -> true at 14	TestBytesAndData	3s	return nil, true
+caught	internal/linked/linked.go:191	true -> false at 24	TestBytesAndData	3s	return bytes.Clone(b), false
+caught	internal/linked/linked.go:197	!= -> == at 10	TestFakeLayouts	2s	return s == nil && s.flags&pfWrite != 0 && addr-s.vaddr >= s.filesz
+caught	internal/linked/linked.go:197	!= -> == at 36	TestFakeLayouts	2s	return s != nil && s.flags&pfWrite == 0 && addr-s.vaddr >= s.filesz
+caught	internal/linked/linked.go:197	&& -> || at 17	TestFakeLayouts	2s	return s != nil || s.flags&pfWrite != 0 && addr-s.vaddr >= s.filesz
+caught	internal/linked/linked.go:197	&& -> || at 41	TestFakeLayouts	1s	return s != nil && s.flags&pfWrite != 0 || addr-s.vaddr >= s.filesz
+caught	internal/linked/linked.go:197	>= -> > at 57	TestFakeLayouts	1s	return s != nil && s.flags&pfWrite != 0 && addr-s.vaddr > s.filesz
+survived	internal/linked/linked.go:197	0 -> 1 at 39		4s	return s != nil && s.flags&pfWrite != 1 && addr-s.vaddr >= s.filesz
+caught	internal/linked/linked.go:204	condition always false	TestFakeLayouts	2s	if false && (!ok) {
+caught	internal/linked/linked.go:204	condition always true	TestFakeLayouts	2s	if true || (!ok) {
+caught	internal/linked/linked.go:205	false -> true at 19	TestFakeLayouts	1s	return "", 0, 0, true
+survived	internal/linked/linked.go:205	0 -> 1 at 13		5s	return "", 1, 0, false
+survived	internal/linked/linked.go:205	0 -> 1 at 16		4s	return "", 0, 1, false
+caught	internal/linked/linked.go:207	true -> false at 33	TestFakeLayouts	1s	return s.name, s.value, s.size, false
+survived	internal/linked/meta.go:15	64 -> 65 at 18		3s	const maxTables = 65
+caught	internal/linked/meta.go:21	condition always true	TestMetaOfFake	4s	if true || (len(f.raw.pcdata) > 4*maxTables) {
+survived	internal/linked/meta.go:21	4 -> 5 at 24		3s	if len(f.raw.pcdata) > 5*maxTables {
+survived	internal/linked/meta.go:21	> -> >= at 22		3s	if len(f.raw.pcdata) >= 4*maxTables {
+survived	internal/linked/meta.go:21	condition always false		5s	if false && (len(f.raw.pcdata) > 4*maxTables) {
+caught	internal/linked/meta.go:24	4 -> 5 at 34	TestMetaOfFake	3s	for t := f.raw.pcdata; len(t) >= 5; t = t[4:] {
+caught	internal/linked/meta.go:24	4 -> 5 at 43	TestMetaOfFake	3s	for t := f.raw.pcdata; len(t) >= 4; t = t[5:] {
+caught	internal/linked/meta.go:24	>= -> > at 31	TestMetaOfFake	4s	for t := f.raw.pcdata; len(t) > 4; t = t[4:] {
+caught	internal/linked/meta.go:25	left out: m.PCData = append(m.PCData, le.Uint32(t))	TestMetaOfFake	3s	{}
+caught	internal/linked/meta.go:27	4 -> 5 at 36	TestMetaOfFake	3s	for t := f.raw.funcdata; len(t) >= 5; t = t[4:] {
+caught	internal/linked/meta.go:27	4 -> 5 at 45	TestMetaOfFake	3s	for t := f.raw.funcdata; len(t) >= 4; t = t[5:] {
+caught	internal/linked/meta.go:27	>= -> > at 33	TestMetaOfFake	4s	for t := f.raw.funcdata; len(t) > 4; t = t[4:] {
+caught	internal/linked/meta.go:28	0 -> 1 at 22	TestMetaOfFake	5s	addr, off := uint64(1), le.Uint32(t)
+caught	internal/linked/meta.go:29	!= -> == at 9	TestMetaOfFake	4s	if off == ^uint32(0) {
+caught	internal/linked/meta.go:29	0 -> 1 at 20	TestMetaOfFake	3s	if off != ^uint32(1) {
+caught	internal/linked/meta.go:29	condition always false	TestMetaOfFake	3s	if false && (off != ^uint32(0)) {
+caught	internal/linked/meta.go:29	condition always true	TestMetaOfFake	3s	if true || (off != ^uint32(0)) {
+caught	internal/linked/meta.go:30	!= -> == at 18	TestMetaOfFake	4s	if p.gofuncErr == nil {
+caught	internal/linked/meta.go:30	condition always false	TestMetaRefuses	3s	if false && (p.gofuncErr != nil) {
+caught	internal/linked/meta.go:30	condition always true	TestMetaOfFake	3s	if true || (p.gofuncErr != nil) {
+caught	internal/linked/meta.go:33	0 -> 1 at 49	TestMetaRefuses	4s	if addr = p.mod.gofunc + uint64(off); addr == 1 {
+caught	internal/linked/meta.go:33	== -> != at 46	TestMetaOfFake	5s	if addr = p.mod.gofunc + uint64(off); addr != 0 {
+caught	internal/linked/meta.go:33	condition always false	TestMetaRefuses	3s	if addr = p.mod.gofunc + uint64(off); false && (addr == 0) {
+caught	internal/linked/meta.go:33	condition always true	TestMetaOfFake	3s	if addr = p.mod.gofunc + uint64(off); true || (addr == 0) {
+caught	internal/linked/meta.go:37	left out: m.FuncData = append(m.FuncData, addr)	TestMetaOfFake	3s	{}
+caught	internal/linked/meta.go:44	0 -> 1 at 11	TestMetaOfFake	3s	if off == 1 || n < 0 {
+caught	internal/linked/meta.go:44	== -> != at 8	TestMetaOfFake	4s	if off != 0 || n < 0 {
+caught	internal/linked/meta.go:44	condition always false	TestMetaRefuses	4s	if false && (off == 0 || n < 0) {
+caught	internal/linked/meta.go:44	condition always true	TestMetaOfFake	3s	if true || (off == 0 || n < 0) {
+caught	internal/linked/meta.go:44	|| -> && at 13	TestMetaRefuses	3s	if off == 0 && n < 0 {
+survived	internal/linked/meta.go:44	0 -> 1 at 20		4s	if off == 0 || n < 1 {
+survived	internal/linked/meta.go:44	< -> <= at 18		5s	if off == 0 || n <= 0 {
+caught	internal/linked/meta.go:45	false -> true at 14	TestMetaRefuses	3s	return nil, true
+survived	internal/linked/moduledata.go:14	72 -> 73 at 22		4s	headerSize         = 73
+survived	internal/linked/moduledata.go:20	0 -> 1 at 6		3s	n := 1
+caught	internal/linked/moduledata.go:21	&& -> || at 19	TestABIsWithoutSymbols	2s	for n < len(rest) || rest[n] >= '0' && rest[n] <= '9' {
+caught	internal/linked/moduledata.go:21	&& -> || at 37	TestABIsWithoutSymbols	1s	for n < len(rest) && rest[n] >= '0' || rest[n] <= '9' {
+caught	internal/linked/moduledata.go:21	<= -> < at 48	TestFakeLayouts	1s	for n < len(rest) && rest[n] >= '0' && rest[n] < '9' {
+caught	internal/linked/moduledata.go:21	>= -> > at 30	TestFakeLayouts	2s	for n < len(rest) && rest[n] > '0' && rest[n] <= '9' {
+survived	internal/linked/moduledata.go:21	< -> <= at 7		3s	for n <= len(rest) && rest[n] >= '0' && rest[n] <= '9' {
+caught	internal/linked/moduledata.go:25	!= -> == at 15	TestABIsWithoutSymbols	1s	if !ok || err == nil || minor < 18 || minor > 27 {
+caught	internal/linked/moduledata.go:25	18 -> 19 at 33	TestFakeLayouts	2s	if !ok || err != nil || minor < 19 || minor > 27 {
+caught	internal/linked/moduledata.go:25	< -> <= at 31	TestFakeLayouts	1s	if !ok || err != nil || minor <= 18 || minor > 27 {
+caught	internal/linked/moduledata.go:25	> -> >= at 45	TestFakeLayouts	1s	if !ok || err != nil || minor < 18 || minor >= 27 {
+caught	internal/linked/moduledata.go:25	condition always false	TestRefusals	2s	if false && (!ok || err != nil || minor < 18 || minor > 27) {
+caught	internal/linked/moduledata.go:25	condition always true	TestABIsWithoutSymbols	1s	if true || (!ok || err != nil || minor < 18 || minor > 27) {
+caught	internal/linked/moduledata.go:25	|| -> && at 36	TestRefusals	3s	if !ok || err != nil || minor < 18 && minor > 27 {
+survived	internal/linked/moduledata.go:25	27 -> 28 at 47		4s	if !ok || err != nil || minor < 18 || minor > 28 {
+survived	internal/linked/moduledata.go:25	|| -> && at 22		3s	if !ok || err != nil && minor < 18 || minor > 27 {
+survived	internal/linked/moduledata.go:25	|| -> && at 8		3s	if !ok && err != nil || minor < 18 || minor > 27 {
+survived	internal/linked/moduledata.go:26	0 -> 1 at 9		3s	return 1, fmt.Errorf("unsupported Go version %q (1.18 to 1.27 are known)", v)
+caught	internal/linked/moduledata.go:33	19 -> 20 at 15	TestFakeLayouts	2s	case minor <= 20:
+caught	internal/linked/moduledata.go:33	<= -> < at 12	TestFakeLayouts	2s	case minor < 19:
+caught	internal/linked/moduledata.go:34	38 -> 39 at 9	TestFakeLayouts	2s	return 39
+caught	internal/linked/moduledata.go:35	26 -> 27 at 15	TestFakeLayouts	1s	case minor <= 27:
+caught	internal/linked/moduledata.go:35	<= -> < at 12	TestFakeLayouts	1s	case minor < 26:
+caught	internal/linked/moduledata.go:36	40 -> 41 at 9	TestFakeLayouts	1s	return 41
+caught	internal/linked/moduledata.go:38	43 -> 44 at 8	TestFakeLayouts	1s	return 44 // 1.27 added typedesclen, itaboffset and itabsize
+caught	internal/linked/moduledata.go:44	19 -> 20 at 15	TestFakeLayouts	2s	case minor <= 20:
+caught	internal/linked/moduledata.go:44	<= -> < at 12	TestFakeLayouts	2s	case minor < 19:
+caught	internal/linked/moduledata.go:45	35 -> 36 at 9	TestFakeLayouts	2s	return 36, 36
+caught	internal/linked/moduledata.go:45	36 -> 37 at 13	TestFakeLayouts	2s	return 35, 37
+caught	internal/linked/moduledata.go:46	26 -> 27 at 15	TestFakeLayouts	1s	case minor <= 27:
+caught	internal/linked/moduledata.go:46	<= -> < at 12	TestFakeLayouts	1s	case minor < 26:
+caught	internal/linked/moduledata.go:47	37 -> 38 at 9	TestFakeLayouts	1s	return 38, 38 // 1.20 added covctrs and ecovctrs
+caught	internal/linked/moduledata.go:47	38 -> 39 at 13	TestFakeLayouts	2s	return 37, 39 // 1.20 added covctrs and ecovctrs
+caught	internal/linked/moduledata.go:49	37 -> 38 at 8	TestFakeLayouts	2s	return 38, 39 // 1.27 put typedesclen between them
+caught	internal/linked/moduledata.go:49	39 -> 40 at 12	TestFakeLayouts	1s	return 37, 40 // 1.27 put typedesclen between them
+caught	internal/linked/moduledata.go:67	condition always true	TestABIsWithoutSymbols	2s	if true || (!ok) {
+survived	internal/linked/moduledata.go:67	condition always false		4s	if false && (!ok) {
+survived	internal/linked/moduledata.go:68	false -> true at 9		3s	return true
+caught	internal/linked/moduledata.go:70	1 -> 2 at 17	TestABIsWithoutSymbols	1s	quantum := byte(2)
+caught	internal/linked/moduledata.go:71	== -> != at 13	TestABIsWithoutSymbols	1s	if img.arch != "arm64" {
+caught	internal/linked/moduledata.go:71	condition always false	TestABIsWithoutSymbols	2s	if false && (img.arch == "arm64") {
+caught	internal/linked/moduledata.go:71	condition always true	TestABIsWithoutSymbols	1s	if true || (img.arch == "arm64") {
+caught	internal/linked/moduledata.go:72	4 -> 5 at 12	TestABIsWithoutSymbols	1s	quantum = 5
+caught	internal/linked/moduledata.go:72	left out: quantum = 4	TestABIsWithoutSymbols	2s	{}
+caught	internal/linked/moduledata.go:75	20 -> 21 at 12	TestFakeLayouts	1s	if minor < 21 {
+caught	internal/linked/moduledata.go:75	< -> <= at 10	TestFakeLayouts	2s	if minor <= 20 {
+caught	internal/linked/moduledata.go:75	condition always false	TestFakeLayouts	1s	if false && (minor < 20) {
+caught	internal/linked/moduledata.go:75	condition always true	TestABIsWithoutSymbols	1s	if true || (minor < 20) {
+caught	internal/linked/moduledata.go:76	left out: want = magic118	TestFakeLayouts	2s	{}
+caught	internal/linked/moduledata.go:78	&& -> || at 29	TestRefusals	2s	return le.Uint32(h) == want || h[4] == 0 && h[5] == 0 && h[6] == quantum && h[7] == 8
+caught	internal/linked/moduledata.go:78	&& -> || at 42	TestRefusals	2s	return le.Uint32(h) == want && h[4] == 0 || h[5] == 0 && h[6] == quantum && h[7] == 8
+caught	internal/linked/moduledata.go:78	&& -> || at 55	TestRefusals	2s	return le.Uint32(h) == want && h[4] == 0 && h[5] == 0 || h[6] == quantum && h[7] == 8
+caught	internal/linked/moduledata.go:78	&& -> || at 74	TestRefusals	2s	return le.Uint32(h) == want && h[4] == 0 && h[5] == 0 && h[6] == quantum || h[7] == 8
+caught	internal/linked/moduledata.go:78	0 -> 1 at 40	TestABIsWithoutSymbols	1s	return le.Uint32(h) == want && h[4] == 1 && h[5] == 0 && h[6] == quantum && h[7] == 8
+caught	internal/linked/moduledata.go:78	0 -> 1 at 53	TestABIsWithoutSymbols	1s	return le.Uint32(h) == want && h[4] == 0 && h[5] == 1 && h[6] == quantum && h[7] == 8
+caught	internal/linked/moduledata.go:78	5 -> 6 at 47	TestABIsWithoutSymbols	1s	return le.Uint32(h) == want && h[4] == 0 && h[6] == 0 && h[6] == quantum && h[7] == 8
+caught	internal/linked/moduledata.go:78	6 -> 7 at 60	TestABIsWithoutSymbols	2s	return le.Uint32(h) == want && h[4] == 0 && h[5] == 0 && h[7] == quantum && h[7] == 8
+caught	internal/linked/moduledata.go:78	7 -> 8 at 79	TestABIsWithoutSymbols	1s	return le.Uint32(h) == want && h[4] == 0 && h[5] == 0 && h[6] == quantum && h[8] == 8
+caught	internal/linked/moduledata.go:78	8 -> 9 at 85	TestABIsWithoutSymbols	1s	return le.Uint32(h) == want && h[4] == 0 && h[5] == 0 && h[6] == quantum && h[7] == 9
+caught	internal/linked/moduledata.go:78	== -> != at 21	TestABIsWithoutSymbols	1s	return le.Uint32(h) != want && h[4] == 0 && h[5] == 0 && h[6] == quantum && h[7] == 8
+caught	internal/linked/moduledata.go:78	== -> != at 37	TestABIsWithoutSymbols	2s	return le.Uint32(h) == want && h[4] != 0 && h[5] == 0 && h[6] == quantum && h[7] == 8
+caught	internal/linked/moduledata.go:78	== -> != at 50	TestABIsWithoutSymbols	1s	return le.Uint32(h) == want && h[4] == 0 && h[5] != 0 && h[6] == quantum && h[7] == 8
+caught	internal/linked/moduledata.go:78	== -> != at 63	TestABIsWithoutSymbols	2s	return le.Uint32(h) == want && h[4] == 0 && h[5] == 0 && h[6] != quantum && h[7] == 8
+caught	internal/linked/moduledata.go:78	== -> != at 82	TestABIsWithoutSymbols	1s	return le.Uint32(h) == want && h[4] == 0 && h[5] == 0 && h[6] == quantum && h[7] != 8
+survived	internal/linked/moduledata.go:78	4 -> 5 at 34		5s	return le.Uint32(h) == want && h[5] == 0 && h[5] == 0 && h[6] == quantum && h[7] == 8
+survived	internal/linked/moduledata.go:83	1 -> 2 at 44		3s	words, ok := img.at(md, (gofuncWord(minor)+2)*8)
+survived	internal/linked/moduledata.go:83	8 -> 9 at 47		3s	words, ok := img.at(md, (gofuncWord(minor)+1)*9)
+caught	internal/linked/moduledata.go:84	condition always true	TestABIsWithoutSymbols	2s	if true || (!ok) {
+survived	internal/linked/moduledata.go:84	condition always false		4s	if false && (!ok) {
+survived	internal/linked/moduledata.go:85	false -> true at 14		3s	return nil, true
+caught	internal/linked/moduledata.go:88	8 -> 9 at 52	TestABIsWithoutSymbols	1s	w := func(i int) uint64 { return le.Uint64(words[i*9:]) }
+caught	internal/linked/moduledata.go:89	1 -> 2 at 111	TestFakeLayouts	2s	m := &module{text: w(22), etext: w(23), gofunc: w(int(gofuncWord(minor))), rodata: w(int(gofuncWord(minor)) - 2)}
+caught	internal/linked/moduledata.go:89	22 -> 23 at 22	TestABIsWithoutSymbols	1s	m := &module{text: w(23), etext: w(23), gofunc: w(int(gofuncWord(minor))), rodata: w(int(gofuncWord(minor)) - 1)}
+caught	internal/linked/moduledata.go:89	23 -> 24 at 36	TestABIsWithoutSymbols	1s	m := &module{text: w(22), etext: w(24), gofunc: w(int(gofuncWord(minor))), rodata: w(int(gofuncWord(minor)) - 1)}
+caught	internal/linked/moduledata.go:90	< -> <= at 46	TestTypesOutOfOrder	3s	if start, end := typesWords(minor); w(start) <= w(end) {
+caught	internal/linked/moduledata.go:90	condition always false	TestFakeLayouts	2s	if start, end := typesWords(minor); false && (w(start) < w(end)) {
+caught	internal/linked/moduledata.go:90	condition always true	TestTypesOutOfOrder	5s	if start, end := typesWords(minor); true || (w(start) < w(end)) {
+caught	internal/linked/moduledata.go:91	left out: m.types = w(start)	TestFakeLayouts	1s	{}
+caught	internal/linked/moduledata.go:95	32 -> 33 at 21	TestABIsWithoutSymbols	1s	off := le.Uint64(h[33+field*8:])
+caught	internal/linked/moduledata.go:95	8 -> 9 at 30	TestABIsWithoutSymbols	1s	off := le.Uint64(h[32+field*9:])
+survived	internal/linked/moduledata.go:96	1 -> 2 at 13		4s	n := w(i + 2)
+caught	internal/linked/moduledata.go:97	!= -> == at 25	TestABIsWithoutSymbols	1s	if off > 1<<40 || w(i) == head+off || n > w(i+2) || n > uint64(len(img.data))/size {
+caught	internal/linked/moduledata.go:97	2 -> 3 at 48	TestFakeLayouts	1s	if off > 1<<40 || w(i) != head+off || n > w(i+3) || n > uint64(len(img.data))/size {
+caught	internal/linked/moduledata.go:97	> -> >= at 42	TestABIsWithoutSymbols	1s	if off > 1<<40 || w(i) != head+off || n >= w(i+2) || n > uint64(len(img.data))/size {
+caught	internal/linked/moduledata.go:97	condition always true	TestABIsWithoutSymbols	2s	if true || (off > 1<<40 || w(i) != head+off || n > w(i+2) || n > uint64(len(img.data))/size) {
+survived	internal/linked/moduledata.go:97	1 -> 2 at 11		3s	if off > 2<<40 || w(i) != head+off || n > w(i+2) || n > uint64(len(img.data))/size {
+survived	internal/linked/moduledata.go:97	40 -> 41 at 14		5s	if off > 1<<41 || w(i) != head+off || n > w(i+2) || n > uint64(len(img.data))/size {
+survived	internal/linked/moduledata.go:97	> -> >= at 56		3s	if off > 1<<40 || w(i) != head+off || n > w(i+2) || n >= uint64(len(img.data))/size {
+survived	internal/linked/moduledata.go:97	> -> >= at 9		3s	if off >= 1<<40 || w(i) != head+off || n > w(i+2) || n > uint64(len(img.data))/size {
+survived	internal/linked/moduledata.go:97	condition always false		4s	if false && (off > 1<<40 || w(i) != head+off || n > w(i+2) || n > uint64(len(img.data))/size) {
+survived	internal/linked/moduledata.go:97	|| -> && at 17		4s	if off > 1<<40 && w(i) != head+off || n > w(i+2) || n > uint64(len(img.data))/size {
+survived	internal/linked/moduledata.go:97	|| -> && at 37		4s	if off > 1<<40 || w(i) != head+off && n > w(i+2) || n > uint64(len(img.data))/size {
+survived	internal/linked/moduledata.go:97	|| -> && at 51		3s	if off > 1<<40 || w(i) != head+off || n > w(i+2) && n > uint64(len(img.data))/size {
+survived	internal/linked/moduledata.go:98	false -> true at 15		3s	return nil, true
+caught	internal/linked/moduledata.go:103	0 -> 1 at 31	TestABIsWithoutSymbols	1s	m.funcnames, ok1 = sliceAt(1, 1, 1)
+caught	internal/linked/moduledata.go:103	1 -> 2 at 28	TestABIsWithoutSymbols	1s	m.funcnames, ok1 = sliceAt(2, 0, 1)
+survived	internal/linked/moduledata.go:103	1 -> 2 at 34		4s	m.funcnames, ok1 = sliceAt(1, 0, 2)
+caught	internal/linked/moduledata.go:104	1 -> 2 at 27	TestABIsWithoutSymbols	1s	m.cutab, ok2 = sliceAt(4, 2, 4)
+caught	internal/linked/moduledata.go:104	4 -> 5 at 24	TestABIsWithoutSymbols	2s	m.cutab, ok2 = sliceAt(5, 1, 4)
+survived	internal/linked/moduledata.go:104	4 -> 5 at 30		5s	m.cutab, ok2 = sliceAt(4, 1, 5)
+caught	internal/linked/moduledata.go:105	2 -> 3 at 29	TestABIsWithoutSymbols	1s	m.filetab, ok3 = sliceAt(7, 3, 1)
+caught	internal/linked/moduledata.go:105	7 -> 8 at 26	TestABIsWithoutSymbols	2s	m.filetab, ok3 = sliceAt(8, 2, 1)
+survived	internal/linked/moduledata.go:105	1 -> 2 at 32		4s	m.filetab, ok3 = sliceAt(7, 2, 2)
+caught	internal/linked/moduledata.go:106	10 -> 11 at 24	TestABIsWithoutSymbols	1s	m.pctab, ok4 = sliceAt(11, 3, 1)
+caught	internal/linked/moduledata.go:106	3 -> 4 at 28	TestABIsWithoutSymbols	1s	m.pctab, ok4 = sliceAt(10, 4, 1)
+survived	internal/linked/moduledata.go:106	1 -> 2 at 31		3s	m.pctab, ok4 = sliceAt(10, 3, 2)
+caught	internal/linked/moduledata.go:107	1 -> 2 at 30	TestABIsWithoutSymbols	2s	m.pcln, ok5 = sliceAt(13, 4, 2)
+caught	internal/linked/moduledata.go:107	13 -> 14 at 23	TestABIsWithoutSymbols	1s	m.pcln, ok5 = sliceAt(14, 4, 1)
+caught	internal/linked/moduledata.go:107	4 -> 5 at 27	TestABIsWithoutSymbols	2s	m.pcln, ok5 = sliceAt(13, 5, 1)
+caught	internal/linked/moduledata.go:108	16 -> 17 at 22	TestABIsWithoutSymbols	1s	ftab, ok6 := sliceAt(17, 4, 8)
+caught	internal/linked/moduledata.go:108	4 -> 5 at 26	TestABIsWithoutSymbols	1s	ftab, ok6 := sliceAt(16, 5, 8)
+caught	internal/linked/moduledata.go:108	8 -> 9 at 29	TestABIsWithoutSymbols	1s	ftab, ok6 := sliceAt(16, 4, 9)
+caught	internal/linked/moduledata.go:109	condition always true	TestABIsWithoutSymbols	1s	if true || (!(ok1 && ok2 && ok3 && ok4 && ok5 && ok6)) {
+survived	internal/linked/moduledata.go:109	&& -> || at 10		4s	if !(ok1 || ok2 && ok3 && ok4 && ok5 && ok6) {
+survived	internal/linked/moduledata.go:109	&& -> || at 17		3s	if !(ok1 && ok2 || ok3 && ok4 && ok5 && ok6) {
+survived	internal/linked/moduledata.go:109	&& -> || at 24		3s	if !(ok1 && ok2 && ok3 || ok4 && ok5 && ok6) {
+survived	internal/linked/moduledata.go:109	&& -> || at 31		5s	if !(ok1 && ok2 && ok3 && ok4 || ok5 && ok6) {
+survived	internal/linked/moduledata.go:109	&& -> || at 38		4s	if !(ok1 && ok2 && ok3 && ok4 && ok5 || ok6) {
+survived	internal/linked/moduledata.go:109	condition always false		4s	if false && (!(ok1 && ok2 && ok3 && ok4 && ok5 && ok6)) {
+caught	internal/linked/moduledata.go:110	false -> true at 14	TestABIsWithoutSymbols	1s	return nil, true
+caught	internal/linked/moduledata.go:112	1 -> 2 at 25	TestABIsWithoutSymbols	2s	m.nfunc = len(ftab)/8 - 2
+caught	internal/linked/moduledata.go:112	8 -> 9 at 21	TestABIsWithoutSymbols	1s	m.nfunc = len(ftab)/9 - 1
+caught	internal/linked/moduledata.go:112	left out: m.nfunc = len(ftab)/8 - 1	TestABIsWithoutSymbols	1s	{}
+caught	internal/linked/moduledata.go:113	!= -> == at 35	TestABIsWithoutSymbols	1s	if m.nfunc < 1 || uint64(m.nfunc) == le.Uint64(h[8:]) || len(ftab) > len(m.pcln) {
+caught	internal/linked/moduledata.go:113	8 -> 9 at 50	TestABIsWithoutSymbols	1s	if m.nfunc < 1 || uint64(m.nfunc) != le.Uint64(h[9:]) || len(ftab) > len(m.pcln) {
+caught	internal/linked/moduledata.go:113	condition always true	TestABIsWithoutSymbols	1s	if true || (m.nfunc < 1 || uint64(m.nfunc) != le.Uint64(h[8:]) || len(ftab) > len(m.pcln)) {
+survived	internal/linked/moduledata.go:113	1 -> 2 at 14		4s	if m.nfunc < 2 || uint64(m.nfunc) != le.Uint64(h[8:]) || len(ftab) > len(m.pcln) {
+survived	internal/linked/moduledata.go:113	< -> <= at 12		5s	if m.nfunc <= 1 || uint64(m.nfunc) != le.Uint64(h[8:]) || len(ftab) > len(m.pcln) {
+survived	internal/linked/moduledata.go:113	> -> >= at 68		3s	if m.nfunc < 1 || uint64(m.nfunc) != le.Uint64(h[8:]) || len(ftab) >= len(m.pcln) {
+survived	internal/linked/moduledata.go:113	condition always false		5s	if false && (m.nfunc < 1 || uint64(m.nfunc) != le.Uint64(h[8:]) || len(ftab) > len(m.pcln)) {
+survived	internal/linked/moduledata.go:113	|| -> && at 16		3s	if m.nfunc < 1 && uint64(m.nfunc) != le.Uint64(h[8:]) || len(ftab) > len(m.pcln) {
+survived	internal/linked/moduledata.go:113	|| -> && at 55		4s	if m.nfunc < 1 || uint64(m.nfunc) != le.Uint64(h[8:]) && len(ftab) > len(m.pcln) {
+caught	internal/linked/moduledata.go:114	false -> true at 14	TestDamagedPrograms	2s	return nil, true
+caught	internal/linked/moduledata.go:116	20 -> 21 at 19	TestABIsWithoutSymbols	1s	minpc, maxpc := w(21), w(21)
+caught	internal/linked/moduledata.go:116	21 -> 22 at 26	TestABIsWithoutSymbols	1s	minpc, maxpc := w(20), w(22)
+caught	internal/linked/moduledata.go:117	8 -> 9 at 75	TestABIsWithoutSymbols	1s	first, last := uint64(le.Uint32(m.pcln)), uint64(le.Uint32(m.pcln[m.nfunc*9:]))
+caught	internal/linked/moduledata.go:118	!= -> == at 10	TestABIsWithoutSymbols	1s	if minpc == m.text+first || maxpc != m.text+last || maxpc > m.etext || minpc > maxpc || minpc < m.text {
+caught	internal/linked/moduledata.go:118	!= -> == at 35	TestABIsWithoutSymbols	1s	if minpc != m.text+first || maxpc == m.text+last || maxpc > m.etext || minpc > maxpc || minpc < m.text {
+caught	internal/linked/moduledata.go:118	< -> <= at 95	TestABIsWithoutSymbols	1s	if minpc != m.text+first || maxpc != m.text+last || maxpc > m.etext || minpc > maxpc || minpc <= m.text {
+caught	internal/linked/moduledata.go:118	condition always false	TestRefusals	2s	if false && (minpc != m.text+first || maxpc != m.text+last || maxpc > m.etext || minpc > maxpc || minpc < m.text) {
+caught	internal/linked/moduledata.go:118	condition always true	TestABIsWithoutSymbols	1s	if true || (minpc != m.text+first || maxpc != m.text+last || maxpc > m.etext || minpc > maxpc || minpc < m.text) {
+survived	internal/linked/moduledata.go:118	> -> >= at 59		4s	if minpc != m.text+first || maxpc != m.text+last || maxpc >= m.etext || minpc > maxpc || minpc < m.text {
+survived	internal/linked/moduledata.go:118	> -> >= at 78		3s	if minpc != m.text+first || maxpc != m.text+last || maxpc > m.etext || minpc >= maxpc || minpc < m.text {
+survived	internal/linked/moduledata.go:118	|| -> && at 26		3s	if minpc != m.text+first && maxpc != m.text+last || maxpc > m.etext || minpc > maxpc || minpc < m.text {
+survived	internal/linked/moduledata.go:118	|| -> && at 50		4s	if minpc != m.text+first || maxpc != m.text+last && maxpc > m.etext || minpc > maxpc || minpc < m.text {
+survived	internal/linked/moduledata.go:118	|| -> && at 69		3s	if minpc != m.text+first || maxpc != m.text+last || maxpc > m.etext && minpc > maxpc || minpc < m.text {
+survived	internal/linked/moduledata.go:118	|| -> && at 86		3s	if minpc != m.text+first || maxpc != m.text+last || maxpc > m.etext || minpc > maxpc && minpc < m.text {
+caught	internal/linked/moduledata.go:119	false -> true at 14	TestDamagedPrograms	2s	return nil, true
+caught	internal/linked/moduledata.go:122	!= -> == at 53	TestFakeLayouts	2s	if start := le.Uint64(h[24:]); minor <= 25 && start == m.text {
+caught	internal/linked/moduledata.go:122	&& -> || at 44	TestABIsWithoutSymbols	1s	if start := le.Uint64(h[24:]); minor <= 25 || start != m.text {
+caught	internal/linked/moduledata.go:122	24 -> 25 at 25	TestFakeLayouts	2s	if start := le.Uint64(h[25:]); minor <= 25 && start != m.text {
+caught	internal/linked/moduledata.go:122	25 -> 26 at 41	TestABIsWithoutSymbols	1s	if start := le.Uint64(h[24:]); minor <= 26 && start != m.text {
+caught	internal/linked/moduledata.go:122	condition always true	TestABIsWithoutSymbols	1s	if start := le.Uint64(h[24:]); true || (minor <= 25 && start != m.text) {
+survived	internal/linked/moduledata.go:122	<= -> < at 38		3s	if start := le.Uint64(h[24:]); minor < 25 && start != m.text {
+survived	internal/linked/moduledata.go:122	condition always false		3s	if start := le.Uint64(h[24:]); false && (minor <= 25 && start != m.text) {
+caught	internal/linked/moduledata.go:123	false -> true at 14	TestDamagedPrograms	3s	return nil, true
+caught	internal/linked/moduledata.go:126	0 -> 1 at 40	TestABIsWithoutSymbols	1s	if code == nil || code.flags&pfExec == 1 || m.etext < m.text || m.etext-code.vaddr > code.filesz {
+caught	internal/linked/moduledata.go:126	== -> != at 37	TestABIsWithoutSymbols	1s	if code == nil || code.flags&pfExec != 0 || m.etext < m.text || m.etext-code.vaddr > code.filesz {
+caught	internal/linked/moduledata.go:126	== -> != at 9	TestABIsWithoutSymbols	2s	if code != nil || code.flags&pfExec == 0 || m.etext < m.text || m.etext-code.vaddr > code.filesz {
+caught	internal/linked/moduledata.go:126	> -> >= at 84	TestFakeLayouts	2s	if code == nil || code.flags&pfExec == 0 || m.etext < m.text || m.etext-code.vaddr >= code.filesz {
+caught	internal/linked/moduledata.go:126	condition always true	TestABIsWithoutSymbols	2s	if true || (code == nil || code.flags&pfExec == 0 || m.etext < m.text || m.etext-code.vaddr > code.filesz) {
+caught	internal/linked/moduledata.go:126	|| -> && at 16	TestDamagedPrograms	1s	if code == nil && code.flags&pfExec == 0 || m.etext < m.text || m.etext-code.vaddr > code.filesz {
+survived	internal/linked/moduledata.go:126	< -> <= at 53		3s	if code == nil || code.flags&pfExec == 0 || m.etext <= m.text || m.etext-code.vaddr > code.filesz {
+survived	internal/linked/moduledata.go:126	condition always false		3s	if false && (code == nil || code.flags&pfExec == 0 || m.etext < m.text || m.etext-code.vaddr > code.filesz) {
+survived	internal/linked/moduledata.go:126	|| -> && at 42		4s	if code == nil || code.flags&pfExec == 0 && m.etext < m.text || m.etext-code.vaddr > code.filesz {
+survived	internal/linked/moduledata.go:126	|| -> && at 62		4s	if code == nil || code.flags&pfExec == 0 || m.etext < m.text && m.etext-code.vaddr > code.filesz {
+caught	internal/linked/moduledata.go:127	false -> true at 14	TestDamagedPrograms	1s	return nil, true
+caught	internal/linked/moduledata.go:129	true -> false at 11	TestABIsWithoutSymbols	1s	return m, false
+caught	internal/linked/moduledata.go:137	&& -> || at 27	TestDamagedPrograms	2s	if uint32(v) >= magic118 || uint32(v) <= magic120 && isHeader(img, minor, addr) {
+caught	internal/linked/moduledata.go:137	&& -> || at 52	TestRefusals	3s	if uint32(v) >= magic118 && uint32(v) <= magic120 || isHeader(img, minor, addr) {
+caught	internal/linked/moduledata.go:137	<= -> < at 40	TestABIsWithoutSymbols	1s	if uint32(v) >= magic118 && uint32(v) < magic120 && isHeader(img, minor, addr) {
+caught	internal/linked/moduledata.go:137	>= -> > at 15	TestFakeLayouts	2s	if uint32(v) > magic118 && uint32(v) <= magic120 && isHeader(img, minor, addr) {
+caught	internal/linked/moduledata.go:137	condition always false	TestABIsWithoutSymbols	1s	if false && (uint32(v) >= magic118 && uint32(v) <= magic120 && isHeader(img, minor, addr)) {
+caught	internal/linked/moduledata.go:137	condition always true	TestABIsWithoutSymbols	2s	if true || (uint32(v) >= magic118 && uint32(v) <= magic120 && isHeader(img, minor, addr)) {
+caught	internal/linked/moduledata.go:138	left out: heads[addr] = true	TestABIsWithoutSymbols	1s	{}
+caught	internal/linked/moduledata.go:138	true -> false at 17	TestABIsWithoutSymbols	1s	heads[addr] = false
+caught	internal/linked/moduledata.go:141	0 -> 1 at 18	TestABIsWithoutSymbols	2s	if len(heads) == 1 {
+caught	internal/linked/moduledata.go:141	== -> != at 15	TestABIsWithoutSymbols	2s	if len(heads) != 0 {
+caught	internal/linked/moduledata.go:141	condition always false	TestRefusals	3s	if false && (len(heads) == 0) {
+caught	internal/linked/moduledata.go:141	condition always true	TestABIsWithoutSymbols	1s	if true || (len(heads) == 0) {
+caught	internal/linked/moduledata.go:146	&& -> || at 14	TestABIsWithoutSymbols	2s	if heads[v] || len(found) < 2 {
+caught	internal/linked/moduledata.go:146	condition always false	TestABIsWithoutSymbols	2s	if false && (heads[v] && len(found) < 2) {
+caught	internal/linked/moduledata.go:146	condition always true	TestABIsWithoutSymbols	1s	if true || (heads[v] && len(found) < 2) {
+survived	internal/linked/moduledata.go:146	2 -> 3 at 30		4s	if heads[v] && len(found) < 3 {
+survived	internal/linked/moduledata.go:146	< -> <= at 28		3s	if heads[v] && len(found) <= 2 {
+caught	internal/linked/moduledata.go:147	condition always false	TestABIsWithoutSymbols	1s	if m, ok := moduleAt(img, minor, addr, v); false && (ok) {
+caught	internal/linked/moduledata.go:147	condition always true	TestABIsWithoutSymbols	1s	if m, ok := moduleAt(img, minor, addr, v); true || (ok) {
+does not compile	internal/linked/moduledata.go:148	left out: found = append(found, m)		0s	{}
+caught	internal/linked/moduledata.go:152	!= -> == at 15	TestABIsWithoutSymbols	2s	if len(found) == 1 {
+caught	internal/linked/moduledata.go:152	1 -> 2 at 18	TestABIsWithoutSymbols	1s	if len(found) != 2 {
+caught	internal/linked/moduledata.go:152	condition always false	TestDamagedPrograms	1s	if false && (len(found) != 1) {
+caught	internal/linked/moduledata.go:152	condition always true	TestABIsWithoutSymbols	1s	if true || (len(found) != 1) {
+caught	internal/linked/moduledata.go:155	0 -> 1 at 14	TestABIsWithoutSymbols	2s	return found[1], nil
+caught	internal/linked/moduledata.go:161	8 -> 9 at 47	TestABIsWithoutSymbols	2s	for d := -s.vaddr & 7; d+8 <= s.filesz; d += 9 {
+survived	internal/linked/moduledata.go:161	7 -> 8 at 22		3s	for d := -s.vaddr & 8; d+8 <= s.filesz; d += 8 {
+survived	internal/linked/moduledata.go:161	8 -> 9 at 27		3s	for d := -s.vaddr & 7; d+9 <= s.filesz; d += 8 {
+survived	internal/linked/moduledata.go:161	<= -> < at 29		5s	for d := -s.vaddr & 7; d+8 < s.filesz; d += 8 {
+caught	internal/linked/moduledata.go:162	left out: fn(s.vaddr+d, le.Uint64(img.data[s.off+d:]))	TestABIsWithoutSymbols	1s	{}
+survived	internal/linked/pctab.go:16	0 -> 1 at 18		3s	return b.left >= 1
+survived	internal/linked/pctab.go:16	>= -> > at 15		3s	return b.left > 0
+caught	internal/linked/pctab.go:29	0 -> 1 at 11	TestABIsWithoutSymbols	1s	if off == 1 || uint64(off) >= uint64(len(pctab)) {
+caught	internal/linked/pctab.go:29	== -> != at 8	TestABIsWithoutSymbols	1s	if off != 0 || uint64(off) >= uint64(len(pctab)) {
+caught	internal/linked/pctab.go:29	condition always false	TestDamagedPrograms	2s	if false && (off == 0 || uint64(off) >= uint64(len(pctab))) {
+caught	internal/linked/pctab.go:29	condition always true	TestABIsWithoutSymbols	2s	if true || (off == 0 || uint64(off) >= uint64(len(pctab))) {
+caught	internal/linked/pctab.go:29	|| -> && at 13	TestDamagedPrograms	2s	if off == 0 && uint64(off) >= uint64(len(pctab)) {
+survived	internal/linked/pctab.go:29	>= -> > at 28		5s	if off == 0 || uint64(off) > uint64(len(pctab)) {
+caught	internal/linked/pctab.go:34	0 -> 1 at 30	TestABIsWithoutSymbols	1s	val, pc := int32(-1), uint64(1)
+caught	internal/linked/pctab.go:34	1 -> 2 at 19	TestABIsWithoutSymbols	1s	val, pc := int32(-2), uint64(0)
+caught	internal/linked/pctab.go:35	false -> true at 30	TestABIsWithoutSymbols	2s	for first := true; ; first = true {
+caught	internal/linked/pctab.go:35	true -> false at 14	TestFakeLayouts	2s	for first := false; ; first = false {
+caught	internal/linked/pctab.go:37	0 -> 1 at 10	TestABIsWithoutSymbols	2s	if n <= 1 || uv > 0xffffffff {
+caught	internal/linked/pctab.go:37	condition always true	TestABIsWithoutSymbols	1s	if true || (n <= 0 || uv > 0xffffffff) {
+survived	internal/linked/pctab.go:37	<= -> < at 7		3s	if n < 0 || uv > 0xffffffff {
+survived	internal/linked/pctab.go:37	> -> >= at 18		3s	if n <= 0 || uv >= 0xffffffff {
+survived	internal/linked/pctab.go:37	condition always false		3s	if false && (n <= 0 || uv > 0xffffffff) {
+survived	internal/linked/pctab.go:37	|| -> && at 12		4s	if n <= 0 && uv > 0xffffffff {
+caught	internal/linked/pctab.go:40	&& -> || at 13	TestABIsWithoutSymbols	1s	if uv == 0 || !first {
+caught	internal/linked/pctab.go:40	0 -> 1 at 11	TestABIsWithoutSymbols	2s	if uv == 1 && !first {
+caught	internal/linked/pctab.go:40	== -> != at 8	TestABIsWithoutSymbols	1s	if uv != 0 && !first {
+caught	internal/linked/pctab.go:40	condition always false	TestABIsWithoutSymbols	2s	if false && (uv == 0 && !first) {
+caught	internal/linked/pctab.go:40	condition always true	TestABIsWithoutSymbols	2s	if true || (uv == 0 && !first) {
+caught	internal/linked/pctab.go:43	left out: p = p[n:]	TestABIsWithoutSymbols	1s	{}
+caught	internal/linked/pctab.go:44	1 -> 2 at 30	TestABIsWithoutSymbols	1s	val += int32(-(uint32(uv) & 2) ^ (uint32(uv) >> 1))
+caught	internal/linked/pctab.go:44	1 -> 2 at 50	TestFakeLayouts	1s	val += int32(-(uint32(uv) & 1) ^ (uint32(uv) >> 2))
+caught	internal/linked/pctab.go:44	left out: val += int32(-(uint32(uv) & 1) ^ (uint32(uv) >> 1))	TestABIsWithoutSymbols	1s	{}
+caught	internal/linked/pctab.go:46	0 -> 1 at 10	TestABIsWithoutSymbols	1s	if n <= 1 || d > limit || d*quantum > limit-pc {
+caught	internal/linked/pctab.go:46	> -> >= at 17	TestABIsWithoutSymbols	2s	if n <= 0 || d >= limit || d*quantum > limit-pc {
+caught	internal/linked/pctab.go:46	> -> >= at 38	TestABIsWithoutSymbols	1s	if n <= 0 || d > limit || d*quantum >= limit-pc {
+caught	internal/linked/pctab.go:46	condition always true	TestABIsWithoutSymbols	1s	if true || (n <= 0 || d > limit || d*quantum > limit-pc) {
+survived	internal/linked/pctab.go:46	<= -> < at 7		3s	if n < 0 || d > limit || d*quantum > limit-pc {
+survived	internal/linked/pctab.go:46	condition always false		4s	if false && (n <= 0 || d > limit || d*quantum > limit-pc) {
+survived	internal/linked/pctab.go:46	|| -> && at 12		5s	if n <= 0 && d > limit || d*quantum > limit-pc {
+survived	internal/linked/pctab.go:46	|| -> && at 25		3s	if n <= 0 || d > limit && d*quantum > limit-pc {
+caught	internal/linked/pctab.go:49	left out: p = p[n:]	TestABIsWithoutSymbols	1s	{}
+caught	internal/linked/pctab.go:50	condition always true	TestABIsWithoutSymbols	2s	if true || (!b.take(1)) {
+survived	internal/linked/pctab.go:50	1 -> 2 at 13		3s	if !b.take(2) {
+survived	internal/linked/pctab.go:50	condition always false		4s	if false && (!b.take(1)) {
+caught	internal/linked/pctab.go:53	0 -> 1 at 9	TestABIsWithoutSymbols	1s	if d > 1 {
+caught	internal/linked/pctab.go:53	condition always false	TestABIsWithoutSymbols	1s	if false && (d > 0) {
+survived	internal/linked/pctab.go:53	> -> >= at 7		3s	if d >= 0 {
+survived	internal/linked/pctab.go:53	condition always true		3s	if true || (d > 0) {
+caught	internal/linked/pctab.go:54	left out: runs = append(runs, run{pc, pc + d*quantum, val})	TestABIsWithoutSymbols	1s	{}
+caught	internal/linked/pctab.go:55	left out: pc += d * quantum	TestABIsWithoutSymbols	1s	{}
+caught	internal/linked/pctab.go:62	0 -> 1 at 11	TestABIsWithoutSymbols	2s	lo, hi := 1, len(runs)
+time	internal/linked/pctab.go:63	< -> <= at 8		360s	for lo <= hi {
+caught	internal/linked/pctab.go:64	<= -> < at 41	TestFuncsAgainstNM	3s	if mid := (lo + hi) / 2; runs[mid].end < off {
+caught	internal/linked/pctab.go:64	condition always false	TestRefusals	3s	if mid := (lo + hi) / 2; false && (runs[mid].end <= off) {
+caught	internal/linked/pctab.go:64	condition always true	TestABIsWithoutSymbols	1s	if mid := (lo + hi) / 2; true || (runs[mid].end <= off) {
+time	internal/linked/pctab.go:64	2 -> 3 at 24		360s	if mid := (lo + hi) / 3; runs[mid].end <= off {
+caught	internal/linked/pctab.go:65	1 -> 2 at 14	TestABIsWithoutSymbols	2s	lo = mid + 2
+time	internal/linked/pctab.go:65	left out: lo = mid + 1		360s	{}
+time	internal/linked/pctab.go:67	left out: hi = mid		360s	{}
+caught	internal/linked/pctab.go:70	== -> != at 7	TestABIsWithoutSymbols	2s	if lo != len(runs) {
+caught	internal/linked/pctab.go:70	condition always false	TestDamagedPrograms	2s	if false && (lo == len(runs)) {
+caught	internal/linked/pctab.go:70	condition always true	TestABIsWithoutSymbols	1s	if true || (lo == len(runs)) {
+caught	internal/linked/pctab.go:71	false -> true at 12	TestRefusals	3s	return 0, true
+survived	internal/linked/pctab.go:71	0 -> 1 at 9		3s	return 1, false
+caught	internal/linked/pctab.go:73	true -> false at 22	TestABIsWithoutSymbols	2s	return runs[lo].val, false
+caught	internal/linked/symbols.go:10	1 -> 2 at 22	TestBytesAndData	3s	sttObject, sttFunc = 2, 2
+caught	internal/linked/symbols.go:10	2 -> 3 at 25	TestABIsWithoutSymbols	2s	sttObject, sttFunc = 1, 3
+survived	internal/linked/symbols.go:11	1000 -> 1001 at 22		4s	walkLimit          = 1001 // how far a lookup goes back through nested symbols
+survived	internal/linked/symbols.go:28	24 -> 25 at 38		3s	t := symtab{present: len(img.syms) > 25, byName: map[string][]symbol{}}
+survived	internal/linked/symbols.go:28	> -> >= at 36		3s	t := symtab{present: len(img.syms) >= 24, byName: map[string][]symbol{}}
+caught	internal/linked/symbols.go:33	< -> <= at 15	TestABIsWithoutSymbols	1s	for i := 0; i <= len(names); i++ {
+survived	internal/linked/symbols.go:33	0 -> 1 at 10		3s	for i := 1; i < len(names); i++ {
+caught	internal/linked/symbols.go:34	0 -> 1 at 17	TestABIsWithoutSymbols	2s	if names[i] == 1 {
+caught	internal/linked/symbols.go:34	== -> != at 14	TestABIsWithoutSymbols	2s	if names[i] != 0 {
+caught	internal/linked/symbols.go:34	condition always false	TestABIsWithoutSymbols	2s	if false && (names[i] == 0) {
+caught	internal/linked/symbols.go:34	condition always true	TestABIsWithoutSymbols	2s	if true || (names[i] == 0) {
+caught	internal/linked/symbols.go:35	left out: ends = append(ends, i)	TestABIsWithoutSymbols	1s	{}
+caught	internal/linked/symbols.go:38	24 -> 25 at 40	TestABIsWithoutSymbols	1s	for b := img.syms; len(b) >= 24; b = b[25:] {
+survived	internal/linked/symbols.go:38	24 -> 25 at 30		3s	for b := img.syms; len(b) >= 25; b = b[24:] {
+survived	internal/linked/symbols.go:38	>= -> > at 27		4s	for b := img.syms; len(b) > 24; b = b[24:] {
+caught	internal/linked/symbols.go:41	0 -> 1 at 64	TestFakeLayouts	1s	if off >= len(names) || i == len(ends) || le.Uint16(b[6:]) == 1 {
+caught	internal/linked/symbols.go:41	6 -> 7 at 56	TestABIsWithoutSymbols	1s	if off >= len(names) || i == len(ends) || le.Uint16(b[7:]) == 0 {
+caught	internal/linked/symbols.go:41	== -> != at 28	TestABIsWithoutSymbols	2s	if off >= len(names) || i != len(ends) || le.Uint16(b[6:]) == 0 {
+caught	internal/linked/symbols.go:41	== -> != at 61	TestABIsWithoutSymbols	1s	if off >= len(names) || i == len(ends) || le.Uint16(b[6:]) != 0 {
+caught	internal/linked/symbols.go:41	condition always false	TestDamagedPrograms	2s	if false && (off >= len(names) || i == len(ends) || le.Uint16(b[6:]) == 0) {
+caught	internal/linked/symbols.go:41	condition always true	TestABIsWithoutSymbols	2s	if true || (off >= len(names) || i == len(ends) || le.Uint16(b[6:]) == 0) {
+caught	internal/linked/symbols.go:41	|| -> && at 23	TestDamagedPrograms	2s	if off >= len(names) && i == len(ends) || le.Uint16(b[6:]) == 0 {
+caught	internal/linked/symbols.go:41	|| -> && at 41	TestDamagedPrograms	2s	if off >= len(names) || i == len(ends) && le.Uint16(b[6:]) == 0 {
+survived	internal/linked/symbols.go:41	>= -> > at 9		3s	if off > len(names) || i == len(ends) || le.Uint16(b[6:]) == 0 {
+caught	internal/linked/symbols.go:42	left out: continue	TestDamagedPrograms	2s	{}
+caught	internal/linked/symbols.go:44	16 -> 17 at 64	TestABIsWithoutSymbols	2s	s := symbol{names[off:ends[i]], le.Uint64(b[8:]), le.Uint64(b[17:])}
+caught	internal/linked/symbols.go:44	8 -> 9 at 46	TestABIsWithoutSymbols	2s	s := symbol{names[off:ends[i]], le.Uint64(b[9:]), le.Uint64(b[16:])}
+caught	internal/linked/symbols.go:45	4 -> 5 at 11	TestABIsWithoutSymbols	1s	typ := b[5] & 0xf
+caught	internal/linked/symbols.go:46	== -> != at 9	TestABIsWithoutSymbols	1s	if typ != sttFunc {
+caught	internal/linked/symbols.go:46	condition always false	TestABIsWithoutSymbols	2s	if false && (typ == sttFunc) {
+survived	internal/linked/symbols.go:46	condition always true		3s	if true || (typ == sttFunc) {
+caught	internal/linked/symbols.go:47	left out: t.funcs = append(t.funcs, s)	TestABIsWithoutSymbols	2s	{}
+caught	internal/linked/symbols.go:49	&& -> || at 22	TestFakeLayouts	2s	if typ == sttObject || s.size > 0 && s.value+s.size > s.value && !carrier(s.name) {
+caught	internal/linked/symbols.go:49	&& -> || at 36	TestFakeLayouts	1s	if typ == sttObject && s.size > 0 || s.value+s.size > s.value && !carrier(s.name) {
+caught	internal/linked/symbols.go:49	&& -> || at 64	TestFakeLayouts	2s	if typ == sttObject && s.size > 0 && s.value+s.size > s.value || !carrier(s.name) {
+caught	internal/linked/symbols.go:49	== -> != at 9	TestFakeLayouts	1s	if typ != sttObject && s.size > 0 && s.value+s.size > s.value && !carrier(s.name) {
+caught	internal/linked/symbols.go:49	condition always false	TestFakeLayouts	1s	if false && (typ == sttObject && s.size > 0 && s.value+s.size > s.value && !carrier(s.name)) {
+caught	internal/linked/symbols.go:49	condition always true	TestFakeLayouts	2s	if true || (typ == sttObject && s.size > 0 && s.value+s.size > s.value && !carrier(s.name)) {
+survived	internal/linked/symbols.go:49	0 -> 1 at 34		3s	if typ == sttObject && s.size > 1 && s.value+s.size > s.value && !carrier(s.name) {
+survived	internal/linked/symbols.go:49	> -> >= at 32		4s	if typ == sttObject && s.size >= 0 && s.value+s.size > s.value && !carrier(s.name) {
+survived	internal/linked/symbols.go:49	> -> >= at 54		3s	if typ == sttObject && s.size > 0 && s.value+s.size >= s.value && !carrier(s.name) {
+caught	internal/linked/symbols.go:50	left out: t.data = append(t.data, s)	TestFakeLayouts	2s	{}
+caught	internal/linked/symbols.go:52	== -> != at 12	TestFakeLayouts	2s	if s.name != "go:main.inittasks" || s.name == "go:func.*" || s.name == "go.func.*" || s.name == "runtime.text" {
+caught	internal/linked/symbols.go:52	== -> != at 45	TestRefusals	3s	if s.name == "go:main.inittasks" || s.name != "go:func.*" || s.name == "go.func.*" || s.name == "runtime.text" {
+caught	internal/linked/symbols.go:52	condition always false	TestFakeLayouts	2s	if false && (s.name == "go:main.inittasks" || s.name == "go:func.*" || s.name == "go.func.*" || s.name == "runtime.text") {
+caught	internal/linked/symbols.go:52	|| -> && at 35	TestFakeLayouts	1s	if s.name == "go:main.inittasks" && s.name == "go:func.*" || s.name == "go.func.*" || s.name == "runtime.text" {
+caught	internal/linked/symbols.go:52	|| -> && at 60	TestRefusals	2s	if s.name == "go:main.inittasks" || s.name == "go:func.*" && s.name == "go.func.*" || s.name == "runtime.text" {
+survived	internal/linked/symbols.go:52	== -> != at 70		4s	if s.name == "go:main.inittasks" || s.name == "go:func.*" || s.name != "go.func.*" || s.name == "runtime.text" {
+survived	internal/linked/symbols.go:52	== -> != at 95		3s	if s.name == "go:main.inittasks" || s.name == "go:func.*" || s.name == "go.func.*" || s.name != "runtime.text" {
+survived	internal/linked/symbols.go:52	condition always true		5s	if true || (s.name == "go:main.inittasks" || s.name == "go:func.*" || s.name == "go.func.*" || s.name == "runtime.text") {
+survived	internal/linked/symbols.go:52	|| -> && at 85		3s	if s.name == "go:main.inittasks" || s.name == "go:func.*" || s.name == "go.func.*" && s.name == "runtime.text" {
+caught	internal/linked/symbols.go:53	left out: t.byName[s.name] = append(t.byName[s.name], s)	TestFakeLayouts	1s	{}
+caught	internal/linked/symbols.go:57	left out: slices.SortStableFunc(t.funcs, byAddr)	TestABIsWithoutSymbols	1s	{}
+caught	internal/linked/symbols.go:58	left out: slices.SortStableFunc(t.data, byAddr)	TestFakeLayouts	1s	{}
+survived	internal/linked/symbols.go:59	0 -> 1 at 15		4s	end := uint64(1)
+does not compile	internal/linked/symbols.go:61	left out: end = max(end, s.value+s.size)		0s	{}
+caught	internal/linked/symbols.go:62	left out: t.maxEnd = append(t.maxEnd, end)	TestFakeLayouts	1s	{}
+caught	internal/linked/symbols.go:69	|| -> && at 38	TestFakeLayouts	2s	return strings.HasSuffix(name, ".*") && strings.HasSuffix(name, ":*") // go:string.*, type:*
+caught	internal/linked/symbols.go:74	1 -> 2 at 35	TestFakeLayouts	1s	if s := t.byName[name]; len(s) == 2 {
+caught	internal/linked/symbols.go:74	== -> != at 32	TestABIsWithoutSymbols	2s	if s := t.byName[name]; len(s) != 1 {
+caught	internal/linked/symbols.go:74	condition always false	TestFakeLayouts	1s	if s := t.byName[name]; false && (len(s) == 1) {
+caught	internal/linked/symbols.go:74	condition always true	TestABIsWithoutSymbols	1s	if s := t.byName[name]; true || (len(s) == 1) {
+caught	internal/linked/symbols.go:75	0 -> 1 at 11	TestABIsWithoutSymbols	1s	return s[1], true
+caught	internal/linked/symbols.go:75	true -> false at 15	TestFakeLayouts	2s	return s[0], false
+caught	internal/linked/symbols.go:77	false -> true at 18	TestFakeLayouts	1s	return symbol{}, true
+caught	internal/linked/symbols.go:83	false -> true at 17	TestFakeLayouts	2s	found, twice := true, false
+survived	internal/linked/symbols.go:83	false -> true at 24		4s	found, twice := false, true
+caught	internal/linked/symbols.go:84	1 -> 2 at 85	TestFakeLayouts	1s	i := sort.Search(len(t.data), func(i int) bool { return t.data[i].value > addr }) - 2
+caught	internal/linked/symbols.go:84	> -> >= at 73	TestFakeLayouts	1s	i := sort.Search(len(t.data), func(i int) bool { return t.data[i].value >= addr }) - 1
+caught	internal/linked/symbols.go:85	&& -> || at 20	TestFakeLayouts	1s	for n := 0; i >= 0 || t.maxEnd[i] > addr; i, n = i-1, n+1 {
+caught	internal/linked/symbols.go:85	1 -> 2 at 52	TestFakeLayouts	2s	for n := 0; i >= 0 && t.maxEnd[i] > addr; i, n = i-2, n+1 {
+survived	internal/linked/symbols.go:85	0 -> 1 at 10		3s	for n := 1; i >= 0 && t.maxEnd[i] > addr; i, n = i-1, n+1 {
+survived	internal/linked/symbols.go:85	0 -> 1 at 18		3s	for n := 0; i >= 1 && t.maxEnd[i] > addr; i, n = i-1, n+1 {
+survived	internal/linked/symbols.go:85	1 -> 2 at 57		3s	for n := 0; i >= 0 && t.maxEnd[i] > addr; i, n = i-1, n+2 {
+survived	internal/linked/symbols.go:85	> -> >= at 35		5s	for n := 0; i >= 0 && t.maxEnd[i] >= addr; i, n = i-1, n+1 {
+survived	internal/linked/symbols.go:85	>= -> > at 15		4s	for n := 0; i > 0 && t.maxEnd[i] > addr; i, n = i-1, n+1 {
+caught	internal/linked/symbols.go:86	== -> != at 7	TestFakeLayouts	1s	if n != walkLimit {
+caught	internal/linked/symbols.go:86	condition always true	TestFakeLayouts	1s	if true || (n == walkLimit) {
+survived	internal/linked/symbols.go:86	condition always false		4s	if false && (n == walkLimit) {
+survived	internal/linked/symbols.go:87	false -> true at 20		3s	return symbol{}, true
+caught	internal/linked/symbols.go:90	condition always true	TestFakeLayouts	2s	if true || (addr-s.value >= s.size) {
+survived	internal/linked/symbols.go:90	>= -> > at 18		3s	if addr-s.value > s.size {
+survived	internal/linked/symbols.go:90	condition always false		4s	if false && (addr-s.value >= s.size) {
+survived	internal/linked/symbols.go:91	left out: continue		3s	{}
+caught	internal/linked/symbols.go:94	< -> <= at 24	TestFakeLayouts	1s	case !found || s.size <= best.size:
+caught	internal/linked/symbols.go:94	|| -> && at 14	TestFakeLayouts	1s	case !found && s.size < best.size:
+caught	internal/linked/symbols.go:95	false -> true at 33	TestFakeLayouts	2s	best, found, twice = s, true, true
+caught	internal/linked/symbols.go:95	true -> false at 27	TestFakeLayouts	1s	best, found, twice = s, false, false
+caught	internal/linked/symbols.go:96	!= -> == at 32	TestFakeLayouts	2s	case s.size == best.size && s == best:
+caught	internal/linked/symbols.go:96	== -> != at 14	TestFakeLayouts	1s	case s.size != best.size && s != best:
+survived	internal/linked/symbols.go:96	&& -> || at 27		5s	case s.size == best.size || s != best:
+caught	internal/linked/symbols.go:97	left out: twice = true	TestFakeLayouts	1s	{}
+caught	internal/linked/symbols.go:97	true -> false at 11	TestFakeLayouts	1s	twice = false
+caught	internal/linked/symbols.go:100	&& -> || at 20	TestFakeLayouts	1s	return best, found || !twice
+caught	internal/linked/symbols.go:107	>= -> > at 75	TestABIsWithoutSymbols	2s	i := sort.Search(len(t.funcs), func(i int) bool { return t.funcs[i].value > entry })
+caught	internal/linked/symbols.go:108	&& -> || at 24	TestABIsWithoutSymbols	1s	for ; i < len(t.funcs) || t.funcs[i].value == entry; i++ {
+caught	internal/linked/symbols.go:108	< -> <= at 9	TestABIsWithoutSymbols	2s	for ; i <= len(t.funcs) && t.funcs[i].value == entry; i++ {
+caught	internal/linked/symbols.go:108	== -> != at 44	TestABIsWithoutSymbols	2s	for ; i < len(t.funcs) && t.funcs[i].value != entry; i++ {
+caught	internal/linked/symbols.go:110	!= -> == at 12	TestABIsWithoutSymbols	2s	if s.size == end-entry {
+caught	internal/linked/symbols.go:110	condition always false	TestFuncsAgainstNM	3s	if false && (s.size != end-entry) {
+caught	internal/linked/symbols.go:110	condition always true	TestABIsWithoutSymbols	1s	if true || (s.size != end-entry) {
+caught	internal/linked/symbols.go:111	left out: continue	TestFuncsAgainstNM	2s	{}
+caught	internal/linked/symbols.go:114	condition always false	TestABIsWithoutSymbols	2s	if x, ok := strings.CutSuffix(n, ".abi0"); false && (ok) {
+caught	internal/linked/symbols.go:114	condition always true	TestABIsWithoutSymbols	2s	if x, ok := strings.CutSuffix(n, ".abi0"); true || (ok) {
+caught	internal/linked/symbols.go:116	condition always true	TestFakeLayouts	1s	} else if x, ok := strings.CutSuffix(n, ".abiinternal"); true || (ok) {
+survived	internal/linked/symbols.go:116	condition always false		5s	} else if x, ok := strings.CutSuffix(n, ".abiinternal"); false && (ok) {
+caught	internal/linked/symbols.go:119	!= -> == at 10	TestABIsWithoutSymbols	2s	if full == "" && (full != n || abi != a) {
+caught	internal/linked/symbols.go:119	&& -> || at 16	TestABIsWithoutSymbols	1s	if full != "" || (full != n || abi != a) {
+caught	internal/linked/symbols.go:119	condition always true	TestABIsWithoutSymbols	2s	if true || (full != "" && (full != n || abi != a)) {
+survived	internal/linked/symbols.go:119	!= -> == at 25		4s	if full != "" && (full == n || abi != a) {
+survived	internal/linked/symbols.go:119	!= -> == at 37		4s	if full != "" && (full != n || abi == a) {
+survived	internal/linked/symbols.go:119	condition always false		3s	if false && (full != "" && (full != n || abi != a)) {
+survived	internal/linked/symbols.go:119	|| -> && at 30		3s	if full != "" && (full != n && abi != a) {

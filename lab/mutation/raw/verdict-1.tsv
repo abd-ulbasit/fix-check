@@ -1,0 +1,604 @@
+caught	internal/verdict/changes.go:19	left out: w.changed = map[string]bool{}	TestHalfOfAFixThatFitsBoth	1s	{}
+caught	internal/verdict/changes.go:23	== -> != at 54	TestProfile	156s	if gofp.CompareAll(b[n], a[n], gofp.Content).Answer != gofp.Same {
+caught	internal/verdict/changes.go:23	condition always false	TestVariableKnownByItsValue	120s	if false && (gofp.CompareAll(b[n], a[n], gofp.Content).Answer == gofp.Same) {
+caught	internal/verdict/changes.go:23	condition always true	TestProfile	166s	if true || (gofp.CompareAll(b[n], a[n], gofp.Content).Answer == gofp.Same) {
+caught	internal/verdict/changes.go:24	left out: continue	TestVariableKnownByItsValue	137s	{}
+caught	internal/verdict/changes.go:26	condition always false	TestProfile	165s	if false && (isFunc(b[n]) || isFunc(a[n])) {
+caught	internal/verdict/changes.go:26	condition always true	TestDataBehindExportedData	169s	if true || (isFunc(b[n]) || isFunc(a[n])) {
+survived	internal/verdict/changes.go:26	|| -> && at 18		166s	if isFunc(b[n]) && isFunc(a[n]) {
+caught	internal/verdict/changes.go:27	left out: w.changed[n] = true	TestProfile	73s	{}
+survived	internal/verdict/changes.go:27	true -> false at 18		137s	w.changed[n] = false
+caught	internal/verdict/changes.go:29	left out: data = append(data, n)	TestA6DataChains	164s	{}
+caught	internal/verdict/changes.go:34	&& -> || at 20	TestMethodOfAnInterface	136s	if s == w.before || exported(d) && len(b[d]) > 0 {
+caught	internal/verdict/changes.go:34	0 -> 1 at 50	TestDataOnlyPackage	140s	if s == w.before && exported(d) && len(b[d]) > 1 {
+caught	internal/verdict/changes.go:34	condition always false	TestDataOnlyPackage	164s	if false && (s == w.before && exported(d) && len(b[d]) > 0) {
+caught	internal/verdict/changes.go:34	condition always true	TestMethodOfAnInterface	136s	if true || (s == w.before && exported(d) && len(b[d]) > 0) {
+survived	internal/verdict/changes.go:34	&& -> || at 35		167s	if s == w.before && exported(d) || len(b[d]) > 0 {
+survived	internal/verdict/changes.go:34	== -> != at 8		119s	if s != w.before && exported(d) && len(b[d]) > 0 {
+survived	internal/verdict/changes.go:34	> -> >= at 48		165s	if s == w.before && exported(d) && len(b[d]) >= 0 {
+caught	internal/verdict/changes.go:35	left out: j.hidden[d] = usable	TestDataOnlyPackage	163s	{}
+caught	internal/verdict/changes.go:40	0 -> 1 at 26	TestDataBehindExportedData	137s	case len(s.own[n]) == 1:
+caught	internal/verdict/changes.go:40	== -> != at 23	TestDataBehindExportedData	116s	case len(s.own[n]) != 0:
+survived	internal/verdict/changes.go:41	== -> != at 16		165s	case u.Kind != gofp.Func:
+survived	internal/verdict/changes.go:42	left out: w.changed[n] = true		114s	{}
+survived	internal/verdict/changes.go:42	true -> false at 20		136s	w.changed[n] = false
+caught	internal/verdict/changes.go:43	0 -> 1 at 36	TestA6DataChains	163s	case exported(n) && len(b[n]) > 1:
+survived	internal/verdict/changes.go:43	&& -> || at 21		136s	case exported(n) || len(b[n]) > 0:
+survived	internal/verdict/changes.go:43	> -> >= at 34		164s	case exported(n) && len(b[n]) >= 0:
+caught	internal/verdict/changes.go:44	left out: j.hidden[n] = usable	TestDataBehindExportedData	117s	{}
+caught	internal/verdict/changes.go:50	left out: j.changed[n] = true	TestClosureOfAnInlinedFunction	166s	{}
+caught	internal/verdict/changes.go:50	true -> false at 17	TestForkNextToTheFix	137s	j.changed[n] = false
+caught	internal/verdict/changes.go:51	!= -> == at 22	TestNewMethodThatNobodyCalls	137s	if (len(b[n]) == 0) == (len(a[n]) == 0) && method(n, j.fix.Packages) && w.canAsk(n, j.fix.Packages) {
+caught	internal/verdict/changes.go:51	&& -> || at 42	TestMethodOfAnInterface	118s	if (len(b[n]) == 0) != (len(a[n]) == 0) || method(n, j.fix.Packages) && w.canAsk(n, j.fix.Packages) {
+caught	internal/verdict/changes.go:51	&& -> || at 71	TestProfile	138s	if (len(b[n]) == 0) != (len(a[n]) == 0) && method(n, j.fix.Packages) || w.canAsk(n, j.fix.Packages) {
+caught	internal/verdict/changes.go:51	0 -> 1 at 39	TestNewMethodThatNobodyCalls	163s	if (len(b[n]) == 0) != (len(a[n]) == 1) && method(n, j.fix.Packages) && w.canAsk(n, j.fix.Packages) {
+caught	internal/verdict/changes.go:51	== -> != at 16	TestNewMethodThatNobodyCalls	120s	if (len(b[n]) != 0) != (len(a[n]) == 0) && method(n, j.fix.Packages) && w.canAsk(n, j.fix.Packages) {
+caught	internal/verdict/changes.go:51	== -> != at 36	TestNewMethodThatNobodyCalls	163s	if (len(b[n]) == 0) != (len(a[n]) != 0) && method(n, j.fix.Packages) && w.canAsk(n, j.fix.Packages) {
+caught	internal/verdict/changes.go:51	condition always false	TestNewMethodThatNobodyCalls	166s	if false && ((len(b[n]) == 0) != (len(a[n]) == 0) && method(n, j.fix.Packages) && w.canAsk(n, j.fix.Packages)) {
+caught	internal/verdict/changes.go:51	condition always true	TestProfile	158s	if true || ((len(b[n]) == 0) != (len(a[n]) == 0) && method(n, j.fix.Packages) && w.canAsk(n, j.fix.Packages)) {
+caught	internal/verdict/changes.go:52	left out: j.methods[n] = true	TestNewMethodThatNobodyCalls	137s	{}
+survived	internal/verdict/changes.go:52	true -> false at 18		168s	j.methods[n] = false
+caught	internal/verdict/changes.go:54	0 -> 1 at 18	TestProfile	162s	if len(b[n]) == 1 {
+caught	internal/verdict/changes.go:54	== -> != at 15	TestProfile	160s	if len(b[n]) != 0 {
+caught	internal/verdict/changes.go:54	condition always true	TestProfile	96s	if true || (len(b[n]) == 0) {
+survived	internal/verdict/changes.go:54	condition always false		137s	if false && (len(b[n]) == 0) {
+survived	internal/verdict/changes.go:55	left out: continue		166s	{}
+caught	internal/verdict/changes.go:57	!= -> == at 42	TestProfile	163s	if why := j.leavesNoTrace(n, b, a); why == "" {
+caught	internal/verdict/changes.go:57	condition always false	TestProfile	107s	if why := j.leavesNoTrace(n, b, a); false && (why != "") {
+caught	internal/verdict/changes.go:57	condition always true	TestProfile	121s	if why := j.leavesNoTrace(n, b, a); true || (why != "") {
+caught	internal/verdict/changes.go:58	left out: j.hidden[n] = why	TestProfile	163s	{}
+does not compile	internal/verdict/changes.go:71	left out: u[n] = true		0s	{}
+survived	internal/verdict/changes.go:71	true -> false at 9		163s	u[n] = false
+does not compile	internal/verdict/changes.go:74	left out: u[n] = true		0s	{}
+survived	internal/verdict/changes.go:74	true -> false at 9		136s	u[n] = false
+caught	internal/verdict/changes.go:84	> -> >= at 17	TestProfile	136s	if j.unreadable >= 0 {
+caught	internal/verdict/changes.go:84	condition always false	TestUnreadableInlineRecordsAreADoubt	6s	if false && (j.unreadable > 0) {
+caught	internal/verdict/changes.go:84	condition always true	TestProfile	18s	if true || (j.unreadable > 0) {
+survived	internal/verdict/changes.go:84	0 -> 1 at 19		115s	if j.unreadable > 1 {
+does not compile	internal/verdict/changes.go:85	left out: add("inlined functions", fmt.Sprintf("the records of %d func		0s	{}
+caught	internal/verdict/changes.go:87	left out: res = append(res, j.outside...)	TestHostInAnotherPackage	122s	{}
+does not compile	internal/verdict/changes.go:90	left out: gone[k] = j.surelyAbsent(k)		0s	{}
+caught	internal/verdict/changes.go:94	&& -> || at 9	TestProfile	167s	if is || own(name, []string{k}) {
+caught	internal/verdict/changes.go:94	condition always true	TestProfile	120s	if true || (is && own(name, []string{k})) {
+caught	internal/verdict/changes.go:95	true -> false at 11	TestSecondPackageSurelyAbsent	137s	return false
+caught	internal/verdict/changes.go:98	false -> true at 9	TestProfile	157s	return true
+does not compile	internal/verdict/changes.go:102	left out: names[n] = true		0s	{}
+survived	internal/verdict/changes.go:102	true -> false at 13		164s	names[n] = false
+does not compile	internal/verdict/changes.go:105	left out: names[n] = true		0s	{}
+survived	internal/verdict/changes.go:105	true -> false at 13		139s	names[n] = false
+caught	internal/verdict/changes.go:109	&& -> || at 51	TestClosure	163s	case inGone(n) || j.shown(n) || j.outer[n] != "" || j.shown(j.outer[n]): // judged, or listed in outside
+caught	internal/verdict/changes.go:109	|| -> && at 17	TestDotInPath	168s	case inGone(n) && j.shown(n) || j.outer[n] != "" && j.shown(j.outer[n]): // judged, or listed in outside
+caught	internal/verdict/changes.go:109	|| -> && at 31	TestReverted	165s	case inGone(n) || j.shown(n) && j.outer[n] != "" && j.shown(j.outer[n]): // judged, or listed in outside
+survived	internal/verdict/changes.go:109	!= -> == at 45		135s	case inGone(n) || j.shown(n) || j.outer[n] == "" && j.shown(j.outer[n]): // judged, or listed in outside
+caught	internal/verdict/changes.go:110	&& -> || at 21	TestDataOnlyPackage	124s	case why == usable || j.settled(n, fits):
+caught	internal/verdict/changes.go:110	== -> != at 11	TestExportedVariableThatWasCompared	162s	case why != usable && j.settled(n, fits):
+survived	internal/verdict/changes.go:111	!= -> == at 11		137s	case why == "":
+caught	internal/verdict/changes.go:112	left out: add(n, "it was not found, but it may be there: "+why)	TestProfile	134s	{}
+caught	internal/verdict/changes.go:114	left out: add(n, "only one version has this method, and the program do	TestNewMethodThatNobodyCalls	164s	{}
+caught	internal/verdict/changes.go:119	&& -> || at 19	TestProfile	120s	if !w.SourceRead || !told["source"] {
+caught	internal/verdict/changes.go:119	condition always false	TestSourceNotRead	162s	if false && (!w.SourceRead && !told["source"]) {
+caught	internal/verdict/changes.go:119	condition always true	TestDotInPath	48s	if true || (!w.SourceRead && !told["source"]) {
+survived	internal/verdict/changes.go:120	left out: told["source"] = true		122s	{}
+survived	internal/verdict/changes.go:120	true -> false at 20		163s	told["source"] = false
+caught	internal/verdict/changes.go:121	left out: add("the source of the fix", "nobody looked for changes that	TestSourceNotRead	137s	{}
+caught	internal/verdict/changes.go:124	&& -> || at 40	TestSecondPackageSurelyAbsent	166s	if key := c.Name + c.Why; !told[key] || !inGone(c.Name+".") && !inGone(c.Name) {
+caught	internal/verdict/changes.go:124	condition always false	TestA5StructTag	136s	if key := c.Name + c.Why; false && (!told[key] && !inGone(c.Name+".") && !inGone(c.Name)) {
+caught	internal/verdict/changes.go:124	condition always true	TestSecondPackageSurelyAbsent	115s	if key := c.Name + c.Why; true || (!told[key] && !inGone(c.Name+".") && !inGone(c.Name)) {
+survived	internal/verdict/changes.go:124	&& -> || at 63		135s	if key := c.Name + c.Why; !told[key] && !inGone(c.Name+".") || !inGone(c.Name) {
+survived	internal/verdict/changes.go:125	left out: told[key] = true		163s	{}
+survived	internal/verdict/changes.go:125	true -> false at 16		164s	told[key] = false
+caught	internal/verdict/changes.go:126	left out: add(c.Name, "the fix changes it, and a program does not show	TestB9GenericFolds	122s	{}
+caught	internal/verdict/changes.go:136	false -> true at 14	TestDataOnlyPackage	137s	explained := true
+caught	internal/verdict/changes.go:138	> -> >= at 20	TestExportedVariableThatWasCompared	166s	if len(f.neither) >= 0 {
+survived	internal/verdict/changes.go:138	0 -> 1 at 22		120s	if len(f.neither) > 1 {
+survived	internal/verdict/changes.go:138	condition always false		136s	if false && (len(f.neither) > 0) {
+survived	internal/verdict/changes.go:139	left out: continue		163s	{}
+caught	internal/verdict/changes.go:141	left out: explained = true	TestExportedVariableThatWasCompared	121s	{}
+caught	internal/verdict/changes.go:141	true -> false at 14	TestExportedVariableThatWasCompared	163s	explained = false
+caught	internal/verdict/changes.go:145	true -> false at 31	TestExportedVariableThatWasCompared	137s	users[short(u.Key.Name)] = false
+does not compile	internal/verdict/changes.go:145	left out: users[short(u.Key.Name)] = true		0s	{}
+caught	internal/verdict/changes.go:148	false -> true at 11	TestDataBehindExportedData	166s	found := true
+caught	internal/verdict/changes.go:150	|| -> && at 17	TestExportedVariableThatWasCompared	164s	found = found && users[short(e.Func)]
+does not compile	internal/verdict/changes.go:150	left out: found = found || users[short(e.Func)]		0s	{}
+caught	internal/verdict/changes.go:152	condition always false	TestA6DataChains	163s	if false && (!found) {
+caught	internal/verdict/changes.go:152	condition always true	TestExportedVariableThatWasCompared	163s	if true || (!found) {
+caught	internal/verdict/changes.go:153	false -> true at 10	TestDataBehindExportedData	120s	return true
+caught	internal/verdict/changes.go:170	condition always false	TestSecondPackageSurelyAbsent	167s	if false && (!j.present[k]) {
+caught	internal/verdict/changes.go:170	condition always true	TestA4HalfAdded	136s	if true || (!j.present[k]) {
+caught	internal/verdict/changes.go:171	left out: continue	TestSecondPackageSurelyAbsent	164s	{}
+caught	internal/verdict/changes.go:175	condition always false	TestTable	136s	if false && (j.alone[n]) {
+caught	internal/verdict/changes.go:175	condition always true	TestA4HalfAdded	138s	if true || (j.alone[n]) {
+caught	internal/verdict/changes.go:176	left out: continue	TestTable	163s	{}
+caught	internal/verdict/changes.go:179	condition always false	TestA4HalfAdded	120s	if false && (has) {
+survived	internal/verdict/changes.go:179	condition always true		164s	if true || (has) {
+survived	internal/verdict/changes.go:182	true -> false at 21		137s	return match{ok: false, certain: true}
+survived	internal/verdict/changes.go:182	true -> false at 36		167s	return match{ok: true, certain: false}
+does not compile	internal/verdict/changes.go:184	left out: res = append(res, missing{n, lacks(before[n]), lacks(after[n		0s	{}
+does not compile	internal/verdict/changes.go:193	left out: u[n] = true		0s	{}
+survived	internal/verdict/changes.go:193	true -> false at 9		118s	u[n] = false
+does not compile	internal/verdict/changes.go:196	left out: u[n] = true		0s	{}
+survived	internal/verdict/changes.go:196	true -> false at 9		163s	u[n] = false
+caught	internal/verdict/changes.go:205	1 -> 2 at 44	TestMethodOfAnInterface	106s	m := name[strings.LastIndexByte(name, '.')+2:]
+caught	internal/verdict/changes.go:206	condition always false	TestMethodOfAnInterface	107s	if false && (!w.SourceRead) {
+caught	internal/verdict/changes.go:206	condition always true	TestMethodOfAnInterface	107s	if true || (!w.SourceRead) {
+caught	internal/verdict/changes.go:207	true -> false at 9	TestMethodOfAnInterface	102s	return false
+caught	internal/verdict/changes.go:209	condition always false	TestMethodOfAnInterface	45s	if false && (w.Interfaces.Types[strings.TrimSuffix(name, "."+m)]) {
+caught	internal/verdict/changes.go:210	false -> true at 9	TestMethodOfAnInterface	91s	return true
+caught	internal/verdict/changes.go:212	condition always false	TestMethodOfAnInterface	93s	if false && (ast.IsExported(m)) {
+caught	internal/verdict/changes.go:212	condition always true	TestMethodOfAnInterface	48s	if true || (ast.IsExported(m)) {
+caught	internal/verdict/changes.go:213	true -> false at 9	TestMethodOfAnInterface	42s	return false
+caught	internal/verdict/changes.go:216	condition always false	TestNewMethodThatNobodyCalls	137s	if false && (own(name, []string{p})) {
+caught	internal/verdict/changes.go:216	condition always true	TestMethodOfAnInterface	49s	if true || (own(name, []string{p})) {
+caught	internal/verdict/changes.go:220	true -> false at 8	TestMethodOfAnInterface	77s	return false
+caught	internal/verdict/changes.go:228	!= -> == at 14	TestA4HalfAdded	136s	if a.Path() == pkg {
+caught	internal/verdict/changes.go:228	condition always true	TestNotThere	164s	if true || (a.Path() != pkg) {
+survived	internal/verdict/changes.go:228	condition always false		166s	if false && (a.Path() != pkg) {
+survived	internal/verdict/changes.go:229	left out: continue		122s	{}
+caught	internal/verdict/changes.go:233	condition always false	TestA4HalfAdded	166s	if false && (startUp(r.Target.Name, pkg)) {
+caught	internal/verdict/changes.go:233	condition always true	TestVariableKnownByItsValue	137s	if true || (startUp(r.Target.Name, pkg)) {
+caught	internal/verdict/changes.go:234	left out: res[r.Target.Name] = true	TestA4HalfAdded	139s	{}
+caught	internal/verdict/changes.go:234	true -> false at 26	TestA4HalfAdded	163s	res[r.Target.Name] = false
+caught	internal/verdict/changes.go:245	!= -> == at 98	TestNamesOfFunctions	6s	return ok && (rest == "" || rest[0] == '.' && strings.Trim(rest[1:], "0123456789") == "" && rest == ".")
+caught	internal/verdict/changes.go:245	&& -> || at 11	TestNamesOfFunctions	5s	return ok || (rest == "" || rest[0] == '.' && strings.Trim(rest[1:], "0123456789") == "" && rest != ".")
+caught	internal/verdict/changes.go:245	&& -> || at 44	TestNamesOfFunctions	6s	return ok && (rest == "" || rest[0] == '.' || strings.Trim(rest[1:], "0123456789") == "" && rest != ".")
+caught	internal/verdict/changes.go:245	&& -> || at 90	TestNamesOfFunctions	5s	return ok && (rest == "" || rest[0] == '.' && strings.Trim(rest[1:], "0123456789") == "" || rest != ".")
+caught	internal/verdict/changes.go:245	0 -> 1 at 34	TestNamesOfFunctions	4s	return ok && (rest == "" || rest[1] == '.' && strings.Trim(rest[1:], "0123456789") == "" && rest != ".")
+caught	internal/verdict/changes.go:245	1 -> 2 at 65	TestStartUpNames	0s	return ok && (rest == "" || rest[0] == '.' && strings.Trim(rest[2:], "0123456789") == "" && rest != ".")
+caught	internal/verdict/changes.go:245	== -> != at 20	TestNamesOfFunctions	1s	return ok && (rest != "" || rest[0] == '.' && strings.Trim(rest[1:], "0123456789") == "" && rest != ".")
+caught	internal/verdict/changes.go:245	== -> != at 37	TestNamesOfFunctions	5s	return ok && (rest == "" || rest[0] != '.' && strings.Trim(rest[1:], "0123456789") == "" && rest != ".")
+caught	internal/verdict/changes.go:245	== -> != at 84	TestNamesOfFunctions	4s	return ok && (rest == "" || rest[0] == '.' && strings.Trim(rest[1:], "0123456789") != "" && rest != ".")
+caught	internal/verdict/changes.go:245	|| -> && at 26	TestNamesOfFunctions	1s	return ok && (rest == "" && rest[0] == '.' && strings.Trim(rest[1:], "0123456789") == "" && rest != ".")
+caught	internal/verdict/changes.go:251	0 -> 1 at 39	TestSecondPackageSurelyAbsent	137s	if j.present[pkg] || len(j.worlds) == 1 {
+caught	internal/verdict/changes.go:251	== -> != at 36	TestSecondPackageSurelyAbsent	124s	if j.present[pkg] || len(j.worlds) != 0 {
+caught	internal/verdict/changes.go:251	condition always false	TestPackageWithStartThatIsThere	121s	if false && (j.present[pkg] || len(j.worlds) == 0) {
+caught	internal/verdict/changes.go:251	condition always true	TestSecondPackageSurelyAbsent	166s	if true || (j.present[pkg] || len(j.worlds) == 0) {
+caught	internal/verdict/changes.go:251	|| -> && at 19	TestPackageWithStartThatIsThere	167s	if j.present[pkg] && len(j.worlds) == 0 {
+caught	internal/verdict/changes.go:255	== -> != at 87	TestNotThere	137s	old := slices.ContainsFunc(w.before.as, func(a *gofp.Archive) bool { return a.Path() != pkg })
+caught	internal/verdict/changes.go:256	&& -> || at 9	TestSecondPackageSurelyAbsent	164s	if old || len(w.before.startUp(pkg)) == 0 || len(w.after.startUp(pkg)) == 0 {
+caught	internal/verdict/changes.go:256	0 -> 1 at 42	TestSecondPackageSurelyAbsent	122s	if old && len(w.before.startUp(pkg)) == 1 || len(w.after.startUp(pkg)) == 0 {
+caught	internal/verdict/changes.go:256	0 -> 1 at 76	TestNotThere	164s	if old && len(w.before.startUp(pkg)) == 0 || len(w.after.startUp(pkg)) == 1 {
+caught	internal/verdict/changes.go:256	== -> != at 39	TestNotThere	164s	if old && len(w.before.startUp(pkg)) != 0 || len(w.after.startUp(pkg)) == 0 {
+caught	internal/verdict/changes.go:256	== -> != at 73	TestSecondPackageSurelyAbsent	166s	if old && len(w.before.startUp(pkg)) == 0 || len(w.after.startUp(pkg)) != 0 {
+caught	internal/verdict/changes.go:256	condition always false	TestClosure	33s	if false && (old && len(w.before.startUp(pkg)) == 0 || len(w.after.startUp(pkg)) == 0) {
+caught	internal/verdict/changes.go:256	condition always true	TestSecondPackageSurelyAbsent	163s	if true || (old && len(w.before.startUp(pkg)) == 0 || len(w.after.startUp(pkg)) == 0) {
+caught	internal/verdict/changes.go:256	|| -> && at 44	TestNotThere	137s	if old && len(w.before.startUp(pkg)) == 0 && len(w.after.startUp(pkg)) == 0 {
+caught	internal/verdict/changes.go:257	false -> true at 10	TestProfile	164s	return true
+caught	internal/verdict/changes.go:260	true -> false at 8	TestNotThere	167s	return false
+caught	internal/verdict/copies.go:17	condition always false	TestA4HalfAdded	136s	if false && (hasPackage(p, k)) {
+caught	internal/verdict/copies.go:17	condition always true	TestProfile	119s	if true || (hasPackage(p, k)) {
+caught	internal/verdict/copies.go:18	left out: found = append(found, k)	TestA4HalfAdded	166s	{}
+caught	internal/verdict/copies.go:27	condition always false	TestA4HalfAdded	138s	if false && (own(f.Name, one)) {
+caught	internal/verdict/copies.go:27	condition always true	TestProfile	162s	if true || (own(f.Name, one)) {
+caught	internal/verdict/copies.go:28	true -> false at 10	TestOtherCopies	136s	return false
+caught	internal/verdict/copies.go:31	condition always false	TestD3InlinedCopy	167s	if false && (own(n, one)) {
+caught	internal/verdict/copies.go:31	condition always true	TestProfile	163s	if true || (own(n, one)) {
+caught	internal/verdict/copies.go:32	true -> false at 11	TestD3InlinedCopy	117s	return false
+caught	internal/verdict/copies.go:36	false -> true at 8	TestProfile	137s	return true
+caught	internal/verdict/copies.go:45	!= -> == at 35	TestForkNextToTheFix	166s	if pkg, rest := split(name); pkg == "" {
+caught	internal/verdict/copies.go:45	condition always false	TestForkWithMoreFunctions	121s	if pkg, rest := split(name); false && (pkg != "") {
+survived	internal/verdict/copies.go:45	condition always true		135s	if pkg, rest := split(name); true || (pkg != "") {
+caught	internal/verdict/copies.go:46	== -> != at 17	TestDotInPath	1s	if names[pkg] != nil {
+caught	internal/verdict/copies.go:46	condition always false	TestHalfOfAFixThatFitsBoth	1s	if false && (names[pkg] == nil) {
+caught	internal/verdict/copies.go:46	condition always true	TestForkWithMoreFunctions	163s	if true || (names[pkg] == nil) {
+caught	internal/verdict/copies.go:47	left out: names[pkg] = map[string]bool{}	TestHalfOfAFixThatFitsBoth	1s	{}
+does not compile	internal/verdict/copies.go:49	left out: names[pkg][rest] = true		0s	{}
+survived	internal/verdict/copies.go:49	true -> false at 22		137s	names[pkg][rest] = false
+caught	internal/verdict/copies.go:53	left out: see(f.Name)	TestForkWithMoreFunctions	121s	{}
+caught	internal/verdict/copies.go:60	true -> false at 25	TestPlain	136s	known[symbolPath(k)] = false
+does not compile	internal/verdict/copies.go:60	left out: known[symbolPath(k)] = true		0s	{}
+caught	internal/verdict/copies.go:64	condition always false	TestDotInPath	116s	if false && (known[pkg]) {
+caught	internal/verdict/copies.go:64	condition always true	TestForkWithMoreFunctions	166s	if true || (known[pkg]) {
+caught	internal/verdict/copies.go:65	left out: continue	TestClosure	137s	{}
+caught	internal/verdict/copies.go:68	&& -> || at 39	TestTable	166s	if last(symbolPath(k)) == last(pkg) || j.resembles(symbolPath(k), funcs) {
+caught	internal/verdict/copies.go:68	== -> != at 26	TestTable	167s	if last(symbolPath(k)) != last(pkg) && j.resembles(symbolPath(k), funcs) {
+caught	internal/verdict/copies.go:68	condition always false	TestForkNextToTheFix	136s	if false && (last(symbolPath(k)) == last(pkg) && j.resembles(symbolPath(k), funcs)) {
+caught	internal/verdict/copies.go:68	condition always true	TestProfile	153s	if true || (last(symbolPath(k)) == last(pkg) && j.resembles(symbolPath(k), funcs)) {
+caught	internal/verdict/copies.go:69	left out: found[strings.ReplaceAll(pkg, "%2e", ".")] = true	TestForkWithMoreFunctions	166s	{}
+survived	internal/verdict/copies.go:69	true -> false at 49		164s	found[strings.ReplaceAll(pkg, "%2e", ".")] = false
+caught	internal/verdict/copies.go:77	0 -> 1 at 20	TestForkNextToTheFix	119s	shared, changed := 1, false
+survived	internal/verdict/copies.go:77	false -> true at 23		137s	shared, changed := 0, true
+caught	internal/verdict/copies.go:79	condition always false	TestForkNextToTheFix	164s	if false && (j.defined[pkg+"."+f]) {
+caught	internal/verdict/copies.go:79	condition always true	TestForkNextToTheFix	166s	if true || (j.defined[pkg+"."+f]) {
+caught	internal/verdict/copies.go:82	left out: changed = changed || j.changed[pkg+"."+f]	TestForkNextToTheFix	136s	{}
+caught	internal/verdict/copies.go:82	|| -> && at 20	TestForkWithMoreFunctions	138s	changed = changed && j.changed[pkg+"."+f]
+caught	internal/verdict/copies.go:84	&& -> || at 16	TestForkNextToTheFix	163s	return changed || shared*2 > len(funcs)
+survived	internal/verdict/copies.go:84	2 -> 3 at 26		164s	return changed && shared*3 > len(funcs)
+survived	internal/verdict/copies.go:84	> -> >= at 28		118s	return changed && shared*2 >= len(funcs)
+caught	internal/verdict/copies.go:89	left out: name = short(name)	TestNamesOfFunctions	5s	{}
+caught	internal/verdict/copies.go:91	condition always false	TestNamesOfFunctions	0s	if false && (end < 0) {
+survived	internal/verdict/copies.go:91	0 -> 1 at 10		136s	if end < 1 {
+survived	internal/verdict/copies.go:91	< -> <= at 8		166s	if end <= 0 {
+survived	internal/verdict/copies.go:91	condition always true		122s	if true || (end < 0) {
+caught	internal/verdict/copies.go:92	left out: end = len(name)	TestNamesOfFunctions	1s	{}
+caught	internal/verdict/copies.go:95	1 -> 2 at 37	TestNamesOfFunctions	6s	dot := strings.IndexByte(name[slash+2:], '.')
+caught	internal/verdict/copies.go:96	condition always false	TestNamesOfFunctions	2s	if false && (dot < 0 || strings.HasPrefix(name, "type:") || strings.HasPrefix(name, "go:")) {
+caught	internal/verdict/copies.go:96	|| -> && at 12	TestNamesOfFunctions	2s	if dot < 0 && strings.HasPrefix(name, "type:") || strings.HasPrefix(name, "go:") {
+caught	internal/verdict/copies.go:96	|| -> && at 48	TestNamesOfFunctions	4s	if dot < 0 || strings.HasPrefix(name, "type:") && strings.HasPrefix(name, "go:") {
+survived	internal/verdict/copies.go:96	0 -> 1 at 10		137s	if dot < 1 || strings.HasPrefix(name, "type:") || strings.HasPrefix(name, "go:") {
+survived	internal/verdict/copies.go:96	< -> <= at 8		121s	if dot <= 0 || strings.HasPrefix(name, "type:") || strings.HasPrefix(name, "go:") {
+caught	internal/verdict/copies.go:99	1 -> 2 at 20	TestNamesOfFunctions	6s	return name[:slash+2+dot], name[slash+dot+2:]
+caught	internal/verdict/copies.go:99	2 -> 3 at 43	TestNamesOfFunctions	6s	return name[:slash+1+dot], name[slash+dot+3:]
+caught	internal/verdict/copies.go:112	== -> != at 6	TestClosure	123s	if b != nil {
+caught	internal/verdict/copies.go:112	condition always true	TestClosure	138s	if true || (b == nil) {
+survived	internal/verdict/copies.go:112	condition always false		167s	if false && (b == nil) {
+caught	internal/verdict/copies.go:117	== -> != at 11	TestSetting	167s	if s.Key != "DefaultGODEBUG" {
+caught	internal/verdict/copies.go:117	condition always false	TestSetting	136s	if false && (s.Key == "DefaultGODEBUG") {
+survived	internal/verdict/copies.go:117	condition always true		163s	if true || (s.Key == "DefaultGODEBUG") {
+does not compile	internal/verdict/copies.go:120	left out: set[key] = kv		0s	{}
+caught	internal/verdict/copies.go:124	|| -> && at 36	TestSetenvOfSyscall	165s	changes := p.Mentions("os.Setenv") && p.Mentions("syscall.Setenv")
+caught	internal/verdict/copies.go:126	condition always false	TestSetting	137s	if kv, ok := set[strings.TrimPrefix(name, "#")]; false && (ok) {
+caught	internal/verdict/copies.go:126	condition always true	TestSetting	124s	if kv, ok := set[strings.TrimPrefix(name, "#")]; true || (ok) {
+survived	internal/verdict/copies.go:129	<= -> < at 29		163s	for d := '0'; changes && d < '9'; d++ {
+time	internal/verdict/copies.go:129	&& -> || at 24		361s	for d := '0'; changes || d <= '9'; d++ {
+caught	internal/verdict/copies.go:130	&& -> || at 84	TestSetting	139s	if text := fmt.Sprintf("%s=%c", strings.TrimPrefix(name, "#"), d); p.Holds(text) || !holds(fix, text) {
+caught	internal/verdict/copies.go:130	condition always false	TestSetting	164s	if text := fmt.Sprintf("%s=%c", strings.TrimPrefix(name, "#"), d); false && (p.Holds(text) && !holds(fix, text)) {
+caught	internal/verdict/copies.go:130	condition always true	TestSetting	137s	if text := fmt.Sprintf("%s=%c", strings.TrimPrefix(name, "#"), d); true || (p.Holds(text) && !holds(fix, text)) {
+caught	internal/verdict/copies.go:141	!= -> == at 50	TestSetting	27s	if m := settingName.FindStringSubmatch(name); m == nil {
+caught	internal/verdict/copies.go:141	condition always false	TestSetting	137s	if m := settingName.FindStringSubmatch(name); false && (m != nil) {
+caught	internal/verdict/copies.go:141	condition always true	TestSetenvOfSyscall	15s	if m := settingName.FindStringSubmatch(name); true || (m != nil) {
+caught	internal/verdict/copies.go:142	1 -> 2 at 11	TestC1Flags	50s	names[m[2]] = true
+caught	internal/verdict/copies.go:142	left out: names[m[1]] = true	TestSetting	120s	{}
+survived	internal/verdict/copies.go:142	true -> false at 17		136s	names[m[1]] = false
+survived	internal/verdict/copies.go:150	left out: eachText(fix, func(name string) { found = found || strings.C		164s	{}
+survived	internal/verdict/copies.go:150	|| -> && at 49		137s	eachText(fix, func(name string) { found = found && strings.Contains(name, text) })
+caught	internal/verdict/copies.go:158	condition always false	TestSetting	139s	if false && (strings.HasPrefix(s.Key.Name, `go:string."`) || strings.HasPrefix(s.Key.Name, `go.string."`)) {
+caught	internal/verdict/copies.go:158	|| -> && at 52	TestSetting	165s	if strings.HasPrefix(s.Key.Name, `go:string."`) && strings.HasPrefix(s.Key.Name, `go.string."`) {
+survived	internal/verdict/copies.go:158	condition always true		124s	if true || (strings.HasPrefix(s.Key.Name, `go:string."`) || strings.HasPrefix(s.Key.Name, `go.string."`)) {
+caught	internal/verdict/copies.go:159	left out: do(s.Key.Name)	TestSetting	168s	{}
+caught	internal/verdict/fit.go:28	&& -> || at 33	TestDecide	0s	case len(f.unsure) > 0 || b > 0 || a > 0:
+caught	internal/verdict/fit.go:28	0 -> 1 at 31	TestDecide	6s	case len(f.unsure) > 0 || b > 1 && a > 0:
+caught	internal/verdict/fit.go:28	0 -> 1 at 40	TestDecide	6s	case len(f.unsure) > 0 || b > 0 && a > 1:
+caught	internal/verdict/fit.go:28	> -> >= at 20	TestDecide	0s	case len(f.unsure) >= 0 || b > 0 && a > 0:
+caught	internal/verdict/fit.go:28	> -> >= at 29	TestDecide	6s	case len(f.unsure) > 0 || b >= 0 && a > 0:
+caught	internal/verdict/fit.go:28	> -> >= at 38	TestDecide	0s	case len(f.unsure) > 0 || b > 0 && a >= 0:
+caught	internal/verdict/fit.go:28	|| -> && at 24	TestDecide	5s	case len(f.unsure) > 0 && b > 0 && a > 0:
+caught	internal/verdict/fit.go:30	0 -> 1 at 10	TestDecide	1s	case b > 1:
+caught	internal/verdict/fit.go:30	> -> >= at 8	TestDecide	6s	case b >= 0:
+caught	internal/verdict/fit.go:32	0 -> 1 at 10	TestDecide	6s	case a > 1:
+caught	internal/verdict/fit.go:32	> -> >= at 8	TestDecide	5s	case a >= 0:
+caught	internal/verdict/fit.go:41	0 -> 1 at 22	TestDecide	0s	case len(f.unsure) > 1:
+caught	internal/verdict/fit.go:41	> -> >= at 20	TestDecide	1s	case len(f.unsure) >= 0:
+caught	internal/verdict/fit.go:42	0 -> 1 at 18	TestDecide	0s	return f.unsure[1].String()
+caught	internal/verdict/fit.go:43	> -> >= at 20	TestDecide	1s	case len(f.before) >= 0:
+survived	internal/verdict/fit.go:43	0 -> 1 at 22		163s	case len(f.before) > 1:
+caught	internal/verdict/fit.go:44	0 -> 1 at 130	TestDecide	1s	return fmt.Sprintf("in context %s some changed functions have the fix and some do not: %s has it, %s does not", f.name, f.after[1].Func, f.before[0].Func)
+caught	internal/verdict/fit.go:44	0 -> 1 at 148	TestDecide	0s	return fmt.Sprintf("in context %s some changed functions have the fix and some do not: %s has it, %s does not", f.name, f.after[0].Func, f.before[1].Func)
+does not compile	internal/verdict/fit.go:56	left out: res = append(res, j.fit(w))		0s	{}
+does not compile	internal/verdict/fit.go:66	left out: res.add(f.Name, b[f], a[f])		0s	{}
+does not compile	internal/verdict/fit.go:69	left out: res.add(m.name, m.before, m.after)		0s	{}
+caught	internal/verdict/fit.go:76	&& -> || at 12	TestDecide	5s	case !b.ok || !a.ok:
+caught	internal/verdict/fit.go:77	left out: f.neither = append(f.neither, Evidence{name, Neither, "again	TestDecide	6s	{}
+caught	internal/verdict/fit.go:78	&& -> || at 11	TestDecide	5s	case b.ok || a.ok:
+caught	internal/verdict/fit.go:79	condition always false	TestHalfOfAFixThatFitsBoth	136s	if why, same := sameVersions(b.sym, a.sym); false && (!same) {
+caught	internal/verdict/fit.go:79	condition always true	TestDecide	4s	if why, same := sameVersions(b.sym, a.sym); true || (!same) {
+does not compile	internal/verdict/fit.go:80	left out: f.unsure = append(f.unsure, Evidence{name, Undecided, "the f		0s	{}
+survived	internal/verdict/fit.go:81	left out: return		164s	{}
+caught	internal/verdict/fit.go:84	&& -> || at 11	TestSwappedVariables	121s	case b.ok || b.certain:
+caught	internal/verdict/fit.go:85	left out: f.before = append(f.before, Evidence{name, Before, "the vers	TestDecide	5s	{}
+caught	internal/verdict/fit.go:86	&& -> || at 11	TestDecide	6s	case a.ok || a.certain:
+caught	internal/verdict/fit.go:87	left out: f.after = append(f.after, Evidence{name, After, "the version	TestDecide	4s	{}
+caught	internal/verdict/fit.go:91	left out: f.unsure = append(f.unsure, Evidence{name, Undecided, "perha	TestDecide	5s	{}
+caught	internal/verdict/fit.go:98	== -> != at 6	TestDecide	6s	if b != a { // one archive serves both sides, or this is a start-up function that both lack
+caught	internal/verdict/fit.go:99	true -> false at 13	TestDecide	6s	return "", false
+caught	internal/verdict/fit.go:101	== -> != at 18	TestTable	166s	if b == nil || a != nil {
+caught	internal/verdict/fit.go:101	== -> != at 6	TestSetting	119s	if b != nil || a == nil {
+caught	internal/verdict/fit.go:101	condition always true	TestExtraFunctionInOneContext	163s	if true || (b == nil || a == nil) {
+survived	internal/verdict/fit.go:101	condition always false		163s	if false && (b == nil || a == nil) {
+survived	internal/verdict/fit.go:101	|| -> && at 13		138s	if b == nil && a == nil {
+survived	internal/verdict/fit.go:102	false -> true at 38		136s	return "only one of them is there", true
+caught	internal/verdict/fit.go:105	== -> != at 13	TestHalfOfAFixThatFitsBoth	1s	if r.Answer != gofp.Same {
+caught	internal/verdict/fit.go:105	condition always false	TestHalfOfAFixThatFitsBoth	1s	if false && (r.Answer == gofp.Same) {
+caught	internal/verdict/fit.go:105	condition always true	TestHalfOfAFixThatFitsBoth	139s	if true || (r.Answer == gofp.Same) {
+caught	internal/verdict/fit.go:106	true -> false at 13	TestExtraFunctionInOneContext	137s	return "", false
+caught	internal/verdict/fit.go:108	0 -> 1 at 14	TestHalfOfAFixThatFitsBoth	1s	return r.Why[1].String(), false
+caught	internal/verdict/fit.go:108	false -> true at 27	TestHalfOfAFixThatFitsBoth	164s	return r.Why[0].String(), true
+caught	internal/verdict/fit.go:129	left out: res[f] = m	TestDotInPath	138s	{}
+caught	internal/verdict/fit.go:130	condition always true	TestTable	163s	if true || (!m.ok || m.certain) {
+survived	internal/verdict/fit.go:130	condition always false		166s	if false && (!m.ok || m.certain) {
+survived	internal/verdict/fit.go:130	|| -> && at 11		136s	if !m.ok && m.certain {
+survived	internal/verdict/fit.go:131	left out: continue		116s	{}
+caught	internal/verdict/fit.go:133	left out: open = append(open, f)	TestVariableOfAnotherPackage	137s	{}
+caught	internal/verdict/fit.go:135	condition always true	TestVariableOfAnotherPackage	166s	if true || (asked[v]) {
+survived	internal/verdict/fit.go:135	condition always false		136s	if false && (asked[v]) {
+survived	internal/verdict/fit.go:136	left out: continue		119s	{}
+survived	internal/verdict/fit.go:138	left out: asked[v] = true		163s	{}
+survived	internal/verdict/fit.go:138	true -> false at 14		137s	asked[v] = false
+does not compile	internal/verdict/fit.go:140	left out: _ = names.Learn(l.f, l.s)		0s	{}
+caught	internal/verdict/fit.go:145	condition always true	TestA4HalfAdded	3s	if err := names.Learn(f, res[f].sym); true || (errors.Is(err, gofp.ErrConflict)) {
+survived	internal/verdict/fit.go:145	condition always false		137s	if err := names.Learn(f, res[f].sym); false && (errors.Is(err, gofp.ErrConflict)) {
+survived	internal/verdict/fit.go:146	left out: res[f] = match{why: err.Error()}		166s	{}
+survived	internal/verdict/fit.go:150	condition always true		121s	if m := res[f]; true || (m.ok) {
+caught	internal/verdict/fit.go:151	left out: res[f] = s.weigh(f, m.sym, gofp.CompareLinkedNames(j.p, f, m	TestVariableOfAnotherPackage	137s	{}
+survived	internal/verdict/fit.go:161	condition always false		166s	if false && (m.certain) {
+survived	internal/verdict/fit.go:161	condition always true		163s	if true || (m.certain) {
+caught	internal/verdict/fit.go:164	condition always false	TestVariableOfAnotherPackage	163s	if false && (m.ok && !best.ok || best.sym == nil) {
+survived	internal/verdict/fit.go:164	&& -> || at 10		116s	if m.ok || !best.ok || best.sym == nil {
+survived	internal/verdict/fit.go:164	== -> != at 34		166s	if m.ok && !best.ok || best.sym != nil {
+survived	internal/verdict/fit.go:164	condition always true		163s	if true || (m.ok && !best.ok || best.sym == nil) {
+survived	internal/verdict/fit.go:164	|| -> && at 22		137s	if m.ok && !best.ok && best.sym == nil {
+caught	internal/verdict/fit.go:165	left out: best = m	TestVariableOfAnotherPackage	136s	{}
+caught	internal/verdict/fit.go:180	condition always false	TestOnlyNeutral	4s	if false && (!ok) {
+survived	internal/verdict/fit.go:180	condition always true		165s	if true || (!ok) {
+caught	internal/verdict/fit.go:181	left out: r = gofp.CompareLinked(j.p, f, s)	TestA4HalfAdded	1s	{}
+survived	internal/verdict/fit.go:182	left out: j.results[k] = r		136s	{}
+caught	internal/verdict/fit.go:189	== -> != at 13	TestWeigh	1s	if r.Answer != gofp.Same {
+caught	internal/verdict/fit.go:189	condition always false	TestWeigh	0s	if false && (r.Answer == gofp.Same) {
+caught	internal/verdict/fit.go:189	condition always true	TestWeigh	6s	if true || (r.Answer == gofp.Same) {
+caught	internal/verdict/fit.go:190	true -> false at 19	TestWeigh	5s	return match{ok: false, certain: true, sym: d}
+caught	internal/verdict/fit.go:190	true -> false at 34	TestWeigh	6s	return match{ok: true, certain: false, sym: d}
+caught	internal/verdict/fit.go:192	0 -> 1 at 88	TestWeigh	0s	m := match{ok: r.Answer == gofp.Unknown, certain: r.Answer == gofp.Unknown, why: r.Why[1].String(), sym: d}
+caught	internal/verdict/fit.go:192	== -> != at 25	TestWeigh	6s	m := match{ok: r.Answer != gofp.Unknown, certain: r.Answer == gofp.Unknown, why: r.Why[0].String(), sym: d}
+caught	internal/verdict/fit.go:192	== -> != at 60	TestWeigh	4s	m := match{ok: r.Answer == gofp.Unknown, certain: r.Answer != gofp.Unknown, why: r.Why[0].String(), sym: d}
+caught	internal/verdict/fit.go:194	condition always false	TestWeigh	5s	if false && (!w.NameOnly()) {
+caught	internal/verdict/fit.go:194	condition always true	TestWeigh	6s	if true || (!w.NameOnly()) {
+caught	internal/verdict/fit.go:197	!= -> == at 12	TestWeigh	4s	if w.Code == "data-name" || w.Name == "" || !s.private(w.Name, d.Key.Name) && !s.unmistakable(w.Name) {
+caught	internal/verdict/fit.go:197	&& -> || at 77	TestWeigh	4s	if w.Code != "data-name" || w.Name == "" || !s.private(w.Name, d.Key.Name) || !s.unmistakable(w.Name) {
+caught	internal/verdict/fit.go:197	== -> != at 37	TestWeigh	6s	if w.Code != "data-name" || w.Name != "" || !s.private(w.Name, d.Key.Name) && !s.unmistakable(w.Name) {
+caught	internal/verdict/fit.go:197	condition always false	TestWeigh	6s	if false && (w.Code != "data-name" || w.Name == "" || !s.private(w.Name, d.Key.Name) && !s.unmistakable(w.Name)) {
+caught	internal/verdict/fit.go:197	condition always true	TestWeigh	5s	if true || (w.Code != "data-name" || w.Name == "" || !s.private(w.Name, d.Key.Name) && !s.unmistakable(w.Name)) {
+caught	internal/verdict/fit.go:197	|| -> && at 27	TestWeigh	5s	if w.Code != "data-name" && w.Name == "" || !s.private(w.Name, d.Key.Name) && !s.unmistakable(w.Name) {
+caught	internal/verdict/fit.go:197	|| -> && at 43	TestWeigh	6s	if w.Code != "data-name" || w.Name == "" && !s.private(w.Name, d.Key.Name) && !s.unmistakable(w.Name) {
+caught	internal/verdict/fit.go:198	false -> true at 22	TestWeigh	4s	m.certain, m.why = true, w.String()
+caught	internal/verdict/fit.go:199	!= -> == at 38	TestVariableOfAnotherPackage	163s	if w.Code == "data-name" && w.Name == "" {
+caught	internal/verdict/fit.go:199	condition always false	TestVariableOfAnotherPackage	116s	if false && (w.Code == "data-name" && w.Name != "") {
+survived	internal/verdict/fit.go:199	&& -> || at 28		137s	if w.Code == "data-name" || w.Name != "" {
+survived	internal/verdict/fit.go:199	condition always true		163s	if true || (w.Code == "data-name" && w.Name != "") {
+caught	internal/verdict/fit.go:200	left out: m.unnamed = append(m.unnamed, w.Name)	TestVariableOfAnotherPackage	137s	{}
+caught	internal/verdict/fit.go:210	condition always false	TestWeigh	6s	if false && (exported(variable)) {
+caught	internal/verdict/fit.go:210	condition always true	TestWeigh	6s	if true || (exported(variable)) {
+caught	internal/verdict/fit.go:211	false -> true at 9	TestWeigh	6s	return true
+caught	internal/verdict/fit.go:214	!= -> == at 16	TestWeigh	5s	if u.Key.Name == user && !strings.HasPrefix(u.Key.Name, "go:") {
+caught	internal/verdict/fit.go:214	&& -> || at 24	TestWeigh	6s	if u.Key.Name != user || !strings.HasPrefix(u.Key.Name, "go:") {
+caught	internal/verdict/fit.go:214	condition always false	TestWeigh	4s	if false && (u.Key.Name != user && !strings.HasPrefix(u.Key.Name, "go:")) {
+caught	internal/verdict/fit.go:214	condition always true	TestWeigh	6s	if true || (u.Key.Name != user && !strings.HasPrefix(u.Key.Name, "go:")) {
+caught	internal/verdict/fit.go:215	false -> true at 10	TestWeigh	5s	return true
+caught	internal/verdict/fit.go:218	true -> false at 8	TestWeigh	6s	return false
+caught	internal/verdict/fit.go:223	&& -> || at 104	TestSwappedVariables	164s	return slices.ContainsFunc(s.as, func(a *gofp.Archive) bool { return own(variable, []string{a.Path()}) || a.Unmistakable(variable) })
+caught	internal/verdict/job.go:56	left out: j.alone[short(f.Name)] = true	TestReverted	136s	{}
+caught	internal/verdict/job.go:56	true -> false at 27	TestReverted	139s	j.alone[short(f.Name)] = false
+caught	internal/verdict/job.go:58	true -> false at 25	TestHostInAnotherPackage	163s	j.inlined[short(n)] = false
+does not compile	internal/verdict/job.go:58	left out: j.inlined[short(n)] = true		0s	{}
+caught	internal/verdict/job.go:61	!= -> == at 22	TestProfile	116s	if b := p.Build(); b == nil {
+caught	internal/verdict/job.go:61	condition always false	TestProfile	158s	if b := p.Build(); false && (b != nil) {
+survived	internal/verdict/job.go:61	condition always true		137s	if b := p.Build(); true || (b != nil) {
+caught	internal/verdict/job.go:63	!= -> == at 33	TestProfile	137s	if s.Key == "-pgo" && s.Value == "" && s.Value != "off" { // with a profile, large functions are inlined too
+caught	internal/verdict/job.go:63	!= -> == at 50	TestProfile	161s	if s.Key == "-pgo" && s.Value != "" && s.Value == "off" { // with a profile, large functions are inlined too
+caught	internal/verdict/job.go:63	&& -> || at 22	TestProfile	122s	if s.Key == "-pgo" || s.Value != "" && s.Value != "off" { // with a profile, large functions are inlined too
+caught	internal/verdict/job.go:63	&& -> || at 39	TestProfile	163s	if s.Key == "-pgo" && s.Value != "" || s.Value != "off" { // with a profile, large functions are inlined too
+caught	internal/verdict/job.go:63	== -> != at 12	TestProfile	136s	if s.Key != "-pgo" && s.Value != "" && s.Value != "off" { // with a profile, large functions are inlined too
+caught	internal/verdict/job.go:64	left out: j.inlining = 1 << 62	TestProfile	166s	{}
+does not compile	internal/verdict/job.go:64	1 -> 2 at 17		0s	j.inlining = 2 << 62
+does not compile	internal/verdict/job.go:64	62 -> 63 at 22		0s	j.inlining = 1 << 63
+caught	internal/verdict/job.go:70	left out: j.learnChanges(w)	TestProfile	110s	{}
+caught	internal/verdict/job.go:74	true -> false at 17	TestPackageWithStartThatIsThere	137s	j.present[k] = false
+does not compile	internal/verdict/job.go:74	left out: j.present[k] = true		0s	{}
+caught	internal/verdict/job.go:76	left out: j.choose()	TestVariableKnownByItsValue	163s	{}
+caught	internal/verdict/job.go:86	== -> != at 13	TestExtraFunctionInOneContext	117s	if x.Kind != gofp.Func {
+caught	internal/verdict/job.go:86	condition always false	TestExtraFunctionInOneContext	166s	if false && (x.Kind == gofp.Func) {
+survived	internal/verdict/job.go:86	condition always true		137s	if true || (x.Kind == gofp.Func) {
+caught	internal/verdict/job.go:87	left out: s.defs[n] = append(s.defs[n], x)	TestExtraFunctionInOneContext	164s	{}
+caught	internal/verdict/job.go:88	left out: j.defined[n] = true	TestForkWithMoreFunctions	136s	{}
+caught	internal/verdict/job.go:88	true -> false at 19	TestForkNextToTheFix	163s	j.defined[n] = false
+caught	internal/verdict/job.go:90	&& -> || at 11	TestMethodOfAnInterface	163s	if ours || x.Kind == gofp.Func && !own(n, j.fix.Packages) && !helper(n) {
+caught	internal/verdict/job.go:90	== -> != at 21	TestB1Linkname	163s	if ours && x.Kind != gofp.Func && !own(n, j.fix.Packages) && !helper(n) {
+caught	internal/verdict/job.go:90	condition always false	TestB1Linkname	163s	if false && (ours && x.Kind == gofp.Func && !own(n, j.fix.Packages) && !helper(n)) {
+caught	internal/verdict/job.go:90	condition always true	TestMethodOfAnInterface	167s	if true || (ours && x.Kind == gofp.Func && !own(n, j.fix.Packages) && !helper(n)) {
+survived	internal/verdict/job.go:90	&& -> || at 34		118s	if ours && x.Kind == gofp.Func || !own(n, j.fix.Packages) && !helper(n) {
+survived	internal/verdict/job.go:90	&& -> || at 61		137s	if ours && x.Kind == gofp.Func && !own(n, j.fix.Packages) || !helper(n) {
+caught	internal/verdict/job.go:91	left out: j.pushed[n] = true	TestB1Linkname	136s	{}
+caught	internal/verdict/job.go:91	true -> false at 18	TestB1Linkname	137s	j.pushed[n] = false
+caught	internal/verdict/job.go:93	condition always false	TestProfile	64s	if false && (own(n, j.fix.Packages) || j.pushed[n]) {
+caught	internal/verdict/job.go:93	condition always true	TestMethodOfAnInterface	163s	if true || (own(n, j.fix.Packages) || j.pushed[n]) {
+caught	internal/verdict/job.go:93	|| -> && at 29	TestProfile	163s	if own(n, j.fix.Packages) && j.pushed[n] {
+caught	internal/verdict/job.go:94	left out: s.own[n] = append(s.own[n], x)	TestProfile	118s	{}
+survived	internal/verdict/job.go:103	|| -> && at 109		122s	return strings.Contains(name, "[") || strings.HasPrefix(name, "type:") || strings.HasPrefix(name, "type..") &&
+survived	internal/verdict/job.go:103	|| -> && at 36		166s	return strings.Contains(name, "[") && strings.HasPrefix(name, "type:") || strings.HasPrefix(name, "type..") ||
+survived	internal/verdict/job.go:103	|| -> && at 72		135s	return strings.Contains(name, "[") || strings.HasPrefix(name, "type:") && strings.HasPrefix(name, "type..") ||
+does not compile	internal/verdict/job.go:104	left out: strings.HasPrefix(name, "go:") || strings.HasPrefix(name, "g		0s	{}
+survived	internal/verdict/job.go:104	|| -> && at 33		136s	strings.HasPrefix(name, "go:") && strings.HasPrefix(name, "go.")
+caught	internal/verdict/job.go:109	condition always false	TestWeigh	4s	if u, ok := s.seen[name]; false && (ok) {
+caught	internal/verdict/job.go:109	condition always true	TestDataBehindExportedData	164s	if u, ok := s.seen[name]; true || (ok) {
+survived	internal/verdict/job.go:113	true -> false at 60		137s	names, known, res := []string{name}, map[string]bool{name: false}, []*gofp.Sym(nil)
+caught	internal/verdict/job.go:114	0 -> 1 at 18	TestSwappedVariables	122s	for len(names) > 1 {
+time	internal/verdict/job.go:114	> -> >= at 16		361s	for len(names) >= 0 {
+caught	internal/verdict/job.go:118	condition always false	TestSwappedVariables	137s	if false && (!known[u.Key.Name]) {
+survived	internal/verdict/job.go:119	left out: known[u.Key.Name] = true		164s	{}
+survived	internal/verdict/job.go:119	true -> false at 25		163s	known[u.Key.Name] = false
+caught	internal/verdict/job.go:120	left out: res = append(res, u)	TestSwappedVariables	116s	{}
+survived	internal/verdict/job.go:121	!= -> == at 15		137s	if u.Kind == gofp.Func {
+survived	internal/verdict/job.go:121	condition always false		166s	if false && (u.Kind != gofp.Func) {
+survived	internal/verdict/job.go:121	condition always true		167s	if true || (u.Kind != gofp.Func) {
+survived	internal/verdict/job.go:122	left out: next = append(next, u.Key.Name)		163s	{}
+time	internal/verdict/job.go:127	left out: names = next		361s	{}
+survived	internal/verdict/job.go:129	left out: s.seen[name] = res		163s	{}
+caught	internal/verdict/job.go:140	condition always true	TestHostInAnotherPackage	165s	if true || (j.alone[n]) {
+survived	internal/verdict/job.go:140	condition always false		117s	if false && (j.alone[n]) {
+survived	internal/verdict/job.go:141	left out: continue		138s	{}
+caught	internal/verdict/job.go:143	left out: inside[n] = true	TestB5VulnerableWithDoubt	164s	{}
+caught	internal/verdict/job.go:143	true -> false at 14	TestB5VulnerableWithDoubt	167s	inside[n] = false
+caught	internal/verdict/job.go:144	!= -> == at 24	TestClosureOfAnInlinedFunction	138s	if o := j.outer[n]; o == "" && !j.alone[o] {
+caught	internal/verdict/job.go:144	condition always false	TestClosureOfAnInlinedFunction	163s	if o := j.outer[n]; false && (o != "" && !j.alone[o]) {
+survived	internal/verdict/job.go:144	&& -> || at 30		137s	if o := j.outer[n]; o != "" || !j.alone[o] {
+survived	internal/verdict/job.go:144	condition always true		163s	if o := j.outer[n]; true || (o != "" && !j.alone[o]) {
+caught	internal/verdict/job.go:145	left out: inside[o] = true	TestClosureOfAnInlinedFunction	136s	{}
+caught	internal/verdict/job.go:145	true -> false at 15	TestClosureOfAnInlinedFunction	118s	inside[o] = false // a closure is compiled with the function around it, under the name of whatever took that in
+caught	internal/verdict/job.go:150	|| -> && at 33	TestReverted	166s	ours := own(n, j.fix.Packages) && j.pushed[n]
+caught	internal/verdict/job.go:151	|| -> && at 61	TestClosure	125s	elsewhere := !j.defined[n] && (strings.HasSuffix(n, "-fm") && strings.Contains(n, "[")) // made by the package that uses it
+survived	internal/verdict/job.go:151	&& -> || at 29		135s	elsewhere := !j.defined[n] || (strings.HasSuffix(n, "-fm") || strings.Contains(n, "[")) // made by the package that uses it
+caught	internal/verdict/job.go:152	&& -> || at 10	TestProfile	135s	if ours || !elsewhere {
+caught	internal/verdict/job.go:152	condition always false	TestReverted	167s	if false && (ours && !elsewhere) {
+caught	internal/verdict/job.go:152	condition always true	TestProfile	162s	if true || (ours && !elsewhere) {
+caught	internal/verdict/job.go:153	left out: j.judged = append(j.judged, f)	TestDotInPath	120s	{}
+survived	internal/verdict/job.go:154	left out: continue		137s	{}
+caught	internal/verdict/job.go:156	&& -> || at 10	TestProfile	166s	if ours || strings.Contains(n, "[") {
+caught	internal/verdict/job.go:156	condition always true	TestProfile	118s	if true || (ours && strings.Contains(n, "[")) {
+caught	internal/verdict/job.go:157	left out: j.outside = append(j.outside, Evidence{n, Undecided, strange	TestGenericFunctionOfAnotherVersion	137s	{}
+survived	internal/verdict/job.go:158	left out: continue		164s	{}
+caught	internal/verdict/job.go:162	0 -> 1 at 11	TestClosureOfAnInlinedFunction	119s	case i < 1:
+caught	internal/verdict/job.go:162	< -> <= at 9	TestB5VulnerableWithDoubt	167s	case i <= 0:
+caught	internal/verdict/job.go:164	left out: j.judged = append(j.judged, f)	TestHostInAnotherPackage	137s	{}
+caught	internal/verdict/job.go:166	left out: j.outside = append(j.outside, Evidence{short(f.Inlined[i]), 	TestB5VulnerableWithDoubt	167s	{}
+caught	internal/verdict/job.go:170	&& -> || at 30	TestProfile	165s	if strings.Contains(n, "[") || !j.defined[n] && own(n, j.fix.Packages) {
+caught	internal/verdict/job.go:170	&& -> || at 47	TestProfile	163s	if strings.Contains(n, "[") && !j.defined[n] || own(n, j.fix.Packages) {
+caught	internal/verdict/job.go:170	condition always false	TestGenericFunctionOfAnotherVersion	164s	if false && (strings.Contains(n, "[") && !j.defined[n] && own(n, j.fix.Packages)) {
+caught	internal/verdict/job.go:170	condition always true	TestProfile	137s	if true || (strings.Contains(n, "[") && !j.defined[n] && own(n, j.fix.Packages)) {
+caught	internal/verdict/job.go:171	left out: j.outside = append(j.outside, Evidence{n, Undecided, strange	TestGenericFunctionOfAnotherVersion	166s	{}
+caught	internal/verdict/job.go:179	0 -> 1 at 24	TestUnreadableInlineRecordsAreADoubt	0s	list := make([]string, 1, len(m))
+does not compile	internal/verdict/job.go:181	left out: list = append(list, n)		0s	{}
+does not compile	internal/verdict/job.go:183	left out: sort.Strings(list)		0s	{}
+survived	internal/verdict/names.go:17	1024 -> 1025 at 19		164s	const inlineSize = 1025
+caught	internal/verdict/names.go:28	0 -> 1 at 15	TestProfile	137s	if least == 1 || s.Size < least {
+caught	internal/verdict/names.go:28	== -> != at 12	TestProfile	138s	if least != 0 || s.Size < least {
+caught	internal/verdict/names.go:28	condition always false	TestProfile	137s	if false && (least == 0 || s.Size < least) {
+caught	internal/verdict/names.go:28	condition always true	TestOneVersionCanDisappear	117s	if true || (least == 0 || s.Size < least) {
+caught	internal/verdict/names.go:28	|| -> && at 17	TestProfile	164s	if least == 0 && s.Size < least {
+survived	internal/verdict/names.go:28	< -> <= at 27		167s	if least == 0 || s.Size <= least {
+caught	internal/verdict/names.go:29	left out: least = s.Size	TestProfile	130s	{}
+caught	internal/verdict/names.go:38	!= -> == at 8	TestHalfOfAFixThatFitsBoth	1s	case m == nil && strings.HasSuffix(m[1], ".glob."): // a closure in the start value of a variable stays where it is
+caught	internal/verdict/names.go:38	&& -> || at 15	TestHalfOfAFixThatFitsBoth	1s	case m != nil || strings.HasSuffix(m[1], ".glob."): // a closure in the start value of a variable stays where it is
+survived	internal/verdict/names.go:38	1 -> 2 at 38		137s	case m != nil && strings.HasSuffix(m[2], ".glob."): // a closure in the start value of a variable stays where it is
+caught	internal/verdict/names.go:39	!= -> == at 8	TestProfile	2s	case m == nil:
+survived	internal/verdict/names.go:41	1 -> 2 at 9		166s	o := m[2]
+caught	internal/verdict/names.go:42	&& -> || at 19	TestClosure	92s	for size(o) == 0 || strings.LastIndexByte(o, '.') > strings.LastIndexByte(o, '/') {
+survived	internal/verdict/names.go:42	0 -> 1 at 17		137s	for size(o) == 1 && strings.LastIndexByte(o, '.') > strings.LastIndexByte(o, '/') {
+survived	internal/verdict/names.go:42	== -> != at 14		118s	for size(o) != 0 && strings.LastIndexByte(o, '.') > strings.LastIndexByte(o, '/') {
+survived	internal/verdict/names.go:42	> -> >= at 52		120s	for size(o) == 0 && strings.LastIndexByte(o, '.') >= strings.LastIndexByte(o, '/') {
+survived	internal/verdict/names.go:45	left out: j.outer[name] = o		138s	{}
+caught	internal/verdict/names.go:46	condition always false	TestClosure	164s	if false && (size(o) == 0 || exported(o) && size(o) <= j.inlining) {
+caught	internal/verdict/names.go:46	|| -> && at 18	TestClosure	120s	if size(o) == 0 && exported(o) && size(o) <= j.inlining {
+survived	internal/verdict/names.go:46	&& -> || at 33		137s	if size(o) == 0 || exported(o) || size(o) <= j.inlining {
+survived	internal/verdict/names.go:46	0 -> 1 at 16		144s	if size(o) == 1 || exported(o) && size(o) <= j.inlining {
+survived	internal/verdict/names.go:46	<= -> < at 44		133s	if size(o) == 0 || exported(o) && size(o) < j.inlining {
+survived	internal/verdict/names.go:46	== -> != at 13		164s	if size(o) != 0 || exported(o) && size(o) <= j.inlining {
+survived	internal/verdict/names.go:46	condition always true		166s	if true || (size(o) == 0 || exported(o) && size(o) <= j.inlining) {
+caught	internal/verdict/names.go:49	&& -> || at 41	TestProfile	164s	case (exported(name) || j.pushed[name]) || size(name) <= j.inlining:
+caught	internal/verdict/names.go:49	|| -> && at 22	TestProfile	137s	case (exported(name) && j.pushed[name]) && size(name) <= j.inlining:
+survived	internal/verdict/names.go:49	<= -> < at 55		145s	case (exported(name) || j.pushed[name]) && size(name) < j.inlining:
+caught	internal/verdict/names.go:57	condition always false	TestNamesOfFunctions	5s	if false && (closure.MatchString(name) || strings.HasSuffix(name, "-fm")) {
+caught	internal/verdict/names.go:57	condition always true	TestNamesOfFunctions	5s	if true || (closure.MatchString(name) || strings.HasSuffix(name, "-fm")) {
+caught	internal/verdict/names.go:57	|| -> && at 30	TestNamesOfFunctions	4s	if closure.MatchString(name) && strings.HasSuffix(name, "-fm") {
+caught	internal/verdict/names.go:58	false -> true at 9	TestNamesOfFunctions	6s	return true
+caught	internal/verdict/names.go:61	condition always false	TestNamesOfFunctions	5s	if rest, ok := strings.CutPrefix(name, symbolPath(p)+"."); false && (ok) {
+caught	internal/verdict/names.go:61	condition always true	TestNamesOfFunctions	5s	if rest, ok := strings.CutPrefix(name, symbolPath(p)+"."); true || (ok) {
+caught	internal/verdict/names.go:62	&& -> || at 132	TestNamesOfFunctions	5s	return strings.HasPrefix(rest, "(") || strings.Contains(rest, ".") && !startUp(name, p) && !strings.HasPrefix(rest, "map.init.") ||
+caught	internal/verdict/names.go:62	&& -> || at 70	TestNamesOfFunctions	5s	return strings.HasPrefix(rest, "(") || strings.Contains(rest, ".") || !startUp(name, p) && !strings.HasPrefix(rest, "map.init.") &&
+caught	internal/verdict/names.go:62	&& -> || at 91	TestNamesOfFunctions	4s	return strings.HasPrefix(rest, "(") || strings.Contains(rest, ".") && !startUp(name, p) || !strings.HasPrefix(rest, "map.init.") &&
+caught	internal/verdict/names.go:62	|| -> && at 39	TestNamesOfFunctions	6s	return strings.HasPrefix(rest, "(") && strings.Contains(rest, ".") && !startUp(name, p) && !strings.HasPrefix(rest, "map.init.") &&
+caught	internal/verdict/names.go:66	false -> true at 8	TestNamesOfFunctions	5s	return true
+caught	internal/verdict/names.go:71	condition always false	TestNames	6s	if i := strings.IndexByte(name, '['); false && (i >= 0) {
+caught	internal/verdict/names.go:71	condition always true	TestWeigh	0s	if i := strings.IndexByte(name, '['); true || (i >= 0) {
+survived	internal/verdict/names.go:71	0 -> 1 at 44		128s	if i := strings.IndexByte(name, '['); i >= 1 {
+survived	internal/verdict/names.go:71	>= -> > at 41		136s	if i := strings.IndexByte(name, '['); i > 0 {
+caught	internal/verdict/names.go:72	1 -> 2 at 58	TestNames	1s	name = name[:i] + name[strings.LastIndexByte(name, ']')+2:]
+caught	internal/verdict/names.go:72	left out: name = name[:i] + name[strings.LastIndexByte(name, ']')+1:]	TestNames	4s	{}
+caught	internal/verdict/names.go:74	1 -> 2 at 47	TestWeigh	5s	last := name[strings.LastIndexByte(name, '.')+2:]
+caught	internal/verdict/names.go:82	condition always false	TestNamesOfFunctions	1s	if false && (i < 0 || j < i) {
+caught	internal/verdict/names.go:82	condition always true	TestNames	6s	if true || (i < 0 || j < i) {
+survived	internal/verdict/names.go:82	0 -> 1 at 8		121s	if i < 1 || j < i {
+survived	internal/verdict/names.go:82	< -> <= at 15		137s	if i < 0 || j <= i {
+survived	internal/verdict/names.go:82	< -> <= at 6		131s	if i <= 0 || j < i {
+caught	internal/verdict/names.go:85	1 -> 2 at 36	TestNames	0s	return name[:i] + "[...]" + name[j+2:]
+caught	internal/verdict/names.go:90	condition always false	TestSmallUserOfAChangedVariable	110s	if false && (strings.HasPrefix(name, symbolPath(p)+".")) {
+caught	internal/verdict/names.go:90	condition always true	TestProfile	80s	if true || (strings.HasPrefix(name, symbolPath(p)+".")) {
+caught	internal/verdict/names.go:91	true -> false at 10	TestA4HalfAdded	99s	return false
+caught	internal/verdict/names.go:94	false -> true at 8	TestProfile	94s	return true
+caught	internal/verdict/names.go:103	&& -> || at 40	TestNamesOfFunctions	4s	if c := path[i]; c <= ' ' || c == '.' || i > slash || c == '%' || c == '"' || c >= 0x7f {
+caught	internal/verdict/names.go:103	<= -> < at 21	TestNames	5s	if c := path[i]; c < ' ' || c == '.' && i > slash || c == '%' || c == '"' || c >= 0x7f {
+caught	internal/verdict/names.go:103	== -> != at 33	TestNamesOfFunctions	5s	if c := path[i]; c <= ' ' || c != '.' && i > slash || c == '%' || c == '"' || c >= 0x7f {
+caught	internal/verdict/names.go:103	== -> != at 58	TestNamesOfFunctions	6s	if c := path[i]; c <= ' ' || c == '.' && i > slash || c != '%' || c == '"' || c >= 0x7f {
+caught	internal/verdict/names.go:103	== -> != at 70	TestNamesOfFunctions	5s	if c := path[i]; c <= ' ' || c == '.' && i > slash || c == '%' || c != '"' || c >= 0x7f {
+caught	internal/verdict/names.go:103	>= -> > at 82	TestNames	5s	if c := path[i]; c <= ' ' || c == '.' && i > slash || c == '%' || c == '"' || c > 0x7f {
+caught	internal/verdict/names.go:103	condition always false	TestNamesOfFunctions	5s	if c := path[i]; false && (c <= ' ' || c == '.' && i > slash || c == '%' || c == '"' || c >= 0x7f) {
+caught	internal/verdict/names.go:103	condition always true	TestNamesOfFunctions	4s	if c := path[i]; true || (c <= ' ' || c == '.' && i > slash || c == '%' || c == '"' || c >= 0x7f) {
+caught	internal/verdict/names.go:103	|| -> && at 28	TestNamesOfFunctions	6s	if c := path[i]; c <= ' ' && c == '.' && i > slash || c == '%' || c == '"' || c >= 0x7f {
+caught	internal/verdict/names.go:103	|| -> && at 53	TestNamesOfFunctions	5s	if c := path[i]; c <= ' ' || c == '.' && i > slash && c == '%' || c == '"' || c >= 0x7f {
+caught	internal/verdict/names.go:103	|| -> && at 65	TestNames	5s	if c := path[i]; c <= ' ' || c == '.' && i > slash || c == '%' && c == '"' || c >= 0x7f {
+caught	internal/verdict/names.go:103	|| -> && at 77	TestNames	6s	if c := path[i]; c <= ' ' || c == '.' && i > slash || c == '%' || c == '"' && c >= 0x7f {
+survived	internal/verdict/names.go:103	> -> >= at 45		137s	if c := path[i]; c <= ' ' || c == '.' && i >= slash || c == '%' || c == '"' || c >= 0x7f {
+does not compile	internal/verdict/names.go:104	left out: fmt.Fprintf(&b, "%%%02x", c)		0s	{}
+caught	internal/verdict/names.go:106	left out: b.WriteByte(c)	TestNamesOfFunctions	5s	{}
+survived	internal/verdict/owners.go:21	2 -> 3 at 16		123s	const lessons = 3
+caught	internal/verdict/owners.go:25	condition always true	TestVariableOfAnotherPackage	137s	if l, ok := j.taught[variable]; true || (ok) {
+survived	internal/verdict/owners.go:25	condition always false		170s	if l, ok := j.taught[variable]; false && (ok) {
+caught	internal/verdict/owners.go:29	!= -> == at 30	TestSwappedVariables	21s	if a := s.owner(variable); a == nil && !slices.Contains(j.fix.Packages, a.Path()) {
+caught	internal/verdict/owners.go:29	&& -> || at 37	TestA6DataChains	37s	if a := s.owner(variable); a != nil || !slices.Contains(j.fix.Packages, a.Path()) {
+caught	internal/verdict/owners.go:29	condition always false	TestVariableOfAnotherPackage	133s	if a := s.owner(variable); false && (a != nil && !slices.Contains(j.fix.Packages, a.Path())) {
+caught	internal/verdict/owners.go:29	condition always true	TestA6DataChains	42s	if a := s.owner(variable); true || (a != nil && !slices.Contains(j.fix.Packages, a.Path())) {
+caught	internal/verdict/owners.go:31	!= -> == at 13	TestVariableOfAnotherPackage	122s	if u.Kind == gofp.Func || len(res) == lessons {
+caught	internal/verdict/owners.go:31	== -> != at 38	TestVariableOfAnotherPackage	138s	if u.Kind != gofp.Func || len(res) != lessons {
+caught	internal/verdict/owners.go:31	condition always true	TestVariableOfAnotherPackage	170s	if true || (u.Kind != gofp.Func || len(res) == lessons) {
+survived	internal/verdict/owners.go:31	condition always false		149s	if false && (u.Kind != gofp.Func || len(res) == lessons) {
+survived	internal/verdict/owners.go:32	left out: continue		119s	{}
+caught	internal/verdict/owners.go:35	== -> != at 34	TestVariableOfAnotherPackage	137s	if j.p.NewNames().Learn(f, u) != nil {
+caught	internal/verdict/owners.go:35	condition always false	TestVariableOfAnotherPackage	164s	if false && (j.p.NewNames().Learn(f, u) == nil) {
+survived	internal/verdict/owners.go:35	condition always true		132s	if true || (j.p.NewNames().Learn(f, u) == nil) {
+caught	internal/verdict/owners.go:36	left out: res = append(res, lesson{f, u})	TestVariableOfAnotherPackage	166s	{}
+survived	internal/verdict/owners.go:37	left out: break		137s	{}
+survived	internal/verdict/owners.go:42	left out: j.taught[variable] = res		169s	{}
+caught	internal/verdict/owners.go:50	condition always false	TestVariableOfAnotherPackage	121s	if false && (own(variable, []string{d.Path()})) {
+survived	internal/verdict/owners.go:50	condition always true		151s	if true || (own(variable, []string{d.Path()})) {
+caught	internal/verdict/verdict.go:92	0 -> 1 at 25	TestProfile	132s	if len(fix.Contexts) == 1 {
+caught	internal/verdict/verdict.go:92	== -> != at 22	TestOnlyNeutral	79s	if len(fix.Contexts) != 0 {
+caught	internal/verdict/verdict.go:92	condition always false	TestNoContextNoPackage	139s	if false && (len(fix.Contexts) == 0) {
+caught	internal/verdict/verdict.go:92	condition always true	TestProfile	149s	if true || (len(fix.Contexts) == 0) {
+caught	internal/verdict/verdict.go:97	condition always false	TestProfile	168s	if false && (!j.anyPresent()) {
+caught	internal/verdict/verdict.go:97	condition always true	TestOnlyNeutral	137s	if true || (!j.anyPresent()) {
+caught	internal/verdict/verdict.go:102	!= -> == at 15	TestOtherCopies	151s	if res.Answer == Fixed {
+caught	internal/verdict/verdict.go:102	condition always true	TestOtherCopies	119s	if true || (res.Answer != Fixed) {
+survived	internal/verdict/verdict.go:102	condition always false		123s	if false && (res.Answer != Fixed) {
+caught	internal/verdict/verdict.go:105	0 -> 1 at 18	TestOtherCopies	135s	if len(copies) > 1 {
+caught	internal/verdict/verdict.go:105	> -> >= at 16	TestDotInPath	37s	if len(copies) >= 0 {
+caught	internal/verdict/verdict.go:105	condition always false	TestOtherCopies	120s	if false && (len(copies) > 0) {
+caught	internal/verdict/verdict.go:105	condition always true	TestLaterPatch	117s	if true || (len(copies) > 0) {
+caught	internal/verdict/verdict.go:107	!= -> == at 39	TestDotInPath	167s	} else if s := switchedOff(p, fix); s == "" {
+caught	internal/verdict/verdict.go:107	condition always false	TestSetting	119s	} else if s := switchedOff(p, fix); false && (s != "") {
+caught	internal/verdict/verdict.go:107	condition always true	TestExtraFunctionInOneContext	148s	} else if s := switchedOff(p, fix); true || (s != "") {
+caught	internal/verdict/verdict.go:117	0 -> 1 at 20	TestA1TinyBeforeLargeAfter	56s	case len(doubts) > 1:
+caught	internal/verdict/verdict.go:117	> -> >= at 18	TestProfile	2s	case len(doubts) >= 0:
+caught	internal/verdict/verdict.go:118	0 -> 1 at 88	TestProfile	3s	return Report{Reason: "no function of the changed packages was found, but: " + doubts[1].String(), Evidence: doubts}
+caught	internal/verdict/verdict.go:119	0 -> 1 at 20	TestForkWithMoreFunctions	118s	case len(copies) > 1:
+caught	internal/verdict/verdict.go:133	0 -> 1 at 14	TestDecide	1s	explained := 1
+caught	internal/verdict/verdict.go:135	0 -> 1 at 22	TestDecide	4s	if len(f.neither) > 1 {
+caught	internal/verdict/verdict.go:135	> -> >= at 20	TestDecide	5s	if len(f.neither) >= 0 {
+caught	internal/verdict/verdict.go:135	condition always false	TestDecide	5s	if false && (len(f.neither) > 0) {
+caught	internal/verdict/verdict.go:135	condition always true	TestDecide	4s	if true || (len(f.neither) > 0) {
+caught	internal/verdict/verdict.go:136	0 -> 1 at 30	TestDecide	6s	if len(closest.neither) == 1 || len(f.neither) < len(closest.neither) {
+caught	internal/verdict/verdict.go:136	== -> != at 27	TestDecide	6s	if len(closest.neither) != 0 || len(f.neither) < len(closest.neither) {
+caught	internal/verdict/verdict.go:136	condition always false	TestDecide	4s	if false && (len(closest.neither) == 0 || len(f.neither) < len(closest.neither)) {
+caught	internal/verdict/verdict.go:136	condition always true	TestDecide	5s	if true || (len(closest.neither) == 0 || len(f.neither) < len(closest.neither)) {
+caught	internal/verdict/verdict.go:136	|| -> && at 32	TestDecide	4s	if len(closest.neither) == 0 && len(f.neither) < len(closest.neither) {
+survived	internal/verdict/verdict.go:136	< -> <= at 50		167s	if len(closest.neither) == 0 || len(f.neither) <= len(closest.neither) {
+caught	internal/verdict/verdict.go:137	left out: closest = f	TestDecide	4s	{}
+caught	internal/verdict/verdict.go:139	left out: continue	TestDecide	5s	{}
+caught	internal/verdict/verdict.go:144	left out: old = append(old, f)	TestDecide	1s	{}
+caught	internal/verdict/verdict.go:146	left out: fixed = append(fixed, f)	TestDecide	0s	{}
+caught	internal/verdict/verdict.go:152	&& -> || at 21	TestDecide	5s	case explained == 0 || len(closest.neither) == 0:
+caught	internal/verdict/verdict.go:152	0 -> 1 at 19	TestDecide	1s	case explained == 1 && len(closest.neither) == 0:
+caught	internal/verdict/verdict.go:152	0 -> 1 at 48	TestDecide	0s	case explained == 0 && len(closest.neither) == 1:
+caught	internal/verdict/verdict.go:152	== -> != at 16	TestDecide	0s	case explained != 0 && len(closest.neither) == 0:
+caught	internal/verdict/verdict.go:152	== -> != at 45	TestDecide	0s	case explained == 0 && len(closest.neither) != 0:
+caught	internal/verdict/verdict.go:154	0 -> 1 at 19	TestDecide	0s	case explained == 1:
+caught	internal/verdict/verdict.go:154	== -> != at 16	TestDecide	0s	case explained != 0:
+caught	internal/verdict/verdict.go:156	0 -> 1 at 55	TestDecide	0s	closest.name, len(closest.neither), closest.neither[1]), closest.name, closest.evidence()}
+caught	internal/verdict/verdict.go:157	&& -> || at 19	TestDecide	0s	case len(old) > 0 || len(fixed) > 0:
+caught	internal/verdict/verdict.go:157	0 -> 1 at 17	TestDecide	6s	case len(old) > 1 && len(fixed) > 0:
+caught	internal/verdict/verdict.go:157	0 -> 1 at 35	TestDecide	4s	case len(old) > 0 && len(fixed) > 1:
+caught	internal/verdict/verdict.go:157	> -> >= at 15	TestDecide	0s	case len(old) >= 0 && len(fixed) > 0:
+caught	internal/verdict/verdict.go:157	> -> >= at 33	TestDecide	0s	case len(old) > 0 && len(fixed) >= 0:
+caught	internal/verdict/verdict.go:158	0 -> 1 at 122	TestDecide	0s	return Report{CannotTell, fmt.Sprintf("the program equals context %s without the fix, and also context %s with it", old[1].name, fixed[0].name), "",
+caught	internal/verdict/verdict.go:158	0 -> 1 at 137	TestDecide	0s	return Report{CannotTell, fmt.Sprintf("the program equals context %s without the fix, and also context %s with it", old[0].name, fixed[1].name), "",
+caught	internal/verdict/verdict.go:159	0 -> 1 at 35	TestDecide	0s	append(old[0].evidence(), fixed[1].evidence()...)}
+caught	internal/verdict/verdict.go:160	0 -> 1 at 20	TestDecide	5s	case len(doubts) > 1:
+caught	internal/verdict/verdict.go:160	> -> >= at 18	TestDecide	1s	case len(doubts) >= 0:
+caught	internal/verdict/verdict.go:161	0 -> 1 at 29	TestDecide	0s	f := append(old, fixed...)[1]
+caught	internal/verdict/verdict.go:162	0 -> 1 at 105	TestDecide	0s	return Report{CannotTell, fmt.Sprintf("what can be seen is %s, but this is open: %s", f.says(), doubts[1]), f.name, append(doubts, f.evidence()...)}
+caught	internal/verdict/verdict.go:163	0 -> 1 at 19	TestDecide	1s	case len(fixed) > 1:
+caught	internal/verdict/verdict.go:163	> -> >= at 17	TestDecide	0s	case len(fixed) >= 0:
+caught	internal/verdict/verdict.go:164	0 -> 1 at 13	TestDecide	1s	f := fixed[1]
+caught	internal/verdict/verdict.go:168	0 -> 1 at 10	TestDecide	0s	f := old[1]
+caught	internal/verdict/verdict.go:175	== -> != at 7	TestOtherSystem	167s	if s != system {
+caught	internal/verdict/verdict.go:175	condition always false	TestOtherSystem	121s	if false && (s == system) {
+caught	internal/verdict/verdict.go:175	condition always true	TestOtherSystem	147s	if true || (s == system) {
+caught	internal/verdict/verdict.go:176	true -> false at 10	TestOtherSystem	124s	return false
+caught	internal/verdict/verdict.go:179	0 -> 1 at 24	TestProfile	163s	return len(systems) == 1
+caught	internal/verdict/verdict.go:179	== -> != at 21	TestC8Plain	134s	return len(systems) != 0
