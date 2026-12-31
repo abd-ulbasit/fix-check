@@ -115,10 +115,21 @@ func (c *linkCmp) dataDef(t objfile.Target) *objfile.Sym {
 		return nil
 	}
 	// Empty memory for the name of another package is only a declaration (go:linkname): that package has the value.
-	if owner := objfile.Owner(t.Name); t.Local == d && owner != "" && owner != c.s.from.path {
+	if owner := objfile.Owner(t.Name); t.Local == d && owner != "" && owner != c.s.from.path && !c.s.from.depHas(owner, d) {
 		return t.Dep
 	}
 	return d
+}
+
+// depHas says whether d is a definition of this package among the ones that Resolve was given: the value of a variable of
+// another package leads on into that package.
+func (a *Archive) depHas(path string, d *objfile.Sym) bool {
+	for _, dep := range a.deps {
+		if dep.path == path && slices.ContainsFunc(dep.names[d.Name], func(s *Sym) bool { return s.def == d }) {
+			return true
+		}
+	}
+	return false
 }
 
 // ownObject says whether t is memory of its own that its name does not identify. The linker merges equal data only if

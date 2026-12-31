@@ -129,3 +129,28 @@ func main() { println(peek(), own.Get()); store(new(int)) }
 		t.Errorf("a declaration without its value: %v %v", r.Answer, r.Why)
 	}
 }
+
+// The value of a variable of another package leads on to empty memory in that package. There it is the definition, and
+// no declaration of something else.
+func TestEmptyMemoryBehindAnotherPackage(t *testing.T) {
+	src := map[string]string{
+		"main.go":    "package main\n\nimport \"main/own\"\n\n//go:noinline\nfunc peek() int { return *own.Out }\n\nfunc main() { println(peek(), own.Get()) }\n",
+		"own/own.go": "package own\n\nvar Out = &inner\n\nvar inner int\n\n//go:noinline\nfunc Get() int { inner++; return inner }\n",
+	}
+	changed := clone(src)
+	changed["own/own.go"] = strings.Replace(src["own/own.go"], "inner int", "inner int = 7", 1)
+	tc := lcLocal(t)
+	for _, o := range []opts{{arch: "amd64"}, {arch: "arm64", strip: true}} {
+		b := built{pkgs: tc.compiled(t, o, lcModule(t, clone(src)))}
+		b.p, _ = tc.link(t, o, lcModule(t, clone(src)))
+		for _, w := range b.named(t, b.pkgs["main"], "main.peek", nil).Why {
+			if !o.strip || w.Code != "data-name" || strings.Contains(w.Detail, "at hand") {
+				t.Errorf("%s: %v", o, w)
+			}
+		}
+		b.p, _ = tc.link(t, o, lcModule(t, clone(changed)))
+		if r := b.named(t, b.pkgs["main"], "main.peek", nil); r.Answer == Same || !strings.Contains(codes(r), "data-content") {
+			t.Errorf("%s: another start value: %v %v", o, r.Answer, r.Why)
+		}
+	}
+}
