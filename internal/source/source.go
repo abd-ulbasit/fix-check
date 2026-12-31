@@ -141,7 +141,7 @@ func addGroup(res map[string]decl, g *ast.GenDecl) {
 			if g.Tok != token.CONST {
 				continue // a variable has a place of its own in the compiled package
 			}
-			if len(s.Values) > 0 || last == nil {
+			if len(s.Values) > 0 { // the parser insists on a value for the one at the top
 				last = s
 			}
 			addConstants(res, s, last, i)
@@ -151,8 +151,8 @@ func addGroup(res map[string]decl, g *ast.GenDecl) {
 
 func addConstants(res map[string]decl, s, from *ast.ValueSpec, iota int) {
 	for i, n := range s.Names {
-		if n.Name == "_" || i >= len(from.Values) {
-			continue
+		if i >= len(from.Values) {
+			break // no compiler takes this
 		}
 		d := decl{text: text(from.Values[i]), uses: names(from.Values[i]), kind: constant,
 			why: "the value of a constant is copied to where it is used"}
