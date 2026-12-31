@@ -184,6 +184,9 @@ func (tc toolchain) compiled(t testing.TB, o opts, dir string) map[string]*Archi
 	if err != nil {
 		t.Fatal(err)
 	}
+	if len(lcArchives) > 500 { // the packages of all releases together do not fit into the memory of a small machine
+		clear(lcArchives)
+	}
 	res := map[string]*Archive{}
 	for _, line := range strings.Split(strings.TrimSpace(out), "\n") {
 		path, file, ok := strings.Cut(line, "\t")

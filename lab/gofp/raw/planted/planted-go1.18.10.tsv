@@ -1,0 +1,600 @@
+no function changes	runtime	mbitmap.go:242	left out	
+different	runtime	mbitmap.go:1850	left out	runtime.runGCProg: code at 0x21: byte 0xad, compiled 0xae
+different	runtime	malloc.go:1472	!= to ==	runtime.persistentalloc1: code at 0x1b0: byte 0x74, compiled 0x75
+different	crypto/elliptic/internal/fiat	p224_fiat64.go:470	0x0 plus 1	crypto/elliptic/internal/fiat.p224Square: code at 0xc58: the function is 3160 bytes long, compiled 3199
+different	sort	sort.go:170	left out	sort.doPivot: call at 0x6b: leads to no function, compiled leads to sort.medianOfThree
+no function changes	runtime	netpoll.go:371	> to >=	
+different	syscall	netlink_linux.go:96	== to !=	syscall.NetlinkRIB: call at 0x78f: leads to no function, compiled leads to runtime.panicSliceAcap
+different	runtime	panic.go:1145	left out	runtime.startpanic_m: call at 0xee: leads to no function, compiled leads to runtime.printlock
+different	crypto/ed25519/internal/edwards25519	edwards25519.go:424	left out	crypto/ed25519/internal/edwards25519.(*affineCached).CondNeg: call at 0x4a: leads to no function, compiled leads to crypto/ed25519/internal/edwards25519/field.(*Element).Subtract
+different	compress/flate	inflate.go:802	left out	compress/flate.NewReader: call at 0x1f7: leads to no function, compiled leads to runtime.gcWriteBarrier
+different	strconv	quote.go:275	left out	strconv.UnquoteChar: call at 0x2a1: leads to no function, compiled leads to unicode/utf8.DecodeRuneInString
+different	runtime	mwbbuf.go:251	< to <=	runtime.wbBufFlush1: code at 0xc7: byte 0x72, compiled 0x76
+different	os	tempfile.go:122	- to +	os.prefixAndSuffix: code at 0xd5: the function is 213 bytes long, compiled 230
+different	crypto/ed25519/internal/edwards25519	scalar.go:443	left out	crypto/ed25519/internal/edwards25519.scMulAdd: code at 0x1d5e: the function is 7518 bytes long, compiled 7574
+different	net/http	transfer.go:877	left out	net/http.(*body).readLocked: call at 0x1e1: leads to no function, compiled leads to runtime.morestack_noctxt
+different	bytes	bytes.go:993	== to !=	bytes.TrimRight: call at 0x54: leads to no function, compiled leads to bytes.trimRightUnicode
+does not compile	syscall	zsyscall_linux_amd64.go:1566	left out	
+different	reflect	value.go:2185	left out	reflect.Value.SetLen: call at 0x3b: leads to no function, compiled leads to reflect.flag.mustBeAssignableSlow
+different	math/big	rat.go:435	left out	math/big.(*Rat).norm: call at 0x5a: leads to no function, compiled leads to runtime.makeslice
+not in the program	vendor/golang.org/x/text/unicode/norm	input.go:52	&& to ||	
+different	math/big	prime.go:113	== to !=	math/big.nat.probablyPrimeMillerRabin: code at 0x7b5: byte 0x84, compiled 0x85
+not in the program	sort	zfuncversion.go:246	&& to ||	
+different	html/template	css.go:50	<= to <	html/template.endsWithCSSKeyword: code at 0x9c: byte 0x00, compiled 0xff
+different	crypto/elliptic	p256_asm.go:467	left out	crypto/elliptic.(*p256Point).p256ScalarMult: call at 0x2f3: leads to no function, compiled leads to crypto/elliptic.p256PointAddAsm
+different	crypto/tls	handshake_messages.go:719	left out	crypto/tls.(*serverHelloMsg).marshal.func1: call at 0x4ee: leads to no function, compiled leads to runtime.duffcopy
+different	runtime	map_faststr.go:422	left out	runtime.evacuate_faststr: call at 0x10c: leads to no function, compiled leads to runtime.advanceEvacuationMark
+different	runtime	map.go:951	!= to ==	runtime.mapiternext: call at 0x3c1: leads to no function, compiled leads to runtime.mapaccessK
+different	runtime	proc.go:1237	!= to ==	runtime.stopTheWorldWithSema: code at 0x1c6: byte 0x74, compiled 0x75
+different	net/http	request.go:1395	!= to ==	net/http.(*Request).wantsHttp10KeepAlive: code at 0x19: byte 0x75, compiled 0x74
+different	runtime	traceback.go:78	left out	runtime.gentraceback: call at 0x10b: leads to no function, compiled leads to runtime.duffzero
+no function changes	runtime	proc.go:1985	true to false	
+different	crypto/ed25519/internal/edwards25519	scalar.go:297	21 plus 1	crypto/ed25519/internal/edwards25519.scMulAdd: code at 0x1057: byte 0x15, compiled 0x16
+different	runtime	print.go:201	0 plus 1	runtime.printuint: code at 0xf1: the function is 241 bytes long, compiled 250
+not in the program	fmt	scan.go:1161	+ to -	
+different	runtime	mheap.go:1413	- to +	runtime.(*mheap).grow: code at 0x2b4: the function is 692 bytes long, compiled 697
+different	encoding/json	encode.go:590	!= to ==	encoding/json.floatEncoder.encode: code at 0xc3: byte 0xda, compiled 0xd3
+different	runtime	mcache.go:199	+ to -	runtime.(*mcache).allocLarge: code at 0x1c: byte 0x20, compiled 0xe0
+not in the program	unicode/utf8	utf8.go:117	&& to ||	
+not in the program	runtime	panic.go:138	left out	
+does not compile	crypto/elliptic/internal/fiat	p384_fiat64.go:1079	left out	
+not in the program	runtime	panic.go:213	left out	
+different	net/http	transport.go:1055	left out	net/http.(*Transport).queueForIdleConn: call at 0x1c4: leads to no function, compiled leads to runtime.makemap_small
+different	internal/poll	fd_mutex.go:61	left out	internal/poll.(*FD).Fsync: call at 0x9f: leads to no function, compiled leads to internal/poll.(*FD).Fsync.func2
+not in the program	strings	strings.go:316	1 plus 1	
+different	go/parser	parser.go:349	== to !=	go/parser.(*parser).atComma: call at 0x82: leads to no function, compiled leads to runtime.concatstring2
+different	fmt	scan.go:624	0 plus 1	fmt.(*ss).scanBasePrefix: code at 0x19d: the function is 413 bytes long, compiled 421
+different	crypto/des	block.go:171	33 plus 1	crypto/des.permuteInitialBlock: code at 0xcc: byte 0x21, compiled 0x22
+different	net	ip.go:491	0 plus 1	net.IPMask.String: call at 0x46: leads to no function, compiled leads to runtime.makeslice
+not in the program	crypto/subtle	constant_time.go:19	< to <=	
+different	runtime	mheap.go:1622	left out	runtime.getempty: code at 0x1fc: the function is 508 bytes long, compiled 892
+different	runtime	malloc.go:942	left out	runtime.mallocgc: code at 0x7b: byte 0x02, compiled 0x10
+does not compile	crypto/elliptic/internal/fiat	p521_fiat64.go:446	left out	
+different	runtime	proc.go:3248	left out	runtime.debugCallWrap.func2: call at 0x85: leads to no function, compiled leads to runtime.execute
+different	strconv	ftoa.go:149	- to +	strconv.genericFtoa: call at 0x416: leads to no function, compiled leads to strconv.ryuFtoaFixed64
+different	runtime	map_faststr.go:30	2 plus 1	runtime.mapaccess1_faststr: code at 0x2df: byte 0x10, compiled 0x18
+different	runtime	mcache.go:296	left out	runtime.(*mcache).prepareForSweep: call at 0x67: leads to no function, compiled leads to runtime.printlock
+does not compile	time	time.go:656	left out	
+different	net/http/httputil	reverseproxy.go:492	left out	net/http/httputil.(*ReverseProxy).defaultErrorHandler: code at 0xc8: the function is 200 bytes long, compiled 220
+not in the program	bytes	bytes.go:123	>= to >	
+different	net/http	fs.go:557	== to !=	net/http.checkPreconditions: code at 0x48: byte 0x75, compiled 0x74
+different	internal/poll	writev.go:43	- to +	internal/poll.(*FD).Writev: code at 0x237: byte 0xff, compiled 0x01
+different	runtime	proc.go:167	left out	runtime.main: call at 0x62: leads to no function, compiled leads to runtime.systemstack
+no function changes	runtime	traceback.go:193	left out	
+not in the program	os	executable_procfs.go:33	&& to ||	
+no function changes	runtime	runtime1.go:209	54321 plus 1	
+different	crypto/aes	block.go:73	24 plus 1	crypto/aes.encryptBlockGo: code at 0x2a9: byte 0xd8, compiled 0xc3
+different	bytes	bytes.go:1226	1 plus 1	bytes.Index: call at 0x516: leads to no function, compiled leads to internal/bytealg.IndexByte
+different	sync	rwmutex.go:167	false to true	sync.(*RWMutex).TryLock: call at 0xb6: leads to no function, compiled leads to runtime.morestack_noctxt
+not in the program	encoding/json	decode.go:1049	left out	
+different	net/http	transfer.go:564	left out	net/http.readTransfer: call at 0x4cc: leads to net/http.(*Transport).decConnsPerHost+0x94, compiled to runtime.newobject+0x0
+not in the program	net	dnsclient.go:222	+ to -	
+not in the program	math	erfinv.go:86	< to <=	
+different	net	ip.go:143	1 plus 1	net.IP.IsPrivate: code at 0x78: byte 0x01, compiled 0x02
+different	runtime	mbitmap.go:1889	4 plus 1	runtime.materializeGCProg: code at 0x56: byte 0x04, compiled 0x05
+different	runtime	stack.go:761	left out	runtime.adjustdefers: code at 0x2b: byte 0xb6, compiled 0x96
+different	os	sys_linux.go:28	> to >=	os.hostname: code at 0x34b: the function is 843 bytes long, compiled 856
+different	net/http	h2_bundle.go:2988	left out	net/http.(*http2ClientConn).encodeHeaders.func3: call at 0x35: leads to no function, compiled leads to net/http.http2asciiToLower
+different	runtime	netpoll.go:615	== to !=	runtime.(*pollCache).alloc: code at 0x2f: byte 0x75, compiled 0x74
+different	time	format.go:260	>= to >	time.nextStdChunk: code at 0x143: byte 0x7c, compiled 0x7e
+not in the program	mime	encodedword.go:277	left out	
+not in the program	syscall	lsf_linux.go:68	!= to ==	
+different	crypto/aes	cipher_asm.go:44	12 plus 1	crypto/aes.newCipher: code at 0x127: byte 0x0c, compiled 0x0d
+not in the program	runtime	profbuf.go:471	+ to -	
+different	text/template	funcs.go:372	0 plus 1	text/template.safeCall: call at 0x245: leads to no function, compiled leads to runtime.panicIndex
+different	net/http	h2_bundle.go:6226	== to !=	net/http.(*http2responseWriterState).writeChunk: code at 0x403: byte 0x75, compiled 0x74
+different	runtime	signal_unix.go:717	== to !=	runtime.sighandler: code at 0x4c9: byte 0x85, compiled 0x84
+different	os	file_posix.go:68	left out	os.(*File).chmod: call at 0x71: leads to no function, compiled leads to internal/poll.(*FD).Fchmod
+different	internal/abi	abi.go:75	== to !=	internal/abi.(*RegArgs).IntRegArgAddr: code at 0x1d: byte 0x74, compiled 0x75
+different	vendor/golang.org/x/net/idna	punycode.go:216	1 plus 1	vendor/golang.org/x/net/idna.decode: code at 0x269: byte 0x83, compiled 0x46
+different	strconv	atoi.go:129	- to +	strconv.ParseUint: code at 0x60d: the function is 1549 bytes long, compiled 1581
+different	crypto/tls	handshake_client.go:740	left out	crypto/tls.(*clientHandshakeState).processServerHello: call at 0x499: leads to crypto/tls.(*clientHandshakeState).processServerHello+0x49d, compiled to runtime.gcWriteBarrierR8+0x0
+not in the program	runtime	string.go:344	0 plus 1	
+different	bufio	bufio.go:347	left out	bufio.(*Reader).ReadSlice: call at 0x92: leads to no function, compiled leads to internal/bytealg.IndexByte
+does not compile	crypto/elliptic/internal/fiat	p521_fiat64.go:366	left out	
+no function changes	runtime	cpuprof.go:214	left out	
+different	reflect	type.go:1731	false to true	reflect.haveIdenticalUnderlyingType: call at 0x5f0: leads to no function, compiled leads to runtime.panicIndex
+different	unicode/utf16	utf16.go:97	+ to -	unicode/utf16.Decode: code at 0x165: the function is 357 bytes long, compiled 411
+different	reflect	type.go:528	1 plus 1	reflect.name.name: call at 0x8f: leads to no function, compiled leads to runtime.panicshift
+different	crypto/aes	block.go:66	left out	crypto/aes.encryptBlockGo: call at 0x361: leads to no function, compiled leads to runtime.panicIndex
+different	crypto/tls	handshake_messages.go:1437	1 plus 1	crypto/tls.(*clientHandshakeState).doFullHandshake: call at 0x3f4: leads to no function, compiled leads to runtime.memmove
+different	crypto/elliptic/internal/nistec	p384.go:159	left out	crypto/elliptic/internal/nistec.(*P384Point).Add: call at 0x207: leads to no function, compiled leads to crypto/elliptic/internal/fiat.p384Add
+not in the program	math	lgamma.go:341	0 plus 1	
+not in the program	syscall	zsyscall_linux_amd64.go:651	!= to ==	
+not in the program	crypto/x509	pkcs1.go:126	+ to -	
+no function changes	runtime	alg.go:341	0 plus 1	
+different	runtime	mheap.go:700	8 plus 1	runtime.greyobject: code at 0x2fd: the function is 765 bytes long, compiled 812
+not in the program	unicode/utf8	utf8.go:377	<= to <	
+different	math/big	nat.go:1166	left out	math/big.(*Int).Bytes: call at 0xe1: leads to no function, compiled leads to runtime.panicIndex
+different	crypto/x509	root_unix.go:77	0 plus 1	crypto/x509.loadSystemRoots: code at 0x1a1: byte 0x6a, compiled 0x6b
+different	encoding/json	indent.go:49	left out	encoding/json.compact: call at 0x171: leads to no function, compiled leads to bytes.(*Buffer).Write
+not in the program	encoding/binary	binary.go:585	left out	
+different	fmt	format.go:136	0 plus 1	fmt.(*fmt).fmtUnicode: code at 0x25: byte 0x28, compiled 0x29
+different	strconv	ftoaryu.go:445	+ to -	strconv.ryuDigits32: code at 0x78: byte 0x01, compiled 0xff
+different	bytes	bytes.go:578	left out	bytes.Map: call at 0x37: leads to no function, compiled leads to runtime.makeslice
+different	crypto/x509	verify.go:958	== to !=	crypto/x509.matchHostnames: code at 0x20d: byte 0x75, compiled 0x74
+different	os	rawconn.go:37	!= to ==	os.(*rawConn).Write: call at 0x42: leads to no function, compiled leads to internal/poll.(*FD).RawWrite
+different	crypto/elliptic/internal/fiat	p224_fiat64.go:448	left out	crypto/elliptic/internal/fiat.p224Square: call at 0xc41: leads to no function, compiled leads to runtime.morestack_noctxt
+not in the program	vendor/golang.org/x/text/unicode/bidi	bidi.go:100	left out	
+does not compile	net/url	url.go:1119	+ to -	
+not in the program	math	sin.go:167	1 plus 1	
+different	net/http	h2_bundle.go:2000	> to >=	net/http.(*http2Framer).WriteDataPadded: call at 0xf5: leads to net/http.(*http2Framer).WriteDataPadded+0x102, compiled to runtime.growslice+0x0
+different	runtime	string.go:187	0 plus 1	runtime.stringtoslicerune: code at 0x29: byte 0x31, compiled 0xbe
+different	compress/gzip	gunzip.go:104	left out	compress/gzip.(*Reader).Reset: call at 0x4e: leads to no function, compiled leads to runtime.assertI2I2
+not in the program	syscall	syscall_linux.go:274	left out	
+different	crypto/elliptic/internal/fiat	p224.go:87	> to >=	crypto/elliptic/internal/fiat.(*P224Element).SetBytes: call at 0x71: leads to no function, compiled leads to runtime.memmove
+different	runtime	proc.go:1123	true to false	runtime.startTheWorld: call at 0x89: leads to no function, compiled leads to runtime.semrelease1
+different	encoding/pem	pem.go:75	0 plus 1	encoding/pem.removeSpacesAndTabs: code at 0xf9: the function is 249 bytes long, compiled 283
+different	text/template/parse	lex.go:476	== to !=	text/template/parse.lexIdentifier: code at 0x148: byte 0x85, compiled 0x84
+different	strconv	ftoa.go:535	0 plus 1	strconv.fmtX: call at 0x281: leads to no function, compiled leads to runtime.growslice
+different	fmt	print.go:876	+ to -	fmt.(*pp).printValue: code at 0xccf: byte 0x01, compiled 0xff
+not in the program	internal/syscall/unix	at.go:51	0 plus 1	
+different	crypto/tls	handshake_messages.go:696	0 plus 1	crypto/tls.(*serverHelloMsg).marshal.func1.2: code at 0x107f: byte 0x00, compiled 0x01
+different	strconv	atoi.go:73	36 plus 1	strconv.ParseUint: code at 0x32: byte 0x22, compiled 0x23
+different	strconv	atof.go:405	1 plus 1	strconv.(*decimal).floatBits: code at 0xaa: byte 0xff, compiled 0xfe
+not in the program	math/big	float.go:444	- to +	
+not in the program	math	tanh.go:92	+ to -	
+different	compress/flate	deflate.go:207	0 plus 1	compress/flate.(*compressor).fillWindow: code at 0x144: byte 0x85, compiled 0x83
+not in the program	syscall	zsyscall_linux_amd64.go:728	0 plus 1	
+different	compress/flate	inflate.go:611	== to !=	compress/flate.(*decompressor).huffmanBlock: code at 0x787: byte 0x74, compiled 0x75
+different	net/netip	netip.go:188	left out	net/netip.parseIPv4: code at 0xe7: byte 0x45, compiled 0x49
+not in the program	crypto/hmac	hmac.go:171	== to !=	
+different	runtime	panic.go:686	< to <=	runtime.runOpenDeferFrame: code at 0x32: byte 0x72, compiled 0x76
+different	compress/flate	huffman_bit_writer.go:668	< to <=	compress/flate.(*huffmanBitWriter).writeBlockHuff: code at 0x2bd: byte 0x72, compiled 0x76
+different	strconv	ftoa.go:562	10 plus 1	strconv.fmtX: call at 0x4b2: leads to no function, compiled leads to runtime.growslice
+different	time	format.go:1266	left out	time.parse: call at 0x1c15: leads to no function, compiled leads to runtime.newobject
+different	crypto/elliptic	p256_asm.go:350	1 plus 1	crypto/elliptic.p256Inverse: code at 0x192: byte 0x04, compiled 0x08
+different	runtime	stack.go:1231	left out	runtime.freeStackSpans: call at 0x49: leads to no function, compiled leads to runtime.lock2
+does not compile	reflect	type.go:986	+ to -	
+different	runtime	signal_unix.go:1091	!= to ==	runtime.sigfwdgo: code at 0x9a: byte 0x74, compiled 0x75
+different	net/netip	netip.go:886	< to <=	net/netip.Addr.appendTo6: code at 0x5cd: byte 0x83, compiled 0x87
+different	crypto/sha1	sha1.go:207	- to +	crypto/sha1.(*digest).constSum: code at 0x6e: byte 0xc8, compiled 0x38
+different	time	zoneinfo.go:543	- to +	time.tzruleTime: code at 0x9e: byte 0x4c, compiled 0x4d
+different	compress/flate	inflate.go:504	== to !=	compress/flate.(*decompressor).huffmanBlock: code at 0xb0: byte 0x74, compiled 0x75
+not in the program	vendor/golang.org/x/text/unicode/bidi	core.go:563	left out	
+does not compile	crypto/elliptic/internal/fiat	p384_fiat64.go:547	left out	
+different	crypto/tls	prf.go:21	0 plus 1	crypto/tls.prf10: code at 0x297: the function is 663 bytes long, compiled 715
+different	strings	strings.go:861	1 plus 1	strings.TrimLeft: code at 0x151: the function is 337 bytes long, compiled 360
+different	net/http	h2_bundle.go:9828	false to true	net/http.(*http2writeGoAway).staysWithinBuffer: code at 0x3: the function is 3 bytes long, compiled 6
+different	go/parser	parser.go:1834	left out	go/parser.(*parser).parseBinaryExpr: call at 0x301: leads to no function, compiled leads to go/parser.(*parser).expect
+different	crypto/ed25519/internal/edwards25519	scalar.go:115	false to true	crypto/ed25519/internal/edwards25519.(*Scalar).SetCanonicalBytes: call at 0xe1: leads to no function, compiled leads to runtime.morestack_noctxt
+different	net/http	fs.go:352	!= to ==	net/http.scanETag: code at 0xb1: byte 0x75, compiled 0x74
+different	runtime	map.go:680	left out	runtime.mapassign: call at 0x8b: leads to runtime.mapassign+0x248, compiled to runtime.mallocgc+0x0
+not in the program	syscall	syscall_linux.go:296	0 plus 1	
+different	crypto/des	cipher.go:147	1 plus 1	crypto/des.(*tripleDESCipher).Decrypt: code at 0x1c4: byte 0xf2, compiled 0xf3
+different	net	dial.go:627	!= to ==	net.(*ListenConfig).Listen: code at 0x8e: byte 0x85, compiled 0x84
+different	time	zoneinfo_read.go:127	left out	time.LoadLocationFromTZData: code at 0x0: byte 0x4c, compiled 0x48
+different	time	format.go:257	+ to -	time.nextStdChunk: call at 0xcf6: leads to no function, compiled leads to runtime.panicSliceB
+different	net/http	transport.go:2096	0 plus 1	net/http.(*persistConn).readLoop: code at 0x21c: byte 0x00, compiled 0x01
+different	go/scanner	scanner.go:486	|| to &&	go/scanner.(*Scanner).scanNumber: call at 0x159: leads to no function, compiled leads to go/scanner.(*Scanner).next
+not in the program	runtime	mprof.go:669	left out	
+different	encoding/asn1	marshal.go:656	== to !=	encoding/asn1.makeField: code at 0x46f: byte 0x74, compiled 0x75
+different	strconv	atof.go:462	!= to ==	strconv.atof32exact: code at 0x2b: byte 0x85, compiled 0x84
+different	vendor/golang.org/x/crypto/chacha20	chacha_generic.go:137	8 plus 1	vendor/golang.org/x/crypto/chacha20.(*Cipher).xorKeyStreamBlocksGeneric: code at 0xe1: byte 0x08, compiled 0x09
+does not compile	crypto/x509	verify.go:124	+ to -	
+not in the program	crypto/sha256	sha256block.go:95	- to +	
+no function changes	runtime	stack.go:1083	2 plus 1	
+different	time	format.go:590	+ to -	time.Time.Format: code at 0x39: byte 0x0a, compiled 0xf6
+does not compile	vendor/golang.org/x/net/dns/dnsmessage	message.go:472	+ to -	
+different	math/big	int.go:39	== to !=	math/big.(*Int).Sign: code at 0x5: byte 0x74, compiled 0x75
+not in the program	net	ipsock.go:86	> to >=	
+different	runtime	mbitmap.go:1490	&& to ||	runtime.heapBitsSetTypeGCProg: call at 0x21: leads to runtime.heapBitsSetTypeGCProg+0xa5, compiled to runtime.throw+0x0
+different	internal/cpu	cpu_x86.go:77	left out	internal/cpu.doinit: call at 0x353: leads to no function, compiled leads to internal/cpu.xgetbv
+does not compile	crypto/elliptic/internal/fiat	p521_fiat64.go:3113	8 plus 1	
+different	crypto/x509	verify.go:929	&& to ||	crypto/x509.validHostname: call at 0xa1: leads to crypto/x509.validHostname+0xa4, compiled to strings.genSplit+0x0
+not in the program	encoding/json	decode.go:870	!= to ==	
+different	go/parser	parser.go:1512	== to !=	go/parser.(*parser).parseIndexOrSliceOrInstance: code at 0x50e: byte 0x85, compiled 0x84
+different	strconv	ftoa.go:455	left out	strconv.fmtF: call at 0xb1: leads to no function, compiled leads to runtime.growslice
+different	math/big	nat.go:1036	left out	math/big.nat.expNNWindowed: code at 0x94a: the function is 2378 bytes long, compiled 2405
+different	runtime	traceback.go:654	left out	runtime.printArgs: call at 0x214: leads to no function, compiled leads to runtime.printlock
+different	archive/zip	struct.go:214	0 plus 1	archive/zip.timeZone: code at 0x77: byte 0x00, compiled 0x01
+different	crypto/tls	handshake_client_tls13.go:87	!= to ==	crypto/tls.(*clientHandshakeStateTLS13).handshake: code at 0x1e4: byte 0x85, compiled 0x84
+does not compile	mime/multipart	formdata.go:99	left out	
+different	runtime	mgcmark.go:1440	1 plus 1	runtime.greyobject: code at 0x22: byte 0x07, compiled 0x06
+different	vendor/golang.org/x/text/unicode/bidi	prop.go:133	left out	vendor/golang.org/x/text/unicode/bidi.Lookup: call at 0x28a: leads to no function, compiled leads to runtime.panicIndex
+not in the program	runtime	rwmutex.go:124	left out	
+different	strconv	eisel_lemire.go:50	&& to ||	strconv.eiselLemire64: code at 0xa7: byte 0x75, compiled 0x74
+not in the program	syscall	exec_linux.go:301	!= to ==	
+different	strings	replace.go:55	!= to ==	strings.(*Replacer).build: code at 0x128: byte 0x74, compiled 0x75
+not in the program	runtime	mprof.go:483	== to !=	
+not in the program	runtime	heapdump.go:102	left out	
+not in the program	time	format.go:1473	< to <=	
+different	runtime	type.go:470	+ to -	runtime.name.tag: code at 0xf5: the function is 245 bytes long, compiled 248
+different	hash/crc32	crc32_generic.go:60	0 plus 1	hash/crc32.slicingMakeTable: code at 0x32: byte 0x14, compiled 0x94
+not in the program	math	pow.go:70	== to !=	
+no function changes	runtime	metrics.go:52	left out	
+different	archive/zip	reader.go:537	== to !=	archive/zip.readDirectoryEnd: code at 0x3d5: byte 0x89, compiled 0x4c
+not in the program	sort	zfuncversion.go:234	+ to -	
+different	crypto/cipher	xor_amd64.go:17	1 plus 1	crypto/cipher.xorBytes: code at 0x39: byte 0xff, compiled 0xfe
+not in the program	vendor/golang.org/x/text/unicode/norm	transform.go:66	- to +	
+not in the program	encoding/hex	hex.go:237	0 plus 1	
+different	runtime	error.go:278	left out	runtime.printanycustomtype: call at 0x2e1: leads to no function, compiled leads to runtime.printlock
+different	crypto/des	cipher.go:138	31 plus 1	crypto/des.(*tripleDESCipher).Decrypt: code at 0x82: byte 0xc1, compiled 0xe1
+different	runtime	stack.go:209	!= to ==	runtime.stackpoolalloc: code at 0x75: byte 0x85, compiled 0x84
+different	net/http	server.go:3103	1 plus 1	net/http.(*Server).ServeTLS: code at 0x223: byte 0x01, compiled 0x02
+different	runtime	map_fast32.go:366	left out	runtime.mapassign_fast32: call at 0xf9: leads to no function, compiled leads to runtime.evacuate_fast32
+different	encoding/asn1	asn1.go:783	left out	encoding/asn1.parseField: call at 0x1e4b: leads to no function, compiled leads to runtime.duffcopy
+different	reflect	type.go:517	left out	reflect.newName: call at 0x161: leads to no function, compiled leads to runtime.makeslice
+different	crypto/tls	handshake_messages.go:1244	false to true	crypto/tls.(*certificateMsg).unmarshal: code at 0x8c: byte 0x3a, compiled 0x3d
+different	runtime	sema.go:150	- to +	runtime.semacquire1: call at 0x28a: leads to no function, compiled leads to runtime.blockevent
+different	net/http	server.go:2486	1 plus 1	net/http.(*ServeMux).Handle: code at 0x298: the function is 664 bytes long, compiled 683
+different	crypto/tls	handshake_client_tls13.go:572	== to !=	crypto/tls.(*clientHandshakeStateTLS13).sendClientCertificate: code at 0x224: byte 0x84, compiled 0x85
+different	time	format.go:811	4 plus 1	time.quote: code at 0x3ca: byte 0x04, compiled 0x05
+does not compile	reflect	value.go:1128	left out	
+does not compile	crypto/tls	conn.go:344	255 plus 1	
+different	encoding/asn1	asn1.go:439	|| to &&	encoding/asn1.parsePrintableString: call at 0x9a: leads to no function, compiled leads to runtime.convTstring
+not in the program	encoding/json	decode.go:236	left out	
+different	runtime	mgcstack.go:324	left out	runtime.binarySearchTree: call at 0x8b: leads elsewhere, compiled leads to the function itself
+different	crypto/tls	ticket.go:107	&& to ||	crypto/tls.(*sessionStateTLS13).unmarshal: code at 0x10e: byte 0x6d, compiled 0x0a
+not in the program	runtime	heapdump.go:712	left out	
+different	time	format.go:223	+ to -	time.nextStdChunk: code at 0x102a: the function is 4138 bytes long, compiled 4159
+different	crypto/ed25519/internal/edwards25519	scalar.go:734	136657 plus 1	crypto/ed25519/internal/edwards25519.scReduce: code at 0x5b8: byte 0xd1, compiled 0xd2
+different	runtime	mpagealloc.go:857	left out	runtime.(*pageAlloc).alloc: call at 0x143: leads to no function, compiled leads to runtime.(*pageAlloc).allocRange
+different	crypto/rsa	pkcs1v15.go:292	left out	crypto/rsa.VerifyPKCS1v15: call at 0xa1: leads to no function, compiled leads to runtime.newobject
+no function changes	runtime	mprof.go:467	&& to ||	
+different	runtime	malloc.go:1193	left out	runtime.mallocgc: call at 0x7c1: leads to no function, compiled leads to runtime.tracealloc
+different	runtime	chan.go:497	!= to ==	runtime.chanrecv: code at 0x83: byte 0x74, compiled 0x75
+not in the program	runtime	mstats.go:477	< to <=	
+no function changes	sync	rwmutex.go:67	left out	
+different	vendor/golang.org/x/net/idna	idna10.0.0.go:518	left out	vendor/golang.org/x/net/idna.validateAndMap: call at 0x121: leads to no function, compiled leads to vendor/golang.org/x/net/idna.(*idnaTrie).lookupString
+different	runtime	mgcscavenge.go:961	!= to ==	runtime.(*pallocData).findScavengeCandidate: code at 0x1f0: byte 0x74, compiled 0x75
+different	runtime	mheap.go:1180	left out	runtime.(*mheap).allocSpan: call at 0x194: leads to no function, compiled leads to runtime.(*pageAlloc).alloc
+different	time	time.go:821	+ to -	time.Time.Add: call at 0xb0: leads to no function, compiled leads to time.(*Time).addSec
+different	math/big	nat.go:508	1 plus 1	math/big.basicSqr: code at 0x184: byte 0x01, compiled 0x02
+not in the program	vendor/golang.org/x/net/dns/dnsmessage	message.go:2432	0 plus 1	
+different	math/big	ratconv.go:171	left out	math/big.(*Rat).SetString: call at 0x54e: leads to no function, compiled leads to math/big.nat.expNN
+different	bytes	buffer.go:128	left out	bytes.(*Buffer).grow: call at 0xe5: leads to no function, compiled leads to runtime.memmove
+different	runtime	mheap.go:852	0 plus 1	runtime.(*mheap).reclaimChunk: code at 0x40e: the function is 1038 bytes long, compiled 1044
+different	runtime	mfinal.go:376	!= to ==	runtime.SetFinalizer: code at 0xf5: byte 0x85, compiled 0x84
+different	crypto/sha512	sha512.go:191	left out	crypto/sha512.(*digest).UnmarshalBinary: call at 0x22f: leads to no function, compiled leads to runtime.memmove
+not in the program	math	sin.go:167	left out	
+does not compile	crypto/elliptic/internal/fiat	p384_fiat64.go:622	left out	
+different	runtime	debugcall.go:161	left out	runtime.debugCallWrap.func2: call at 0x48: leads to no function, compiled leads to runtime.traceGoPark
+different	runtime	cgocheck.go:87	0 plus 1	runtime.cgoCheckSliceCopy: code at 0x12: byte 0x00, compiled 0x01
+not in the program	vendor/golang.org/x/crypto/cryptobyte	string.go:48	true to false	
+different	crypto/sha1	sha1.go:212	- to +	crypto/sha1.(*digest).constSum: code at 0x7c: byte 0x41, compiled 0xff
+different	net/netip	netip.go:625	1 plus 1	net/netip.Addr.IsPrivate: code at 0x4e: byte 0x10, compiled 0x08
+different	syscall	zsyscall_linux_amd64.go:394	0 plus 1	syscall.fcntl: code at 0xee: the function is 238 bytes long, compiled 261
+different	crypto/tls	ticket.go:103	left out	crypto/tls.(*sessionStateTLS13).unmarshal: call at 0x1c4: leads to no function, compiled leads to crypto/tls.readUint64
+not in the program	runtime	profbuf.go:450	== to !=	
+not in the program	go/ast	print.go:155	> to >=	
+not in the program	encoding/json	decode.go:925	left out	
+different	vendor/golang.org/x/net/http2/hpack	hpack.go:322	240 plus 1	vendor/golang.org/x/net/http2/hpack.(*Decoder).parseHeaderFieldRepr: call at 0x67: leads to no function, compiled leads to vendor/golang.org/x/net/http2/hpack.(*Decoder).parseDynamicTableSizeUpdate
+different	net	dnsconfig_unix.go:73	1 plus 1	net.dnsReadConfig: code at 0x3e3: byte 0x01, compiled 0x02
+different	crypto/rsa	rsa.go:527	left out	crypto/rsa.decrypt: call at 0x3e5: leads to no function, compiled leads to runtime.newobject
+not in the program	syscall	sockcmsg_unix.go:28	+ to -	
+different	reflect	value.go:529	left out	reflect.Value.call: call at 0x1432: leads to no function, compiled leads to runtime.gcWriteBarrierBX
+different	net/http	h2_bundle.go:9297	left out	net/http.(*http2clientConnReadLoop).processData: call at 0xd2: leads to no function, compiled leads to log.Printf
+not in the program	crypto/md5	md5block.go:89	+ to -	
+different	crypto/ed25519/internal/edwards25519	scalar.go:238	+ to -	crypto/ed25519/internal/edwards25519.scMulAdd: code at 0x8a6: byte 0x01, compiled 0x29
+different	vendor/golang.org/x/text/unicode/norm	iter.go:294	left out	vendor/golang.org/x/text/unicode/norm.nextDecomposed: call at 0x6d0: leads to no function, compiled leads to vendor/golang.org/x/text/unicode/norm.(*input).hangul
+different	crypto/elliptic/internal/fiat	p224_invert.go:57	< to <=	crypto/elliptic/internal/fiat.(*P224Element).Invert: code at 0x225: byte 0x7c, compiled 0x7e
+different	crypto/ed25519/internal/edwards25519	scalar.go:710	21 plus 1	crypto/ed25519/internal/edwards25519.scReduce: code at 0x4b2: byte 0x15, compiled 0x16
+different	strings	strings.go:83	== to !=	strings.LastIndex: call at 0x14d: leads to reflect.newName+0x273, compiled to runtime.memequal+0x0
+not in the program	vendor/golang.org/x/text/unicode/norm	readwriter.go:30	left out	
+different	net/http	transport.go:1829	!= to ==	net/http.(*Transport).dialConn: code at 0x4: byte 0x70, compiled 0x68
+different	runtime	mgcscavenge.go:248	left out	runtime.scavengeSleep: call at 0x7b: leads to no function, compiled leads to runtime.nanotime1
+different	runtime	proc.go:4090	left out	runtime.newproc1: call at 0x6f: leads to no function, compiled leads to runtime.casgstatus
+does not compile	go/parser	parser.go:1520	2 plus 1	
+different	net/http	server.go:1381	true to false	net/http.(*chunkWriter).writeHeader: code at 0x8fe: byte 0x01, compiled 0x00
+different	strings	strings.go:1103	0 plus 1	strings.Index: call at 0x1c6: leads to no function, compiled leads to internal/bytealg.IndexByteString
+different	reflect	value.go:877	left out	reflect.methodReceiver: call at 0x155: leads to no function, compiled leads to runtime.newobject
+different	crypto/tls	tls.go:51	true to false	crypto/tls.dial: code at 0x350: byte 0x01, compiled 0x00
+does not compile	vendor/golang.org/x/net/dns/dnsmessage	message.go:2243	+ to -	
+different	runtime	runtime1.go:119	1 plus 1	runtime.testAtomic64: code at 0xb1: byte 0x01, compiled 0x02
+different	mime	type_unix.go:88	!= to ==	mime.loadMimeFile: code at 0x17d: byte 0x75, compiled 0x74
+not in the program	vendor/golang.org/x/text/secure/bidirule	bidirule.go:142	== to !=	
+different	encoding/asn1	asn1.go:202	- to +	encoding/asn1.parseField: code at 0x27de: the function is 10206 bytes long, compiled 10253
+different	fmt	print.go:1076	false to true	fmt.(*pp).doPrintf: code at 0x534: byte 0x00, compiled 0x01
+not in the program	unicode/utf8	utf8.go:117	< to <=	
+does not compile	crypto/elliptic/internal/fiat	p521_fiat64.go:2404	8 plus 1	
+different	crypto/ed25519/internal/edwards25519	scalar.go:359	136657 plus 1	crypto/ed25519/internal/edwards25519.scMulAdd: code at 0xef5: byte 0x1a, compiled 0x13
+different	crypto/tls	handshake_messages.go:641	left out	crypto/tls.(*serverHelloMsg).marshal.func1.2: call at 0x361: leads to no function, compiled leads to runtime.newobject
+different	strconv	atof.go:280	< to <=	strconv.readFloat: code at 0x324: byte 0x72, compiled 0x76
+different	net/http	fs.go:332	left out	net/http.serveContent: call at 0x119: leads to no function, compiled leads to runtime.mapaccess2_faststr
+different	strconv	ftoaryu.go:142	|| to &&	strconv.ryuFtoaFixed64: call at 0x1a6: leads to no function, compiled leads to strconv.formatDecimal
+different	runtime	proc.go:6035	left out	runtime.closechan: call at 0x38e: leads to no function, compiled leads to runtime.goready
+different	net/http	server.go:858	> to >=	net/http.(*conn).readRequest: code at 0x1c9: byte 0x4f, compiled 0x4d
+different	text/template	funcs.go:286	< to <=	text/template.slice: call at 0x178: leads to no function, compiled leads to fmt.Errorf
+not in the program	math	floor.go:104	left out	
+different	crypto/sha256	sha256.go:122	8 plus 1	crypto/sha256.(*digest).UnmarshalBinary: code at 0x378: the function is 888 bytes long, compiled 933
+different	crypto/elliptic/internal/fiat	p224_fiat64.go:842	left out	crypto/elliptic/internal/fiat.p224FromMontgomery: call at 0x641: leads to crypto/elliptic/internal/fiat.p224ToMontgomery+0xe5, compiled to runtime.morestack_noctxt+0x0
+not in the program	math	atan.go:85	2 plus 1	
+different	runtime	proc.go:1137	left out	runtime.GOMAXPROCS: code at 0xb8: the function is 184 bytes long, compiled 200
+different	text/template	exec.go:708	1 plus 1	text/template.(*state).evalCall: code at 0x1a5: byte 0xff, compiled 0xfe
+different	fmt	scan.go:778	>= to >	fmt.(*ss).convertFloat: code at 0x85: byte 0x7c, compiled 0x7e
+different	sync	waitgroup.go:85	0 plus 1	sync.(*WaitGroup).Add: call at 0xae: leads to no function, compiled leads to runtime.gopanic
+different	crypto/ed25519/internal/edwards25519	scalar.go:707	20 plus 1	crypto/ed25519/internal/edwards25519.scReduce: code at 0x479: byte 0x10, compiled 0x20
+not in the program	vendor/golang.org/x/text/unicode/norm	normalize.go:468	== to !=	
+different	runtime	mprof.go:315	left out	runtime.mProf_FlushLocked: call at 0x34: leads to no function, compiled leads to runtime.(*bucket).mp
+different	mime	mediatype.go:394	&& to ||	mime.percentHexUnescape: call at 0x9a: leads to no function, compiled leads to runtime.convTstring
+different	runtime	type.go:537	+ to -	runtime.typelinksinit: call at 0x450: leads to no function, compiled leads to runtime.mapaccess1_fast32
+different	runtime	proc.go:4182	0 plus 1	runtime.saveAncestors: code at 0x2b4: the function is 692 bytes long, compiled 734
+different	net/http/cookiejar	punycode.go:52	0 plus 1	net/http/cookiejar.encode: code at 0x22e: byte 0x85, compiled 0x83
+no function changes	runtime	mgcmark.go:839	left out	
+different	bytes	reader.go:53	< to <=	bytes.(*Reader).ReadAt: code at 0x24: byte 0x8c, compiled 0x8e
+different	runtime	trace.go:1122	left out	runtime.traceGoUnpark: call at 0x61: leads to no function, compiled leads to runtime.traceEvent
+no function changes	runtime	cgocall.go:245	left out	
+different	net	sock_linux.go:21	left out	net.kernelVersion: call at 0x1d0: leads to crypto/tls.unsupportedCertificateError+0x11c, compiled to runtime.panicIndex+0x0
+not in the program	math/rand	zipf.go:50	+ to -	
+different	net/http	h2_bundle.go:1515	!= to ==	net/http.http2FrameHeader.writeDebug: code at 0xc4: byte 0x74, compiled 0x75
+different	crypto/ed25519/internal/edwards25519	scalar.go:726	15 plus 1	crypto/ed25519/internal/edwards25519.scReduce: code at 0xd96: the function is 3478 bytes long, compiled 4389
+different	go/parser	parser.go:897	true to false	go/parser.(*parser).parseParameterList: code at 0x46e: byte 0x3e, compiled 0x3b
+different	net/http	cookie.go:411	!= to ==	net/http.readSetCookies: code at 0x3ea: byte 0x75, compiled 0x74
+different	runtime	proc.go:3919	== to !=	runtime.exitsyscall0: code at 0x179: the function is 377 bytes long, compiled 381
+not in the program	math/big	ftoa.go:272	< to <=	
+not in the program	crypto/md5	md5block.go:70	+ to -	
+different	html	escape.go:91	- to +	html.unescapeEntity: code at 0x59a: byte 0xa9, compiled 0x6b
+different	unicode/utf8	utf8.go:252	1 plus 1	unicode/utf8.DecodeLastRune: code at 0x12e: the function is 302 bytes long, compiled 327
+different	go/scanner	scanner.go:925	== to !=	go/scanner.(*Scanner).Scan: code at 0xa4f: the function is 2639 bytes long, compiled 2642
+different	net/textproto	reader.go:62	&& to ||	net/textproto.(*Reader).readLineSlice: call at 0x81: leads to no function, compiled leads to runtime.memmove
+not in the program	vendor/golang.org/x/text/transform	transform.go:176	!= to ==	
+does not compile	crypto/elliptic/internal/fiat	p384_fiat64.go:2777	0xff plus 1	
+different	crypto/x509	verify.go:868	== to !=	crypto/x509.(*Certificate).buildChains.func1: code at 0x3ad: byte 0x75, compiled 0x74
+different	go/parser	parser.go:265	1 plus 1	go/parser.(*parser).error: code at 0x42d: the function is 1069 bytes long, compiled 1093
+different	syscall	syscall_linux.go:660	left out	syscall.recvmsgRaw: call at 0x182: leads to no function, compiled leads to runtime.morestack_noctxt
+does not compile	crypto/elliptic/internal/fiat	p521_fiat64.go:5234	0xff plus 1	
+not in the program	math	j0.go:114	left out	
+different	vendor/golang.org/x/net/idna	tables13.0.0.go:519	0x80 plus 1	vendor/golang.org/x/net/idna.(*idnaTrie).lookupString: code at 0x1a6: byte 0x80, compiled 0x7f
+not in the program	syscall	zsyscall_linux_amd64.go:1259	0 plus 1	
+different	vendor/golang.org/x/net/dns/dnsmessage	message.go:1874	left out	vendor/golang.org/x/net/dns/dnsmessage.(*Parser).AResource: code at 0x3: byte 0x28, compiled 0x18
+different	crypto/rc4	rc4.go:37	256 plus 1	crypto/rc4.NewCipher: code at 0x10e: the function is 270 bytes long, compiled 293
+different	runtime	sema.go:351	!= to ==	runtime.(*semaRoot).dequeue: code at 0x148: byte 0x74, compiled 0x75
+does not compile	runtime	mbitmap.go:1704	8 plus 1	
+different	encoding/asn1	marshal.go:522	1 plus 1	encoding/asn1.makeBody: code at 0xb54: byte 0x01, compiled 0x02
+different	net/http	h2_bundle.go:9734	left out	net/http.(*http2clientStream).writeRequest: call at 0x502: leads to no function, compiled leads to time.NewTimer
+different	runtime	panic.go:547	left out	runtime.printpanics: call at 0x2d: leads to no function, compiled leads to runtime.printlock
+does not compile	runtime	error.go:312	+ to -	
+different	strconv	decimal.go:82	24 plus 1	strconv.(*decimal).Assign: code at 0x3: byte 0x30, compiled 0x38
+not in the program	bytes	bytes.go:763	left out	
+different	runtime	mcache.go:227	left out	runtime.(*mcache).allocLarge: call at 0x7b: leads to no function, compiled leads to runtime.(*mheap).alloc
+different	sort	zfuncversion.go:153	+ to -	sort.quickSort_func: code at 0x118: byte 0x06, compiled 0xfa
+different	fmt	scan.go:662	- to +	fmt.(*ss).scanInt: call at 0x2a1: leads to no function, compiled leads to runtime.concatstring2
+not in the program	vendor/golang.org/x/text/unicode/bidi	tables13.0.0.go:118	0xC0 plus 1	
+different	net/http	h2_bundle.go:2438	0 plus 1	net/http.(*http2Framer).WriteHeaders: call at 0x163: leads to no function, compiled leads to runtime.growslice
+different	net	fd_unix.go:174	!= to ==	net.(*netFD).accept: code at 0x44: byte 0x84, compiled 0x85
+different	runtime	mpallocbits.go:122	left out	runtime.(*pageBits).popcntRange: call at 0x90: leads to no function, compiled leads to runtime/internal/sys.OnesCount64
+different	net/http/internal	chunked.go:216	left out	net/http/internal.(*chunkedWriter).Write: call at 0x181: leads to no function, compiled leads to runtime.morestack_noctxt
+not in the program	math/big	float.go:408	<= to <	
+different	net/http	transport.go:2133	!= to ==	net/http.(*persistConn).readLoop: code at 0x4ae: byte 0x95, compiled 0x94
+different	crypto/aes	block.go:160	left out	crypto/aes.expandKeyGo: call at 0x256: leads to no function, compiled leads to runtime.panicIndex
+different	text/template	exec.go:576	left out	text/template.(*state).evalVariableNode: call at 0x195: leads to no function, compiled leads to text/template.(*state).evalFieldChain
+no function changes	path/filepath	path.go:599	> to >=	
+different	go/parser	parser.go:282	&& to ||	go/parser.(*parser).errorExpected: call at 0x98: leads to no function, compiled leads to runtime.concatstring2
+not in the program	log	log.go:391	2 plus 1	
+no function changes	runtime	proflabel.go:34	left out	
+different	runtime	traceback.go:784	false to true	runtime.printcreatedby: code at 0x9c: the function is 156 bytes long, compiled 165
+not in the program	math	lgamma.go:220	0 plus 1	
+not in the program	runtime	mprof.go:576	!= to ==	
+not in the program	math/big	floatmarsh.go:87	left out	
+different	net/http/httputil	reverseproxy.go:609	left out	net/http/httputil.(*ReverseProxy).handleUpgradeResponse: call at 0x101: leads to no function, compiled leads to runtime.convTstring
+different	runtime	mgcpacer.go:505	> to >=	runtime.(*gcControllerState).revise: code at 0x5c: byte 0x7d, compiled 0x7f
+not in the program	vendor/golang.org/x/text/unicode/norm	normalize.go:77	true to false	
+different	vendor/golang.org/x/net/dns/dnsmessage	message.go:1948	- to +	vendor/golang.org/x/net/dns/dnsmessage.(*Name).pack: call at 0x1a6: leads to no function, compiled leads to runtime.growslice
+different	html	escape.go:76	false to true	html.unescapeEntity: call at 0xf0: leads to no function, compiled leads to runtime.panicIndex
+different	runtime	mgcmark.go:353	1 plus 1	runtime.markrootSpans: code at 0x123: byte 0x01, compiled 0x02
+no function changes	crypto/tls	common_string.go:73	left out	
+not in the program	path/filepath	match.go:367	left out	
+different	reflect	type.go:578	+ to -	reflect.newName: call at 0x172: leads to no function, compiled leads to runtime.makeslice
+different	reflect	type.go:861	left out	reflect.(*rtype).Method: call at 0x230: leads to no function, compiled leads to runtime.growslice
+different	crypto/elliptic/internal/nistec	p224.go:224	left out	crypto/elliptic/internal/nistec.(*P224Point).Double: call at 0x2ba: leads to no function, compiled leads to crypto/elliptic/internal/fiat.p224Sub
+not in the program	net/http/httputil	persist.go:135	left out	
+different	crypto/x509	verify.go:908	false to true	crypto/x509.validHostname: code at 0x20d: the function is 525 bytes long, compiled 537
+different	runtime	mcache.go:183	0 plus 1	runtime.(*mcache).refill: code at 0x13f: byte 0x00, compiled 0x01
+not in the program	math/big	decimal.go:193	> to >=	
+not in the program	os	str.go:35	left out	
+different	compress/flate	huffman_bit_writer.go:340	left out	compress/flate.(*huffmanBitWriter).writeCode: call at 0x10a: leads to no function, compiled leads to runtime.gcWriteBarrierCX
+different	net/http	fs.go:688	!= to ==	net/http.localRedirect: code at 0x3c: byte 0x74, compiled 0x75
+different	crypto/x509	parser.go:722	0 plus 1	crypto/x509.processExtensions: code at 0x890: byte 0x6c, compiled 0x7c
+different	runtime	mgcsweep.go:76	left out	runtime.(*mheap).nextSpanForSweep: call at 0x16b: leads to no function, compiled leads to runtime.panicIndex
+different	crypto/elliptic/internal/fiat	p224_fiat64.go:1375	25 plus 1	crypto/elliptic/internal/fiat.p224FromBytes: call at 0x1f8: leads to no function, compiled leads to runtime.morestack_noctxt
+different	math/big	nat.go:508	2 plus 1	math/big.basicSqr: call at 0x96: leads to no function, compiled leads to runtime.memclrNoHeapPointers
+not in the program	net	net.go:603	false to true	
+different	net/http	request.go:928	== to !=	net/http.NewRequestWithContext: code at 0x62a: byte 0x75, compiled 0x74
+different	crypto/elliptic/internal/fiat	p521_fiat64.go:3614	0x0 plus 1	crypto/elliptic/internal/fiat.p521FromMontgomery: code at 0x8d2: byte 0x00, compiled 0x01
+not in the program	vendor/golang.org/x/sys/cpu	byteorder.go:22	0 plus 1	
+different	internal/poll	sockopt.go:22	!= to ==	internal/poll.(*FD).SetsockoptInet4Addr: call at 0xae: leads to no function, compiled leads to internal/poll.(*FD).SetsockoptInet4Addr.func1
+different	bufio	bufio.go:147	> to >=	bufio.(*Reader).Peek: code at 0x98: byte 0x7d, compiled 0x7f
+not in the program	vendor/golang.org/x/text/unicode/norm	normalize.go:293	left out	
+different	strings	strings.go:240	== to !=	strings.genSplit: code at 0x2a: byte 0x74, compiled 0x75
+different	net/http	server.go:1261	== to !=	net/http.(*chunkWriter).writeHeader: code at 0x1e7: byte 0x75, compiled 0x74
+different	compress/gzip	gunzip.go:185	2 plus 1	compress/gzip.(*Reader).readHeader: call at 0x158: leads to no function, compiled leads to hash/crc32.ChecksumIEEE
+different	runtime	traceback.go:990	|| to &&	runtime.gentraceback: call at 0x1be1: leads to no function, compiled leads to runtime.panicIndex
+different	net	parse.go:99	0 plus 1	net.splitAtBytes: code at 0x4e: byte 0x31, compiled 0xb9
+different	runtime	mgc.go:1482	left out	runtime.gcSweep: call at 0x169: leads to no function, compiled leads to runtime.freeSomeWbufs
+different	net/http/internal	chunked.go:106	left out	net/http/internal.(*chunkedReader).Read: call at 0x114: leads to no function, compiled leads to net/http/internal.(*chunkedReader).chunkHeaderAvailable
+different	net/url	url.go:312	left out	net/url.escape: call at 0x1d1: leads to no function, compiled leads to net/url.shouldEscape
+different	crypto/cipher	gcm.go:310	0xf plus 1	crypto/cipher.(*gcm).mul: code at 0xb1: the function is 177 bytes long, compiled 198
+not in the program	os	env.go:79	1 plus 1	
+different	runtime	utf8.go:115	&& to ||	runtime.encoderune: call at 0xb1: leads to no function, compiled leads to runtime.panicIndex
+different	archive/zip	reader.go:307	4 plus 1	archive/zip.readDirectoryHeader: code at 0x503: byte 0x04, compiled 0x05
+not in the program	encoding/binary	binary.go:509	+ to -	
+different	crypto/elliptic/internal/nistec	p384.go:279	0 plus 1	crypto/elliptic/internal/nistec.(*P384Point).ScalarMult: code at 0x1098: the function is 4248 bytes long, compiled 4250
+different	net	ip.go:94	left out	net.ParseCIDR: call at 0x331: leads to no function, compiled leads to net.IP.Mask
+not in the program	runtime	debuglog.go:678	true to false	
+different	runtime	mgcmark.go:970	+ to -	runtime.scanframeworker: code at 0x23c: the function is 572 bytes long, compiled 581
+different	crypto/x509	verify.go:854	left out	crypto/x509.(*Certificate).buildChains: call at 0x8c: leads to runtime.duffzero+0x14b, compiled to runtime.duffzero+0x150
+different	runtime	select.go:38	!= to ==	runtime.sellock: code at 0x50: byte 0x74, compiled 0x75
+different	math/big	nat.go:935	&& to ||	math/big.nat.expNN: call at 0x4b9: leads to math/big.nat.expNN+0x67d, compiled to math/big.nat.expNNMontgomery+0x0
+not in the program	bytes	bytes.go:1106	< to <=	
+not in the program	encoding/json	decode.go:1199	|| to &&	
+different	encoding/json	fold.go:67	< to <=	encoding/json.equalFoldRight: code at 0x51: byte 0x73, compiled 0x77
+not in the program	vendor/golang.org/x/text/unicode/norm	readwriter.go:38	0 plus 1	
+different	crypto/ed25519/internal/edwards25519	scalar.go:671	654183 plus 1	crypto/ed25519/internal/edwards25519.scReduce: code at 0x317: byte 0x67, compiled 0x68
+different	go/parser	parser.go:1951	left out	go/parser.(*parser).parseSimpleStmt: call at 0x1c8: leads to go/parser.(*parser).next, compiled to go/parser.(*parser).parseRhs
+not in the program	encoding/hex	hex.go:63	1 plus 1	
+different	unicode/utf8	utf8.go:249	0 plus 1	unicode/utf8.DecodeLastRune: code at 0x12e: the function is 302 bytes long, compiled 345
+different	time	format.go:1156	5 plus 1	time.parse: code at 0x2c4c: the function is 11340 bytes long, compiled 11404
+does not compile	crypto/elliptic/internal/fiat	p384_fiat64.go:2224	left out	
+not in the program	go/ast	import.go:161	1 plus 1	
+not in the program	runtime	softfloat64.go:472	32 plus 1	
+does not compile	bytes	bytes.go:535	left out	
+does not compile	time	zoneinfo_read.go:370	+ to -	
+different	archive/zip	reader.go:242	left out	archive/zip.(*checksumReader).Read: code at 0x156: byte 0x4c, compiled 0x48
+different	crypto/ed25519/internal/edwards25519	scalar.go:740	left out	crypto/ed25519/internal/edwards25519.scReduce: call at 0xd79: leads to no function, compiled leads to runtime.morestack_noctxt
+different	runtime	malloc.go:1439	!= to ==	runtime.persistentalloc1: code at 0x91: byte 0x74, compiled 0x75
+different	strconv	itoa.go:149	10 plus 1	strconv.formatBits: code at 0x414: byte 0x0a, compiled 0x0b
+different	net/netip	netip.go:1473	1 plus 1	net/netip.Prefix.MarshalBinary: code at 0x48: byte 0xff, compiled 0xfe
+no function changes	runtime	mpagealloc.go:411	0 plus 1	
+not in the program	math/big	floatconv.go:267	0 plus 1	
+not in the program	math/big	floatconv.go:263	|| to &&	
+no function changes	runtime	select.go:576	- to +	
+different	vendor/golang.org/x/text/unicode/norm	iter.go:166	left out	vendor/golang.org/x/text/unicode/norm.nextHangul: call at 0x65: leads to vendor/golang.org/x/text/unicode/norm.nextMulti+0x59, compiled to vendor/golang.org/x/text/unicode/norm.(*input).hangul+0x0
+different	time	format.go:217	1 plus 1	time.nextStdChunk: code at 0x102a: the function is 4138 bytes long, compiled 4159
+does not compile	runtime	mheap.go:807	left out	
+different	crypto/tls	handshake_messages.go:185	left out	crypto/tls.(*clientHelloMsg).marshal.func1.4: call at 0xaae: leads to no function, compiled leads to crypto/tls.(*clientHelloMsg).marshal.func1.4.7
+different	vendor/golang.org/x/net/http2/hpack	tables.go:70	+ to -	vendor/golang.org/x/net/http2/hpack.(*headerFieldTable).evictOldest: call at 0x123: leads to no function, compiled leads to runtime.mapdelete_faststr
+different	crypto/sha256	sha256.go:240	4 plus 1	crypto/sha256.(*digest).checkSum: code at 0x118: byte 0x2c, compiled 0x2d
+not in the program	runtime	heapdump.go:545	left out	
+different	net	dial.go:188	|| to &&	net.parseNetwork: code at 0x338: byte 0x4c, compiled 0x40
+not in the program	crypto/sha256	sha256block.go:92	17 plus 1	
+different	net/http	h2_bundle.go:5408	|| to &&	net/http.(*http2serverConn).processData: call at 0x194: leads to no function, compiled leads to runtime.convT64
+different	crypto/ed25519/internal/edwards25519	scalar.go:787	20 plus 1	crypto/ed25519/internal/edwards25519.scReduce: code at 0x7a0: byte 0x10, compiled 0x20
+not in the program	vendor/golang.org/x/net/idna	tables13.0.0.go:446	0 plus 1	
+different	compress/flate	huffman_code.go:136	left out	compress/flate.(*huffmanEncoder).bitCounts: call at 0x4a1: leads to no function, compiled leads to runtime.morestack_noctxt
+different	strings	replace.go:228	> to >=	strings.(*genericReplacer).lookup: code at 0x64: byte 0x7d, compiled 0x7f
+different	vendor/golang.org/x/text/unicode/norm	forminfo.go:123	== to !=	vendor/golang.org/x/text/unicode/norm.(*formInfo).quickSpan: code at 0x212: byte 0x85, compiled 0x84
+different	net/http	transfer.go:937	!= to ==	net/http.(*body).readTrailer: code at 0x115: byte 0x85, compiled 0x84
+no function changes	runtime	traceback.go:185	0 plus 1	
+different	math/big	intmarsh.go:43	left out	math/big.(*Int).GobDecode: call at 0xa1: leads to no function, compiled leads to math/big.nat.setBytes
+different	runtime	proc.go:2432	!= to ==	runtime.stoplockedm: code at 0x84: byte 0x75, compiled 0x74
+different	runtime	mfinal.go:376	|| to &&	runtime.SetFinalizer: code at 0xdc: byte 0x2a, compiled 0x28
+different	net/http	h2_bundle.go:1345	true to false	net/http.(*http2serverConn).processWindowUpdate: call at 0x96: leads to no function, compiled leads to net/http.(*http2serverConn).state
+different	compress/flate	inflate.go:625	0 plus 1	compress/flate.(*decompressor).dataBlock: code at 0x21: byte 0x00, compiled 0x01
+not in the program	runtime	softfloat64.go:430	1 plus 1	
+no function changes	vendor/golang.org/x/crypto/chacha20	chacha_generic.go:392	16 plus 1	
+different	vendor/golang.org/x/crypto/curve25519/internal/field	fe.go:236	8 plus 1	vendor/golang.org/x/crypto/curve25519/internal/field.(*Element).bytes: code at 0x174: the function is 372 bytes long, compiled 404
+does not compile	net/url	url.go:423	+ to -	
+different	crypto/tls	tls.go:129	left out	crypto/tls.dial: call at 0xa2: leads to crypto/tls.dial+0x156, compiled to context.WithTimeout+0x0
+different	runtime	mheap.go:580	0 plus 1	runtime.cgoCheckTypedBlock: code at 0x31f: the function is 799 bytes long, compiled 896
+different	vendor/golang.org/x/text/unicode/norm	normalize.go:186	left out	vendor/golang.org/x/text/unicode/norm.appendQuick: call at 0x91: leads to no function, compiled leads to vendor/golang.org/x/text/unicode/norm.(*formInfo).quickSpan
+different	net/http	h2_bundle.go:4573	left out	net/http.(*http2serverConn).serve: call at 0x40f: leads to no function, compiled leads to runtime.newobject
+different	runtime	proc.go:2999	left out	runtime.checkIdleGCNoP: call at 0x156: leads to no function, compiled leads to runtime.unlock2
+different	runtime	map_faststr.go:338	2 plus 1	runtime.mapdelete_faststr: code at 0x1ea: byte 0x88, compiled 0xc8
+does not compile	runtime	mcentral.go:82	left out	
+different	net/http	client.go:226	left out	net/http.send: call at 0x7b: leads to no function, compiled leads to runtime.newobject
+different	math/big	natdiv.go:771	2 plus 1	math/big.nat.divRecursiveStep: code at 0x15e5: the function is 5605 bytes long, compiled 5637
+different	net/http	h2_bundle.go:5348	left out	net/http.(*http2serverConn).processSettingInitialWindowSize: call at 0x6b: leads to no function, compiled leads to runtime.duffzero
+different	runtime	runtime1.go:399	left out	runtime.parsedebugvars: call at 0x1d1: leads to no function, compiled leads to runtime.gogetenv
+not in the program	bufio	scan.go:379	false to true	
+different	crypto/elliptic	p384.go:84	== to !=	crypto/elliptic.p384PointToAffine: code at 0x69: byte 0x75, compiled 0x74
+not in the program	vendor/golang.org/x/text/unicode/bidi	core.go:680	0 plus 1	
+not in the program	math/big	decimal.go:145	left out	
+different	crypto/des	block.go:57	24 plus 1	crypto/des.feistel: code at 0x45: byte 0x18, compiled 0x19
+not in the program	math/bits	bits.go:261	== to !=	
+different	crypto/elliptic/internal/fiat	p521_fiat64.go:737	2 plus 1	crypto/elliptic/internal/fiat.p521Mul: call at 0x4374: leads to no function, compiled leads to crypto/elliptic/internal/fiat.p521CmovznzU64
+not in the program	encoding/json	decode.go:350	1 plus 1	
+not in the program	runtime	checkptr.go:64	== to !=	
+different	strconv	ftoaryu.go:59	&& to ||	strconv.ryuFtoaFixed32: call at 0x1bb: leads to no function, compiled leads to strconv.formatDecimal
+different	net	ip.go:349	< to <=	net.IP.String: code at 0xa86: byte 0x8d, compiled 0x8f
+different	go/scanner	scanner.go:310	1 plus 1	go/scanner.(*Scanner).findLineEnd.func1: code at 0x26: byte 0x01, compiled 0x02
+different	math/big	int.go:1172	left out	math/big.(*Int).Xor: call at 0x146: leads to no function, compiled leads to math/big.nat.xor
+different	archive/zip	reader.go:529	> to >=	archive/zip.readDirectoryEnd: code at 0x470: byte 0x8c, compiled 0x8e
+different	runtime	runtime2.go:926	< to <=	runtime.extendRandom: code at 0xb8: byte 0x8d, compiled 0x8f
+different	crypto/x509	parser.go:762	left out	crypto/x509.processExtensions: call at 0x232: leads to no function, compiled leads to crypto/x509.parseBasicConstraintsExtension
+different	net	udpsock_posix.go:207	!= to ==	net.(*sysDialer).dialUDP: code at 0x83: byte 0x75, compiled 0x74
+different	math/big	prime.go:73	37 plus 1	math/big.(*Int).ProbablyPrime: code at 0x17e: byte 0x69, compiled 0x44
+different	runtime	symtab.go:669	== to !=	runtime.(*moduledata).textAddr: code at 0x63: byte 0x75, compiled 0x74
+different	crypto/tls	tls.go:281	&& to ||	crypto/tls.X509KeyPair: call at 0xc81: leads to no function, compiled leads to runtime.newobject
+different	bytes	bytes.go:652	left out	bytes.ToLower: call at 0x6f: leads to no function, compiled leads to runtime.makeslice
+different	encoding/json	encode.go:685	== to !=	encoding/json.isValidNumber: code at 0xe0: byte 0x75, compiled 0x74
+different	net/http	server.go:2812	< to <=	net/http.(*Server).closeIdleConns: code at 0x198: byte 0x7d, compiled 0x7f
+no function changes	os	getwd.go:109	left out	
+does not compile	go/parser	parser.go:320	+ to -	
+not in the program	net/mail	message.go:132	left out	
+different	runtime	mem_linux.go:148	left out	runtime.sysUsed: call at 0x44: leads to no function, compiled leads to runtime.mmap
+different	crypto/sha512	sha512.go:130	0 plus 1	crypto/sha512.(*digest).Reset: code at 0x1ef: the function is 495 bytes long, compiled 509
+not in the program	sort	sort.go:289	left out	
+different	archive/zip	reader.go:482	!= to ==	archive/zip.readDataDescriptor: code at 0x153: byte 0x74, compiled 0x75
+different	crypto/rsa	pss.go:166	left out	crypto/rsa.emsaPSSVerify: call at 0x1d2: leads to net/http.(*http2serverConn).newWriterAndRequest+0x3de, compiled to crypto/rsa.mgf1XOR+0x0
+not in the program	archive/zip	writer.go:94	left out	
+different	compress/gzip	gunzip.go:236	0 plus 1	compress/gzip.(*Reader).readHeader: code at 0x4b8: byte 0x00, compiled 0x01
+different	bytes	bytes.go:1040	0 plus 1	bytes.TrimSpace: call at 0x6a: leads to no function, compiled leads to bytes.TrimFunc
+does not compile	strconv	quote.go:470	left out	
+different	crypto/tls	handshake_client_tls13.go:534	left out	crypto/tls.(*clientHandshakeStateTLS13).readServerFinished: call at 0x3ef: leads to no function, compiled leads to crypto/tls.(*Conn).sendAlert
+different	html/template	content.go:143	&& to ||	html/template.indirectToStringerOrError: code at 0x1b6: the function is 438 bytes long, compiled 439
+different	text/template/parse	parse.go:263	left out	text/template/parse.(*Tree).add: call at 0xc3: leads to no function, compiled leads to runtime.morestack_noctxt
+different	crypto/tls	handshake_client.go:361	0 plus 1	crypto/tls.(*Conn).pickTLSVersion: code at 0x31: byte 0x45, compiled 0x41
+different	path/filepath	path.go:109	0 plus 1	path/filepath.Clean: call at 0x1aa: leads to no function, compiled leads to runtime.concatstring2
+different	encoding/asn1	marshal.go:234	0 plus 1	encoding/asn1.appendTagAndLength: call at 0x210: leads to no function, compiled leads to runtime.growslice
+different	encoding/pem	pem.go:115	0 plus 1	encoding/pem.Decode: call at 0x773: leads to no function, compiled leads to encoding/pem.getLine
+not in the program	math	j0.go:223	+ to -	
+different	reflect	type.go:2007	== to !=	reflect.FuncOf: call at 0x115: leads to no function, compiled leads to runtime.newobject
+different	net	dnsconfig_unix.go:126	true to false	net.dnsReadConfig: code at 0xcb2: byte 0x01, compiled 0x00
+different	syscall	exec_unix.go:114	left out	syscall.SetNonblock: call at 0x61: leads to no function, compiled leads to syscall.fcntl
+different	encoding/asn1	marshal.go:306	|| to &&	encoding/asn1.makeBody: code at 0x10aa: the function is 4266 bytes long, compiled 4330
+not in the program	unicode/utf8	utf8.go:325	<= to <	
+different	runtime	mbitmap.go:943	left out	runtime.heapBitsSetType: code at 0xbe5: the function is 3045 bytes long, compiled 3050
+different	strconv	ftoa.go:124	- to +	strconv.genericFtoa: code at 0x559: byte 0xca, compiled 0xc2
+different	runtime	cgocall.go:128	== to !=	runtime.cgocall: code at 0x24: byte 0x84, compiled 0x85
+different	math/big	int.go:336	1 plus 1	math/big.(*Int).Cmp: code at 0x38: byte 0x01, compiled 0x02
+not in the program	encoding/json	decode.go:1181	10 plus 1	
+different	mime	mediatype.go:249	false to true	mime.decode2231Enc: code at 0x118: the function is 280 bytes long, compiled 283
+different	sync	cond.go:57	left out	sync.(*Cond).Wait: call at 0xa5: leads to no function, compiled leads to runtime.gopanic
+no function changes	runtime	stack.go:279	left out	
+different	runtime	proc.go:4181	left out	runtime.saveAncestors: call at 0x20a: leads to no function, compiled leads to runtime.typedmemmove
+different	runtime	map.go:196	8 plus 1	runtime.mapaccess1: code at 0xd4: byte 0x38, compiled 0x37
+different	runtime	proc.go:2131	left out	runtime.newm: call at 0x143: leads to no function, compiled leads to runtime.throw
+does not compile	time	time.go:304	+ to -	
+not in the program	math/big	decimal.go:34	< to <=	
+different	runtime	mgcwork.go:310	|| to &&	runtime.gcMarkDone.func2: code at 0x83: byte 0x74, compiled 0x75
+different	runtime	sema.go:266	left out	runtime.(*semaRoot).queue: call at 0x1f2: leads to no function, compiled leads to runtime.gcWriteBarrier
+different	encoding/asn1	asn1.go:324	== to !=	encoding/asn1.parseBase128Int: code at 0x7b: byte 0x75, compiled 0x74
+different	runtime	slice.go:229	left out	runtime.growslice: call at 0x3e8: leads to no function, compiled leads to runtime.mallocgc
+different	runtime	mgc.go:1471	|| to &&	runtime.gcSweep: call at 0x30: leads to no function, compiled leads to runtime.lock2
+different	bytes	bytes.go:568	>= to >	bytes.Map: code at 0x108: byte 0x7d, compiled 0x7f
+not in the program	internal/reflectlite	value.go:205	left out	
+different	go/parser	parser.go:2699	!= to ==	go/parser.(*parser).parseTypeSpec: call at 0x2ed: leads to no function, compiled leads to go/parser.isTypeLit
+different	syscall	syscall_linux.go:171	!= to ==	syscall.Pipe2: code at 0xa9: the function is 169 bytes long, compiled 216
+not in the program	vendor/golang.org/x/net/dns/dnsmessage	message.go:180	10 plus 1	
+different	math/big	nat.go:576	< to <=	math/big.nat.sqr: code at 0xd6: byte 0x8f, compiled 0x8d
+different	runtime	chan.go:568	false to true	runtime.chanrecv: code at 0x401: byte 0x00, compiled 0x01
+different	net	ip.go:577	|| to &&	net.parseIPv4: code at 0xa5: byte 0x0f, compiled 0x75
+does not compile	crypto/elliptic/internal/fiat	p521_fiat64.go:3149	left out	
+different	runtime	mgcmark.go:1141	left out	runtime.gcDrainN: call at 0xc6: leads to no function, compiled leads to runtime.(*gcWork).tryGet
+different	runtime	mgcmark.go:1056	!= to ==	runtime.gcDrain: code at 0xf2: byte 0x95, compiled 0x94
+different	runtime	proc.go:214	left out	runtime.main: call at 0x1a7: leads to no function, compiled leads to runtime.startTemplateThread
+not in the program	vendor/golang.org/x/text/unicode/bidi	tables13.0.0.go:23	0x80 plus 1	
+different	runtime	trace.go:1063	left out	runtime.gcAssistAlloc: call at 0x144: leads to no function, compiled leads to runtime.gcAssistAlloc.func1
+different	runtime	map_faststr.go:328	1 plus 1	runtime.mapdelete_faststr: code at 0x136: byte 0xff, compiled 0x83
+different	crypto/ed25519/internal/edwards25519	scalar.go:284	left out	crypto/ed25519/internal/edwards25519.scMulAdd: call at 0x1d28: leads to no function, compiled leads to runtime.morestack_noctxt
+different	encoding/json	encode.go:699	false to true	encoding/json.isValidNumber: code at 0x10e: byte 0x5e, compiled 0x61
+different	reflect	value.go:2387	< to <=	reflect.Value.Slice3: code at 0x6d: byte 0x8c, compiled 0x8e
+different	crypto/tls	handshake_messages.go:307	2 plus 1	crypto/tls.(*clientHelloMsg).marshalWithoutBinders: code at 0x2a: byte 0x02, compiled 0x03
+not in the program	math	j0.go:204	left out	
+different	net/netip	netip.go:927	0 plus 1	net/netip.Addr.StringExpanded: call at 0xec: leads to no function, compiled leads to runtime.growslice
+not in the program	encoding/binary	binary.go:107	0 plus 1	
+different	net/netip	netip.go:709	left out	net/netip.Addr.AsSlice: call at 0x3a: leads to no function, compiled leads to runtime.newobject
+does not compile	runtime	map_faststr.go:111	left out	
+different	net/url	url.go:519	== to !=	net/url.parse: code at 0x1cb: byte 0x94, compiled 0x95
+not in the program	runtime	trace.go:360	0 plus 1	
+different	archive/zip	reader.go:738	< to <=	archive/zip.fileEntryLess: code at 0x143: byte 0x7d, compiled 0x7f
+not in the program	go/ast	filter.go:116	true to false	
+different	runtime	error.go:232	left out	runtime.printany: call at 0x141: leads to no function, compiled leads to runtime.printlock
+different	crypto/ed25519/internal/edwards25519	scalar.go:377	1 plus 1	crypto/ed25519/internal/edwards25519.scMulAdd: code at 0xe: byte 0x16, compiled 0x18
+different	html/template	escape.go:556	== to !=	html/template.(*escaper).escapeList: code at 0x35: byte 0x74, compiled 0x75
+does not compile	runtime	map_fast32.go:391	1 plus 1	
+different	runtime	proc.go:5424	left out	runtime.schedEnableUser: call at 0xf0: leads to no function, compiled leads to runtime.startm
+different	runtime	mbitmap.go:849	&& to ||	runtime.heapBitsSetType: code at 0x0: byte 0x4c, compiled 0xc3
+different	sync	rwmutex.go:126	left out	sync.(*RWMutex).rUnlockSlow: call at 0x61: leads to no function, compiled leads to runtime.morestack_noctxt
+different	runtime	proc.go:422	!= to ==	runtime.releaseSudog: code at 0x2c: byte 0x85, compiled 0x84
+different	crypto/ed25519/internal/edwards25519	scalar.go:590	11 plus 1	crypto/ed25519/internal/edwards25519.scMulAdd: call at 0x1d34: leads to no function, compiled leads to runtime.morestack_noctxt
+different	crypto/ed25519/internal/edwards25519	scalar.go:252	20 plus 1	crypto/ed25519/internal/edwards25519.scMulAdd: code at 0xcd0: byte 0xf0, compiled 0x30
+different	net/http	transport.go:487	false to true	net/http.(*Transport).alternateRoundTripper: call at 0x42: leads to no function, compiled leads to net/http.(*Request).requiresHTTP1
+different	go/parser	parser.go:288	left out	go/parser.(*parser).errorExpected: call at 0xd7: leads to no function, compiled leads to runtime.concatstring3
+different	crypto/tls	conn.go:687	> to >=	crypto/tls.(*Conn).readRecordOrCCS: code at 0xd3b: byte 0x7f, compiled 0x7d
+not in the program	syscall	zsyscall_linux_amd64.go:271	!= to ==	
+different	net/http	response.go:361	&& to ||	net/http.(*chunkWriter).writeHeader: code at 0xfad: byte 0x74, compiled 0x75
+not in the program	reflect	swapper.go:50	8 plus 1	
+different	strconv	ftoaryu.go:380	left out	strconv.ryuDigits: call at 0xd5: leads to no function, compiled leads to strconv.ryuDigits32
+does not compile	net/netip	netip.go:1147	+ to -	
+not in the program	path	match.go:211	== to !=	
+different	crypto/x509	cert_pool.go:141	&& to ||	crypto/x509.(*CertPool).findPotentialParents: call at 0x195: leads to crypto/x509.parseRFC2821Mailbox+0x5d, compiled to runtime.memequal+0x0
+different	vendor/golang.org/x/text/secure/bidirule	bidirule.go:335	true to false	vendor/golang.org/x/text/secure/bidirule.(*Transformer).advanceString: call at 0x1cb: leads to no function, compiled leads to runtime.panicIndex
+different	runtime	malloc.go:941	1 plus 1	runtime.mallocgc: code at 0x71: byte 0x01, compiled 0x02
+different	runtime	mfixalloc.go:82	left out	runtime.(*fixalloc).alloc: call at 0x4b: leads to no function, compiled leads to runtime.memclrNoHeapPointers
+different	go/parser	parser.go:2600	left out	go/parser.(*parser).parseValueSpec: call at 0x10e: leads to no function, compiled leads to go/parser.(*parser).parseValueSpec.func1
+not in the program	syscall	zsyscall_linux_amd64.go:1599	0 plus 1	
+different	encoding/json	encode.go:847	left out	encoding/json.encodeByteSlice: call at 0xb8: leads to no function, compiled leads to reflect.Value.Bytes
+not in the program	go/ast	commentmap.go:323	left out	
+different	crypto/tls	handshake_server_tls13.go:748	4 plus 1	crypto/tls.(*serverHandshakeStateTLS13).sendSessionTickets: code at 0x4ef: byte 0x04, compiled 0x05

@@ -1,0 +1,2 @@
+go1.18.10, 103622 places, 600 tried with seed 1: map[different:420 does not compile:35 no function changes:22 not in the program:123]
+unknown instead of different: 0 of 420
