@@ -148,3 +148,24 @@ A PIE program on amd64 needs a reference that is also built as PIE. Otherwise ma
 - No fuzzing and no slow tests. The hostile files were few and made by hand.
 - `Describe` and `internal/decode`: read, not attacked. `internal/verdict`: read only to see how it calls the library.
 - Assembly body against wrapper, interface tables, float constants and method values: I relied on your tests and wrote no new programs.
+
+## What was done about it
+
+Added later by the agent that fixed the findings. The numbers of `TestSameSource` before and after are in [the raw file](../../lab/gofp/raw/same-source-review-findings.txt). For each finding a test was seen failing before the fix. Tests of single rules were checked by planting a mistake. All tests are in `gofp` if nothing else is said.
+
+| Finding | What was done | Test |
+|---|---|---|
+| 1. Stack maps | Size of arguments, flags, frame sizes, pc tables and function data are compared. New reason `meta` | `TestTraps` (the traps of `linkcmp_meta_test.go`), `TestStackMapIsMeta`, `TestAssemblyMeta`, `TestAssemblyWithoutDeclaration` |
+| 2. Shared object | Writable unnamed objects count by address too, keyed by definition | `TestSharedObject`, `TestUnnamedOfTwoBuilds` |
+| 3. Variable of another package | A `data-content` doubt without a definition. `Resolve` asks for the plain import path, and follows references by name | `TestVariableOfAnotherPackage`, `TestResolveAsksForPlainPaths`, `TestResolveFollowsNames`, `TestResolveAgain` in `internal/objfile` |
+| 4. `Learn` | Was fixed before this work | `TestOwnLessonProvesNothing`, `TestLearnRefusesDoubt` |
+| 5. Deep generic chains | Inner doubts go up as a `generic` doubt | `TestDeepGenericChain`, `TestGenericCircle`, `TestEqualInstances` |
+| 6. Jump tables | Part of the function, by content. The stored form has a new number | `TestJumpTable`, `TestIsJumpTable` |
+| 7. Forms of `-X`, and rule (h) | Patterns, `--X`, and builds without settings are known. The type of the variable counts where the archive has it | `TestMayBeSet`, `TestFormsOfX`, `TestLinkedByHand`, `TestOnlyStringsAreSet`, `TestStringVariable` |
+| 8. Copy of another package | No instance fits: a `generic` doubt. A difference needs the wanted instance elsewhere in the program | `TestGenericCopyWithOtherFlags`, `TestInstanceByBody` |
+| 9. Hostile file | `debug/elf` is gone. `internal/linked` gives both fields, for Go 1.27 too | `TestHostileSections`, `TestFakeLayouts` in `internal/linked` |
+| 10. Time of the instance search | One result per function and definition | `TestManyInstances` |
+| 11. Memory and time | Tighter bounds in `DecodeArchive`. Each unnamed object is hashed once. **Not done:** long names that are inlined many times | `TestDecodeIsBounded`, `TestObjectIsHashedOnce` |
+| 12. Default GODEBUG | An `x-flag` doubt in the functions that read `runtime.godebugDefault`. `main.main` and `runtime.gopanic` do not read it and stay "same" | `TestDefaultGODEBUG` |
+| 13. Empty objects | Nothing is read | `TestEmptyObject` |
+| Planted mistakes | Three traps, each seen failing with its mistake planted | `TestTraps/constant_after_an_address`, `/register_beside_an_address`, `/place_in_a_variable` |

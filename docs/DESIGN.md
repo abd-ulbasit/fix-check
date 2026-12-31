@@ -12,7 +12,7 @@
 
 ## What makes this hard
 
-The linker replaces names by addresses. The same function has other bytes in every program. Five ways to get a wrong "same", all seen in earlier work:
+The linker replaces names by addresses. The same function has other bytes in every program. Ways to get a wrong "same". The upper five were seen in earlier work, the others were found in [the review](review/library.md):
 
 | Trap | What the library does |
 |---|---|
@@ -21,6 +21,14 @@ The linker replaces names by addresses. The same function has other bytes in eve
 | Assembly body and its wrapper share a name | ABI and the "wrapper" mark are part of the key. If a program hides which one is called, *unknown* |
 | Inlined functions differ but the code is the same | The inline table is a part of its own in the fingerprint |
 | Two unresolved names compare equal | Results have three values. There is no text such as "?" that could compare equal |
+| Two equal objects become one shared object | A writable object without a name counts by its address too. One object in place of two, or two in place of one, is *different*. This is seen inside one function, and between functions if `Names` is used |
+| The code is the same, but the runtime is told something else about the stack | Size of the arguments, flags, frame sizes, pc tables and function data are compared with the compiled ones. The reason is `meta` |
+| The value of a variable is in another package | Without its definition the answer is *unknown* (`data-content`). `Archive.Resolve` brings the definitions |
+| Every instance of a generic function has one name (stripped, Go 1.18 to 1.20) | The body in the program is held against every instance. If it does not fit, or if the body is in doubt, the caller is *unknown* (`generic`). It is *different* if the wanted instance is elsewhere in the program and the call leads to another one |
+| The jump table of a `switch` changes | It is a part of its function and counts by content |
+| The build sets a variable (`-X`, GODEBUG settings of `go.mod`) | That is no change of the source, but the program does something else. So it is *unknown* (`x-flag`) |
+
+Not compared: the file and line table of a program, and the size of a function's local variables, which a program does not hold.
 
 ## Three ways to build it
 
