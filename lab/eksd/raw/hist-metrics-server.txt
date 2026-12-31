@@ -1,0 +1,3 @@
+kubernetes-sigs/metrics-server 2024-09-12 95a80dc9 1.22
+kubernetes-sigs/metrics-server 2024-01-31 ec75e8d8 1.21
+kubernetes-sigs/metrics-server 2023-04-11 747666bd 1.19

@@ -1,0 +1,300 @@
+90a870f1dc49bfcc6ffe95f80fbaf21875198e7a	2024-02-06	[release-branch.go1.20] go1.20.14	
+a2f4a5a6e7d68847163e4e58c905cb39219cb3e5	2024-02-01	[release-branch.go1.20] Revert "crypto/internal/boring: upgrade module to fips-20220613" +1	
+746a07279154dc57291d9f67d0e256492baa9a6c	2024-01-31	[release-branch.go1.20] crypto/x509: properly gate test on macos version	
+d7df7f4fa01f1b445d835fc908c54448a63c68fb	2024-01-25	[release-branch.go1.20] runtime: properly model rwmutex in lock ranking	
+a95136a88cb8a51ede3ec2cdca4cfa3962dcfacd	2024-01-09	[release-branch.go1.20] go1.20.13	
+5c38c04957dd93db2f6f1d4a507031631976a122	2024-01-04	[release-branch.go1.20] crypto/tls: align FIPS-only mode with BoringSSL policy	
+9e4abed39bf75d37490e2c14737f32b1d7dc495b	2024-01-04	[release-branch.go1.20] crypto/internal/boring: upgrade module to fips-20220613	
+95afc744a7abd78dcaf06423583821ead5cc7c1e	2024-01-04	[release-branch.go1.20] runtime: put ReadMemStats debug assertions behind a double-check mode	
+8cb86b5f85ce695cba8cb54fd9780d39d9de924d	2023-12-08	[release-branch.go1.20] os/signal: skip nohup tests on darwin builders	
+59ffd3b90d0ead2dc36f855f13bb37717d96dc2d	2023-12-07	[release-branch.go1.20] os/signal: remove go t.Run from TestNohup	
+97c8ff8d53759e7a82b1862403df1694f2b6e073	2023-12-05	[release-branch.go1.20] go1.20.12	
+6446af942e2e2b161c4ec1b60d9703a2b55dc4dd	2023-12-05	[release-branch.go1.20] net/http: limit chunked data overhead	CVE-2023-39326
+77397ffcb2acff0dff7ecd860af1496f34e0bc04	2023-11-29	[release-branch.go1.20] crypto/rand,runtime: revert "switch RtlGenRandom for ProcessPrng"	
+d77307f855b1aab9899d85798614af9f1b8dc735	2023-11-28	[release-branch.go1.20] cmd/compile: fix findIndVar so it does not match disjointed loop headers	
+1bd76576fec9c23a2de3bd282ff9b1c0ba117c50	2023-11-28	[release-branch.go1.20] crypto/rand,runtime: switch RtlGenRandom for ProcessPrng	
+1b59b017db1ac4a63ed08173c00d7f08d47530be	2023-11-28	[release-branch.go1.20] path/filepath: consider \\\\?\\c: as a volume on Windows	
+46bc33819ac86a9596b8059235842f0e0c7469bd	2023-11-27	[release-branch.go1.20] cmd/go/internal/vcs: error out if the requested repo does not support a secure protocol	
+e1dc209be86b10ce0d61619afb01d995dfded440	2023-11-07	[release-branch.go1.20] cmd/go/internal/modfetch/codehost: set core.longpaths in Git repos on Windows	
+1d0d4b149ce71083ec474d0491851ab2d2dc695e	2023-11-07	[release-branch.go1.20] go1.20.11	
+46fb78168596f7ce8834f528bb0eb9555c08bcae	2023-11-07	[release-branch.go1.20] path/filepath: fix various issues in parsing Windows paths	CVE-2023-45283,CVE-2023-45284
+998fdce3ae5954735157da43c285022a8bff707f	2023-10-30	[release-branch.go1.20] net/http: pull http2 underflow fix from x/net/http2	
+d48639094b3a2275092fff43cd5deb1694f7e9e0	2023-10-12	[release-branch.go1.20] cmd/link: split text sections for arm 32-bit	
+c8fdffb790f96480cf678b9dcde657ee462b23fa	2023-10-10	[release-branch.go1.20] all: tidy dependency versioning after release	CVE-2023-39325
+8042fd87f37a725e34407994c9a11aaf95f5af45	2023-10-10	[release-branch.go1.20] go1.20.10	
+e175f27f58aa7b9cd4d79607ae65d2cd5baaee68	2023-10-10	[release-branch.go1.20] net/http: regenerate h2_bundle.go	CVE-2023-39325
+68f9a6e2addc828246992e66e79c6a51a32d1d71	2023-10-05	[release-branch.go1.20] go1.20.9	
+31d5b604ac0adb58aec4870ac1b974c08312fd49	2023-10-05	[release-branch.go1.20] cmd/compile: use absolute file name in isCgo check	CVE-2023-39323
+83dce45959669a3b090d6701605a7ba408a10587	2023-09-21	[release-branch.go1.20] cmd/link: suppress -bind_at_load deprecation warning for ld-prime	
+08c544db98da4292edfc5da7ceca17808fd41168	2023-09-21	[release-branch.go1.20] cmd/link: disable DWARF by default in c-shared mode on darwin	
+071f03a8e59fc404a823e547fa566983c60f1f07	2023-09-21	[release-branch.go1.20] cmd/link: force old Apple linker in plugin mode	
+d5b851804329aa547dafa278a0c35dd62298d651	2023-09-06	[release-branch.go1.20] go1.20.8	
+2070531d2f53df88e312edace6c8dfc9686ab2f5	2023-09-06	[release-branch.go1.20] html/template: properly handle special tags within the script context	CVE-2023-39319
+023b542edf38e2a1f87fcefb9f75ff2f99401b4c	2023-09-06	[release-branch.go1.20] html/template: support HTML-like comments in script contexts	CVE-2023-39318
+612da32fb5e9c1e9641cd55dc269518426057ea9	2023-08-24	[release-branch.go1.20] cmd/compile: in expandCalls, move all arg marshalling into call block	
+f0b8768dbcf74bddedc32febd36732beb690b8aa	2023-08-23	[release-branch.go1.20] path/filepath: don't drop .. elements when cleaning invalid Windows paths	
+b4636682759ea7cd7a8ed480e4f98f401127306f	2023-08-17	[release-branch.go1.20] runtime: profiling on Darwin cannot use blocking reads	
+974a3c9af7943a2c994d713c410bcadd7dca77b4	2023-08-17	[release-branch.go1.20] go/types, types2: don't panic during interface completion	
+14e3c7338d9914295a25ba6b741063083b6b54db	2023-08-17	[release-branch.go1.20] cmd/api: rename api.go to main_test.go	
+095cfba86be8db249ada8605fa31764fd4ce9241	2023-08-16	[release-branch.go1.20] crypto/tls: add GODEBUG to control max RSA key size	
+1a91bb94b07a4583df61179faf009b1120eaf93e	2023-08-14	[release-branch.go1.20] cmd/go: do not index std as a module in modcache	
+ede3e278ae8df8ce1beec4b251dbaa68b8d2ad48	2023-08-14	[release-branch.go1.20] net/http: permit requests with invalid Host headers	
+201f8b40dceb7a821fd9958b2061c33d436d107b	2023-08-11	[release-branch.go1.20] cmd/go: refuse to build Go 1.22 code	
+adb775e309dea43157e931835e920ac9e7769abe	2023-08-01	[release-branch.go1.20] go1.20.7	
+659f2a22076713bd2500adc82e026b6a746d8ba1	2023-08-01	[release-branch.go1.20] crypto/tls: restrict RSA keys in certificates to <= 8192 bits	CVE-2023-29409
+10d85fa0f6218704f7d9f3fccbab3952c064eddc	2023-07-26	[release-branch.go1.20] cmd/asm, cmd/internal/obj: generate proper atomic ops for riscv64	
+bd3a1f24e79d064f957d5b7cb5aaf93313a8069c	2023-07-19	[release-branch.go1.20] net: tolerate permission errors in interface tests	
+6211a024b491f3df6bf3eab11dd50259525b8713	2023-07-19	[release-branch.go1.20] cmd/compile: on PPC64, fix sign/zero extension when masking	
+2c358ffe9762ba08c8db0196942395f97775e31b	2023-07-11	[release-branch.go1.20] go1.20.6	
+312920c00aac9897b2a0693e752390b5b0711a5a	2023-07-06	[release-branch.go1.20] net/http: validate Host header before sending	CVE-2023-29406
+4db13d762ba3f3487677087a3c5a6221b4c3bd8f	2023-06-29	[release-branch.go1.20] runtime: set raceignore to zero when starting a new goroutine	
+08a58dd8b6337c9bac93face4c386a918a3dd97b	2023-06-28	[release-branch.go1.20] runtime: allow for 5 more threads in TestWindowsStackMemory*	
+65092835c540571d1f4bee495fa2876211d3de93	2023-06-24	[release-branch.go1.20] cmd/go: skip TestScript/gccgo_link_ldflags on aix/ppc64	
+bca817594cd189d564deda08f0ed401485ba89b3	2023-06-22	[release-branch.go1.20] crypto/x509: tolerate multiple matching chains in testVerify	
+b8e67d1dddf0aad3ef997c3ffc10e97cc978b09b	2023-06-22	[release-branch.go1.20] cmd/go/internal/test: don't wait for previous test actions when interrupted	
+3db4f8146c0a7e41a234042eb2057fbfddc17e5f	2023-06-22	[release-branch.go1.20] runtime: resolve checkdead panic by refining `startm` lock handling in caller context	
+6b45fb7b73636dc56b54652d7090de9db3dfff30	2023-06-22	[release-branch.go1.20] runtime: fallback to TEB arbitrary pointer when TLS slots are full	
+be30960e587a2892e44c07c0124eec34418ee31f	2023-06-22	[release-branch.go1.20] runtime: use 1-byte load for address checking in racecallatomic	
+b59efe6c341c3873ff9088990ec4513336c8685f	2023-06-21	[release-branch.go1.20] net/mail: permit more characters in mail headers	
+c32f1afb4147a7380d9c2efa8503434198190b3a	2023-06-21	[release-branch.go1.20] all: make safe for new vet analyzer	
+c7b145655b0e7feeff65bee202eda849fa3e3452	2023-06-21	[release-branch.go1.20] cmd/go: fix tests for new builder environment	
+03063101a2b40e78a44bdc1da84900d41a49a3ec	2023-06-21	[release-branch.go1.20] text/template: set variables correctly in range assignment	
+d51e322a3f98e8ceddfd203afcbf0144121d5cc1	2023-06-20	[release-branch.go1.20] go/printer: error out of Fprint when it would write a '//line' directive with a multiline file path	
+49594244d388401a2cec34ab22d28f4e66d46de1	2023-06-20	[release-branch.go1.20] cmd/cover: error out if a requested source file contains a newline	
+471904821134ee52c289cc5b17630313d812c32a	2023-06-20	[release-branch.go1.20] cmd/cgo: error out if the source path used in line directives would contain a newline	
+6c606fc1915a00098aec157cbc03da59bb7d19ee	2023-06-20	[release-branch.go1.20] cmd/go: fix TestScript/build_cwd_newline with CGO_ENABLED=0	
+63ad2b5811f712c6dc01184251d821d45b853d55	2023-06-19	[release-branch.go1.20] cmd/compile: do not report division by error during typecheck	
+95f377daad6fcb8c52c568af7514d489741d715c	2023-06-19	[release-branch.go1.20] cmd/go: retain extra roots to disambiguate imports in 'go mod tidy'	
+a7a48fad7ef67033f3662bcc659e92848040d3d6	2023-06-19	[release-branch.go1.20] crypto/ecdsa: properly truncate P-521 hashes	
+f5172dcd38f42829d145afd47c293afab934ccbc	2023-06-13	[release-branch.go1.20] go/build: check for invalid import paths again	
+8b3acefcbec3b861b8be9a37229a3d1329a9df1d	2023-06-13	[release-branch.go1.20] cmd/go: omit checksums for go.mod files needed for go version lines more often in pre-1.21 modules	
+1008486a9ff979dbd21c7466eeb6abf378f9c637	2023-06-06	[release-branch.go1.20] cmd/cgo: correct _cgo_flags output	
+e827d41c0a2ea392c117a790cdfed0022e419424	2023-06-06	[release-branch.go1.20] go1.20.5	
+c0ed873cd8259f16d0da67eee783fda49f45ef61	2023-06-06	[release-branch.go1.20] cmd/go: disallow package directories containing newlines	CVE-2023-29402
+356a419e2f811b65d227abcea1a346f8dcb154e0	2023-06-06	[release-branch.go1.20] cmd/go: enforce flags with non-optional arguments	CVE-2023-29404
+fa60c381ed06c12f9c27a7b50ca44c5f84f7f0f4	2023-06-06	[release-branch.go1.20] cmd/go,cmd/cgo: in _cgo_flags use one line per flag	CVE-2023-29405
+36144ba429ef2650940c72e7a0b932af3612d420	2023-06-06	[release-branch.go1.20] runtime: implement SUID/SGID protections	CVE-2023-29403
+5036ba77eb229222cbd5dee436949138ea219adf	2023-05-30	[release-branch.go1.20] net: skip TestFileFdBlocks if the "unix" network is not supported	
+b249ec56553becadd90fac7ee9f843f45c1d3774	2023-05-30	[release-branch.go1.20] cmd/go/internal: update documentation of go test and go generate	
+4b95fc1e6cdd4a60e8eb7e460e26254e35396107	2023-05-30	[release-branch.go1.20] cmd/go: save checksums for go.mod files needed for go version lines	
+31a1e19a5981f63485ce5c56b0e783d1af278514	2023-05-23	[release-branch.go1.20] net, os: net.Conn.File.Fd should return a blocking descriptor	
+450c8021a5a55dd42fb29fa66fe0546d1be8bc60	2023-05-22	[release-branch.go1.20] runtime: change fcntl to return two values	
+22741120ee6df48b0609f68c75cb7dd8bcf04c07	2023-05-22	[release-branch.go1.20] runtime: consistently define fcntl	
+9270e3be8fe709983cac9536eb34adf1cd17c4a8	2023-05-18	[release-branch.go1.20] os: if descriptor is non-blocking, retain that in Fd method	
+600636e931f3ae4b31f6a94fc56392b80e884f0a	2023-05-17	[release-branch.go1.20] crypto/rsa: use BoringCrypto for 4096 bit keys	
+afbe101950164289997a804ed992d86b3c5688d8	2023-05-11	[release-branch.go1.20] cmd/compile: fix bswap/load rewrite rules	
+324c3ace2d2e4e30949baa23b4c9aac8a4123317	2023-05-02	[release-branch.go1.20] go1.20.4	
+337dd75343145b74ed2073d793322eb4103b56ad	2023-05-02	[release-branch.go1.20] html/template: emit filterFailsafe for empty unquoted attr value	CVE-2023-29400
+4a28cad66655ee01c6e944271e23c33cab021765	2023-05-02	[release-branch.go1.20] html/template: handle all JS whitespace characters	CVE-2023-24540
+090590fdccc8442728aa31601927da1bf2ef1288	2023-05-02	[release-branch.go1.20] html/template: disallow angle brackets in CSS values	CVE-2023-24539
+25b4f4062589a349117aaf52edf8db8ffa68773b	2023-04-25	[release-branch.go1.20] Revert "net/http: FileServer method check + minimal OPTIONS implementation"	
+484535e67b03ff8c757b66806032aee54a2a3bde	2023-04-24	cmd/compile/internal/importer,go/internal/gcimporter: use the 'go' command from build.Default.GOROOT in lookupGorootExport	
+813a811d3308c82cfc5b739321a5eb973612a990	2023-04-24	[release-branch.go1.20] crypto/tls: fix PSK binder calculation	
+ee42d468f50e863f240a8b11e521feaf7f9114c9	2023-04-24	[release-branch.go1.20] cmd/compile: fix reproducible build of aliased generic types	
+446493f5b8dc1c1425862153bf39643a99b10bec	2023-04-24	[release-branch.go1.20] cmd/compile: remove broken LEA "optimization"	
+0684cecad5b9c22e7a5a44fbe93c35e56144946c	2023-04-24	[release-branch.go1.20] cmd/compile: use correct type for byteswaps on multi-byte stores	
+ecf7e00db8b8f5fff622f232bd8c515814c2ecc6	2023-04-14	[release-branch.go1.20] syscall: restore original NOFILE rlimit in child process	
+1dbbac7d796041eac4791fc0caa9315bd50ea964	2023-04-12	[release-branch.go1.20] cmd/compile: fix ir.StaticValue for ORANGE	
+99001c460e9c552c9ccc8a65c428bbe4d6128085	2023-04-05	[release-branch.go1.20] cmd/compile: don't set range expr key/value type if already set	
+dcc9bdf38037af6197f3f50968badb1f0db82e10	2023-04-05	[release-branch.go1.20] crypto/subtle: don't cast to *uintptr when word size is 0	
+5c7c20e262bdef14c23bd07950bde94ba335ee63	2023-04-05	[release-branch.go1.20] html/template,mime/multipart: document new GODEBUG settings	
+7c47a6b15782b13ecb76fd3c6c18e5f1edc34733	2023-04-04	[release-branch.go1.20] go1.20.3	
+20374d1d759bc4e17486bde1cb9dca5be37d9e52	2023-04-04	[release-branch.go1.20] html/template: disallow actions in JS template literals	CVE-2023-24538
+e7c4b07ecf6b367f1afc9cc48cde963829dd0aab	2023-04-04	[release-branch.go1.20] go/scanner: reject large line and column numbers in //line directives	CVE-2023-24537
+bf8c7c575c8a552d9d79deb29e80854dc88528d0	2023-04-04	[release-branch.go1.20] mime/multipart: limit parsed mime message sizes	CVE-2023-24536
+ec18f62df59d8f857e63ed3d7480754c49b072c3	2023-04-04	[release-branch.go1.20] net/textproto, mime/multipart: improve accounting of non-file data	CVE-2023-24536
+ea6b5a64dd5bf68b33286436ffbe06f68a1fdbfd	2023-04-04	[release-branch.go1.20] mime/multipart: avoid excessive copy buffer allocations in ReadForm	CVE-2023-24536
+3991f6c41c7dfd167e889234c0cf1d840475e93c	2023-04-04	[release-branch.go1.20] net/textproto: avoid overpredicting the number of MIME header keys	CVE-2023-24534
+9a164d1c41a5c85cc3c6fa93c29677e8bc36714f	2023-03-29	[release-branch.go1.20] cmd/internal/obj/ppc64: fix incorrect base reg causing segv	
+8dce4ca8dfd4892e2f5bdf0a1224b9efe0dca89f	2023-03-29	[release-branch.go1.20] cmd/compile: don't assume pointer of a slice is non-nil	
+94c02a3cc481e4b73ce275ba6e50c286d4c492ff	2023-03-29	[release-branch.go1.20] cmd/compile: re-compile instantiated generic methods in linkshared mode	
+65fa8a69312dd64e09e32e4138ccc7278d0693e5	2023-03-23	[release-branch.go1.20] time: fix timezone lookup logic for non-DST zones	
+b52a6963bf6dfdddb8f8e7e85d52012ac305476f	2023-03-22	[release-branch.go1.20] cmd/link/internal/arm: fix off-by-1 in trampoline reachability computation	
+3ff6dbdf5b65e4c9da1a2020e45a56a7ae48cc91	2023-03-17	[release-branch.go1.20] cmd/go,cmd/link: prefer external linking when strange cgo flags seen	
+fa42da156a166ecf81ab7d72f53619ad9e6f134a	2023-03-15	[release-branch.go1.20] cmd/link: use label symbols for Duff's devices on darwin/arm64	
+5c7cc468a8dacc032c4eddea6d5e7fc089d2f517	2023-03-15	[release-branch.go1.20] Revert "cmd/compile: enable address folding for global symbols of shared library"	
+b852f39511db4c8f74a243fa3ce251b0dc8872b3	2023-03-09	[release-branch.go1.20] cmd/go: avoid running slow tests on non-longtest builders	
+4df95d5145ffea7a7aa6a8e785038f41185ee166	2023-03-08	[release-branch.go1.20] internal/testpty: fix error handling	
+aee9a19c559da6fd258a8609556d89f6fad2a6d8	2023-03-07	[release-branch.go1.20] go1.20.2	
+26eeaec89c1e78696bfa8ad000d4c8275e3bdb75	2023-03-01	[release-branch.go1.20] cmd/compile: relax overly strict assertion	
+9629fa1874f269cdc488081912afb45a7b34da86	2023-03-01	[release-branch.go1.20] crypto/x509: fix broken tests	
+3243f93747227816795bca8f04452fbdc2237e5f	2023-03-01	[release-branch.go1.20] crypto/x509: fix system root tests + darwin intermediate handling	
+d2d0ee2049e78d8c57025e0861425808825c759e	2023-03-01	[release-branch.go1.20] syscall: fix invalid unsafe.Pointer conversion on Windows	
+230765a11a9be0aa72a6dc1a8a02bad246514535	2023-03-01	[release-branch.go1.20] net: delete TestTCPSelfConnect	
+bdd86bda09050bdeaf4e812eef69ba13ff57dfee	2023-03-01	[release-branch.go1.20] crypto/x509: fix ParsePKCS8PrivateKey comment	
+aef8a8cd42726d4a86481d0eaee4b3a44b180afe	2023-02-28	[release-branch.go1.20] syscall: Faccessat: check for CAP_DAC_OVERRIDE on Linux	
+ef793801f8b54398c5013caa8ffea092129de1a5	2023-02-28	[release-branch.go1.20] crypto/internal/bigmod: flag amd64 assembly as noescape	
+aaace6dda7cde2bebf13c64fb0d75536adb2b08b	2023-02-28	[release-branch.go1.20] crypto/ecdh: explicitly reject mismatched curves in ECDH	
+0f4483cfdcf303ac5cbe4f4536e23750423137d9	2023-02-28	[release-branch.go1.20] cmd/compile/internal/noder: correct positions for synthetic closures	
+1362737f50ad2cb827eb1b8bc93d8d78e45a1371	2023-02-27	[release-branch.go1.20] cmd/link: better fix for arm32 trampgen problem with duff routines	
+602eeaab387f24a4b28c5eccbb50fa934f3bc3c4	2023-02-27	[release-branch.go1.20] crypto/internal/nistec: reduce P-256 scalar	CVE-2023-24532
+ac556f35a27dbd73372af4088b89df4d61ab74e8	2023-02-22	[release-branch.go1.20] cmd/internal/cov: fix misuse of bufio.Reader.Read in read helper	
+1acd39cc92cea4937fe9530c7d9bbce4711fc41c	2023-02-22	[release-branch.go1.20] Revert "internal/poll: drop redundant ENOSYS in CopyFileRange"	
+7b398b1ff7d751032ea1e4ffed6f02675fc51c3b	2023-02-15	[release-branch.go1.20] runtime: check for overflow in sweep assist	
+2d01f3695becd725959a723b512cf46e88ae60fe	2023-02-15	[release-branch.go1.20] cmd/compile: fix wrong escape analysis for go/defer generic calls	
+965e9ba0fb6ed8b511860beaefa7a3ac97a81c36	2023-02-15	[release-branch.go1.20] cmd/compile: disable inline static init optimization	
+85ded85b78e881d826ed5a2e0cc1dcff8af71142	2023-02-15	[release-branch.go1.20] runtime: fix signature for linked functions	
+828b05cc647e9777c7e8c67fdd9d5bef2b842d31	2023-02-14	[release-branch.go1.20] all: update vendored golang.org/x/net	
+202a1a57064127c3f19d96df57b9f9586145e21c	2023-02-14	[release-branch.go1.20] go1.20.1	
+8e02cffd8e8a1d5d7b25bd46f675fc8ff9e841d0	2023-02-14	[release-branch.go1.20] net/http: update bundled golang.org/x/net/http2	CVE-2022-41723
+5286ac4ed85a3771cc8a982041fe36dc53d7dc3b	2023-02-14	[release-branch.go1.20] crypto/tls: replace all usages of BytesOrPanic	CVE-2022-41724
+53b43607d92e9738067c93829bd799441eda8034	2023-02-14	[release-branch.go1.20] mime/multipart: limit memory/inode consumption of ReadForm	CVE-2022-41725
+bdf07c2e168baf736e4c057279ca12a4d674f18c	2023-02-14	[release-branch.go1.20] path/filepath: do not Clean("a/../c:/b") into c:\\b on Windows	CVE-2022-41722
+3a04b6e12ef0e5a0c608f82051943408bd6f28bd	2023-02-10	[release-branch.go1.20] cmd/compile/internal/pgo: fix hard-coded PGO sample data position	
+00f5d3001a7e684263307ab39c64eba3c79f279c	2023-02-10	[release-branch.go1.20] cmd/go/internal/script: retry ETXTBSY errors in scripts	
+7628627cb236662002b53686ff0618834a9aa077	2023-02-10	[release-branch.go1.20] cmd/go/internal/test: refresh flagdefs.go and fix test	
+1fa2deb1b1a620511a3c45fcbae895e78d4f5d40	2023-02-10	[release-branch.go1.20] cmd/go: remove tests that assume lack of new versions of external modules	
+a943fd0cccc6043e6a3397659f3f262544e615b2	2023-02-10	[release-branch.go1.20] runtime: skip darwin osinit_hack on ios	
+fbba58a0a4f5ff4f3aa4cfa0d494b6d2fefd068a	2023-02-10	[release-branch.go1.20] cmd/link: keep go.buildinfo even with --gc-sections	
+9987cb6cf34cc893887ad2ecc9d832ee3c69c255	2023-02-09	[release-branch.go1.20] time: update windows zoneinfo_abbrs	
+90b06002c44e7fb8fd4b9227efd2d1423e21176b	2023-02-09	[release-branch.go1.20] cmd/compile/internal/noder: stop creating TUNION types	
+487be3f90bf65c06eb5f1f30aec30cd0e5b24f92	2023-02-09	[release-branch.go1.20] cmd/compile: fix inline static init arguments substitued tree	
+7302f83d8733203aa23f056690d20a4adb949424	2023-02-09	[release-branch.go1.20] cmd/compile: remove constant arithmetic overflows during typecheck	
+de4748c47c67392a57f250714509f590f68ad395	2023-02-01	[release-branch.go1.20] go1.20	
+52bd3b186bd18a1104bd74780fbcb20d35a1114d	2023-01-26	[release-branch.go1.20] internal/coverage/decodemeta: fix coding error in func literal handling	
+be7e4fee4b6a96074d003d7211047c23ae9e6c18	2023-01-26	[release-branch.go1.20] runtime/coverage: avoid non-test coverage profiles in test report helper	
+b68d699aa73291d3ab8c7547047308efcd582072	2023-01-25	[release-branch.go1.20] sync: document memory model for Swap/CompareAnd{Swap,Delete} in Map	
+10124c2631893fc944a98880796eadd7df048c37	2023-01-25	[release-branch.go1.20] Revert "cmd/compile: teach prove about bitwise OR operation"	
+5adb0ca8e93d24d47fc3a9fbf03296cbe22fcc35	2023-01-18	[release-branch.go1.20] time: revert strict parsing of RFC 3339	
+8b34676710eebe9b6fb7ea6d4fde6ae9a18d7ac9	2023-01-18	[release-branch.go1.20] cmd: update x/tools to latest internal Go 1.20 branch	
+d7c6da8bacf11f845a837a9c93ce43c607dba8a1	2023-01-18	[release-branch.go1.20] cmd/compile: fix unsafe.{SliceData,StringData} escape analysis memory corruption	
+9eed826bf92818fd9473460af32af70dc0ec59ed	2023-01-17	[release-branch.go1.20] cmd/compile: fix static init inlining for hidden node fields	
+670ce9b8a85fe6c7ea617aa780451c4e564e3075	2023-01-17	[release-branch.go1.20] all: merge master (9088c69) into release-branch.go1.20	
+9088c691dac424540f562d6271c5ee479e9f9d80	2023-01-17	cmd/compile: ensure temp register mask isn't empty	
+c0799f7015e6cae37c21294bb94f56050fda5f4e	2023-01-17	os: document that Rename is not atomic on non-Unix platforms	
+d74c31f0ba8b7940350f93df044a5cb7002e02d0	2023-01-17	doc/go1.20: update cryptography release notes	
+8e199294361de59b637f25a7d5eebdee1b131415	2023-01-17	strings: remove redundant symbols	
+6cb8c43b842daffe628e8ee7a94ea3b1ba17299d	2023-01-17	cmd/go: include coverage build flags for "go list"	
+02ed0e5e67530e6b041989d55048ce373dc60327	2023-01-17	crypto/ed25519: improve Ed25519ctx docs and add example	
+f375b305c801515b587719490b4be0db1a66e20c	2023-01-17	crypto/x509: clarify that CheckSignatureFrom and CheckSignature are low-level APIs	
+8409251e105486e25d9ae47568ae221eeec636c9	2023-01-17	cmd/go: document GODEBUG=installgoroot=all	
+66689c7d46fb32eca064c9a1e0b2c9de6d377524	2023-01-17	doc/go1.20: remove mention of arena goexperiment	
+145dd38471fe5e14b8a77f5f466b70ab49c9a62b	2023-01-17	archive/tar, archive/zip: document ErrInsecurePath and GODEBUG setting	
+1c65b69bd1dbc930c6246877f6c21c81f2a60d55	2023-01-16	runtime: fix performance regression in morestack_noctxt on ppc64	
+ebb572d82f97d19d0016a49956eb1fddc658eb76	2023-01-13	Revert "internal/fsys: follow root symlink in fsys.Walk"	
+16cec4e7a0ed4b1e5cf67a07a1bf24bdf2f6b04c	2023-01-13	doc/go1.20: mention build speed improvements	
+643f463186c0bc158ddfbeefc816544048cd2d37	2023-01-13	cmd/cover: remove go.mod from testdata subdir	
+b3160e8bcedb25c5266e047ada01b6f462521401	2023-01-12	[release-branch.go1.20] go1.20rc3	
+9efc2e7f9592b38d4573e81460a5be9d2dee409b	2023-01-11	[release-branch.go1.20] all: merge master (245e95d) into release-branch.go1.20	
+245e95dfabd77f337373bf2d6bb47cd353ad8d74	2023-01-11	go/types, types2: don't look up fields or methods when expecting a type	
+18625d9becc559e65ab5b39aa5d27ae6eb7b00aa	2023-01-11	runtime: fix incorrect comment	
+6ad27161f8d1b9c5e03fb3415977e1d3c3b11323	2023-01-11	cmd/compile: better error message for when a type is in a constraint but not the type set	
+76d39ae3499238ac7efb731f4f4cd47b1b3288ab	2023-01-10	cmd/link, runtime: Apple libc atfork workaround take 3	
+0a0de0fc4241c7531860e3c1a03ab4a4643ec37f	2023-01-10	runtime: revert use of __fork to work around Apple atfork bugs	
+82f09b75ca181a6be0e594e1917e4d3d91934b27	2023-01-10	os/exec: avoid leaking an exec.Cmd in TestWaitInterrupt	
+0202ad0b3a2bfddf9f3eafb94e19d5a0fa3d1f31	2023-01-09	cmd/compile: prevent IsNewObject from taking quadratic time	
+64519baf3802f96a813f3f35e87aefa30a5f5f73	2023-01-09	cmd/compile/internal/pgo: add hint to missing start_line error	
+376076f3c6bed06f5256a316af8f1eed53a1135e	2023-01-09	runtime: skip TestCgoPprofCallback in short mode, don't run in parallel	
+0bbd67e52f98ce45e39e9a43e3c87a8c32aabbd2	2023-01-09	runtime/pprof: document possibility of empty stacks	
+d9f23cfe78eadcdbde31fd931e90bebb72455648	2023-01-09	runtime/pprof: improve output of TestLabelSystemstack	
+8232a09e3ed7d315a90ac059ee542ecaf0f6b4c2	2023-01-09	sync/atomic: fix the note of atomic.Store	
+841c3eb16646651d775dbf0ddfda1138aca5598a	2023-01-09	all: fix typos in go file comments	
+f721fa3be9bb52524f97b409606f9423437535e8	2023-01-06	syscall: skip TestUseCgroupFD if cgroupfs not mounted	
+76ec91923752f69d2fb20d8b5a2e7963a116ebd6	2023-01-06	net: fix typo in hosts.go	
+660d4815ea4229f96cede86f396017ebf5ca4bb0	2023-01-06	cmd/compile: describe how Go maps to wasm implementation	
+119f679a3bd2e60cfc990920f82fd1a5cb006f4c	2023-01-05	crypto/tls: fix typo in cacheEntry godoc	
+d50ea217f6f5668d6a89fb965e36ecf8564a45cf	2023-01-05	cmd/cover: fix problems with "go test -covermode=atomic sync/atomic"	
+bae7d772e800207ed764b70a9e5963f0c1e8f0aa	2023-01-04	doc/go1.20: fix links to new strings functions	
+4e7c83848332861859d414c833e0b4bd6f375d0b	2023-01-04	crypto/internal/boring: add dev.boringcrypto README.md text	
+46e3d9d12a51e6783ac8a244f13a9a96abfef85e	2023-01-04	cmd/compile: use "satisfies" (not "implements") for constraint errors	
+79cdecc8522e37d2eac5592c12459cd95ff92171	2023-01-04	cmd/gofmt: fix a typo in a comment	
+32593a91927dbb891e00a5a94abb04105f6a8aa8	2023-01-04	[release-branch.go1.20] go1.20rc2	
+9955a7e9bb40d28502fbb8fd6ef1f2f10e18a519	2023-01-03	README.vendor: minor updates	
+d03231d9ce361a154e0f9775f9bc036241d3b381	2023-01-03	doc/go1.20: fix http.ResponseController example	
+cdc73f0679c1477c262430d3476ab88c76c4a516	2023-01-03	.github: suggest using private browsing in pkgsite template	
+eb598248ba92c0ae410e69900c176ceb5531d8bb	2023-01-03	[release-branch.go1.20] all: merge master (db36eca) into release-branch.go1.20	
+db36eca33c389871b132ffb1a84fd534a349e8d8	2022-12-29	doc/go1.20: fix typos	
+642fd5f7cea0f1e214bacfd3a530ee12f9721899	2022-12-29	go/types, types2: use strict comparability for type set intersection	
+9123221ccf3c80c741ead5b6f2e960573b1676b9	2022-12-28	misc/cgo/testsanitizers: run libfuzzer tests in temp directory	
+e870de9936a7efa42ac1915ff4ffb16017dbc819	2022-12-27	misc/cgo/testsanitizers: add libfuzzer tests	
+38cfb3be9d486833456276777155980d1ec0823e	2022-12-23	testing: rephrase the sentence about naming test files	
+1ba7341cb21d9edb2a04eb0b24b3af71899b35fc	2022-12-23	cmd/link, runtime: use a different section for Go libfuzzer counters	
+c61d322d5f9e3fcffa4c523892af432dca030c12	2022-12-22	runtime: call __fork instead of fork on darwin	
+6c9b661867a4439d3ba3086f21c7ea0a5d6c3d5e	2022-12-22	runtime: revert Apple libc atfork workaround	
+6d3139b203912835b19e32fcb9bb709f89f0bc11	2022-12-22	misc/cgo/testshared: test build std in shared mode	
+de6abd78893e91f26337eb399644b7a6bc3ea583	2022-12-22	runtime/internal/startlinetest: work around shared buildmode linking issue	
+18baca6765f75c0973b9d90cb6123f1eb339ad4c	2022-12-22	runtime/race: add build tag to internal amd64vN packages	
+13ed4f42f03cac6d9ad701a3041dba06c84dc70d	2022-12-22	doc/go1.20: fix typo	
+fadd77c05b0f6633d753da61c74a7ed81959b252	2022-12-21	runtime/coverage: add missing file close in test support helper	
+c9a10d48a8f0e8479f5b9d98c5bd81b64a90d23d	2022-12-21	crypto/x509: return typed verification errors on macOS	
+2321abc5e9e3fab42384347a95209082fa53013a	2022-12-21	archive/tar, archive/zip: revert documentation of ErrInsecurePath	
+458241f981e0a8e1d9e0b2f6ae53be62f00001d2	2022-12-21	net/http/httputil: don't add X-Forwarded-{Host,Proto} after invoking Director funcs	
+58f6022eee95f43b4e0dc640b012bb3f574898f1	2022-12-21	syscall: don't use faccessat2 on android	
+78fc81070a853d08a71f70fa20b2093f5535e6c5	2022-12-21	net: use correct dns msg size	
+a5a47442502e8e42b390f458f8f91dea3de872eb	2022-12-19	os: reenable TestReaddirSmallSeek on windows	
+0b2ad1d815ea8967c49b32d848b2992d0c588d88	2022-12-17	cmd/compile: sign-extend the 2nd argument of the LoweredAtomicCas32 on loong64,mips64x,riscv64	
+8bcc490667d4dd44c633c536dd463bbec0a3838f	2022-12-16	os/user,net: add -fno-stack-protector to CFLAGS	
+f4b42f5cb8b494a2b64a4ade89f89071d80c7fd3	2022-12-16	net/http: improve errors in TestCancelRequestWhenSharingConnection	
+24ac659a395b2ef6c3877e82de15bed8e13fa40a	2022-12-16	syscall, internal/poll: fall back to accept on linux-arm	
+3323dab1f45bbad1033cdd0c2fbfb9884c5d54cc	2022-12-16	os/exec: retry ETXTBSY errors in TestFindExecutableVsNoexec	
+628a1e7d3ac8390e0c6327acde1ab52ec09f69d6	2022-12-15	doc/go1.20: fix typo	
+357ea85892eea7ef8cf0f66c8a35b3912a90e219	2022-12-15	spec: fix typo	
+ea14d1b6e1167159dfc8408073ef411c3cf1d7e0	2022-12-14	spec: document which recursive arrays and structs are valid/invalid	
+0b8add46ce9e763ce8c60c71b3d647f6af02e07a	2022-12-14	doc/go1.20.html: pre-announce dropping Windows 7, 8, and friends	
+4f8bc6224b64bf7149a03678ab5448830e7df80d	2022-12-14	cmd/compile: desugar OCALLMETH->OCALLFUNC within devirtualization	
+5c682f94c6b465f75b3e638ecff77adaf87aabb2	2022-12-14	spec: document illegal recursive type parameter lists	
+bd42aa86d32f1c29859151520647175e07f3fbca	2022-12-14	spec: describe new semantics for comparable and constraint satisfaction	
+ffefcd360b64e197131d6dc37a7ed015a2643c1b	2022-12-14	spec: introduce notion of strict comparability	
+cb07765045aed5104a3df31507564ac99e6ddce8	2022-12-13	syscall: fix closing of reordered FDs in plan9 ForkExec	
+5ba98b975638323acf733438a619e9190dfa8afa	2022-12-13	go/types, types2: report type mismatch error when conversion is impossible	
+61e2b8ec598e33b0d55a0652f86eeb075de3dc9d	2022-12-13	cmd/gc: test temp string comparison with all ops	
+b16e94d13d0f9b84ed92563a12984190f91ead66	2022-12-12	syscall: skip TestUseCgroupFD if cgroupfs mounted RO	
+27301e8247580e456e712a07d68890dc1e857000	2022-12-12	syscall: fix shadowing bugs in forkAndExecInChild	
+6f7a95d25e1873a9685360ed7c15505bfdcbd05d	2022-12-12	sync: remove unused const	
+6b895d9eaa4a9889fea88205d7cca5cc736de0fc	2022-12-12	doc/go1.20: fix typo	
+c6ad9dc9b523b710afa07d7c5bcb6fe9d21c308c	2022-12-12	debug/buildinfo: check pointer size on buildinfo.Read	
+5dca7ed66fd7e46ad371dd5c9655077da57eb9cf	2022-12-12	doc/go1.20: fix URL anchor	
+888047c31007c0ad96764254fa8afb1417ddfd40	2022-12-11	cmd/compile: fix conditional move rule on PPC64	
+9b8750f53ed89fb326e4d811524e647683136bac	2022-12-10	os: skip size test in TestLstat if the file is a symlink	
+e8f78cb60caab4f7ca8d0f4c424f14cc74ab49a4	2022-12-09	cmd/compile: fix conditional select rule	
+e76c87b1915cfbd0d4f22c6401987948af18e8c5	2022-12-09	doc: fix typo in 1.20 release notes	
+80f7484af76773b7591d57f8f5e4479603089b90	2022-12-09	os/user: zero-initialize C structs returned to Go	
+e738a2f19b0375662abc8a9f293b003b6a46019b	2022-12-08	go/types, types2: always rename type parameters during inference	
+8247b9f17aa28bbd9382b8204b9befa8ceb875e8	2022-12-08	doc: fix typo	
+f368abb46e15419c95d3f5933e9344476e1efc2a	2022-12-08	doc/go1.20: correct test binary -v flag value for test2json	
+7973b0e50861c49c1852a545b51b7ab977135d6d	2022-12-08	cmd/{go,cover,covdata}: fix 'package main' inconsistent handling	
+0aad4d3257d59de460bfe52e59dac4e357082fa1	2022-12-08	cmd/link: fix dynamic interpreter path for musl-based linux amd64	
+eaf0e3d4650fd223dec84ee52025c7a82bcb24bd	2022-12-08	runtime: remove arbitrary timeouts in finalizer tests	
+c8313d4fa8ca04a1844edcb4a6e1f61cf13fd40e	2022-12-08	cmd/go: deflake TestScript/test2json_interrupt	
+b9747e0e6b82c6de1ebe020841087e8fb1eabccc	2022-12-08	os/user: on AIX getpwuid_r seems to return -1 on overflow	
+9431237d772f4a3b670f8533868d6df0488688a9	2022-12-07	internal/safefilepath: fix TestFromFS on Plan 9	
+9f0234214473dfb785a5ad84a8fc62a6a395cbc3	2022-12-07	[release-branch.go1.20] go1.20rc1	
+7c7cd56870ba617f964014fa4694e9b61e29cf97	2022-12-07	cmd/go: in TestTerminalPassthrough, delay subprocess exit until the PTY has been read	
+048033641474a8a87b0f8ed66c6098148023bfd6	2022-12-07	[release-branch.go1.20] update codereview.cfg for release-branch.go1.20	
+e57e673e7ff4f5b61180a07a1a73bd5bd524981a	2022-12-07	api: promote next to go1.20	
+3ec5085eacf28129122a0315b388f1318a6dcdee	2022-12-07	doc/go1.20: delete remaining TODO	
+f715d28cea22de3a5752bdf019c1a00d4dcadf63	2022-12-07	doc/go1.20: add section on coverage	
+7ed50cfd09ba3d51c673fc782c6ad2b715a46bc2	2022-12-07	os/user: fix buffer retry loop on macOS	
+a4a86c7b2441d2777beb2377acfa3d9d7b1fc4ee	2022-12-07	doc/go1.20: relnote and take care of TODOs	
+a3989632031c4282a6770e76516238368035d713	2022-12-07	go/internal/gcimporter: simplify unified IR importer	
+dddc1ba847467524c397eda22b69862773e9f21a	2022-12-07	cmd/compile: restore test/nested.go test cases	
+8cd931ff0d4652b333996299d63603c659dbcc6c	2022-12-07	all: update vendored golang.org/x/net	
+10bb003401060a48d5836c3af483de562f980ac5	2022-12-07	lib/time: update to 2022g/2022g	
+7dc9fcb13de7bb20b11f6a526865545cc9142c2c	2022-12-06	os, net/http: avoid escapes from os.DirFS and http.Dir on Windows	CVE-2022-41720
+e535d6776c060da5f1947c4290159be0eb60ed6c	2022-12-06	Revert "runtime/pprof: unskip TestTimeVDSO on Android"	
+89871dd8323f5eaa934f700327f9256d960b0537	2022-12-06	cmd/go: unskip TestScript/build_issue48319 on Windows	
+5167e5cd64b2d4710dd8a20d2a599674d5d94861	2022-12-06	archive/zip: only consider UncompressedSize when checking dirs	
+03bf6f4917c1c8cd883dfa1618b90a95b9192f9a	2022-12-06	run.bash, cmd/dist: document GO_TEST_SHORT and GO_TEST_TIMEOUT_SCALE	
+dfd13ce59d74638baff4f94d64851cda53e63bdc	2022-12-06	go/types, types2: better error message for invalid method expression	
+98da0fb43fb481a25b3b4399cd9f517fe94d9f3f	2022-12-06	runtime/pprof: unskip TestTimeVDSO on Android	
+fe67a21625ee811897077b32d4e75566ef74c6c4	2022-12-06	cmd/link: pass -Wl,--no-insert-timestamp to external linker on windows	
+1eb0465fa596a2d6e9c1a632499989544f0d7e68	2022-12-06	cmd/compile: turn off jump tables when spectre retpolines are on	
+9dde2de454b78e681dd7318dbf3ef68d6a3df2d1	2022-12-05	cmd/asm: improve assembler error messages	
+0b323a3c1690050340fc8e39730a07bb01373f0a	2022-12-05	go/types, types2: better error message for failing constraint type inference	
+9e059630ad5b7f6ddd4cf4559cd111906776d5fb	2022-12-05	cmd/compile: clean up amd64 opcode comments	
+185e1a7b27767f1c429fdde19a71ad57909a7924	2022-12-05	runtime: prioritize VDSO and libcall unwinding in profiler	
+a5b10be471b92847c14fc07e0564a298c7e49a3b	2022-12-05	net: support context cancellation in resSearch	
+b45cb0ce863f3cf91a1847d44a9474aad2a6c592	2022-12-05	doc: 1.20 compiler changes	
+298635896911337aa6f5957716621dbebbf307d0	2022-12-05	runtime/cgo: fix typo in gcc_loong64.S	
+ad55b878e7d5c641aec1c07bb549742e76c77208	2022-12-05	runtime/cgo: add .file directive to GNU assembly files	
+3a7a528c2d7ee0c7b2988a7aee0b9347e973cbed	2022-12-03	all: fix some comments for method	
+c0497d1a81b1104a3981be33abfd66252cea90c8	2022-12-02	runtime/debug: add missing period	
+7ab361531514764fdccb23283a2e7f1916b74b87	2022-12-02	doc/go1.20: preannounce dropping macOS 10.13 and 10.14 support	
+45f5ef4ed7a774b6911650319a265e17ee9e6e0e	2022-12-02	cmd/go: remove TestScript/version_buildvcs_git_gpg	
+5efa4dab917a65ba9b70553c9df8962dc3cac3ca	2022-12-02	cmd/go: skip TestScript/mod_replace_gopkgin	
+79559c1e7e426415ea8c7920c36b2fb4ebd7dbf0	2022-12-02	path/filepath: make Join("c:", "/a") return "c:/a" again	
+a79b55bb9a5f459fd8d518223022a6d307354a27	2022-12-02	go/internal/gcimporter: in short tests, avoid creating export data for all of std	
+3e2ab204a39b97e1abeda78d1442be90f48752b0	2022-12-02	doc/go1.20: resolve root bundle package TODO	
+eb122456455469b512c4a1995ab8d0f97b407ba0	2022-12-02	math/big: fix BitLen performance regression	
+6ec6492f5599f9fa811258ddec5cdf3dced6af82	2022-12-02	cmd/api: track darwin arm64 port	
+db4be8f510f0c4cddd45f51bcb24168414d9e2b2	2022-12-02	encoding/csv: use proper doc comment for Deprecated notes	

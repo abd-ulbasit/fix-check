@@ -1,0 +1,78 @@
+# EKS-D measurement: the plan, fixed before any result
+
+31 December 2026. Committed before a single EKS-D program was compared with anything. What was known when this was written: the vendor's patch lists, release dates and Go versions. No program had been downloaded in full.
+
+## Question
+
+When the vendor says "this CVE is fixed", can the tool confirm "fixed" from the program alone, plus public upstream source?
+
+## Where the claims come from
+
+- **EKS Go**: Amazon's own build of Go. It kept old Go lines alive with backported fixes. The patch files are public: `aws/eks-distro-build-tooling`, `projects/golang/go/<line>/patches`, in the commit before `83ff5eb`. The number of patches at each release is in `lab/eksd/raw/eks-go-releases.txt`.
+- **EKS-D Kubernetes 1.27**: patch files in `aws/eks-distro`, `projects/kubernetes/kubernetes/1-27/patches`, tag `v1-27-eks-40`.
+
+A program built with EKS Go records only the plain version, for example `go1.19.13`. A scanner cannot see the fix. That is why this vendor was chosen.
+
+**Counted (class A):** a CVE that a vendor patch file fixes by changing source code. One claim = one CVE in one program group.
+**Listed, not counted (class B):** a CVE that the vendor fixes by moving to a newer module version. The version already answers it.
+
+## Which programs
+
+Rule: for each component of the 1.27 channel and each patched Go line (1.18, 1.19, 1.20), take the **last** 1.27 release whose program records that Go line. linux/amd64 only.
+
+| Group | Expected release | Published | EKS Go that was current | Patches |
+|---|---|---|---|---|
+| coredns, Go 1.18 | 2 | 2023-04-26 | 1.18.10-4 (2023-04-14) | 0001-0009 |
+| CNI plugins, Go 1.18 | 4 or 5 | 2023-05-23, 2023-06-08 | 1.18.10-5 (2023-05-04) | 0001-0012 |
+| coredns, Go 1.19 | 12 | 2023-09-14 | 1.19.12-10 (2023-09-07) | 0001-0002 |
+| etcd, Go 1.19 | 17 | 2023-11-28 | 1.19.13-13 (2023-11-10) | 0001-0005 |
+| snapshot-controller, Go 1.19 | 17 | 2023-11-28 | 1.19.13-13 | 0001-0005 |
+| aws-iam-authenticator, Go 1.19 | 18 | 2023-12-08 | 1.19.13-13 | 0001-0005 |
+| metrics-server, Go 1.19 | 21 or 22 | 2024-01-19, 2024-02-01 | 1.19.13-14 (2023-12-11) | 0001-0008 |
+| etcd, Go 1.20 | 29 or 30 | 2024-05-11, 2024-05-28 | 1.20.14-16 (2024-03-07) | 0001-0006 |
+| CNI plugins, Go 1.20 | 40 | 2024-09-26 | 1.20.14-16 | 0001-0006 |
+| kubelet | 40 | 2024-09-26 | (Kubernetes patch 0013) | CVE-2024-10220 |
+
+If a patched Go was released fewer than 3 days before the program, the claim is "timing unclear": reported, not counted. The CNI plugins are many programs with one source. They are one group. A group is confirmed for a CVE only if every program in it that contains the code is confirmed.
+
+## Controls, where the right answer is "vulnerable"
+
+1. **Same component before the patch existed.** etcd, metrics-server and coredns at release 11 (2023-09-01, EKS Go 1.19.12-9, no patches; coredns only if its release differs from 12). etcd and CNI plugins at release 24 (2024-02-29, EKS Go 1.20.14-15, no patches). kubelet at release 33 (2024-06-21, before Kubernetes patch 0013).
+2. **CVEs the vendor never patched** in that Go line, on the programs above: every CVE fix on the upstream branches 1.19, 1.20 and 1.21 that is newer than the program's Go version and is not in the vendor's patch list at that date.
+
+## How the truth is known, without the tool and without version labels
+
+1. **Fixed or not:** the vendor's patch files and their dates. For controls: the fix is absent from the official source of that Go version (checked by applying the upstream patch forwards: it must apply, or its added lines must be absent) and from the vendor's patches.
+2. **Is the code in the program:** a separate script (`lab/eksd/truth.py`) that shares no code with the tool. It compares the Go source before and after the *vendor's* patch, function by function, and looks for the names of the changed functions as plain text in the program's function name table. That table also holds the names of inlined functions.
+3. **Other systems:** the Go vulnerability database says for which operating systems a CVE counts. A patch that only touches `cmd/` is not part of any of these programs.
+
+A claim is **applicable** if the CVE counts for linux, the patch touches code outside `cmd/`, and at least one changed function is in the program by that script. Claims that are not applicable are expected to give "not in this program" or "cannot tell".
+
+If the tool contradicts the truth, it counts as **wrong**, unless evidence that does not use the tool shows that the vendor's claim is false. Such a case is written up in full.
+
+## How the tool gets its reference
+
+Only public upstream source: the official Go source of the version that the program records, and the upstream fix commit from the oldest upstream release branch that has it. The vendor's own patches are never the reference. Contexts, as described in `DESIGN.md`: every upstream commit on that branch which touches the same files, security or not, newer than the program's version.
+
+## The answers and how they count
+
+| Tool says | Truth: fixed | Truth: vulnerable | Truth: code not in the program |
+|---|---|---|---|
+| fixed | **confirmed** | wrong | wrong |
+| vulnerable | wrong | right | wrong |
+| not in this program | wrong | wrong | right |
+| cannot tell | not confirmed | no answer | no answer |
+
+## The stop rule
+
+The command is built only if **all three** hold:
+
+1. zero wrong answers, over claims and controls;
+2. at least half of the applicable claims are confirmed, counted per CVE and program group;
+3. at least half of the applicable CVEs are confirmed, where a CVE counts as confirmed if more than half of its applicable groups are.
+
+Also reported, without a bar: how many controls get "vulnerable". If that is near zero, the tool only ever says "fixed", and this is said next to the result.
+
+## Changing the tool after seeing results
+
+Allowed only for a mistake that can be shown on a program built here. The first complete run is kept in `lab/eksd/raw/`, and both numbers are reported. The list, the programs and the rules above do not change. A run with the earlier throwaway tool comes first, to learn early. The result that counts is from the library.

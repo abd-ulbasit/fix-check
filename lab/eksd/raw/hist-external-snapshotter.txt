@@ -1,0 +1,4 @@
+kubernetes-csi/external-snapshotter 2024-06-05 cc5ad2be 1.22
+kubernetes-csi/external-snapshotter 2024-02-13 e02442a4 1.21
+kubernetes-csi/external-snapshotter 2023-12-04 daf65ebf 1.20
+kubernetes-csi/external-snapshotter 2023-04-11 747666bd 1.19

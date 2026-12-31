@@ -1,0 +1,3 @@
+kubernetes-sigs/aws-iam-authenticator 2024-05-03 bb525217 1.22
+kubernetes-sigs/aws-iam-authenticator 2023-12-18 72394812 1.21
+kubernetes-sigs/aws-iam-authenticator 2023-04-11 747666bd 1.19

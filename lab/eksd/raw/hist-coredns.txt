@@ -1,0 +1,5 @@
+coredns/coredns 2023-10-31 e1c5f29f 1.21
+coredns/coredns 2023-09-19 4cf1e44b 1.20
+coredns/coredns 2023-05-08 17f25005 1.19
+coredns/coredns 2023-04-13 c69da884 1.18
+coredns/coredns 2023-04-11 747666bd 1.17

@@ -1,0 +1,81 @@
+== 1.18
+2022-10-20 0299d19 tag=go1.18.7 rel=1 npatch=0
+2022-10-25 3a68d25 tag=go1.18.7 rel=1 npatch=0
+2022-10-26 5edb3bc tag=go1.18.7 rel=1 npatch=0
+2022-12-02 79d392a tag=go1.18.8 rel=1 npatch=0
+2022-12-12 6be9f67 tag=go1.18.8 rel=1 npatch=0
+2022-12-14 c24dda5 tag=go1.18.9 rel=1 npatch=0
+2023-01-17 849f490 tag=go1.18.10 rel=1 npatch=0
+2023-02-07 d0f2391 tag=go1.18.10 rel=2 npatch=0
+2023-02-22 eb2e9f4 tag=go1.18.10 rel=3 npatch=4
+2023-04-14 a57fde4 tag=go1.18.10 rel=4 npatch=9
+2023-05-04 6eeb9d1 tag=go1.18.10 rel=5 npatch=12
+2023-06-23 180546e tag=go1.18.10 rel=6 npatch=16
+2023-07-14 43a4a97 tag=go1.18.10 rel=7 npatch=17
+2023-08-04 d31146f tag=go1.18.10 rel=8 npatch=18
+2026-11-23 83ff5eb tag= rel= npatch=0
+== 1.19
+error: RPC failed; curl 92 HTTP/2 stream 3 was not closed cleanly: CANCEL (err 8)
+error: 6617 bytes of body are still expected
+fetch-pack: unexpected disconnect while reading sideband packet
+fatal: early EOF
+fatal: index-pack failed
+fatal: could not fetch 306e1ea40dd2f626e2744774c7b08f71954f37e1 from promisor remote
+ tag=go1.19.2 rel=1 npatch=0
+2022-12-02 c599593 tag=go1.19.3 rel=1 npatch=0
+2022-12-12 6be9f67 tag=go1.19.3 rel=1 npatch=0
+2022-12-14 c24dda5 tag=go1.19.4 rel=1 npatch=0
+2023-01-12 2c441d0 tag=go1.19.5 rel=1 npatch=0
+2023-02-01 bfda361 tag=go1.19.5 rel=1 npatch=0
+2023-02-02 88f0184 tag=go1.19.5 rel=1 npatch=0
+2023-02-07 d0f2391 tag=go1.19.5 rel=2 npatch=0
+2023-02-14 da12802 tag=go1.19.6 rel=3 npatch=0
+2023-03-14 24119a4 tag=go1.19.7 rel=4 npatch=0
+2023-04-12 167733f tag=go1.19.8 rel=5 npatch=0
+2023-05-02 b41006b tag=go1.19.9 rel=6 npatch=0
+2023-06-13 494396d tag=go1.19.10 rel=7 npatch=0
+2023-07-14 43a4a97 tag=go1.19.11 rel=8 npatch=0
+2023-08-04 b77801d tag=go1.19.12 rel=9 npatch=0
+2023-09-07 f796a73 tag=go1.19.12 rel=10 npatch=2
+2023-10-11 2ce0494 tag=go1.19.13 rel=11 npatch=3
+2023-10-12 b5157e2 tag=go1.19.13 rel=12 npatch=4
+2023-11-10 47056cf tag=go1.19.13 rel=13 npatch=5
+2023-12-11 eb018e7 tag=go1.19.13 rel=14 npatch=8
+2026-11-23 83ff5eb tag= rel= npatch=0
+== 1.20
+2023-02-07 6ca9d17 tag=go1.20 rel=0 npatch=3
+2023-02-07 d0f2391 tag=go1.20 rel=1 npatch=3
+2023-02-14 da12802 tag=go1.20.1 rel=2 npatch=3
+2023-03-14 24119a4 tag=go1.20.2 rel=3 npatch=3
+2023-04-11 aad41a3 tag=go1.20.3 rel=4 npatch=3
+2023-05-02 b41006b tag=go1.20.4 rel=5 npatch=3
+2023-06-13 494396d tag=go1.20.5 rel=6 npatch=3
+2023-07-14 43a4a97 tag=go1.20.6 rel=7 npatch=3
+2023-08-04 2e0ca3c tag=go1.20.7 rel=8 npatch=3
+2023-09-06 fade794 tag=go1.20.8 rel=9 npatch=3
+2023-10-10 8885e75 tag=go1.20.9 rel=10 npatch=0
+2023-10-12 b5157e2 tag=go1.20.10 rel=11 npatch=0
+2023-11-09 55e781c tag=go1.20.11 rel=12 npatch=0
+2023-12-05 3a70d77 tag=go1.20.12 rel=13 npatch=0
+2024-01-12 85cd4cb tag=go1.20.13 rel=14 npatch=0
+2024-02-13 05c6e71 tag=go1.20.14 rel=15 npatch=0
+2024-03-07 6317a09 tag=go1.20.14 rel=16 npatch=6
+2026-11-23 83ff5eb tag= rel= npatch=0
+== 1.21
+2023-08-14 41d4d2f tag=go1.21.0 rel=0 npatch=2
+2023-09-06 e03eeeb tag=go1.21.1 rel=1 npatch=2
+2023-09-20 e97edf8 tag=go1.21.1 rel=2 npatch=2
+2023-10-11 c02ca8d tag=go1.21.2 rel=3 npatch=0
+2023-10-12 b5157e2 tag=go1.21.3 rel=4 npatch=0
+2023-11-09 6acb4e8 tag=go1.21.4 rel=5 npatch=0
+2023-12-05 099f39f tag=go1.21.5 rel=6 npatch=0
+2024-01-12 90ada18 tag=go1.21.6 rel=7 npatch=0
+2024-02-13 8d996fe tag=go1.21.7 rel=8 npatch=0
+2024-03-07 3ff9882 tag=go1.21.8 rel=9 npatch=0
+2024-04-04 f06aa84 tag=go1.21.9 rel=10 npatch=0
+2024-05-15 c751903 tag=go1.21.10 rel=11 npatch=0
+2024-06-05 e551cf1 tag=go1.21.11 rel=12 npatch=0
+2024-07-24 25918b5 tag=go1.21.12 rel=13 npatch=0
+2026-11-23 83ff5eb tag= rel= npatch=0
+
+[exited with code 0]
