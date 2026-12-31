@@ -58,8 +58,10 @@ def goos(cve):
     if not i: return None
     f = f'{L}/osv/{i}.json'
     if not os.path.exists(f): open(f, 'w').write(sh(['curl', '-s', '--retry', '5', f'https://vuln.go.dev/ID/{i}.json']).stdout)
-    s = set()
-    for a in json.load(open(f)).get('affected', []):
+    d = json.load(open(f)); s = set()
+    # GO-2023-2186 (CVE-2023-45284) has no goos list, but its summary says "on Windows"
+    if re.search(r'\bon Windows\b', d.get('summary', '')): return ['windows']
+    for a in d.get('affected', []):
         for im in a.get('ecosystem_specific', {}).get('imports', []): s |= set(im.get('goos') or ['any'])
     return sorted(s)
 def symbols(cve):

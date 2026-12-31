@@ -44,7 +44,7 @@ If a patched Go was released fewer than 3 days before the program, the claim is 
 
 1. **Fixed or not:** the vendor's patch files and their dates. For controls: the fix is absent from the official source of that Go version (checked by applying the upstream patch forwards: it must apply, or its added lines must be absent) and from the vendor's patches.
 2. **Is the code in the program:** a separate script (`lab/eksd/truth.py`) that shares no code with the tool. It compares the Go source before and after the *vendor's* patch, function by function, and looks for the names of the changed functions as plain text in the program's function name table. That table also holds the names of inlined functions.
-3. **Other systems:** the Go vulnerability database says for which operating systems a CVE counts. A patch that only touches `cmd/` is not part of any of these programs.
+3. **Other systems:** the Go vulnerability database says for which operating systems a CVE counts, in its `goos` list or with "on Windows" in its summary. A patch that only touches `cmd/` is not part of any of these programs.
 
 A claim is **applicable** if the CVE counts for linux, the patch touches code outside `cmd/`, and at least one changed function is in the program by that script. Claims that are not applicable are expected to give "not in this program" or "cannot tell".
 
@@ -76,3 +76,7 @@ Also reported, without a bar: how many controls get "vulnerable". If that is nea
 ## Changing the tool after seeing results
 
 Allowed only for a mistake that can be shown on a program built here. The first complete run is kept in `lab/eksd/raw/`, and both numbers are reported. The list, the programs and the rules above do not change. A run with the earlier throwaway tool comes first, to learn early. The result that counts is from the library.
+
+## Changes to this plan
+
+- 31 December 2026, before any comparison was run: "on Windows" in the summary counts as well as the `goos` list. CVE-2023-45284 has no list, but its entry (GO-2023-2186) says "Incorrect detection of reserved device names on Windows". This takes 4 claims and 4 controls out of the applicable ones.
