@@ -87,3 +87,14 @@ Allowed only for a mistake that can be shown on a program built here. The first 
   3. **Second source for every row.** `lab/eksd/crosscheck.py` compares each row with the version ranges of the Go vulnerability database. Every applicable row agrees.
   4. **Controls that can fail.** In most controls the vendor changed nothing near the fix, so "vulnerable" is easy. The rows where the vendor did change the same files are reported on their own. Programs built here cover the cases that no vendor program covers (see `internal/verdict`): half of a fix, a fix switched off by a setting, a second old copy, a changed constant used in another package, a flaw of another system.
   5. **The rule of the tool** is stricter, see `DESIGN.md`, "From functions to an answer". Each change closes a mistake that can be shown on a program built here.
+
+## Second set, fixed on 31 December 2026 before any of its programs was compared
+
+Why: the rule of the tool and the truth table changed after the early run on the first set. So the first set alone is no longer a fair test.
+
+- **Programs:** EKS-D channel 1.25, only components that the first set does not have: kube-apiserver, kube-controller-manager, kube-scheduler, kube-proxy, go-runner, csi-snapshotter, snapshot-validation-webhook, external-attacher, external-provisioner, external-resizer, node-driver-registrar, livenessprobe. linux/amd64.
+- **Releases:** for each of the vendor's Go builds that hold patches and that the first set uses, 1.18.10-5 (2023-05-04), 1.19.13-14 (2023-12-11) and 1.20.14-16 (2024-03-07), the first release of the channel that is at least 7 days younger. Controls: for each kept program, the last release before the vendor's first patch on that Go line, if it records the same Go version.
+- **Kept:** programs that record exactly Go 1.18.10, 1.19.13 or 1.20.14. The others are dropped by this rule and listed.
+- **Claims, truth, second copies, scoring:** as above, by the same script. No row is changed by hand. If a row turns out to be wrong, it is reported as such, next to the result.
+- **When:** run once, with the finished library, after the counting run on the first set. No change to the tool in between.
+- **How it counts:** the stop rule holds for both sets. A single wrong answer in the second set also means "do not build the command".
