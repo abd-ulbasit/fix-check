@@ -17,7 +17,8 @@ type inlineRecord struct {
 	name      string
 	parentPC  int32
 	startLine int32
-	parent    int // only before 1.20, else -2
+	parent    int // only if hasParent, before Go 1.20
+	hasParent bool
 }
 
 func (p *Program) inlineRecord(tree uint64, idx int32) (rec inlineRecord, err error) {
@@ -35,13 +36,13 @@ func (p *Program) inlineRecord(tree uint64, idx int32) (rec inlineRecord, err er
 		if b[3] != 0 {
 			return rec, bad
 		}
-		rec = inlineRecord{parent: int(int16(le.Uint16(b))), parentPC: int32(le.Uint32(b[16:])), startLine: -1}
+		rec = inlineRecord{hasParent: true, parent: int(int16(le.Uint16(b))), parentPC: int32(le.Uint32(b[16:])), startLine: -1}
 		nameOff = le.Uint32(b[12:])
 	} else {
 		if b[1]|b[2]|b[3] != 0 {
 			return rec, bad
 		}
-		rec = inlineRecord{parent: -2, parentPC: int32(le.Uint32(b[8:])), startLine: int32(le.Uint32(b[12:]))}
+		rec = inlineRecord{parentPC: int32(le.Uint32(b[8:])), startLine: int32(le.Uint32(b[12:]))}
 		nameOff = le.Uint32(b[4:])
 	}
 	name, ok := p.funcNames.at(nameOff)
@@ -73,7 +74,7 @@ func (p *Program) stack(f *Func, tree uint64, runs []run, idx int32, b *budget) 
 		if !ok {
 			return nil, fmt.Errorf("%w: a call is outside of the function", errBadTree)
 		}
-		if rec.parent != -2 {
+		if rec.hasParent {
 			// Go 1.18 and 1.19 write the parent down. The pc table should lead to the same one, but a compiler bug puts a few
 			// calls at a wrong place, for example in net/http.readTransfer. The compiled package has the same two.
 			if rec.parent < -1 || rec.parent >= int(idx) {
