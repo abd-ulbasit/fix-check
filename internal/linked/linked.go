@@ -151,22 +151,7 @@ func (p *Program) index(b *budget) {
 			p.unknown++
 		}
 	}
-	for _, same := range p.named {
-		nameABIs(same)
-	}
-}
-
-// nameABIs fills in what the symbol table leaves out: of two functions with one
-// name, the linker renames the ABI0 one and leaves the ABIInternal one as it is.
-func nameABIs(same []*Func) {
-	if !slices.ContainsFunc(same, func(f *Func) bool { return f.ABI == "ABI0" }) {
-		return
-	}
-	for _, f := range same {
-		if f.ABI == "" && f.FullName != "" {
-			f.ABI = "ABIInternal"
-		}
-	}
+	p.nameABIs()
 }
 
 // Build returns the build information recorded in the program.

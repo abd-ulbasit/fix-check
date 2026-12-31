@@ -125,7 +125,7 @@ func TestFuncsAgainstNM(t *testing.T) {
 				}
 				for i := range a {
 					x, y := a[i], b[i]
-					if x.Name != y.Name || x.Entry != y.Entry || x.End != y.End || x.Wrapper != y.Wrapper || y.FullName != "" || y.ABI != "" || x.InlineErr != nil || y.InlineErr != nil {
+					if x.Name != y.Name || x.Entry != y.Entry || x.End != y.End || x.Wrapper != y.Wrapper || y.FullName != "" || y.ABI != "" && y.ABI != x.ABI || x.InlineErr != nil || y.InlineErr != nil {
 						t.Fatalf("func %d: %+v / %+v", i, *x, *y)
 					}
 				}

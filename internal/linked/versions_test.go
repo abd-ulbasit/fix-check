@@ -70,6 +70,7 @@ func TestOtherToolchains(t *testing.T) {
 				checkAgainstDWARF(t, full)
 				checkAgainstAddr2line(t, full)
 				checkInvariants(t, p)
+				checkABIsWithoutSymbols(t, p)
 				wrappers := 0
 				for _, f := range p.Named("prog/asm.Add") {
 					if f.Wrapper {
