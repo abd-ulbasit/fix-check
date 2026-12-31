@@ -1,0 +1,20 @@
+s2-coredns-13	CVE-2023-29409	vulnerable
+s2-coredns-13	CVE-2023-24538	vulnerable
+s2-coredns-13	CVE-2023-39318	cannot tell
+s2-coredns-13	CVE-2023-39319	cannot tell
+s2-coredns-13	CVE-2023-45290	cannot tell
+s2-coredns-17	CVE-2023-29409	vulnerable
+s2-coredns-17	CVE-2023-24538	vulnerable
+s2-coredns-17	CVE-2023-39318	cannot tell
+s2-coredns-17	CVE-2023-39319	cannot tell
+s2-coredns-17	CVE-2023-45290	cannot tell
+s2-coredns-22	CVE-2023-24538	vulnerable
+s2-coredns-22	CVE-2023-39318	cannot tell
+s2-coredns-22	CVE-2023-39319	cannot tell
+s2-coredns-22	CVE-2023-45290	cannot tell
+s2-snapshot-controller-25	CVE-2023-45288	cannot tell
+s2-aws-iam-authenticator-27	CVE-2023-45288	cannot tell
+s2-metrics-server-27	CVE-2023-45288	cannot tell
+s2-metrics-server-29	CVE-2023-45288	cannot tell
+controls where the vendor changed the same files: 5 of 18 called vulnerable
+all other controls: 29 of 58

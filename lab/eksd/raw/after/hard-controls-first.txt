@@ -1,0 +1,13 @@
+coredns-2	CVE-2023-29409	vulnerable
+coredns-2	CVE-2023-45290	cannot tell
+cni-4	CVE-2023-29409	vulnerable
+cni-4	CVE-2023-24538	vulnerable
+cni-4	CVE-2023-39318	cannot tell
+cni-4	CVE-2023-39319	cannot tell
+cni-4	CVE-2023-45290	cannot tell
+etcd-17	CVE-2023-45288	cannot tell
+snap-17	CVE-2023-45288	cannot tell
+iam-18	CVE-2023-45288	cannot tell
+metrics-21	CVE-2023-45288	cannot tell
+controls where the vendor changed the same files: 3 of 11 called vulnerable
+all other controls: 55 of 89
