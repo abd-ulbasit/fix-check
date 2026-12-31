@@ -10,35 +10,23 @@ import (
 func TestLearnFromFunctionWithNameDoubt(t *testing.T) {
 	src := `package main
 
-import (
-	"os"
-	"sync/atomic"
-)
+import "os"
 
-type a struct{ n int }
-type b struct{ n *int }
-
-var first, second int
-var pa atomic.Pointer[a]
-var pb atomic.Pointer[b]
-var sink []any
+var first, second, third int
 
 //go:noinline
-func set(n int) { first = n; sink = []any{&pa, &pb}; pa.Store(&a{n}); pb.Store(&b{&n}); second = n * 2 }
+func add[T int | string](x T, n int) int { third += n; return third }
+
+//go:noinline
+func set(n int) { first = n; second = add(n, 1) + add("", 2) }
 
 //go:noinline
 func show() int { return first*3 + second }
 
-func main() {
-	set(len(os.Args))
-	println(show(), sink[0].(interface{ Load() *a }).Load().n, *sink[1].(interface{ Load() *b }).Load().n)
-}
+func main() { set(len(os.Args)); println(show(), third) }
 `
 	inDoubt := 0
 	eachHidden(t, func(tc toolchain, o opts, link func(string) *Program) {
-		if strings.HasPrefix(tc.name, "go1.18.") {
-			return // it has no atomic.Pointer
-		}
 		dir := lcModule(t, map[string]string{"main.go": src})
 		b := built{pkgs: tc.compiled(t, o, dir), p: link(dir)}
 		get := func(name string) (*LinkedFunc, *Sym) { return b.p.Named(name)[0], b.pkgs["main"].Named(name)[0] }

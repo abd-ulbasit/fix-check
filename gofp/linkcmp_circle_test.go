@@ -26,11 +26,42 @@ func use() int { return inc(1) }
 func main() { println(use(), inc(uint(2))) }
 `
 
-// Two instances can have the same code. Then the body does not say which one is called.
+// Two instances can have the same code. Then the body does not say which one is called, but it does the same.
 func TestEqualInstances(t *testing.T) {
 	hiddenBuilds(t, twoShapesSrc, twoShapesSrc, func(what string, b built) {
-		if r := b.named(t, b.pkgs["main"], "main.use", nil); r.Answer != Unknown || !strings.Contains(codes(r), "generic") {
+		if r := b.named(t, b.pkgs["main"], "main.use", nil); r.Answer != Same {
 			t.Errorf("%s: %v %v", what, r.Answer, r.Why)
+		}
+	})
+}
+
+const dictionarySrc = `package main
+
+type a int
+type b int
+
+//go:noinline
+func name[T a | b](x T) bool { _, ok := any(x).(a); return ok }
+
+//go:noinline
+func use(n int) bool { return name(a(n)) }
+
+//go:noinline
+func other(n int) bool { return name(b(n)) }
+
+func main() { println(use(1), other(2)) }
+`
+
+// What instances with one body do differently comes from the dictionary, and that is an argument of the caller. If it is
+// another one, the caller must not be the same.
+func TestInstanceWithAnotherDictionary(t *testing.T) {
+	changed := strings.Replace(dictionarySrc, "return name(a(n))", "return name(b(n))", 1)
+	hiddenBuilds(t, dictionarySrc, changed, func(what string, b built) {
+		if r := b.named(t, b.pkgs["main"], "main.use", nil); r.Answer == Same {
+			t.Errorf("%s: main.use passes another type, and is called the same", what)
+		}
+		if r := b.named(t, b.pkgs["main"], "main.other", nil); r.Answer == Different {
+			t.Errorf("%s: main.other is unchanged: %v", what, r.Why)
 		}
 	})
 }
