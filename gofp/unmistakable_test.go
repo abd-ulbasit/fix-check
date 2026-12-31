@@ -1,6 +1,8 @@
 package gofp
 
 import (
+	"slices"
+	"strings"
 	"testing"
 	"time"
 
@@ -108,6 +110,17 @@ func TestMayEqualOfDamage(t *testing.T) {
 			t.Errorf("%s: %v", name, got)
 		}
 	}
+	// A jump table points into the middle of a function. That is no place where data can be, whatever stands there.
+	code := &objfile.Sym{Kind: objfile.KindText, Size: 4, Data: []byte{1, 2, 3, 4}}
+	into := func(s *objfile.Sym, add int64) objfile.Reloc {
+		return objfile.Reloc{Size: 8, Add: add, Target: objfile.Target{Name: "x", Known: true, Local: s}}
+	}
+	if targetsMayEqual(into(code, 2), into(bytes, 0), 0, &steps) || targetsMayEqual(into(bytes, 0), into(code, 2), 0, &steps) {
+		t.Error("the middle of a function and data")
+	}
+	if !targetsMayEqual(into(bytes, 2), into(bytes, 0), 0, &steps) || !targetsMayEqual(into(code, 2), into(code, 0), 0, &steps) {
+		t.Error("two places in one thing: nobody looked at what stands there")
+	}
 	// With no steps left everything may be the same.
 	if steps = 3; !ask(bytes, &objfile.Sym{Size: 4, Data: []byte{9, 9, 9, 9}}) {
 		t.Error("an answer after the last step")
@@ -166,6 +179,54 @@ func main() {
 			}
 			if r := CompareLinked(b.p, b.p.Named("main.address")[0], b.pkgs["main"].Named("main.address")[0]); r.Answer == Different {
 				t.Errorf("%s %s: address: %v", tc.name, o, r.Why)
+			}
+		}
+	}
+}
+
+func TestDeps(t *testing.T) {
+	pkgs := lcLocal(t).compiled(t, opts{arch: "amd64"}, lcModule(t, map[string]string{"main.go": "package main\n\nimport \"os\"\n\nfunc main() { println(len(os.Args)) }\n"}))
+	if d := pkgs["main"].Deps(); !slices.Contains(d, pkgs["os"]) || slices.Contains(d, pkgs["main"]) {
+		t.Errorf("%d packages, os is not one of them, or main is", len(d))
+	}
+}
+
+// A package that was not resolved says less, but it must not contradict its own program.
+func TestUnresolved(t *testing.T) {
+	src := map[string]string{"main.go": "package main\n\nimport (\n\t\"bufio\"\n\t\"os\"\n)\n\nfunc main() {\n\tline, _, err := bufio.NewReader(os.Stdin).ReadLine()\n\tprintln(line, err)\n}\n"}
+	for _, tc := range lcToolchains(t) {
+		o := opts{arch: "amd64", strip: true}
+		dir := lcModule(t, src)
+		p, _ := tc.link(t, o, dir)
+		file, err := tc.run(o, dir, append(append([]string{"list", "-export", "-f", "{{.Export}}"}, tc.flags(o)...), "bufio")...)
+		if err != nil {
+			t.Fatal(err)
+		}
+		builtins, err := LoadBuiltins(tc.goroot)
+		if err != nil {
+			t.Fatal(err)
+		}
+		a, err := ReadArchive(strings.TrimSpace(file), builtins)
+		if err != nil {
+			t.Fatal(err)
+		}
+		a.SetPath("bufio")
+		seen := 0
+		for name, syms := range funcSyms(a) {
+			for _, f := range p.Named(name) {
+				seen++
+				if r := best(p, nil, f, syms); r.Answer == Different {
+					t.Errorf("%s: %s: %v", tc.name, name, r.Why)
+				}
+			}
+		}
+		if seen < 3 {
+			t.Errorf("%s: only %d functions of bufio in the program", tc.name, seen)
+		}
+		// This one has other functions inside, and shows where all errors of the package are. New compilers do without it.
+		if f := p.Named("bufio.init"); len(f) == 1 {
+			if err := p.NewNames().Learn(f[0], a.Named("bufio.init")[0]); err != nil {
+				t.Errorf("%s: %v", tc.name, err)
 			}
 		}
 	}

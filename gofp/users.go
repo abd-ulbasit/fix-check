@@ -8,6 +8,9 @@ import (
 // Path is the import path of the package, "" if the archive does not say it and nobody called SetPath.
 func (a *Archive) Path() string { return a.path }
 
+// Deps returns the packages that Resolve was given.
+func (a *Archive) Deps() []*Archive { return slices.Clip(a.deps) }
+
 // InlineUnknown returns how many functions have inlining records that cannot be read. If it is not 0, a function that
 // is not found may still be there as a part of another one.
 func (p *Program) InlineUnknown() int { return p.lp.InlineUnknown() }

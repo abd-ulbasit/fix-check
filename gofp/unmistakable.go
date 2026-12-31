@@ -58,7 +58,11 @@ func targetsMayEqual(q, r objfile.Reloc, depth int, steps *int) bool {
 	switch {
 	case q.Target.Known && r.Target.Known && (selfNamed(q.Target.Name) || selfNamed(r.Target.Name)):
 		return q.Target.Name == r.Target.Name && q.Add == r.Add
-	case o == nil || x == nil || q.Add != r.Add || depth == valueDepth:
+	case o == nil || x == nil:
+		return true
+	case o.Kind.IsText() != x.Kind.IsText() && o.Size > 0 && x.Size > 0:
+		return false // data is never inside a function, and content checks that
+	case q.Add != r.Add || depth == valueDepth:
 		return true
 	}
 	return o == x || mayEqual(o, x, depth+1, steps)

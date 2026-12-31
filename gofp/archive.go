@@ -89,11 +89,11 @@ func (a *Archive) Resolve(dep func(path string) *Archive) error {
 	if a.src == nil {
 		return fmt.Errorf("resolving %s: a decoded archive has no relocations left to follow", a.path)
 	}
-	a.deps = nil
+	var deps []*Archive
 	err := a.src.Resolve(func(path string) *objfile.Archive {
 		if d := dep(path); d != nil {
-			if !slices.Contains(a.deps, d) {
-				a.deps = append(a.deps, d)
+			if !slices.Contains(deps, d) {
+				deps = append(deps, d)
 			}
 			return d.src
 		}
@@ -103,6 +103,7 @@ func (a *Archive) Resolve(dep func(path string) *Archive) error {
 		return fmt.Errorf("resolving references of %s: %w", a.path, err)
 	}
 	a.build(a.data)
+	a.deps = deps
 	return nil
 }
 

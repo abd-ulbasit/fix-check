@@ -15,6 +15,10 @@ func (c *linkCmp) content(it dataItem, def *objfile.Sym) {
 		c.doubt("data-content", it.off, "cannot read %d bytes of %s", def.Size, it.t.Name)
 		return
 	}
+	if f, _, in := c.p.funcAt(it.addr); in && def.Size > 0 && !def.Kind.IsText() {
+		c.differ("data-content", it.off, "%s would be inside the function %s", it.t.Name, f.Name)
+		return
+	}
 	want := make([]byte, len(got))
 	copy(want, def.Data)
 	shown := slices.Clone(got)

@@ -67,13 +67,15 @@ func relocNames(f *ast.File) []string {
 	return nil
 }
 
-// TestDataContent holds hand-made definitions against memory of a program: here the code of main.scale.
+// TestDataContent holds hand-made definitions against memory of a program: here the start of its types.
 func TestDataContent(t *testing.T) {
 	p, _ := lcLocal(t).link(t, opts{arch: "amd64"}, lcModule(t, map[string]string{"main.go": plainSrc}))
 	f := p.Named("main.scale")[0]
-	mem, ok := p.lp.Bytes(f.lf.Entry, 16)
-	if !ok {
-		t.Fatal("no code")
+	place := p.types
+	mem, ok := p.lp.Bytes(place, 16)
+	code16, ok2 := p.lp.Bytes(f.lf.Entry, 16)
+	if place == 0 || !ok || !ok2 {
+		t.Fatal("no types, or no code")
 	}
 	run := func(def *objfile.Sym, addr uint64) (Result, *linkCmp) {
 		c := &linkCmp{p: p, f: f, s: &Sym{def: &objfile.Sym{}, from: &Archive{}}, seen: map[seenKey]bool{}}
@@ -97,15 +99,17 @@ func TestDataContent(t *testing.T) {
 		want Answer
 		code string
 	}{
-		{"same bytes", def(mem), f.lf.Entry, Same, ""},
-		{"other bytes", def(other), f.lf.Entry, Different, "data-content"},
+		{"same bytes", def(mem), place, Same, ""},
+		{"data inside a function", def(code16), f.lf.Entry, Different, "data-content"},
+		{"nothing inside a function", def(nil), f.lf.Entry, Same, ""},
+		{"other bytes", def(other), place, Different, "data-content"},
 		{"not in the file", def(mem), 1, Unknown, "data-content"},
-		{"too large", &objfile.Sym{Size: 1 << 30}, f.lf.Entry, Unknown, "data-content"},
-		{"more data than size", &objfile.Sym{Size: 4, Data: mem}, f.lf.Entry, Unknown, "data-content"},
-		{"pointer to a function", def(mem, ptr(1, 8, code)), f.lf.Entry, Different, "call"},
-		{"pointer without name", def(mem, ptr(1, 8, objfile.Target{})), f.lf.Entry, Unknown, "data-content"},
-		{"unknown relocation", def(mem, ptr(99, 4, code)), f.lf.Entry, Unknown, "reloc"},
-		{"marker", def(mem, ptr(99, 0, code)), f.lf.Entry, Same, ""},
+		{"too large", &objfile.Sym{Size: 1 << 30}, place, Unknown, "data-content"},
+		{"more data than size", &objfile.Sym{Size: 4, Data: mem}, place, Unknown, "data-content"},
+		{"pointer to a function", def(mem, ptr(1, 8, code)), place, Different, "call"},
+		{"pointer without name", def(mem, ptr(1, 8, objfile.Target{})), place, Unknown, "data-content"},
+		{"unknown relocation", def(mem, ptr(99, 4, code)), place, Unknown, "reloc"},
+		{"marker", def(mem, ptr(99, 0, code)), place, Same, ""},
 		{"dropped method", def(mem, ptr(26, 4, code)), 0, Unknown, "data-content"},
 	}
 	for _, x := range cases {

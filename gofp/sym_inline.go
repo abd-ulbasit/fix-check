@@ -54,9 +54,16 @@ func debugNames(s *objfile.Sym) map[int]string {
 		}
 		for _, r := range x.Target.Local.Relocs {
 			name, ok := strings.CutSuffix(r.Target.Name, "$abstract")
-			if ok && r.Add == 0 {
-				names = append(names, strings.TrimPrefix(name, "go:info."))
+			if !ok || r.Add != 0 {
+				continue
 			}
+			plain, ok := strings.CutPrefix(name, "go:info.")
+			if !ok {
+				if plain, ok = strings.CutPrefix(name, "go.info."); !ok { // before Go 1.20
+					return nil
+				}
+			}
+			names = append(names, plain)
 		}
 	}
 	rows := treeOrder(s.Func.Inl)

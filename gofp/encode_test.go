@@ -11,7 +11,7 @@ import (
 // plain is an archive without what is not stored, for comparing.
 func plain(a *Archive) *Archive {
 	c := *a
-	c.src, c.data, c.names = nil, nil, nil
+	c.src, c.data, c.names, c.short, c.deps = nil, nil, nil, nil, nil
 	strip := func(list []*Sym) []*Sym {
 		var res []*Sym
 		for _, s := range list {
