@@ -1,0 +1,104 @@
+group	cve	truth	answers
+coredns-12	CVE-2023-39318	fixed (patch)	fixed 
+coredns-12	CVE-2023-39319	fixed (patch)	fixed 
+coredns-12	CVE-2023-39325	vulnerable (patch)	cannot tell    <- NO-REFERENCE go1.20 e175f27f58 c8fdffb790; context []: e175f27f58 does not apply: h2_bundle.go.rej; context ['998fdce3']: e175f27f58 does not apply: h2_bundle.go.rej; 0 of 2 
+coredns-12	CVE-2023-39326	vulnerable (patch)	vulnerable 
+coredns-12	CVE-2023-45289	vulnerable (never)	vulnerable 
+coredns-12	CVE-2023-45290	vulnerable (never)	cannot tell    <- NO-REFERENCE go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits 
+coredns-12	CVE-2024-24783	vulnerable (never)	vulnerable 
+coredns-12	CVE-2024-24790	vulnerable (never)	vulnerable 
+etcd-17	CVE-2023-39318	fixed (patch)	fixed 
+etcd-17	CVE-2023-39319	fixed (patch)	fixed 
+etcd-17	CVE-2023-39325	fixed (patch)	cannot tell    <- NO-REFERENCE go1.20 e175f27f58 c8fdffb790; context []: e175f27f58 does not apply: h2_bundle.go.rej; context ['998fdce3']: e175f27f58 does not apply: h2_bundle.go.rej; 0 of 2 
+etcd-17	CVE-2023-39326	vulnerable (patch)	vulnerable 
+etcd-17	CVE-2023-45289	vulnerable (never)	vulnerable 
+etcd-17	CVE-2023-45290	vulnerable (never)	cannot tell    <- NO-REFERENCE go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits  // NO-REFERENCE go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits 
+etcd-17	CVE-2024-24783	vulnerable (never)	vulnerable 
+etcd-17	CVE-2024-24790	vulnerable (never)	vulnerable 
+snap-17	CVE-2023-39325	fixed (patch)	cannot tell    <- NO-REFERENCE go1.20 e175f27f58 c8fdffb790; context []: e175f27f58 does not apply: h2_bundle.go.rej; context ['998fdce3']: e175f27f58 does not apply: h2_bundle.go.rej; 0 of 2 
+snap-17	CVE-2023-39326	vulnerable (patch)	vulnerable 
+snap-17	CVE-2023-45289	vulnerable (never)	vulnerable 
+snap-17	CVE-2023-45290	vulnerable (never)	cannot tell    <- NO-REFERENCE go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits 
+snap-17	CVE-2024-24783	vulnerable (never)	vulnerable 
+snap-17	CVE-2024-24790	vulnerable (never)	vulnerable 
+iam-18	CVE-2023-39318	fixed (patch)	fixed 
+iam-18	CVE-2023-39319	fixed (patch)	fixed 
+iam-18	CVE-2023-39325	fixed (patch)	cannot tell    <- NO-REFERENCE go1.20 e175f27f58 c8fdffb790; context []: e175f27f58 does not apply: h2_bundle.go.rej; context ['998fdce3']: e175f27f58 does not apply: h2_bundle.go.rej; 0 of 2 
+iam-18	CVE-2023-39326	vulnerable (patch)	vulnerable 
+iam-18	CVE-2023-45289	vulnerable (never)	vulnerable 
+iam-18	CVE-2023-45290	vulnerable (never)	cannot tell    <- NO-REFERENCE go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits 
+iam-18	CVE-2024-24783	vulnerable (never)	vulnerable 
+iam-18	CVE-2024-24790	vulnerable (never)	vulnerable 
+metrics-21	CVE-2023-39318	fixed (patch)	fixed 
+metrics-21	CVE-2023-39319	fixed (patch)	fixed 
+metrics-21	CVE-2023-39325	fixed (patch)	cannot tell    <- NO-REFERENCE go1.20 e175f27f58 c8fdffb790; context []: e175f27f58 does not apply: h2_bundle.go.rej; context ['998fdce3']: e175f27f58 does not apply: h2_bundle.go.rej; 0 of 2 
+metrics-21	CVE-2023-39326	fixed (patch)	fixed 
+metrics-21	CVE-2023-45289	vulnerable (never)	vulnerable 
+metrics-21	CVE-2023-45290	vulnerable (never)	cannot tell    <- NO-REFERENCE go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits 
+metrics-21	CVE-2024-24783	vulnerable (never)	vulnerable 
+metrics-21	CVE-2024-24790	vulnerable (never)	vulnerable 
+etcd-29	CVE-2023-45289	fixed (patch)	cannot tell    <- PARTLY-FIXED? go1.21 20586c0dbe; 1 of 1 contexts built, 0 other commits PARTLY-FIXED? before=0 after=1 neither=1 notlinked=3 either=0 | B:  | A: net/http.isDomainOrSubdomain | N: net/http.shouldCopyHeaderOnRedirect (shorter (335 < 584) / calls net/http.idnaASCIIFromURL, expected net/http.canonicalAddr) // PARTLY-FIXED? go1.21 20586c0dbe; 1 of 1 contexts built, 0 other commits PARTLY-FIXED? before=0 after=1 neither=1 notlinked=3 either=0 | B:  | A: net/http.isDomainOrSubdomain | N: net/http.shouldCopyHeaderOnRedirect (shorter (335 < 584) / calls net/http.idnaASCIIFromURL, expected net/http.canonicalAddr)
+etcd-29	CVE-2023-45290	fixed (patch)	fixed 
+etcd-29	CVE-2024-24783	fixed (patch)	fixed 
+etcd-29	CVE-2024-24785	fixed (patch)	fixed 
+etcd-29	CVE-2024-24790	vulnerable (never)	vulnerable 
+cni-40	CVE-2023-45290	fixed (patch)	fixed 
+cni-40	CVE-2024-24783	fixed (patch)	fixed 
+cni-40	CVE-2024-24785	fixed (patch)	fixed 
+cni-40	CVE-2024-24790	vulnerable (never)	vulnerable 
+etcd-11	CVE-2023-39318	vulnerable (before)	vulnerable 
+etcd-11	CVE-2023-39319	vulnerable (before)	vulnerable 
+etcd-11	CVE-2023-39325	vulnerable (before)	cannot tell    <- NO-REFERENCE go1.20 e175f27f58 c8fdffb790; context []: e175f27f58 does not apply: h2_bundle.go.rej; context ['998fdce3']: e175f27f58 does not apply: h2_bundle.go.rej; 0 of 2 
+etcd-11	CVE-2023-39326	vulnerable (before)	vulnerable 
+etcd-11	CVE-2023-45289	vulnerable (never)	vulnerable 
+etcd-11	CVE-2023-45290	vulnerable (never)	cannot tell    <- NO-REFERENCE go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits  // NO-REFERENCE go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits 
+etcd-11	CVE-2024-24783	vulnerable (never)	vulnerable 
+etcd-11	CVE-2024-24790	vulnerable (never)	vulnerable 
+metrics-11	CVE-2023-39318	vulnerable (before)	vulnerable 
+metrics-11	CVE-2023-39319	vulnerable (before)	vulnerable 
+metrics-11	CVE-2023-39325	vulnerable (before)	cannot tell    <- NO-REFERENCE go1.20 e175f27f58 c8fdffb790; context []: e175f27f58 does not apply: h2_bundle.go.rej; context ['998fdce3']: e175f27f58 does not apply: h2_bundle.go.rej; 0 of 2 
+metrics-11	CVE-2023-39326	vulnerable (before)	vulnerable 
+metrics-11	CVE-2023-45289	vulnerable (never)	vulnerable 
+metrics-11	CVE-2023-45290	vulnerable (never)	cannot tell    <- NO-REFERENCE go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits 
+metrics-11	CVE-2024-24783	vulnerable (never)	vulnerable 
+metrics-11	CVE-2024-24790	vulnerable (never)	vulnerable 
+coredns-11	CVE-2023-39318	vulnerable (before)	vulnerable 
+coredns-11	CVE-2023-39319	vulnerable (before)	vulnerable 
+coredns-11	CVE-2023-39325	vulnerable (before)	cannot tell    <- NO-REFERENCE go1.20 e175f27f58 c8fdffb790; context []: e175f27f58 does not apply: h2_bundle.go.rej; context ['998fdce3']: e175f27f58 does not apply: h2_bundle.go.rej; 0 of 2 
+coredns-11	CVE-2023-39326	vulnerable (before)	vulnerable 
+coredns-11	CVE-2023-45289	vulnerable (never)	vulnerable 
+coredns-11	CVE-2023-45290	vulnerable (never)	cannot tell    <- NO-REFERENCE go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits 
+coredns-11	CVE-2024-24783	vulnerable (never)	vulnerable 
+coredns-11	CVE-2024-24790	vulnerable (never)	vulnerable 
+etcd-24	CVE-2023-45289	vulnerable (before)	vulnerable 
+etcd-24	CVE-2023-45290	vulnerable (before)	vulnerable 
+etcd-24	CVE-2024-24783	vulnerable (before)	vulnerable 
+etcd-24	CVE-2024-24785	vulnerable (before)	vulnerable 
+etcd-24	CVE-2024-24790	vulnerable (never)	vulnerable 
+cni-24	CVE-2023-45290	vulnerable (before)	vulnerable 
+cni-24	CVE-2024-24783	vulnerable (before)	vulnerable 
+cni-24	CVE-2024-24785	vulnerable (before)	vulnerable 
+cni-24	CVE-2024-24790	vulnerable (never)	vulnerable 
+
+claims confirmed: 15 of 20
+CVEs confirmed (more than half of their groups): 6 of 8; not: ['CVE-2023-39325', 'CVE-2023-45289']
+controls "before" called vulnerable: 16 of 19
+controls "never" called vulnerable: 28 of 36
+controls "patch" called vulnerable: 4 of 5
+wrong answers: 16
+  WRONG	coredns-12	coredns	CVE-2023-45288	tool: vulnerable	truth: not in the program (the fix, or most of it, is already in the official source)	VULNERABLE before=2 after=0 neither=0 notlinked=0 either=0 | B: net/http.(*http2Framer).readMetaFrame; net/http.(*http2Framer).readMetaFrame.func1 | A:  | N:
+  WRONG	etcd-17	etcd	CVE-2023-45288	tool: vulnerable	truth: not in the program (the fix, or most of it, is already in the official source)	VULNERABLE before=2 after=0 neither=0 notlinked=0 either=0 | B: net/http.(*http2Framer).readMetaFrame; net/http.(*http2Framer).readMetaFrame.func1 | A:  | N:
+  WRONG	etcd-17	etcdctl	CVE-2023-45288	tool: vulnerable	truth: not in the program (the fix, or most of it, is already in the official source)	VULNERABLE before=2 after=0 neither=0 notlinked=0 either=0 | B: net/http.(*http2Framer).readMetaFrame; net/http.(*http2Framer).readMetaFrame.func1 | A:  | N:
+  WRONG	snap-17	snapshot-controller	CVE-2023-45288	tool: vulnerable	truth: not in the program (the fix, or most of it, is already in the official source)	VULNERABLE before=2 after=0 neither=0 notlinked=0 either=0 | B: net/http.(*http2Framer).readMetaFrame; net/http.(*http2Framer).readMetaFrame.func1 | A:  | N:
+  WRONG	iam-18	aws-iam-authenticator	CVE-2023-45288	tool: vulnerable	truth: not in the program (the fix, or most of it, is already in the official source)	VULNERABLE before=2 after=0 neither=0 notlinked=0 either=0 | B: net/http.(*http2Framer).readMetaFrame; net/http.(*http2Framer).readMetaFrame.func1 | A:  | N:
+  WRONG	metrics-21	metrics-server	CVE-2023-45288	tool: vulnerable	truth: not in the program (the fix, or most of it, is already in the official source)	VULNERABLE before=2 after=0 neither=0 notlinked=0 either=0 | B: net/http.(*http2Framer).readMetaFrame; net/http.(*http2Framer).readMetaFrame.func1 | A:  | N:
+  WRONG	etcd-29	etcd	CVE-2023-45288	tool: vulnerable	truth: not in the program (the fix, or most of it, is already in the official source)	VULNERABLE before=2 after=0 neither=0 notlinked=0 either=0 | B: net/http.(*http2Framer).readMetaFrame; net/http.(*http2Framer).readMetaFrame.func1 | A:  | N:
+  WRONG	etcd-29	etcdctl	CVE-2023-45288	tool: vulnerable	truth: not in the program (the fix, or most of it, is already in the official source)	VULNERABLE before=2 after=0 neither=0 notlinked=0 either=0 | B: net/http.(*http2Framer).readMetaFrame; net/http.(*http2Framer).readMetaFrame.func1 | A:  | N:
+  WRONG	cni-40	dhcp	CVE-2023-45288	tool: vulnerable	truth: not in the program (the fix, or most of it, is already in the official source)	VULNERABLE before=2 after=0 neither=0 notlinked=0 either=0 | B: net/http.(*http2Framer).readMetaFrame; net/http.(*http2Framer).readMetaFrame.func1 | A:  | N:
+  WRONG	etcd-11	etcd	CVE-2023-45288	tool: vulnerable	truth: not in the program (the fix, or most of it, is already in the official source)	VULNERABLE before=2 after=0 neither=0 notlinked=0 either=0 | B: net/http.(*http2Framer).readMetaFrame; net/http.(*http2Framer).readMetaFrame.func1 | A:  | N:
+  WRONG	etcd-11	etcdctl	CVE-2023-45288	tool: vulnerable	truth: not in the program (the fix, or most of it, is already in the official source)	VULNERABLE before=2 after=0 neither=0 notlinked=0 either=0 | B: net/http.(*http2Framer).readMetaFrame; net/http.(*http2Framer).readMetaFrame.func1 | A:  | N:
+  WRONG	metrics-11	metrics-server	CVE-2023-45288	tool: vulnerable	truth: not in the program (the fix, or most of it, is already in the official source)	VULNERABLE before=2 after=0 neither=0 notlinked=0 either=0 | B: net/http.(*http2Framer).readMetaFrame; net/http.(*http2Framer).readMetaFrame.func1 | A:  | N:
+  WRONG	coredns-11	coredns	CVE-2023-45288	tool: vulnerable	truth: not in the program (the fix, or most of it, is already in the official source)	VULNERABLE before=2 after=0 neither=0 notlinked=0 either=0 | B: net/http.(*http2Framer).readMetaFrame; net/http.(*http2Framer).readMetaFrame.func1 | A:  | N:
+  WRONG	etcd-24	etcd	CVE-2023-45288	tool: vulnerable	truth: not in the program (the fix, or most of it, is already in the official source)	VULNERABLE before=2 after=0 neither=0 notlinked=0 either=0 | B: net/http.(*http2Framer).readMetaFrame; net/http.(*http2Framer).readMetaFrame.func1 | A:  | N:
+  WRONG	etcd-24	etcdctl	CVE-2023-45288	tool: vulnerable	truth: not in the program (the fix, or most of it, is already in the official source)	VULNERABLE before=2 after=0 neither=0 notlinked=0 either=0 | B: net/http.(*http2Framer).readMetaFrame; net/http.(*http2Framer).readMetaFrame.func1 | A:  | N:
+  WRONG	cni-24	dhcp	CVE-2023-45288	tool: vulnerable	truth: not in the program (the fix, or most of it, is already in the official source)	VULNERABLE before=2 after=0 neither=0 notlinked=0 either=0 | B: net/http.(*http2Framer).readMetaFrame; net/http.(*http2Framer).readMetaFrame.func1 | A:  | N:

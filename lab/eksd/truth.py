@@ -5,7 +5,7 @@ fixed or not : the vendor's patch files that were current when the program was p
 in the program: names of the functions that the VENDOR's patch changes in the source, looked up as plain text in the file
 other systems : the "goos" list of the Go vulnerability database
 Writes claims.tsv. Shares no code with the tool."""
-import subprocess, os, re, json, sys, shutil, glob
+import subprocess, os, re, json, sys, shutil, glob, tempfile
 H = os.path.dirname(os.path.abspath(__file__)); L = os.path.normpath(H + '/../../.lab')
 # group: folder of programs, Go version, vendor patch folder, how many of its patches were current, published
 G = [('coredns-2', '1.18.10', 'go1.18', 9), ('cni-5', '1.18.10', 'go1.18', 12),
@@ -86,22 +86,36 @@ def later(ver):
                 if x and dt >= d: r.setdefault(x, []).append(s)
     return r
 def absent(ver, shas):
-    """none of the fix is in the official source: at least one long added line of each commit's Go code is missing there"""
-    new = tot = 0
-    for s in shas:
+    """the fix is not in the official source: its Go code applies forwards there, or most of its added blocks are missing.
+    A block counts as present only as a whole: single lines such as "return nil, err" are found anywhere."""
+    new = tot = 0; ps = []
+    for s in shas[::-1]:   # oldest first
         for f, x in parts(f'{L}/patches/{s}.patch'):
             if f.startswith('src/cmd/') or not os.path.exists(f'{L}/tc/go{ver}/{f}'): continue
-            src = {z.strip() for z in open(f'{L}/tc/go{ver}/{f}', errors='replace')}
-            for z in x.split('\n'):
-                q = z[1:].strip()
-                if z.startswith('+') and not z.startswith('+++') and len(q) > 24 and not q.startswith('//'): tot += 1; new += q not in src
+            ps.append(x); src = '\n' + '\n'.join(z.strip() for z in open(f'{L}/tc/go{ver}/{f}', errors='replace')) + '\n'
+            for m in re.finditer(r'(?m)(?:^\+(?!\+\+).*\n)+', x):
+                q = [z[1:].strip() for z in m[0].split('\n') if z[1:].strip()]
+                if q: tot += 1; new += '\n' + '\n'.join(z[1:].strip() for z in m[0].rstrip('\n').split('\n')) + '\n' not in src
+    if ps:
+        with tempfile.NamedTemporaryFile('w', suffix='.diff', errors='surrogateescape') as t:
+            t.write(''.join(dict.fromkeys(ps))); t.flush()
+            r = subprocess.run(['patch', '-p1', '--dry-run', '--batch', '-N', '-F2', '-i', t.name], cwd=f'{L}/tc/go{ver}', capture_output=True, text=True)
+            if r.returncode == 0 and 'previously applied' not in r.stdout: return True
     return tot > 0 and new * 2 > tot
 def texts(p):
     """every NUL-ended text in the file that could be a function name"""
     return {x.decode('latin1') for x in re.findall(rb'(?<=\0)[!-~\x80-\xff]{3,400}(?=\0)', open(p, 'rb').read())}
 def inside(data, fn): return fn in data
+def kubelet():
+    """the one Kubernetes claim: the vendor's patch 0013 is in release 40 and not in release 33. Its one changed function must be in the program"""
+    fn = 'k8s.io/kubernetes/pkg/volume/git_repo.validateVolume'
+    for g, ver, kind, truth in (('kubelet-40', '1.22.5', 'patch', 'fixed'), ('kubelet-33', '1.21.9', 'before', 'vulnerable')):
+        ok = inside(texts(f'{L}/prog/{g}/kubelet'), fn)
+        yield '\t'.join([kind, g, ver, 'CVE-2024-10220', truth, 'yes' if ok else 'no', '' if ok else 'no changed function in the program', 'kubelet' if ok else '', fn if ok else '']) + '\n'
 if __name__ == '__main__':
-    out = open(H + '/claims.tsv', 'w'); out.write('kind\tgroup\tgo\tcve\ttruth\tapplicable\twhy\tprograms with the code\tchanged functions found\n'); memo = {}
+    if sys.argv[1:] == ['kubelet']:
+        old = [l for l in open(H + '/claims.tsv') if '\tkubelet-' not in l]; open(H + '/claims.tsv', 'w').writelines(old + list(kubelet())); sys.exit()
+    out = open(H + '/claims.tsv.new', 'w'); out.write('kind\tgroup\tgo\tcve\ttruth\tapplicable\twhy\tprograms with the code\tchanged functions found\n'); memo = {}
     for g, ver, d, n in G:
         ps = sorted(p for p in glob.glob(f'{L}/prog/{g}/*') if not p.endswith(('.txt', '.json')))
         if not ps: print('no programs yet:', g); continue
@@ -132,4 +146,4 @@ if __name__ == '__main__':
             elif not hit: ap, why = 'no', 'no listed function in the program'
             else: ap, why = 'yes', ''
             out.write('\t'.join(['never', g, ver, c, 'vulnerable', ap, why, ','.join(hit), ';'.join(sorted({f for h in hit.values() for f in h})[:8])]) + '\n')
-    out.close()
+    out.writelines(kubelet()); out.close(); os.replace(H + '/claims.tsv.new', H + '/claims.tsv')

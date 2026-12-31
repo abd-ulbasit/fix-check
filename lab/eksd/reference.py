@@ -54,12 +54,12 @@ def tree(ver, shas):
         if not res:
             json.dump({'Replace': {f'{gr}/{f}': (t if os.path.exists(t) else '') for f, t in mp.items()}}, open(d + '/overlay.json', 'w')); res = (d + '/overlay.json', '')
         json.dump(res, open(d + '/result.json', 'w')); return res
-def build(ver, overlay, pkgs, st):
+def build(ver, overlay, pkgs, st, cwd='/'):
     e = dict(ENV, GOROOT=f'{L}/tc/go{ver}', GOOS='linux', GOARCH='amd64', CGO_ENABLED=st.get('CGO_ENABLED', '0'), GOAMD64=st.get('GOAMD64', 'v1'))
     c = [f'{L}/tc/go{ver}/bin/go', 'list', '-export', '-f', '{{.ImportPath}} {{.Export}}'] + (['-overlay', overlay] if overlay else [])
     if st.get('-tags'): c += ['-tags', st['-tags']]
     if st.get('-buildmode') == 'pie': c += ['-buildmode=pie']
-    r = sh(c + pkgs, env=e, cwd='/'); m = dict(re.findall(r'(?m)^(\S+) (/\S+)$', r.stdout))
+    r = sh(c + pkgs, env=e, cwd=cwd); m = dict(re.findall(r'(?m)^(\S+) (/\S+)$', r.stdout))
     if any(p not in m for p in pkgs): return None, 'build: ' + r.stdout[-300:].replace('\n', ' ')
     return [f'{p}={m[p]}' for p in pkgs], ''   # Go 1.18 and 1.19 archives do not hold their own import path
 def contexts(ver, b, fix):
@@ -69,8 +69,21 @@ def contexts(ver, b, fix):
         if c[0] in ids or c[1] < BASE[ver] or not os.path.exists(f'{L}/patches/{c[0]}.patch'): continue
         if fs & set(parts(c[0])) and tree(ver, [c[0]])[1].find('already in') < 0: k.append(c[0])
     return k
+K8S = {'1.22.5': 'src', '1.21.9': 'src14'}   # Go version of the kubelet -> its official Kubernetes source (v1.27.16, v1.27.14)
+def kubelet(ver, st):
+    """the one Kubernetes claim. The upstream fix on release-1.28 is 6622b002f70a. No other commit there touches the file after 1.27"""
+    pkg = 'k8s.io/kubernetes/pkg/volume/git_repo'; f = 'pkg/volume/git_repo/git_repo.go'; src = f'{L}/k8s/{K8S[ver]}'; d = f'{L}/ov/k8s-{ver}'; log = ['release-1.28 6622b002f7']
+    shutil.rmtree(d, ignore_errors=True); os.makedirs(d + '/pkg/volume/git_repo'); shutil.copy(f'{src}/{f}', f'{d}/{f}')
+    x = [q for q in re.split(r'(?m)^(?=diff --git )', open(f'{L}/patches/k8s-6622b002f70a.patch').read()) if ' b/' + f in q][0]; open(d + '/p.diff', 'w').write(x)
+    r = sh(['patch', '-p1', '--batch', '-N', '--no-backup-if-mismatch', '-F2', '-i', 'p.diff'], cwd=d)
+    if r.returncode: return [], [], [pkg], log + ['6622b002f7 does not apply; 0 of 1 contexts built']
+    json.dump({'Replace': {f'{src}/{f}': f'{d}/{f}'}}, open(d + '/overlay.json', 'w'))
+    o1, r1 = build(ver, '', [pkg], st, src); o2, r2 = build(ver, d + '/overlay.json', [pkg], st, src)
+    if not o1 or not o2: return [], [], [pkg], log + [(r1 or r2)[:300], '0 of 1 contexts built']
+    return o1, o2, [pkg], log + ['1 of 1 contexts built, 0 other commits']
 def variants(ver, cve, st):
     """-> (before archives, after archives, packages, log)"""
+    if cve == 'CVE-2024-10220': return kubelet(ver, st)
     b, fix = fix_of(ver, cve)
     if not fix: return [], [], [], ['no upstream fix on a tested branch']
     fs = {f for c in fix for f in parts(c[0])}; pk = sorted({os.path.dirname(f)[4:] for f in fs}); log = [b + ' ' + ' '.join(c[0][:10] for c in fix)]
