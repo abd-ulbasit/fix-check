@@ -1,19 +1,37 @@
 package gofp
 
-import (
-	"fmt"
-	"slices"
-	"strings"
-)
+import "slices"
 
-// span is a part of a function with the same stack of inlined calls, written as one string.
+// span is a part of a function with the same stack of inlined calls.
 type span struct {
 	start, end uint64
-	stack      string
+	stack      []inlined
+}
+
+// inlined is one call that is gone: the function, and where in its caller it was called.
+type inlined struct {
+	name string
+	at   int32
+}
+
+func (s span) equal(t span) bool {
+	return s.start == t.start && s.end == t.end && slices.Equal(s.stack, t.stack)
+}
+
+// shortNames shortens each name once. A hostile file can have a very long name that was inlined at thousands of places.
+type shortNames map[string]string
+
+func (n shortNames) of(name string) string {
+	s, ok := n[name]
+	if !ok {
+		s = shorten(name)
+		n[name] = s
+	}
+	return s
 }
 
 func addSpan(list []span, s span) []span {
-	if n := len(list); n > 0 && list[n-1].end == s.start && list[n-1].stack == s.stack {
+	if n := len(list); n > 0 && list[n-1].end == s.start && slices.Equal(list[n-1].stack, s.stack) {
 		list[n-1].end = s.end
 		return list
 	}
@@ -26,23 +44,24 @@ func (c *linkCmp) inline() {
 		c.doubt("inline", -1, "the inline table of the program cannot be read: %v", err)
 		return
 	}
-	want, ok := c.compiledSpans()
+	names := shortNames{}
+	want, ok := c.compiledSpans(names)
 	if !ok {
 		return
 	}
 	var got []span
 	for _, r := range c.f.lf.Inline {
-		var b strings.Builder
-		for _, fr := range r.Stack {
-			fmt.Fprintf(&b, "%s@%#x;", shorten(fr.Name), fr.ParentPC)
+		stack := make([]inlined, len(r.Stack))
+		for i, fr := range r.Stack {
+			stack[i] = inlined{names.of(fr.Name), fr.ParentPC}
 		}
-		got = addSpan(got, span{r.Start, r.End, b.String()})
+		got = addSpan(got, span{r.Start, r.End, stack})
 	}
-	if slices.Equal(got, want) {
+	if slices.EqualFunc(got, want, span.equal) {
 		return
 	}
 	i := 0
-	for i < len(got) && i < len(want) && got[i] == want[i] {
+	for i < len(got) && i < len(want) && got[i].equal(want[i]) {
 		i++
 	}
 	at := c.s.Size
@@ -55,7 +74,7 @@ func (c *linkCmp) inline() {
 }
 
 // compiledSpans reads the inline table of the compiled function.
-func (c *linkCmp) compiledSpans() ([]span, bool) {
+func (c *linkCmp) compiledSpans(names shortNames) ([]span, bool) {
 	info := c.s.def.Func
 	ranges, ok := pcValues(info.PCInline)
 	if !ok {
@@ -70,7 +89,7 @@ func (c *linkCmp) compiledSpans() ([]span, bool) {
 	var res []span
 	start := uint64(0)
 	for _, r := range ranges {
-		var b strings.Builder
+		var stack []inlined
 		for i, depth := int(r.val), 0; i >= 0; depth++ {
 			if i >= len(info.Inl) || depth > len(info.Inl) {
 				c.doubt("inline", -1, "the compiled inline table is broken")
@@ -84,12 +103,12 @@ func (c *linkCmp) compiledSpans() ([]span, bool) {
 					return nil, false
 				}
 			}
-			fmt.Fprintf(&b, "%s@%#x;", shorten(name), call.ParentPC)
+			stack = append(stack, inlined{names.of(name), call.ParentPC})
 			i = int(call.Parent)
 		}
 		end := r.end * quantum
-		if b.Len() > 0 {
-			res = addSpan(res, span{start, end, b.String()})
+		if len(stack) > 0 {
+			res = addSpan(res, span{start, end, stack})
 		}
 		start = end
 	}
