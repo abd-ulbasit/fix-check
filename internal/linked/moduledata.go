@@ -38,9 +38,21 @@ func gofuncWord(minor int) uint64 {
 	return 43 // 1.27 added typedesclen, itaboffset and itabsize
 }
 
+// typesWords gives the fields types and etypes.
+func typesWords(minor int) (start, end int) {
+	switch {
+	case minor <= 19:
+		return 35, 36
+	case minor <= 26:
+		return 37, 38 // 1.20 added covctrs and ecovctrs
+	}
+	return 37, 39 // 1.27 put typedesclen between them
+}
+
 // module is what moduledata and pcHeader say about the program.
 type module struct {
 	text, etext      uint64
+	types            uint64 // 0: the record does not say
 	gofunc           uint64
 	rodata           uint64 // the word before gofunc in every release
 	funcnames, cutab []byte
@@ -75,6 +87,9 @@ func moduleAt(img *image, minor int, md, head uint64) (*module, bool) {
 	h, _ := img.at(head, headerSize)
 	w := func(i int) uint64 { return le.Uint64(words[i*8:]) }
 	m := &module{text: w(22), etext: w(23), gofunc: w(int(gofuncWord(minor))), rodata: w(int(gofuncWord(minor)) - 1)}
+	if start, end := typesWords(minor); w(start) < w(end) {
+		m.types = w(start)
+	}
 	// Each slice of moduledata must start where the header says.
 	sliceAt := func(i int, field int, size uint64) ([]byte, bool) {
 		off := le.Uint64(h[32+field*8:])

@@ -45,7 +45,7 @@ func OpenProgram(path string) (*Program, error) {
 		return nil, fmt.Errorf("opening program: %w", err)
 	}
 	p := newProgram(lp)
-	p.types, p.text = findBases(path, p)
+	p.types, p.text = bases(lp)
 	return p, nil
 }
 

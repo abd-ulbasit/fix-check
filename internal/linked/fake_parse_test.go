@@ -76,6 +76,9 @@ func TestFakeLayouts(t *testing.T) {
 			if !p.InBSS(fakeData+dataSize) || p.InBSS(fakeData) || p.InBSS(fakeText+80) {
 				t.Error("InBSS")
 			}
+			if p.Types() != fakeData+typesAt || p.Text() != fakeText || p.ROData() != fakeData+rodataAt {
+				t.Errorf("types %#x, text %#x, read-only data %#x", p.Types(), p.Text(), p.ROData())
+			}
 			if w, _ := p.Bytes(fakeData+tasksAt, 8); le.Uint64(w) != fakeData+tasksAt+8 {
 				t.Errorf("pointer not relocated: %x", w)
 			}

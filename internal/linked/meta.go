@@ -49,3 +49,9 @@ func (p *Program) PCTable(off uint32, n int) ([]byte, bool) {
 
 // ROData is the start of the read-only data: the base of the offsets in records of stack objects.
 func (p *Program) ROData() uint64 { return p.mod.rodata }
+
+// Types is the start of the type descriptors: the base of the offsets inside them. 0: the program does not say.
+func (p *Program) Types() uint64 { return p.mod.types }
+
+// Text is the start of the code: the base of the method offsets in type descriptors.
+func (p *Program) Text() uint64 { return p.mod.text }

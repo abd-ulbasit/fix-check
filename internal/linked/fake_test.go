@@ -13,6 +13,7 @@ const (
 	textOff, dataOff   = 0x1000, 0x2000
 	pclnAt             = 0x100 // offsets in the data segment
 	gofuncAt           = 0x400
+	rodataAt, typesAt  = 0x20, 0x40 // what is there does not matter
 	moduleOff          = 0x500
 	tasksAt            = 0x6c0
 	relaAt             = 0x700
@@ -163,6 +164,13 @@ func fakeProgram(s fakeSpec) []byte {
 	// Written out here, not asked of the code under test.
 	gofunc := map[int]int{18: 38, 19: 38, 20: 40, 25: 40, 26: 40, 27: 43}[s.minor]
 	f.ptr(m+gofunc*8, fakeData+gofuncAt)
+	f.ptr(m+(gofunc-1)*8, fakeData+rodataAt)
+	types := map[int][2]int{18: {35, 36}, 19: {35, 36}, 20: {37, 38}, 25: {37, 38}, 26: {37, 38}, 27: {37, 39}}[s.minor]
+	f.ptr(m+types[0]*8, fakeData+typesAt)
+	f.ptr(m+types[1]*8, fakeData+typesAt+64)
+	if s.minor == 27 {
+		put64(d, m+38*8, 48) // typedesclen, a length between the two addresses
+	}
 	f.ptr(tasksAt, fakeData+tasksAt+8)
 	f.header(machine, s)
 	return f.data
