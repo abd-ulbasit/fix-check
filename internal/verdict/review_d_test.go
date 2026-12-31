@@ -20,6 +20,7 @@ func TestD1XFlag(t *testing.T) {
 // D2 (P4): the setting is written with "#", as in internal/godebug for settings without documentation.
 func TestD2HashSetting(t *testing.T) {
 	t.Parallel()
+	needsGo121(t)
 	name := "\n//go:noinline\nfunc Setting() string { return \"#http2client\" }\n"
 	before, after := lib(oldCheck["lib/lib.go"][len("package lib\n"):]+name), lib(newCheck["lib/lib.go"][len("package lib\n"):]+name)
 	attack(t, "set", one(before, after, after, "//go:debug http2client=0\n"+mainWith("println(lib.Check(n), lib.Setting())")), Vulnerable)
@@ -56,6 +57,7 @@ func TestD5TwoSteps(t *testing.T) {
 // D6 (P15): the setting is read by the second package of the fix.
 func TestD6SettingInSecondPackage(t *testing.T) {
 	t.Parallel()
+	needsGo121(t)
 	ver := func(v string) files {
 		return files{"lib/lib.go": "package lib\n\n//go:noinline\nfunc Check(n int) bool { return n < " + v + " }\n",
 			"lib2/lib2.go": "package lib2\n\n//go:noinline\nfunc Setting() string { return \"http2client\" }\n\n//go:noinline\nfunc Two(n int) bool { return n < " + v + " }\n"}

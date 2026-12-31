@@ -19,7 +19,7 @@ linux/amd64 and linux/arm64, programs built with Go 1.18 to 1.27, of which 1.23 
 
 ## What does not work, or was not tested
 
-- The comparison of a finished program with compiled packages is new and has not been reviewed yet.
+- The comparison of a finished program with compiled packages is new. It was [reviewed once](docs/review/library.md) by a second agent, which found 13 mistakes. They are fixed, each with a test. Not compared: the size of a variable, and the table of files and lines.
 - In a program without a symbol table the names of variables are gone, so about half of the functions compare as *unknown* on their own ([raw numbers](lab/gofp/raw/same-source-1.26.2.txt)). The answer rule can use some of them, see the design.
 - Programs linked by an external linker, with C code, or built as shared libraries.
 - Programs for macOS and Windows, C code inside a Go program, and other languages.

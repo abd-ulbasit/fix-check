@@ -71,7 +71,7 @@ func TestC4WrongType(t *testing.T) {
 func TestC6OnlyRemoves(t *testing.T) {
 	t.Parallel()
 	base := "import \"fmt\"\n\ntype User struct{ Name, Password string }\n\n//go:noinline\nfunc Show(u User) string { return fmt.Sprint(u) }\n"
-	old := lib(base + "\nfunc (u User) String() string {\n\tr := \"\"\n\tfor i := range 3 {\n\t\tr += fmt.Sprint(i, u.Name, u.Password)\n\t}\n\treturn r\n}\n")
+	old := lib(base + "\nfunc (u User) String() string {\n\tr := \"\"\n\tfor i := 0; i < 3; i++ {\n\t\tr += fmt.Sprint(i, u.Name, u.Password)\n\t}\n\treturn r\n}\n")
 	attack(t, "fixed", one(old, lib(base), lib(base), mainWith("println(n, lib.Show(lib.User{Name: \"a\"}))")), Fixed)
 }
 

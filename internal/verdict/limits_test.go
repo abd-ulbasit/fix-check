@@ -9,7 +9,7 @@ func limit(t *testing.T, name string, b build, truth, answer Answer) {
 	t.Run(name, func(t *testing.T) {
 		t.Parallel()
 		for _, v := range variants {
-			if r := judge(t, b, v); r.Answer != answer {
+			if r := judge(t, b, v); r.Answer != answer && !lookAt(t, r, answer) {
 				t.Errorf("%s: got %v (%s), used to be %v. The truth is %v", v.name, r.Answer, r.Reason, answer, truth)
 			}
 		}

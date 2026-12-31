@@ -61,6 +61,7 @@ func TestSecondPackageSurelyAbsent(t *testing.T) {
 // With a profile the compiler inlines functions of any size.
 func TestProfile(t *testing.T) {
 	t.Parallel()
+	needsGo121(t)
 	profile := filepath.Join(t.TempDir(), "cpu.pgo")
 	f, err := os.Create(profile)
 	if err != nil {

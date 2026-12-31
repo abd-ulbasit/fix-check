@@ -3,6 +3,7 @@ package verdict
 // The tests build tiny modules with the local Go and only read what comes out. Nothing built here is ever run.
 
 import (
+	"cmp"
 	"fmt"
 	"maps"
 	"os"
@@ -16,7 +17,12 @@ import (
 	"fixcheck/internal/source"
 )
 
-const goTool = "go"
+// goTool builds the programs and the references. FIXCHECK_GO names the go command of another release: a stripped program
+// says less there, and before Go 1.21 every instance of a generic function has one name. The answers that these tests
+// want are those of the local release. With another one, "cannot tell" may take the place of an answer, see lookAt.
+var goTool = cmp.Or(os.Getenv("FIXCHECK_GO"), "go")
+
+var otherGo = os.Getenv("FIXCHECK_GO") != ""
 
 // files is one version of the sources of a module "m", by path below the module. main.go is given apart.
 type files map[string]string
@@ -69,15 +75,37 @@ func gocmd(t *testing.T, dir string, args ...string) string {
 	c.Stderr = &errs
 	out, err := c.Output()
 	if err != nil {
+		if otherGo && strings.Contains(errs.String(), "requires go1.") {
+			t.Skipf("LANGUAGE: %s", errs.String())
+		}
 		t.Fatalf("go %v: %v\n%s", args, err, errs.String())
 	}
 	return string(out)
 }
 
+// needsGo121 skips a test of something that the release under test does not have yet: //go:debug lines, which are plain
+// comments there, and -pgo.
+func needsGo121(t *testing.T) {
+	t.Helper()
+	if !otherGo {
+		return
+	}
+	if v := gocmd(t, "", "env", "GOVERSION"); strings.HasPrefix(v, "go1.18.") || strings.HasPrefix(v, "go1.19.") || strings.HasPrefix(v, "go1.20.") {
+		t.Skipf("%s does not have this", strings.TrimSpace(v))
+	}
+}
+
+func goMod() string {
+	if otherGo {
+		return "module m\n\ngo 1.18\n"
+	}
+	return "module m\n\ngo 1.26\n"
+}
+
 func module(t *testing.T, src files, main string) string {
 	t.Helper()
 	dir := t.TempDir()
-	all := files{"go.mod": "module m\n\ngo 1.26\n", "main.go": main}
+	all := files{"go.mod": goMod(), "main.go": main}
 	for name, s := range src {
 		all[name] = s
 	}
@@ -211,7 +239,7 @@ func expect(t *testing.T, name string, b build, symbols, stripped Answer) {
 		for i, want := range []Answer{symbols, stripped} {
 			r := judge(t, b, variants[i])
 			t.Logf("%s: %v: %s", variants[i].name, r.Answer, r.Reason)
-			if r.Answer != want {
+			if r.Answer != want && !lookAt(t, r, want) {
 				t.Errorf("%s: got %v (%s), want %v", variants[i].name, r.Answer, r.Reason, want)
 				for _, e := range r.Evidence {
 					t.Logf("  %s: %v: %s", e.Func, e.Side, e.Detail)
@@ -221,13 +249,26 @@ func expect(t *testing.T, name string, b build, symbols, stripped Answer) {
 	})
 }
 
+// lookAt says whether an answer with another release of Go needs no error. It is never one if a definite answer turns into
+// the opposite. A definite answer in place of "cannot tell" may be right, and is written down for a person to look at.
+func lookAt(t *testing.T, r Report, want Answer) bool {
+	t.Helper()
+	if !otherGo || r.Answer != CannotTell && want != CannotTell {
+		return false
+	}
+	if want == CannotTell {
+		t.Logf("LOOK: got %v (%s), the local release cannot tell", r.Answer, r.Reason)
+	}
+	return true
+}
+
 // one is the usual case: one context, one fix.
 func one(before, after, built files, main string) build {
 	return build{contexts: []ctxSrc{{before, after}}, built: built, main: main}
 }
 
 // large is a function body that is too big to disappear when it is inlined. It uses n.
-const large = "\tfor i := range n {\n\t\tprintln(\"step\", i, n/(i+1), \"of\", n)\n\t}\n"
+const large = "\tfor i := 0; i < n; i++ {\n\t\tprintln(\"step\", i, n/(i+1), \"of\", n)\n\t}\n"
 
 // mainWith is a main package that imports m/lib and runs the body.
 func mainWith(body string) string {

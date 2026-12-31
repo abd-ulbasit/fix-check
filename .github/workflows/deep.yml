@@ -13,6 +13,9 @@ on:
       mutate:
         description: Package for mutation tests, empty for none
         default: internal/verdict
+      parts:
+        description: Parts for mutation tests. 8 runs all of it, 80 runs every tenth change
+        default: "8"
 permissions:
   contents: read
 jobs:
@@ -35,7 +38,7 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 3
       matrix:
         f: ${{ fromJSON(needs.list.outputs.fuzz) }}
     steps:
@@ -79,6 +82,31 @@ jobs:
         with:
           name: ${{ matrix.name }}
           path: log.txt
+  answers:
+    if: inputs.long
+    name: answer rule, programs of go${{ matrix.go }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        go: [1.18.10, 1.19.13, 1.20.14, 1.21.9]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.26.2
+          cache: false
+      - run: lab/toolchains.sh ${{ matrix.go }}
+      - name: Test
+        run: FIXCHECK_GO="$PWD/.lab/tc/go${{ matrix.go }}/bin/go" go test ./internal/verdict -count=1 -v -timeout 55m 2>&1 | tee log.txt; exit "${PIPESTATUS[0]}"
+        shell: bash
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: answers-go${{ matrix.go }}
+          path: log.txt
   mutate:
     if: inputs.mutate != ''
     name: mutate ${{ matrix.part }}
@@ -95,7 +123,7 @@ jobs:
         with:
           go-version: 1.26.2
           cache: false
-      - run: python3 -I lab/mutate.py ${{ inputs.mutate }} mutate-${{ matrix.part }}.tsv ${{ matrix.part }}/8
+      - run: python3 -I lab/mutate.py ${{ inputs.mutate }} mutate-${{ matrix.part }}.tsv ${{ matrix.part }}/${{ inputs.parts }}
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

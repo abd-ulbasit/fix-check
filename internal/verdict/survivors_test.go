@@ -76,7 +76,7 @@ func TestSetenvOfSyscall(t *testing.T) {
 func TestClosureOfAnInlinedFunction(t *testing.T) {
 	t.Parallel()
 	ver := func(limit, check string) files {
-		return lib("//go:noinline\nfunc Check(n int) bool { return n < " + check + " }\n\n//go:noinline\nfunc each(n int, f func(int)) {\n\tfor i := range n {\n\t\tf(i)\n\t}\n}\n\n" +
+		return lib("//go:noinline\nfunc Check(n int) bool { return n < " + check + " }\n\n//go:noinline\nfunc each(n int, f func(int)) {\n\tfor i := 0; i < n; i++ {\n\t\tf(i)\n\t}\n}\n\n" +
 			"func Print(n int) {\n\teach(n, func(n int) {\n" + strings.Repeat(large, 3) + "\t\tprintln(n < " + limit + ")\n\t})\n}\n")
 	}
 	old, fixed := ver("100", "100"), ver("10", "10")

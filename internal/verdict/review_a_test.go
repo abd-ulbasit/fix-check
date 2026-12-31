@@ -30,7 +30,7 @@ const farGone = "\n//go:noinline\nfunc Unused(n int) bool {\n" + large + "\tretu
 func TestA1TinyBeforeLargeAfter(t *testing.T) {
 	t.Parallel()
 	old := lib("func Limit() int { return 1000 }\n")
-	fixed := lib("func Limit() int {\n\ts := 0\n\tfor i := range 10 {\n\t\tprintln(\"limit\", i)\n\t\ts += i * i\n\t}\n\tprintln(s)\n\treturn 10\n}\n")
+	fixed := lib("func Limit() int {\n\ts := 0\n\tfor i := 0; i < 10; i++ {\n\t\tprintln(\"limit\", i)\n\t\ts += i * i\n\t}\n\tprintln(s)\n\treturn 10\n}\n")
 	attack(t, "old", one(old, fixed, old, mainWith("println(n < lib.Limit())")), Vulnerable)
 	// the stub that says yes to everything, then a real check
 	yes := lib(uses + "func Allowed(user string) bool { return true }\n")
