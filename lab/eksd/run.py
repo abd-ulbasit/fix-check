@@ -6,7 +6,7 @@ It reads only the CVE numbers and the group names from claims.tsv, never the tru
 and prints one line that starts with the answer. The earlier throwaway tool (oldmatch) gets the same archives as two lists."""
 import sys, os, glob, subprocess, re, json, tempfile, functools, concurrent.futures as cf
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from reference import variants, database, ENV, L, H, sh
+from reference import variants, database, ENV, L, H, DEPS, sh
 @functools.lru_cache(None)
 def settings(p):
     t = sh(['/opt/homebrew/bin/go', 'version', '-m', p]).stdout; st = dict(re.findall(r'(?m)^\tbuild\t([^=\n]+)=(.*)$', t))
@@ -25,7 +25,9 @@ def ask(j):
     if 'oldmatch' in tool: r = sh([tool, 'verdict', f'{L}/tc/go{ver}', p, *(','.join(x for c in ctx for x in c[w]) for w in ('before', 'after'))], env=dict(ENV, PKGS=','.join(pk)))
     else:
         with tempfile.NamedTemporaryFile('w', suffix='.json') as t:
-            sy, ot = database(cve); json.dump(dict(id=cve, packages=pk, systems=sy, otherCopies=ot, contexts=ctx), t); t.flush(); r = sh([tool, f'{L}/tc/go{ver}', p, t.name], env=ENV)
+            sy, ot = database(cve)
+            json.dump(dict(id=cve, packages=pk, systems=sy, otherCopies=ot, contexts=ctx,
+                deps={x.split('=', 1)[1]: DEPS[x.split('=', 1)[1]] for c in ctx for w in ('before', 'after') for x in c[w]}), t); t.flush(); r = sh([tool, f'{L}/tc/go{ver}', p, t.name], env=ENV)
     r = r.stdout.strip(); return g, name, cve, r.split(' ')[0] or 'CRASH', log, r[:1500].replace('\t', ' ').replace('\n', ' ')
 jobs = {}
 for g, cs in want.items():

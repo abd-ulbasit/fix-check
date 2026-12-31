@@ -1,0 +1,199 @@
+package verdict
+
+// The tests build tiny modules with the local Go and only read what comes out. Nothing built here is ever run.
+
+import (
+	"fmt"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"strings"
+	"sync"
+	"testing"
+
+	"fixcheck/gofp"
+)
+
+const goTool = "/opt/homebrew/bin/go"
+
+// files is one version of the sources of a module "m", by path below the module. main.go is given apart.
+type files map[string]string
+
+// lib is a module with one package m/lib.
+func lib(src string) files { return files{"lib/lib.go": "package lib\n" + src} }
+
+// variant is one way to build the program. The reference packages get the same -trimpath.
+type variant struct {
+	name         string
+	list, linker []string
+}
+
+var variants = []variant{
+	{"symbols", nil, nil},
+	{"stripped", []string{"-trimpath"}, []string{"-ldflags=-s -w"}},
+}
+
+// ctxSrc is one context as sources.
+type ctxSrc struct{ before, after files }
+
+type build struct {
+	contexts []ctxSrc
+	built    files
+	main     string
+	pkgs     []string // packages of the fix, m/lib if empty
+	copies   []string
+	systems  []string
+}
+
+var slots = make(chan struct{}, 2) // the machine is shared: two builds at a time
+
+var builtins = sync.OnceValues(func() (*gofp.Builtins, error) {
+	out, err := exec.Command(goTool, "env", "GOROOT").Output()
+	if err != nil {
+		return nil, err
+	}
+	return gofp.LoadBuiltins(strings.TrimSpace(string(out)))
+})
+
+func gocmd(t *testing.T, dir string, args ...string) string {
+	t.Helper()
+	c := exec.Command(goTool, args...)
+	c.Dir = dir
+	c.Env = append(os.Environ(), "GOOS=linux", "GOARCH=amd64", "CGO_ENABLED=0", "GOTOOLCHAIN=local",
+		"GOFLAGS=-p=2", "GOPROXY=off", "GOWORK=off")
+	var errs strings.Builder
+	c.Stderr = &errs
+	out, err := c.Output()
+	if err != nil {
+		t.Fatalf("go %v: %v\n%s", args, err, errs.String())
+	}
+	return string(out)
+}
+
+func module(t *testing.T, src files, main string) string {
+	t.Helper()
+	dir := t.TempDir()
+	all := files{"go.mod": "module m\n\ngo 1.26\n", "main.go": main}
+	for name, s := range src {
+		all[name] = s
+	}
+	for name, s := range all {
+		path := filepath.Join(dir, name)
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(s), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return dir
+}
+
+var exports sync.Map // sources and flags -> map[import path]export file, which stays in Go's build cache
+
+// archives compiles the packages of one version and loads those that are compared, the way lab/eksd/judge does.
+func archives(t *testing.T, src files, pkgs []string, v variant) []*gofp.Archive {
+	t.Helper()
+	key := fmt.Sprint(src, v.list)
+	got, ok := exports.Load(key)
+	if !ok {
+		var targets []string
+		for name := range src {
+			targets = append(targets, "./"+filepath.Dir(name))
+		}
+		args := append([]string{"list"}, v.list...)
+		args = append(args, "-export", "-deps", "-f", "{{.ImportPath}} {{.Export}}")
+		out := gocmd(t, module(t, src, "package main\n\nfunc main() {}\n"), append(args, targets...)...)
+		m := map[string]string{}
+		for _, line := range strings.Split(out, "\n") {
+			if pkg, file, _ := strings.Cut(line, " "); file != "" {
+				m[pkg] = file
+			}
+		}
+		got, _ = exports.LoadOrStore(key, m)
+	}
+	files := got.(map[string]string)
+	b, err := builtins()
+	if err != nil {
+		t.Fatal(err)
+	}
+	seen := map[string]*gofp.Archive{}
+	load := func(pkg string) *gofp.Archive {
+		if a := seen[pkg]; a != nil || files[pkg] == "" {
+			return a
+		}
+		a, err := gofp.ReadArchive(files[pkg], b)
+		if err != nil {
+			t.Fatalf("%s: %v", pkg, err)
+		}
+		a.SetPath(pkg)
+		seen[pkg] = a
+		return a
+	}
+	var res []*gofp.Archive
+	for _, pkg := range pkgs {
+		a := load(pkg)
+		if a == nil {
+			t.Fatalf("no export of %s", pkg)
+		}
+		if err := a.Resolve(load); err != nil {
+			t.Fatal(err)
+		}
+		res = append(res, a)
+	}
+	return res
+}
+
+// judge builds the program and the references and returns the report.
+func judge(t *testing.T, b build, v variant) Report {
+	t.Helper()
+	slots <- struct{}{}
+	defer func() { <-slots }()
+	if b.pkgs == nil {
+		b.pkgs = []string{"m/lib"}
+	}
+	fix := Fix{ID: "test", Packages: b.pkgs, OtherCopies: b.copies, Systems: b.systems}
+	for i, c := range b.contexts {
+		fix.Contexts = append(fix.Contexts, Context{Name: fmt.Sprint("context ", i),
+			Before: archives(t, c.before, b.pkgs, v), After: archives(t, c.after, b.pkgs, v)})
+	}
+	dir := module(t, b.built, b.main)
+	args := append(append([]string{"build"}, v.list...), v.linker...)
+	gocmd(t, dir, append(args, "-o", "prog", ".")...)
+	p, err := gofp.OpenProgram(filepath.Join(dir, "prog"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return Judge(p, fix)
+}
+
+// expect runs a build in both variants and checks the two answers. Both are written to the log.
+func expect(t *testing.T, name string, b build, symbols, stripped Answer) {
+	t.Helper()
+	t.Run(name, func(t *testing.T) {
+		t.Parallel()
+		for i, want := range []Answer{symbols, stripped} {
+			r := judge(t, b, variants[i])
+			t.Logf("%s: %v: %s", variants[i].name, r.Answer, r.Reason)
+			if r.Answer != want {
+				t.Errorf("%s: got %v (%s), want %v", variants[i].name, r.Answer, r.Reason, want)
+				for _, e := range r.Evidence {
+					t.Logf("  %s: %v: %s", e.Func, e.Side, e.Detail)
+				}
+			}
+		}
+	})
+}
+
+// one is the usual case: one context, one fix.
+func one(before, after, built files, main string) build {
+	return build{contexts: []ctxSrc{{before, after}}, built: built, main: main}
+}
+
+// large is a function body that is too big to disappear when it is inlined. It uses n.
+const large = "\tfor i := range n {\n\t\tprintln(\"step\", i, n/(i+1), \"of\", n)\n\t}\n"
+
+// mainWith is a main package that imports m/lib and runs the body.
+func mainWith(body string) string {
+	return "package main\n\nimport (\n\t\"os\"\n\t\"m/lib\"\n)\n\nfunc main() {\n\tn := len(os.Args)\n" + body + "\n}\n"
+}

@@ -45,7 +45,7 @@ def database(cve):
             if a['package']['name'] not in ('stdlib', 'toolchain'): o.add(i['path'])
     if re.search(r'\bon Windows\b', d.get('summary', '')): s = {'windows'}
     return [] if 'all' in s else sorted(s), sorted(o)
-LK, LOCKS = threading.Lock(), {}
+LK, LOCKS, DEPS = threading.Lock(), {}, {}
 def tree(ver, shas):
     """official source of the touched files with these commits applied in order. Returns (overlay file, packages) or (None, reason)"""
     key = hashlib.sha256((ver + ','.join(shas)).encode()).hexdigest()[:16]; d = f'{L}/ov/{ver}-{key}'
@@ -68,11 +68,12 @@ def tree(ver, shas):
         json.dump(res, open(d + '/result.json', 'w')); return res
 def build(ver, overlay, pkgs, st, cwd='/'):
     e = dict(ENV, GOROOT=f'{L}/tc/go{ver}', GOOS='linux', GOARCH='amd64', CGO_ENABLED=st.get('CGO_ENABLED', '0'), GOAMD64=st.get('GOAMD64', 'v1'))
-    c = [f'{L}/tc/go{ver}/bin/go', 'list', '-export', '-f', '{{.ImportPath}} {{.Export}}'] + (['-overlay', overlay] if overlay else [])
+    c = [f'{L}/tc/go{ver}/bin/go', 'list', '-export', '-deps', '-f', '{{.ImportPath}} {{.Export}}'] + (['-overlay', overlay] if overlay else [])
     if st.get('-tags'): c += ['-tags', st['-tags']]
     if st.get('-buildmode') == 'pie': c += ['-buildmode=pie']
     r = sh(c + pkgs, env=e, cwd=cwd); m = dict(re.findall(r'(?m)^(\S+) (/\S+)$', r.stdout))
     if any(p not in m for p in pkgs): return None, 'build: ' + r.stdout[-300:].replace('\n', ' ')
+    DEPS.update({m[p]: m for p in pkgs})   # the other packages of the same build, for names that an archive holds only as a number
     return [f'{p}={m[p]}' for p in pkgs], ''   # Go 1.18 and 1.19 archives do not hold their own import path
 def contexts(ver, b, fix):
     """other upstream commits on the same branch that touch the same files and are newer than the program's version"""

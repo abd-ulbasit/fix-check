@@ -1,0 +1,50 @@
+// A program that uses the parts of the standard library in which the tested flaws are. It is never run.
+package main
+
+import (
+	"archive/zip"
+	"crypto/tls"
+	"encoding/pem"
+	"fmt"
+	"go/parser"
+	"go/token"
+	"html/template"
+	"math/big"
+	"mime/multipart"
+	"net/http"
+	"net/http/cookiejar"
+	"net/http/httputil"
+	"net/mail"
+	"net/textproto"
+	"net/url"
+	"os"
+	"path/filepath"
+)
+
+func main() {
+	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		if err := r.ParseMultipartForm(1 << 20); err != nil {
+			http.Error(w, err.Error(), 400)
+			return
+		}
+		t := template.Must(template.New("x").Parse(r.FormValue("t")))
+		fmt.Fprintln(w, t.Execute(w, r.Form), r.Cookies())
+	})
+	http.Handle("/files/", http.FileServer(http.Dir(filepath.Clean(os.Args[1]))))
+	u, _ := url.Parse(os.Args[2])
+	http.Handle("/proxy/", httputil.NewSingleHostReverseProxy(u))
+	jar, _ := cookiejar.New(nil)
+	c := &http.Client{Jar: jar, Transport: &http.Transport{ForceAttemptHTTP2: true, TLSClientConfig: &tls.Config{ClientAuth: tls.RequireAndVerifyClientCert}}}
+	resp, err := c.Get(os.Args[2])
+	fmt.Println(resp, err)
+	z, err := zip.OpenReader(os.Args[3])
+	fmt.Println(z, err)
+	f, err := parser.ParseFile(token.NewFileSet(), os.Args[3], nil, parser.ParseComments)
+	fmt.Println(f, err)
+	a, err := mail.ParseAddressList(os.Args[4])
+	fmt.Println(a, err, textproto.TrimString(os.Args[4]), new(big.Rat).SetInt64(1))
+	b, rest := pem.Decode([]byte(os.Args[4]))
+	fmt.Println(b, rest, multipart.ErrMessageTooLarge)
+	srv := &http.Server{Addr: ":8443", TLSConfig: &tls.Config{MinVersion: tls.VersionTLS12}}
+	fmt.Println(srv.ListenAndServeTLS("a", "b"))
+}
