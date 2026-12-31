@@ -3,6 +3,7 @@ package linked
 import (
 	"errors"
 	"fmt"
+	"regexp"
 	"strings"
 )
 
@@ -107,6 +108,31 @@ func marker(name string, r rawFunc) bool {
 	return strings.HasPrefix(name, "go:textfips") && r.pcsp == 0 && r.pcfile == 0 && r.pcln == 0
 }
 
+// A trampoline is called TARGET+OFFSET-trampNUMBER (cmd/link, arm64/asm.go, trampoline and gentramp).
+var trampolineName = regexp.MustCompile(`[+-][0-9a-f]+-tramp[0-9]+$`)
+
+const trampolineSize = 12
+
+func (p *Program) trampoline(name string, r rawFunc, room uint64) bool {
+	return p.img.arch == "arm64" && r.pcsp == 0 && r.pcfile == 0 && r.pcln == 0 && room >= trampolineSize &&
+		trampolineName.MatchString(name)
+}
+
+// Leads returns the address that a trampoline jumps to. It returns false if the instructions are not the three that the
+// linker writes: adrp x16, add x16, br x16.
+func (p *Program) Leads(f *Func) (uint64, bool) {
+	code, ok := p.Bytes(f.Entry, trampolineSize)
+	if !ok || !f.Trampoline {
+		return 0, false
+	}
+	adrp, add, br := le.Uint32(code), le.Uint32(code[4:]), le.Uint32(code[8:])
+	if adrp&0x9f00001f != 0x90000010 || add&0xffc003ff != 0x91000210 || br != 0xd61f0200 {
+		return 0, false
+	}
+	pages := int64(int32((adrp>>5&0x7ffff)<<2|adrp>>29&3)<<11) >> 11 // 21 bits with a sign
+	return f.Entry&^0xfff + uint64(pages<<12) + uint64(add>>10&0xfff), true
+}
+
 // readFuncs reads every entry of ftab.
 func (p *Program) readFuncs(b *budget) error {
 	m := p.mod
@@ -123,14 +149,17 @@ func (p *Program) readFuncs(b *budget) error {
 		if !ok || next < entry || next > m.etext-m.text {
 			return fmt.Errorf("function %d: bad name or order in ftab", i)
 		}
-		var size uint64
-		if !marker(name, r) {
+		size, tramp := uint64(trampolineSize), p.trampoline(name, r, next-entry)
+		switch {
+		case marker(name, r):
+			size = 0
+		case !tramp:
 			size, err = p.size(r, next-entry, b)
 		}
 		if err != nil {
 			return fmt.Errorf("function %s: %w", name, err)
 		}
-		f := &Func{Name: name, Entry: m.text + entry, End: m.text + entry + size, FuncID: r.funcID, Flag: r.flag, StartLine: r.startLine, raw: r}
+		f := &Func{Name: name, Entry: m.text + entry, End: m.text + entry + size, FuncID: r.funcID, Flag: r.flag, StartLine: r.startLine, Trampoline: tramp, raw: r}
 		f.FullName, f.ABI = p.syms.funcName(name, f.Entry, f.End)
 		p.funcs, raws = append(p.funcs, f), append(raws, r)
 	}

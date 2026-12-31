@@ -66,36 +66,36 @@ func main() {
 }
 `
 
-var samePkgs = []string{"main", "fmt", "strconv", "net/netip", "internal/bytealg", "runtime"}
-
-// sameSource compares every function of the packages in a program with a build of the very same source.
+// sameSource compares every function of a program with a build of the very same source. A function may be compiled in
+// another package than its name says (go:linkname), so all packages are searched for each.
 func sameSource(t *testing.T, tc toolchain, o opts) {
 	b := tc.build(t, o, map[string]string{"main.go": sameSrc})
-	counts, byCode, total := map[Answer]int{}, map[string]int{}, 0
-	for _, path := range samePkgs {
-		a := b.pkgs[path]
-		if a == nil {
-			t.Fatalf("no package %s", path)
-		}
-		syms := funcSyms(a)
-		for _, f := range b.p.Funcs() {
-			name := shorten(f.Name)
-			c := candidates(syms, f)
-			if len(c) == 0 || path != "main" && !strings.HasPrefix(name, path+".") {
-				continue
-			}
-			r := best(b.p, nil, f, c)
-			counts[r.Answer]++
-			total++
-			if r.Answer == Different {
-				t.Errorf("%s %s: %s differs: %v", tc.name, o, f.Name, r.Why)
-			}
-			if r.Answer == Unknown {
-				byCode[codes(r)]++
-			}
+	counts, byCode, total, missing := map[Answer]int{}, map[string]int{}, 0, []string(nil)
+	syms := map[string][]*Sym{}
+	for _, a := range b.pkgs {
+		for name, list := range funcSyms(a) {
+			syms[name] = append(syms[name], list...)
 		}
 	}
-	if total < 500 {
+	for _, f := range b.p.Funcs() {
+		c := candidates(syms, f)
+		if len(c) == 0 {
+			if !strings.HasPrefix(f.Name, "go:") {
+				missing = append(missing, f.Name)
+			}
+			continue
+		}
+		r := best(b.p, nil, f, c)
+		counts[r.Answer]++
+		total++
+		if r.Answer == Different {
+			t.Errorf("%s %s: %s differs: %v", tc.name, o, f.Name, r.Why)
+		}
+		if r.Answer == Unknown {
+			byCode[codes(r)]++
+		}
+	}
+	if total < 1500 {
 		t.Errorf("%s %s: only %d functions compared", tc.name, o, total)
 	}
 	var keys []string
@@ -105,6 +105,7 @@ func sameSource(t *testing.T, tc toolchain, o opts) {
 	slices.Sort(keys)
 	t.Logf("%s %s: %d functions: same %d, unknown %d, different %d, unknown by code %v", tc.name, o, total,
 		counts[Same], counts[Unknown], counts[Different], keys)
+	t.Logf("%d functions without a definition: %.300v", len(missing), missing)
 }
 
 func TestSameSource(t *testing.T) {

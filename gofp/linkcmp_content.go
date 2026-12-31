@@ -30,6 +30,12 @@ func (c *linkCmp) content(it dataItem, def *objfile.Sym) {
 		clear(shown[ptrToThisOff : ptrToThisOff+4])
 	}
 	if !slices.Equal(shown, want) {
+		if len(def.Data) == 0 && isVariable(it.t) {
+			// Two packages may define one variable with go:linkname, and the linker takes the definition that has a
+			// value (loader.go, checkdup and addSym: "the one with content wins"). Only this one is at hand.
+			c.doubt("data-content", it.off, "%s has a value that this package does not give it", it.t.Name)
+			return
+		}
 		c.contentDiffers(it, def, "bytes of "+it.t.Name+" differ")
 		return
 	}

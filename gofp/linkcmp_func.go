@@ -54,6 +54,13 @@ func shorten(name string) string {
 // funcTarget checks that at is offset off of the function t names.
 func (c *linkCmp) funcTarget(t objfile.Target, at, off uint64, field int32, weak bool) {
 	f, inside, ok := c.p.funcAt(at)
+	if ok && f.lf.Trampoline && inside == 0 {
+		if at, ok = c.p.lp.Leads(f.lf); !ok {
+			c.doubt("call", field, "leads to %s, which cannot be read", f.Name)
+			return
+		}
+		f, inside, ok = c.p.funcAt(at)
+	}
 	if !ok {
 		if isText(t) {
 			c.differ("call", field, "leads to no function, compiled leads to %s", t.Name)

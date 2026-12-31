@@ -49,7 +49,9 @@ type Func struct {
 	Flag      uint8
 	StartLine int32 // -1 before Go 1.20
 	Inline    []InlRange
-	InlineErr error // not nil: Inline is not known
+	// Trampoline: not a function but three instructions of the linker that jump to one, because it is too far away (arm64).
+	Trampoline bool
+	InlineErr  error // not nil: Inline is not known
 
 	raw rawFunc
 }

@@ -60,7 +60,15 @@ func blank(code []byte, off int32, size int, mask uint32) {
 
 func (p *Program) describeRef(s *Sym, x decode.Field) Ref {
 	r := Ref{Off: x.Off, Kind: RefData}
-	if g, off, ok := p.funcAt(x.Target); ok {
+	g, off, ok := p.funcAt(x.Target)
+	if ok && g.lf.Trampoline && off == 0 {
+		if at, readable := p.lp.Leads(g.lf); readable {
+			g, off, ok = p.funcAt(at)
+		} else {
+			s.doubt(Content, "call", x.Off, g.Name+" cannot be read")
+		}
+	}
+	if ok {
 		r.Kind, r.Add, r.Known = RefFuncAddr, int64(off), true
 		if x.Kind == decode.Call {
 			r.Kind = RefCall

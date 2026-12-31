@@ -6,7 +6,7 @@ This repository holds a Go library that compares compiled Go functions by meanin
 
 **Status: being built. There is no command yet.** Whether there will be one depends on a [stop rule](docs/EKSD-PLAN.md#the-stop-rule) that was written down before any result.
 
-The code is written and reviewed by Claude, an AI model, under the direction of the owner of this repository.
+The code is written by Claude, an AI model, under the direction of the owner of this repository. Reviews are done by other sessions of the same model. Where a review is missing, the list below says so.
 
 ## What works
 
@@ -15,13 +15,12 @@ The code is written and reviewed by Claude, an AI model, under the direction of 
 - `internal/objfile`, `internal/linked` and `internal/decode` read compiled packages, finished programs with or without a symbol table, and the places in machine code that hold an address.
 - `internal/verdict` holds the answer rule: given builds of the official source with and without a fix, is a program *fixed*, *vulnerable*, *not in this program*, or can it *not be told*?
 
-linux/amd64 and linux/arm64, programs built with Go 1.18 or later. See [docs/DESIGN.md](docs/DESIGN.md).
+linux/amd64 and linux/arm64, programs built with Go 1.18 to 1.27, of which 1.23 to 1.25 and 1.27 were not tried. See [docs/DESIGN.md](docs/DESIGN.md).
 
 ## What does not work, or was not tested
 
 - The comparison of a finished program with compiled packages is new and has not been reviewed yet.
-- In a program without a symbol table the names of variables are gone, so about half of the functions compare as *unknown* on their own. The answer rule can use some of them, see the design.
-- Very large arm64 programs in which the linker adds jump helpers ("trampolines") are refused with an error.
+- In a program without a symbol table the names of variables are gone, so about half of the functions compare as *unknown* on their own ([raw numbers](lab/gofp/raw/same-source-1.26.2.txt)). The answer rule can use some of them, see the design.
 - Programs linked by an external linker, with C code, or built as shared libraries.
 - Programs for macOS and Windows, C code inside a Go program, and other languages.
 - A changed constant that another package uses leaves no name in that package. The tool cannot see that such code is there.
@@ -36,7 +35,7 @@ linux/amd64 and linux/arm64, programs built with Go 1.18 or later. See [docs/DES
 - `lab/eksd/claims.tsv` and `claims2.tsv`: the rows with their right answers. The second set was fixed later and has not been compared with anything yet.
 - `lab/eksd/raw/`: raw output, also of an early run with a throwaway tool that fails the stop rule.
 
-There is no result that counts yet. While the library was being built it was run on the first set and changed afterwards, so the first set is not a blind test of it. That is why there is a second set. The raw output of that run is in `lab/eksd/raw/development/`.
+There is no result that counts yet. While the library was being built it was run on the first set and changed afterwards, so the first set is not a blind test of it. That is why there is a second set. The raw output of that run is in `lab/eksd/raw/development/`. It has no rows for the two kubelet programs.
 
 To repeat it on linux/amd64 (needs Go 1.26, `git`, `jq`, `curl`, `python3` and a logged-in `gh`):
 
@@ -53,7 +52,7 @@ CLAIMS=claims2.tsv python3 lab/eksd/run.py .lab/bin/judge second.tsv  # the seco
 
 ## About the history of this repository
 
-The history was cleaned once before it was published: paths of the computer it was written on, two compiled Python files and a draft of a letter to another project were taken out. The commit "Draft of the Trivy report" now holds only the raw output that the draft was about. The order, messages and dates of the commits were kept, because they show that claims, truth table and stop rule were written before any comparison. Nobody outside can check those local dates. The dates of the pushes are GitHub's.
+The history was cleaned once before it was published: paths of the computer it was written on, two compiled Python files and a draft of a letter to another project were taken out. The commit "Draft of the Trivy report" now holds only the raw output that the draft was about and the script that made it. The order, messages and dates of the commits were kept, because they show that claims, truth table and stop rule were written before any comparison. Nobody outside can check those local dates. The dates of the pushes are GitHub's.
 
 ## Earlier work
 

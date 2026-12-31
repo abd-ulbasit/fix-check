@@ -1,0 +1,7 @@
+go test ./gofp -run TestSameSource -v, Go 1.26.2, 31 December 2026. Every function of a program against the compiled packages of the same source.
+    linkcmp_same_test.go:106: local amd64: 2058 functions: same 2049, unknown 9, different 0, unknown by code [data-content,data-name=1 data-content=8]
+    linkcmp_same_test.go:108: 0 functions without a definition: []
+    linkcmp_same_test.go:106: local amd64/stripped: 2058 functions: same 1117, unknown 941, different 0, unknown by code [abi,data-name=64 abi=49 data-content,data-name=9 data-name=819]
+    linkcmp_same_test.go:108: 0 functions without a definition: []
+    linkcmp_same_test.go:106: local arm64/pie/stripped: 2020 functions: same 1022, unknown 998, different 0, unknown by code [abi,data-name=61 abi=44 data-content,data-name=9 data-name=884]
+    linkcmp_same_test.go:108: 0 functions without a definition: []
