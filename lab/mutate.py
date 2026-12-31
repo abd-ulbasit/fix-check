@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""mutate.py PACKAGE OUT.tsv [SHARD/SHARDS]: change one thing in the code of a package, run its tests, and see whether a test fails.
+
+A change that no test notices is a hole in the tests, or a change that makes no difference. Those are listed as "survived" and have
+to be looked at by a person or a reviewer. The files of the package are never touched: go test reads the changed file through -overlay.
+Changes: swapped comparisons and logic, a condition fixed to true or false, true and false swapped, numbers off by one, and
+single statements left out (continue, break, returns without a value, assignments with = and calls)."""
+import sys, os, re, json, subprocess, tempfile, glob, time
+pkg, out = sys.argv[1].strip('./'), sys.argv[2]; shard, shards = map(int, (sys.argv[3] if len(sys.argv) > 3 else '1/1').split('/'))
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SWAP = {'==': '!=', '!=': '==', '&&': '||', '||': '&&', '<=': '<', '>=': '>', '<': '<=', '>': '>=', 'true': 'false', 'false': 'true'}
+TOKEN = re.compile(r'"(?:\\.|[^"\\])*"|`[^`]*`|\'(?:\\.|[^\'\\])+\'|//.*|<-|<<|>>|:=|==|!=|&&|\|\||<=|>=|<|>|\btrue\b|\bfalse\b|\b\d+\b')
+
+def changes(line):
+    """every changed form of one line, with a short description"""
+    code = line.split('//')[0].rstrip()
+    if not code.strip() or code.strip().startswith(('import', 'package', 'case "', 'func ', 'type ')): return
+    for m in TOKEN.finditer(line):
+        t = m[0]
+        if t in SWAP: yield f'{t} -> {SWAP[t]} at {m.start()}', line[:m.start()] + SWAP[t] + line[m.end():]
+        elif t.isdigit(): yield f'{t} -> {int(t) + 1} at {m.start()}', line[:m.start()] + str(int(t) + 1) + line[m.end():]
+    m = re.match(r'(\s*(?:\} else )?if )(?:(.*?); )?(.+)( \{\s*)$', line)
+    if m:
+        init = m[2] + '; ' if m[2] else ''
+        yield 'condition always true', f'{m[1]}{init}true || ({m[3]}){m[4]}'
+        yield 'condition always false', f'{m[1]}{init}false && ({m[3]}){m[4]}'
+    s = code.strip(); indent = line[:len(line) - len(line.lstrip())]
+    if s in ('continue', 'break', 'return') or re.match(r'[\w.\[\]]+(\[[^=]*\])? (=|\|=|\+=|&=) .*[^{(,]$', s) or re.match(r'[\w.]+\(.*\)$', s):
+        yield 'left out: ' + s[:60], indent + '{}\n'
+
+jobs = []
+for f in sorted(glob.glob(f'{R}/{pkg}/*.go')):
+    if f.endswith('_test.go'): continue
+    lines = open(f).read().splitlines(True); raw = False
+    for i, l in enumerate(lines):
+        if raw or l.count('`') % 2: raw ^= l.count('`') % 2 == 1; continue   # inside of a text over several lines
+        jobs += [(f, i, what, lines[:i] + [new] + lines[i + 1:]) for what, new in changes(l)]
+mine = jobs[shard - 1::shards]; print(f'{len(jobs)} changes, {len(mine)} in this part', flush=True)
+def test(overlay):
+    c = ['go', 'test', '-count=1', '-failfast', '-vet=off', '-timeout', '6m', f'./{pkg}'] + (['-overlay', overlay] if overlay else [])
+    return subprocess.run(c, cwd=R, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors='replace')
+if test('').returncode: sys.exit('the tests fail without any change')
+n = {}
+with open(out, 'w') as fh, tempfile.TemporaryDirectory() as d:
+    for f, i, what, text in mine:
+        open(d + '/x.go', 'w').write(''.join(text)); json.dump({'Replace': {f: d + '/x.go'}}, open(d + '/o.json', 'w')); t = time.time(); r = test(d + '/o.json')
+        a = 'survived' if not r.returncode else 'does not compile' if '[build failed]' in r.stdout or '[setup failed]' in r.stdout else 'time' if 'test timed out' in r.stdout else 'caught'
+        n[a] = n.get(a, 0) + 1; k = re.search(r'--- FAIL: (\S+)', r.stdout)
+        fh.write('\t'.join([a, f'{os.path.relpath(f, R)}:{i + 1}', what, k[1] if k else '', f'{time.time() - t:.0f}s', text[i].strip()]) + '\n'); fh.flush()
+        if a == 'survived': print('survived', f'{os.path.relpath(f, R)}:{i + 1}', what, '|', text[i].strip(), flush=True)
+print(n)

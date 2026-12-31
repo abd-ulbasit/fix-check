@@ -6,6 +6,9 @@ on:
       minutes:
         description: Minutes per fuzz test
         default: "15"
+      mutate:
+        description: Package for mutation tests, empty for none
+        default: internal/verdict
 permissions:
   contents: read
 jobs:
@@ -70,3 +73,25 @@ jobs:
         with:
           name: ${{ matrix.name }}
           path: log.txt
+  mutate:
+    if: inputs.mutate != ''
+    name: mutate ${{ matrix.part }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        part: [1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.26.2
+          cache: false
+      - run: python3 -I lab/mutate.py ${{ inputs.mutate }} mutate-${{ matrix.part }}.tsv ${{ matrix.part }}/5
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mutate-${{ matrix.part }}
+          path: mutate-*.tsv
