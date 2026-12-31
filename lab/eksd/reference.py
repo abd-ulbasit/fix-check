@@ -61,7 +61,7 @@ def build(ver, overlay, pkgs, st):
     if st.get('-buildmode') == 'pie': c += ['-buildmode=pie']
     r = sh(c + pkgs, env=e, cwd='/'); m = dict(re.findall(r'(?m)^(\S+) (/\S+)$', r.stdout))
     if any(p not in m for p in pkgs): return None, 'build: ' + r.stdout[-300:].replace('\n', ' ')
-    return [m[p] for p in pkgs], ''
+    return [f'{p}={m[p]}' for p in pkgs], ''   # Go 1.18 and 1.19 archives do not hold their own import path
 def contexts(ver, b, fix):
     """other upstream commits on the same branch that touch the same files and are newer than the program's version"""
     fs = {f for c in fix for f in parts(c[0])}; ids = {c[0] for c in fix}; k = []

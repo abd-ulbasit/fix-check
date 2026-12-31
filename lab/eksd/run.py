@@ -2,7 +2,7 @@
 """run.py TOOL OUT.tsv [GROUP ...]: ask the tool about every CVE of claims.tsv, for every program of a group.
 
 It reads only the CVE numbers and the group names from claims.tsv, never the truth columns. TOOL is a program that is called as
-  TOOL verdict GOROOT PROGRAM BEFORE.a,... AFTER.a,...   with PKGS=changed packages in the environment
+  TOOL verdict GOROOT PROGRAM PKG=BEFORE.a,... PKG=AFTER.a,...   with PKGS=changed packages in the environment
 and prints one line that starts with the answer."""
 import sys, os, glob, subprocess, re, concurrent.futures as cf
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
