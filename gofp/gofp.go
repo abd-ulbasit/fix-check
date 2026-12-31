@@ -45,6 +45,17 @@ type Reason struct {
 	Name   string // the variable, for a data-name that another function could settle: see Names. Else empty
 }
 
+// NameOnly says whether this is a doubt about which one of several things is meant, while all bytes and all other
+// references fit. A stripped program does not hold the names of variables and types, the instances of a generic function
+// share one name, and an assembly function shares its name with its wrapper.
+func (r Reason) NameOnly() bool {
+	switch r.Code {
+	case "data-name", "type", "generic", "abi", "local":
+		return true
+	}
+	return false
+}
+
 func (r Reason) String() string {
 	if r.Off < 0 {
 		return r.Code + ": " + r.Detail

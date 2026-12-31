@@ -71,7 +71,7 @@ func (n *Names) add(x varRef) error {
 }
 
 // Learn takes the addresses of the variables that f uses, on the word of the caller that f is s. It refuses if the two
-// are Different or if anything but the names of variables is in doubt. If what f says contradicts what was learned
+// are Different or if anything but names is in doubt (see NameOnly). If what f says contradicts what was learned
 // before, the error is ErrConflict, and f may still have taught some names: this collection is not to be trusted then.
 //
 // What f taught never settles a doubt about f itself. That takes another function that agrees.
@@ -84,7 +84,7 @@ func (n *Names) Learn(f *LinkedFunc, s *Sym) error {
 		return fmt.Errorf("learning from %s: it is not the compiled function: %s", f.Name, res.Why[0])
 	}
 	for _, why := range res.Why {
-		if why.Code != "data-name" {
+		if !why.NameOnly() {
 			return fmt.Errorf("learning from %s: it may not be the compiled function: %s", f.Name, why)
 		}
 	}

@@ -62,7 +62,7 @@ func TestGenericCircle(t *testing.T) {
 	hiddenBuilds(t, circleSrc, strings.Replace(circleSrc, "return 7", "return 8", 1), func(what string, b built) {
 		pkg := b.pkgs["main"]
 		c := &linkCmp{p: b.p, f: b.p.Named("main.main")[0], s: pkg.Named("main.main")[0]}
-		body := func(name string) Result { return c.body(b.p.Named(name)[0], pkg.instances[name][0]) }
+		body := func(name string) Result { return c.body(b.p.Named(name)[0], pkg.instances(name)[0]) }
 		if r := body("main.ping[...]"); r.Answer != Different {
 			t.Errorf("%s: ping: %v %v", what, r.Answer, r.Why)
 		}

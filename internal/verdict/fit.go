@@ -184,10 +184,6 @@ func (j *job) compare(f *gofp.LinkedFunc, s *gofp.Sym) gofp.Result {
 	return r
 }
 
-// Doubts about names only. A stripped program does not hold the names of variables and types, the instances of a generic
-// function share one name, and an assembly function shares its name with its wrapper.
-var nameDoubts = []string{"data-name", "type", "generic", "abi", "local"}
-
 // weigh turns a comparison into a match.
 func (s *side) weigh(f *gofp.LinkedFunc, d *gofp.Sym, r gofp.Result) match {
 	if r.Answer == gofp.Same {
@@ -195,7 +191,7 @@ func (s *side) weigh(f *gofp.LinkedFunc, d *gofp.Sym, r gofp.Result) match {
 	}
 	m := match{ok: r.Answer == gofp.Unknown, certain: r.Answer == gofp.Unknown, why: r.Why[0].String(), sym: d}
 	for _, w := range r.Why {
-		if !slices.Contains(nameDoubts, w.Code) {
+		if !w.NameOnly() {
 			return match{why: w.String(), sym: d}
 		}
 		if w.Code != "data-name" || w.Name == "" || !s.private(w.Name, d.Key.Name) && !s.unmistakable(w.Name) {
