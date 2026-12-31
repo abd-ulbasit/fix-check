@@ -37,7 +37,9 @@ func TestUnseen(t *testing.T) {
 		"nothing": {"const A = 1", "const A = 1", ""},
 		"layout and comments": {"const A = 1\ntype T struct{ X, Y int }\nfunc F[P any](p P) {}",
 			"// new\nconst (\n\tA = 1 // same\n)\n\ntype T struct {\n\tX int\n\n\t// second\n\tY int\n}\n\nfunc F[P any](p P) {\n\t// nothing\n}", ""},
-		"plain function":        {"func F() int { return 1 }", "func F() int { return 2 }", ""},
+		"plain function": {"func F() int { return 1 }", "func F() int { return 2 }", ""},
+		"through six others": {"const (\n\tA = B\n\tB = C\n\tC = D\n\tD = E\n\tE = F\n\tF = G\n\tG = 1\n)", // in whatever order the map gives them
+			"const (\n\tA = B\n\tB = C\n\tC = D\n\tD = E\n\tE = F\n\tF = G\n\tG = 2\n)", "A B C D E F G"},
 		"variable":              {"var V = 1", "var V = 2", ""},
 		"constant":              {"const A, B = 1, 2", "const A, B = 1, 3", "B"},
 		"unexported constant":   {"const a = 1", "const a = 2", ""},

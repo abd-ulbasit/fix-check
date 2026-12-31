@@ -36,6 +36,11 @@ func TestReadInterfaces(t *testing.T) {
 		if list := slices.Sorted(maps.Keys(c.got)); !slices.Equal(list, c.want) {
 			t.Errorf("got %v, want %v", list, c.want)
 		}
+		for name, yes := range c.got {
+			if !yes {
+				t.Errorf("%s is in the list with the value false", name)
+			}
+		}
 	}
 	if _, err := ReadInterfaces("x/p", []string{write("bad.go", "func {")}); err == nil {
 		t.Error("a broken file has no interfaces")
