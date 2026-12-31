@@ -11,7 +11,7 @@ on:
         type: boolean
         default: true
       mutate:
-        description: Package for mutation tests, empty for none
+        description: Package for mutation tests, or none
         default: internal/verdict
       parts:
         description: Parts for mutation tests. 8 runs all of it, 80 runs every tenth change
@@ -132,7 +132,7 @@ jobs:
           name: planted-go${{ matrix.go }}
           path: planted-go*
   mutate:
-    if: inputs.mutate != ''
+    if: inputs.mutate != 'none'
     name: mutate ${{ matrix.part }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
