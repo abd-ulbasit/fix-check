@@ -3,6 +3,7 @@ package gofp
 import (
 	"bytes"
 	"os"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -90,21 +91,30 @@ func (b built) brokenTrampoline(t *testing.T) {
 		if !ok || at < 0 {
 			t.Fatal("cannot find the trampoline in the file")
 		}
+		longer := slices.Clone(data)
+		longer[at+12] = 1 // more code than a trampoline has
+		if _, err := openBytes(t, longer); err == nil || !strings.Contains(err.Error(), "no pc table") {
+			t.Errorf("code behind a trampoline: %v", err)
+		}
 		data[at+8] ^= 0x20 // br x17
 		changed++
 	}
 	if changed != 1 {
 		t.Fatalf("%d trampolines to main/lib.One", changed)
 	}
-	path := t.TempDir() + "/broken"
-	if err := os.WriteFile(path, data, 0o755); err != nil {
-		t.Fatal(err)
-	}
-	p, err := OpenProgram(path)
+	p, err := openBytes(t, data)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if r := (built{p, path, b.pkgs}).named(t, b.pkgs["main"], "main.caller", nil); r.Answer != Unknown || codes(r) != "call" {
+	if r := (built{p: p, pkgs: b.pkgs}).named(t, b.pkgs["main"], "main.caller", nil); r.Answer != Unknown || codes(r) != "call" {
 		t.Errorf("caller through an unreadable trampoline: %v", r)
 	}
+}
+
+func openBytes(t *testing.T, data []byte) (*Program, error) {
+	path := t.TempDir() + "/program"
+	if err := os.WriteFile(path, data, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	return OpenProgram(path)
 }

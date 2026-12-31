@@ -1,6 +1,7 @@
 package linked
 
 import (
+	"bytes"
 	"errors"
 	"fmt"
 	"regexp"
@@ -113,9 +114,15 @@ var trampolineName = regexp.MustCompile(`[+-][0-9a-f]+-tramp[0-9]+$`)
 
 const trampolineSize = 12
 
-func (p *Program) trampoline(name string, r rawFunc, room uint64) bool {
-	return p.img.arch == "arm64" && r.pcsp == 0 && r.pcfile == 0 && r.pcln == 0 && room >= trampolineSize &&
-		trampolineName.MatchString(name)
+// trampoline says whether an entry without pc tables is one. Behind its instructions there may only be padding: a name
+// alone must not hide code. Whether the instructions are the right ones is for Leads to say.
+func (p *Program) trampoline(name string, r rawFunc, entry, room uint64) bool {
+	if p.img.arch != "arm64" || r.pcsp != 0 || r.pcfile != 0 || r.pcln != 0 || room < trampolineSize ||
+		!trampolineName.MatchString(name) {
+		return false
+	}
+	rest, ok := p.Bytes(p.mod.text+entry+trampolineSize, int(room-trampolineSize))
+	return ok && len(bytes.Trim(rest, "\x00")) == 0
 }
 
 // Leads returns the address that a trampoline jumps to. It returns false if the instructions are not the three that the
@@ -149,7 +156,7 @@ func (p *Program) readFuncs(b *budget) error {
 		if !ok || next < entry || next > m.etext-m.text {
 			return fmt.Errorf("function %d: bad name or order in ftab", i)
 		}
-		size, tramp := uint64(trampolineSize), p.trampoline(name, r, next-entry)
+		size, tramp := uint64(trampolineSize), p.trampoline(name, r, entry, next-entry)
 		switch {
 		case marker(name, r):
 			size = 0
