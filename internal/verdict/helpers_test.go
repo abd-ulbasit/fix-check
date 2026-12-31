@@ -12,6 +12,7 @@ import (
 	"testing"
 
 	"fixcheck/gofp"
+	"fixcheck/internal/source"
 )
 
 const goTool = "go"
@@ -44,6 +45,7 @@ type build struct {
 	hosts    []string // packages that are in the contexts too, but are not part of the fix
 	copies   []string
 	systems  []string
+	unread   bool // nobody compared the sources
 }
 
 var slots = make(chan struct{}, 2) // the machine is shared: two builds at a time
@@ -145,6 +147,22 @@ func archives(t *testing.T, src files, pkgs []string, v variant) []*gofp.Archive
 	return res
 }
 
+// goFiles writes the sources of one package to disk and returns their names.
+func goFiles(t *testing.T, src files, pkg string) []string {
+	t.Helper()
+	dir := t.TempDir()
+	var res []string
+	for name, text := range src {
+		if "m/"+filepath.Dir(name) == pkg && strings.HasSuffix(name, ".go") {
+			res = append(res, filepath.Join(dir, filepath.Base(name)))
+			if err := os.WriteFile(res[len(res)-1], []byte(text), 0o644); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	return res
+}
+
 // judge builds the program and the references and returns the report.
 func judge(t *testing.T, b build, v variant) Report {
 	t.Helper()
@@ -156,8 +174,15 @@ func judge(t *testing.T, b build, v variant) Report {
 	fix := Fix{ID: "test", Packages: b.pkgs, OtherCopies: b.copies, Systems: b.systems}
 	all := append(append([]string(nil), b.pkgs...), b.hosts...)
 	for i, c := range b.contexts {
-		fix.Contexts = append(fix.Contexts, Context{Name: fmt.Sprint("context ", i),
-			Before: archives(t, c.before, all, v), After: archives(t, c.after, all, v)})
+		x := Context{Name: fmt.Sprint(i), Before: archives(t, c.before, all, v), After: archives(t, c.after, all, v), SourceRead: !b.unread}
+		for _, k := range b.pkgs {
+			u, err := source.Unseen(k, goFiles(t, c.before, k), goFiles(t, c.after, k))
+			if err != nil {
+				t.Fatal(err)
+			}
+			x.Unseen = append(x.Unseen, u...)
+		}
+		fix.Contexts = append(fix.Contexts, x)
 	}
 	dir := module(t, b.built, b.main)
 	args := append(append([]string{"build"}, v.list...), v.linker...)

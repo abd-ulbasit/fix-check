@@ -24,8 +24,16 @@ func TestPlain(t *testing.T) {
 // Case 2.
 func TestNotThere(t *testing.T) {
 	t.Parallel()
-	check := func(v string) files { return lib("func Check(n int) bool {\n" + large + "\treturn n < " + v + "\n}\n") }
-	expect(t, "package", one(check("100"), check("10"), check("100"), noLib), NotInProgram, NotInProgram)
+	check := func(more, v string) files {
+		return lib(more + "func Check(n int) bool {\n" + strings.Repeat(large, 8) + "\treturn n < " + v + "\n}\n")
+	}
+	expect(t, "large function", one(check("", "100"), check("", "10"), check("", "100"), noLib), NotInProgram, NotInProgram)
+	// The package has something to do when a program starts, so it would show.
+	starts := func(v string) files {
+		return lib("func init() { println(1) }\n\nfunc Check(n int) bool { return n < " + v + " }\n")
+	}
+	expect(t, "start-up function", one(starts("100"), starts("10"), starts("100"), noLib), NotInProgram, NotInProgram)
+	expect(t, "start-up function of the fix", one(oldCheck, starts("10"), oldCheck, noLib), CannotTell, CannotTell)
 	// A function this small could be inlined without a trace, so its absence proves nothing.
 	expect(t, "tiny", one(oldCheck, newCheck, oldCheck, noLib), CannotTell, CannotTell)
 	other := "//go:noinline\nfunc Other(n int) int { return n * 3 }\n"
@@ -160,16 +168,25 @@ func TestSwappedVariables(t *testing.T) {
 			"//go:noinline\nfunc Check(n int) bool { return n < " + v + " }\n")
 	}
 	main := mainWith("lib.Set(n, n+1)\n\tprintln(lib.Check(n))")
-	expect(t, "other start value fixed", one(start("lax"), start("strict"), start("strict"), main), Fixed, Fixed)
-	expect(t, "other start value old", one(start("lax"), start("strict"), start("lax"), main), Vulnerable, Vulnerable)
+	// Set is inlined into main. In a stripped program nothing is left that says which variable is which. The start value
+	// differs from the other version, but that only shows that it is not the old variable.
+	expect(t, "other start value fixed", one(start("lax"), start("strict"), start("strict"), main), Fixed, CannotTell)
+	expect(t, "other start value old", one(start("lax"), start("strict"), start("lax"), main), Vulnerable, CannotTell)
 
 	zero := func(v string) files {
 		return lib("var lax, strict int\n\n//go:noinline\nfunc Set(a, b int) { lax, strict = a, b }\n\n" +
 			"//go:noinline\nfunc Check(n int) bool { return n < " + v + " }\n")
 	}
-	// Without symbols nothing tells two equal variables apart. A definite answer would be right.
-	expect(t, "equal fixed", one(zero("lax"), zero("strict"), zero("strict"), main), Fixed, CannotTell)
-	expect(t, "equal old", one(zero("lax"), zero("strict"), zero("lax"), main), Vulnerable, CannotTell)
+	// Without symbols a variable has no name. But Set says which one is which.
+	expect(t, "equal fixed", one(zero("lax"), zero("strict"), zero("strict"), main), Fixed, Fixed)
+	expect(t, "equal old", one(zero("lax"), zero("strict"), zero("lax"), main), Vulnerable, Vulnerable)
+	// Set is inlined into main, and no function of lib is left that could say it.
+	hidden := func(v string) files {
+		return lib("var lax, strict int\n\nfunc Set(a, b int) { lax, strict = a, b }\n\n" +
+			"//go:noinline\nfunc Check(n int) bool { return n < " + v + " }\n")
+	}
+	expect(t, "nobody says, fixed", one(hidden("lax"), hidden("strict"), hidden("strict"), main), Fixed, CannotTell)
+	expect(t, "nobody says, old", one(hidden("lax"), hidden("strict"), hidden("lax"), main), Vulnerable, CannotTell)
 }
 
 // Case 9: the program switches the fix off with a GODEBUG setting that the package names.
@@ -180,6 +197,10 @@ func TestSetting(t *testing.T) {
 	main := mainWith("println(lib.Check(n), lib.Setting())")
 	expect(t, "not set", one(before, after, after, main), Fixed, Fixed)
 	expect(t, "set", one(before, after, after, "//go:debug http2client=0\n"+main), CannotTell, CannotTell)
+	setenv := mainWith("os.Setenv(\"GODEBUG\", \"http2client=0\")\n\tprintln(lib.Check(n), lib.Setting())")
+	expect(t, "set by the program itself", one(before, after, after, setenv), CannotTell, CannotTell)
+	other := mainWith("os.Setenv(\"HOME\", \"client=0\")\n\tprintln(lib.Check(n), lib.Setting())")
+	expect(t, "sets something else", one(before, after, after, other), Fixed, Fixed)
 }
 
 // Case 10.
@@ -277,34 +298,4 @@ func TestNoContext(t *testing.T) {
 	t.Parallel()
 	b := build{built: newCheck, main: useCheck}
 	expect(t, "none", b, CannotTell, CannotTell)
-}
-
-// Case 16.
-func TestDecide(t *testing.T) {
-	t.Parallel()
-	const a, b, f, u, x, z = Absent, Before, After, Undecided, Neither, Neutral
-	for _, c := range []struct {
-		sides []Side
-		want  Answer
-	}{
-		{nil, CannotTell},
-		{[]Side{a}, NotInProgram}, {[]Side{b}, Vulnerable}, {[]Side{f}, Fixed}, {[]Side{u}, CannotTell}, {[]Side{x}, CannotTell},
-		{[]Side{a, b}, Vulnerable}, {[]Side{a, f}, Fixed}, {[]Side{a, u}, CannotTell}, {[]Side{a, x}, CannotTell},
-		{[]Side{b, f}, CannotTell}, {[]Side{b, u}, Vulnerable}, {[]Side{b, x}, CannotTell},
-		{[]Side{f, u}, CannotTell}, {[]Side{f, x}, CannotTell}, {[]Side{u, x}, CannotTell},
-		{[]Side{b, f, u}, CannotTell}, {[]Side{b, u, x}, CannotTell}, {[]Side{f, u, x}, CannotTell},
-		{[]Side{f, f, a, b}, CannotTell}, {[]Side{a, b, f, u, x}, CannotTell},
-		{[]Side{z}, CannotTell}, {[]Side{a, z}, CannotTell}, {[]Side{z, b}, Vulnerable}, {[]Side{z, f}, Fixed},
-		{[]Side{z, u}, CannotTell}, {[]Side{z, x}, CannotTell}, {[]Side{z, b, f}, CannotTell},
-	} {
-		var ev []Evidence
-		names := []string{}
-		for _, s := range c.sides {
-			ev = append(ev, Evidence{Func: "p.F", Side: s})
-			names = append(names, s.String())
-		}
-		if got, why := decide(ev); got != c.want || why == "" {
-			t.Errorf("%s: got %v (%q), want %v", strings.Join(names, ", "), got, why, c.want)
-		}
-	}
 }

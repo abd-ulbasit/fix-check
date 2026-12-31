@@ -1,9 +1,10 @@
 // Package verdict answers one question about one program: is this fix in it?
 //
 // It gets the changed packages built from public source, without and with the fix, in several contexts (other upstream
-// changes to the same files), and looks which side each changed function of the program belongs to. It exists as its own
-// package so that the rule is in one place and can be read in a minute. If it is wrong, a vulnerable program is called
-// fixed. So every case that is not clear is CannotTell, and that is the zero value.
+// changes to the same packages), and asks which context explains the program: every function of the changed packages that
+// the program holds must be one of that context. It exists as its own package so that the rule is in one place and can be
+// read in a minute. If it is wrong, a vulnerable program is called fixed. So every case that is not clear is CannotTell,
+// and that is the zero value.
 package verdict
 
 import (
@@ -11,6 +12,7 @@ import (
 	"strings"
 
 	"fixcheck/gofp"
+	"fixcheck/internal/source"
 )
 
 // Answer is what can be said about one fix in one program.
@@ -33,6 +35,10 @@ func (a Answer) String() string {
 type Context struct {
 	Name          string
 	Before, After []*gofp.Archive
+	// Unseen is what the fix changes in the source without a trace in a program: see internal/source. It only counts if
+	// SourceRead is true. If it is false, nobody looked, and no answer is certain.
+	Unseen     []source.Change
+	SourceRead bool
 }
 
 // Fix is a public fix, ready to compare.
@@ -51,19 +57,17 @@ type Side int
 
 // The sides.
 const (
-	Absent    Side = iota // not in the program, as far as names show
-	Before                // equal to versions without the fix only
-	After                 // equal to versions with the fix only
-	Undecided             // equal to both, or only there as a part of other functions that are not compared
-	Neither               // equal to none: another patch, or something this tool does not know
-	Neutral               // equal to a version in which the fix does not change this function. It says nothing
+	Undecided Side = iota // the change may be there without a trace, or too little could be checked
+	Before                // equal to the version without the fix, different from the one with it
+	After                 // equal to the version with the fix, different from the one without it
+	Neither               // different from both: another patch, or something this tool does not know
 )
 
 func (s Side) String() string {
-	return [...]string{"not found", "without the fix", "with the fix", "undecided", "matches no known version", "not changed by the fix here"}[s]
+	return [...]string{"undecided", "without the fix", "with the fix", "matches no known version"}[s]
 }
 
-// Evidence is one changed function and what it says.
+// Evidence is one function or change and what it says.
 type Evidence struct {
 	Func   string
 	Side   Side
@@ -74,6 +78,7 @@ type Evidence struct {
 type Report struct {
 	Answer   Answer
 	Reason   string
+	Context  string // the context that explains the program, if there is one
 	Evidence []Evidence
 }
 
@@ -86,51 +91,81 @@ func Judge(p *gofp.Program, fix Fix) Report {
 		return Report{Reason: "no reference could be built from public source"}
 	}
 	j := newJob(p, fix)
-	ev := j.evidence()
-	a, why := decide(ev)
-	copies := present(p, fix.OtherCopies)
-	switch {
-	case a == NotInProgram && len(copies) > 0:
-		a, why = CannotTell, "another copy of the code was not judged: "+strings.Join(copies, ", ")
-	case a == NotInProgram && len(present(p, fix.Packages)) == 0:
-		why = "none of the changed packages is in the program"
-	case a == Fixed && len(copies) > 0:
-		a, why = CannotTell, "Go has the fix, but another copy of the code was not judged: "+strings.Join(copies, ", ")
-	case a == Fixed:
-		if s := switchedOff(p, fix); s != "" {
-			a, why = CannotTell, "the fix is there, but the program sets "+s+", which the fixed package reads"
-		}
+	copies := append(present(p, fix.OtherCopies), j.lookalikes()...)
+	if !j.anyPresent() {
+		return j.absent(copies)
 	}
-	return Report{a, why, ev}
+	fits := j.fits()
+	res := decide(fits, j.doubts(fits))
+	if res.Answer != Fixed {
+		return res
+	}
+	if len(copies) > 0 {
+		res.Answer, res.Reason = CannotTell, "the fix is there, but another copy of the code was not judged: "+strings.Join(copies, ", ")
+	} else if s := switchedOff(p, fix); s != "" {
+		res.Answer, res.Reason = CannotTell, "the fix is there, but "+s
+	}
+	return res
 }
 
-// decide is the rule for the functions. One function that matches no known version is enough for "cannot tell": the
-// program was built from a source this tool has not seen, and the unseen change may undo the fix.
-func decide(ev []Evidence) (Answer, string) {
-	n := map[Side]int{}
-	first := map[Side]string{}
-	for _, e := range ev {
-		if n[e.Side]++; first[e.Side] == "" {
-			first[e.Side] = e.Func
+// absent answers for a program without any function of the changed packages.
+func (j *job) absent(copies []string) Report {
+	doubts := j.doubts(nil)
+	switch {
+	case len(doubts) > 0:
+		return Report{Reason: "no function of the changed packages was found, but: " + doubts[0].String(), Evidence: doubts}
+	case len(copies) > 0:
+		return Report{Reason: "another copy of the code was not judged: " + strings.Join(copies, ", ")}
+	}
+	return Report{Answer: NotInProgram, Reason: "none of the changed packages is in the program"}
+}
+
+func (e Evidence) String() string { return e.Func + ": " + e.Detail }
+
+// decide is the rule. A context explains the program if every function of the changed packages is one of its versions. A
+// definite answer needs all contexts that explain the program to say the same, and no open question: an unseen change in
+// one place may undo what is seen in another.
+func decide(fits []fit, doubts []Evidence) Report {
+	var closest fit
+	var old, fixed []fit
+	explained := 0
+	for _, f := range fits {
+		if len(f.neither) > 0 {
+			if len(closest.neither) == 0 || len(f.neither) < len(closest.neither) {
+				closest = f
+			}
+			continue
+		}
+		explained++
+		switch f.says() {
+		case Before:
+			old = append(old, f)
+		case After:
+			fixed = append(fixed, f)
+		default:
+			return Report{CannotTell, f.open(), f.name, f.evidence()}
 		}
 	}
 	switch {
-	case n[Neither] > 0:
-		return CannotTell, fmt.Sprintf("%d changed function(s) match no known version, for example %s", n[Neither], first[Neither])
-	case n[Before] > 0 && n[After] > 0:
-		return CannotTell, "some changed functions have the fix and some do not"
-	case n[Before] > 0:
-		return Vulnerable, fmt.Sprintf("the upstream fix is not in this program: %d changed function(s) are the old version. A fix made in another way cannot be seen", n[Before])
-	case n[Undecided] > 0:
-		return CannotTell, fmt.Sprintf("%d changed function(s) cannot be decided, for example %s", n[Undecided], first[Undecided])
-	case n[After] > 0:
-		return Fixed, fmt.Sprintf("%d changed function(s) are the fixed version, none is the old one", n[After])
-	case n[Neutral] > 0:
-		return CannotTell, "only functions were found that the fix does not change in this version"
-	case n[Absent] > 0:
-		return NotInProgram, fmt.Sprintf("none of the %d changed function(s) is in the program", n[Absent])
+	case explained == 0 && len(closest.neither) == 0:
+		return Report{Reason: "there is nothing to compare with"}
+	case explained == 0:
+		return Report{CannotTell, fmt.Sprintf("no known version explains the program. The closest is context %s, where %d function(s) match no version, for example %s",
+			closest.name, len(closest.neither), closest.neither[0]), closest.name, closest.evidence()}
+	case len(old) > 0 && len(fixed) > 0:
+		return Report{CannotTell, fmt.Sprintf("the program equals context %s without the fix, and also context %s with it", old[0].name, fixed[0].name), "",
+			append(old[0].evidence(), fixed[0].evidence()...)}
+	case len(doubts) > 0:
+		f := append(old, fixed...)[0]
+		return Report{CannotTell, fmt.Sprintf("what can be seen is %s, but this is open: %s", f.says(), doubts[0]), f.name, append(doubts, f.evidence()...)}
+	case len(fixed) > 0:
+		f := fixed[0]
+		return Report{Fixed, fmt.Sprintf("all %d functions of the changed packages in the program are those of context %s with the fix, and %d of them differ without it",
+			f.count(), f.name, len(f.after)), f.name, f.evidence()}
 	}
-	return CannotTell, "the fix changes no function and no variable. A changed constant leaves no trace"
+	f := old[0]
+	return Report{Vulnerable, fmt.Sprintf("all %d functions of the changed packages in the program are those of context %s without the fix, and %d of them differ with it",
+		f.count(), f.name, len(f.before)), f.name, f.evidence()}
 }
 
 func countsFor(systems []string, system string) bool {
@@ -140,57 +175,4 @@ func countsFor(systems []string, system string) bool {
 		}
 	}
 	return len(systems) == 0
-}
-
-// present returns the packages of which the program has at least one function, alone or inlined.
-func present(p *gofp.Program, pkgs []string) []string {
-	var found []string
-	for _, k := range pkgs {
-		if hasPackage(p, k) {
-			found = append(found, k)
-		}
-	}
-	return found
-}
-
-func hasPackage(p *gofp.Program, pkg string) bool {
-	one := []string{pkg}
-	for _, f := range p.Funcs() {
-		if own(f.Name, one) {
-			return true
-		}
-		for _, n := range f.Inlined {
-			if own(n, one) {
-				return true
-			}
-		}
-	}
-	return false
-}
-
-// switchedOff returns a GODEBUG setting that the program sets for itself and that a changed package reads. Such a setting
-// can bring the old behaviour back while the fixed code is there. The setting's name is a text in the compiled package.
-func switchedOff(p *gofp.Program, fix Fix) string {
-	b := p.Build()
-	if b == nil {
-		return "settings that cannot be read"
-	}
-	for _, s := range b.Settings {
-		if s.Key != "DefaultGODEBUG" {
-			continue
-		}
-		for _, kv := range strings.Split(s.Value, ",") {
-			key, _, _ := strings.Cut(kv, "=")
-			for _, c := range fix.Contexts {
-				for _, a := range c.After {
-					for _, k := range []string{key, "#" + key} { // "#": a setting that is left out of the documentation
-						if len(a.Named(fmt.Sprintf("go:string.%q", k))) > 0 {
-							return kv
-						}
-					}
-				}
-			}
-		}
-	}
-	return ""
 }

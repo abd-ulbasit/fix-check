@@ -228,3 +228,6 @@ func (p *Program) Mentions(name string) bool { return p.mentioned[name] }
 
 // InlineUnknown returns how many functions have an InlineErr.
 func (p *Program) InlineUnknown() int { return p.unknown }
+
+// Holds says whether the file contains this text anywhere.
+func (p *Program) Holds(text string) bool { return bytes.Contains(p.img.data, []byte(text)) }

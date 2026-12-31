@@ -10,26 +10,25 @@ import (
 	"fixcheck/gofp"
 )
 
-// Sizes in bytes of machine code. Too large only costs answers ("cannot tell"), too small can cost a wrong one.
-const (
-	// A function that gives back a constant, or whose result is computed while compiling, disappears when it is inlined:
-	// no instruction is left that belongs to it. Its own code is tiny.
-	tinySize = 80
-	// The compiler inlines up to a cost of 80 steps. The code of such functions is well below this.
-	inlineSize = 1024
-)
+// inlineSize is a size in bytes of machine code. The compiler inlines functions up to a cost of 80 steps, and the code of
+// such functions is well below this. An inlined function can disappear: if its result is computed while compiling, no
+// instruction is left that belongs to it. Too large only costs answers ("cannot tell"), too small can cost a wrong one.
+const inlineSize = 1024
 
 // closure matches what the compiler puts behind the name of the function that holds a closure or a wrapped call.
 var closure = regexp.MustCompile(`^(.+?)(\.func\d+|\.gowrap\d+|\.deferwrap\d+|-range\d+)`)
 
 // leavesNoTrace says why the code behind a changed name can be in a program that does not show the name. Only names that
-// other packages can use matter: inside the package, whatever takes such code in is changed itself.
+// other packages can use matter: inside the package, whatever takes such code in is compared itself.
 func (j *job) leavesNoTrace(name string, before, after map[string][]*gofp.Sym) string {
-	size := func(n string) (most int64) {
+	// Either version may be the one that was inlined, so the smaller one counts. 0: neither side has it.
+	size := func(n string) (least int64) {
 		for _, s := range append(append([]*gofp.Sym(nil), before[n]...), after[n]...) {
-			most = max(most, s.Size)
+			if least == 0 || s.Size < least {
+				least = s.Size
+			}
 		}
-		return most
+		return least
 	}
 	m := closure.FindStringSubmatch(name)
 	switch {
@@ -44,10 +43,24 @@ func (j *job) leavesNoTrace(name string, before, after map[string][]*gofp.Sym) s
 		if size(o) == 0 || exported(o) && size(o) <= j.inlining {
 			return "a closure in a function that can be inlined gets another name"
 		}
-	case exported(name) && size(name) <= tinySize:
+	case (exported(name) || j.pushed[name]) && size(name) <= j.inlining:
 		return "a function this small can disappear when it is inlined"
 	}
 	return ""
+}
+
+// method says whether name is a method: pkg.Type.Name or pkg.(*Type).Name.
+func method(name string, pkgs []string) bool {
+	if closure.MatchString(name) || strings.HasSuffix(name, "-fm") {
+		return false
+	}
+	for _, p := range pkgs {
+		if rest, ok := strings.CutPrefix(name, symbolPath(p)+"."); ok {
+			return strings.HasPrefix(rest, "(") || strings.Contains(rest, ".") && !startUp(name, p) && !strings.HasPrefix(rest, "map.init.") &&
+				!strings.HasPrefix(rest, "init.")
+		}
+	}
+	return false
 }
 
 // exported says whether other packages can use the name: pkg.Name, pkg.Type.Name or pkg.(*Type).Name.
@@ -67,20 +80,6 @@ func short(name string) string {
 		return name
 	}
 	return name[:i] + "[...]" + name[j+1:]
-}
-
-// definitions returns all definitions of a name, for a generic function all its instances.
-func definitions(a *gofp.Archive, name string) []*gofp.Sym {
-	if !strings.Contains(name, "[") {
-		return a.Named(name)
-	}
-	var res []*gofp.Sym
-	for _, s := range a.Syms {
-		if short(s.Key.Name) == name {
-			res = append(res, s)
-		}
-	}
-	return res
 }
 
 func own(name string, pkgs []string) bool {

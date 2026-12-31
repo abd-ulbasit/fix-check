@@ -37,26 +37,13 @@ func TestExtraFunctionSameOldForm(t *testing.T) {
 	expect(t, "F fixed, H old", b, CannotTell, CannotTell)
 }
 
+// Of the two functions only H is linked. The plain fix leaves H alone, so H says nothing about it.
 func TestOnlyNeutral(t *testing.T) {
 	t.Parallel()
 	b := twoContexts(plain.after, mainWith("println(lib.H(n))"))
 	for _, v := range variants {
-		r := judge(t, b, v)
-		if r.Answer != CannotTell {
-			t.Errorf("%s: got %v (%s), want cannot tell", v.name, r.Answer, r.Reason)
-		}
-		// The case only counts if H really is the one thing found.
-		for _, e := range r.Evidence {
-			want := Absent
-			if e.Func == "m/lib.H" {
-				want = Neutral
-			}
-			if e.Side != want {
-				t.Errorf("%s: %s is %v, want %v", v.name, e.Func, e.Side, want)
-			}
-		}
-		if len(r.Evidence) != 2 {
-			t.Errorf("%s: %d functions judged, want 2", v.name, len(r.Evidence))
+		if r := judge(t, b, v); r.Answer != CannotTell || r.Context != "0" {
+			t.Errorf("%s: got %v in context %q (%s), want cannot tell in context 0", v.name, r.Answer, r.Context, r.Reason)
 		}
 	}
 }
