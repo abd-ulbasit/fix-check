@@ -27,6 +27,9 @@ type job struct {
 	judged  []*gofp.LinkedFunc // compared with every context
 	outside []Evidence         // functions that hold changed code and cannot be compared
 	results map[compared]gofp.Result
+	// unreadable counts the functions of the program whose inline records cannot be read.
+	unreadable int
+	taught     map[string][]lesson // variable of another package -> functions that show where it is
 }
 
 // world is a context that is ready to compare.
@@ -47,7 +50,8 @@ type side struct {
 func newJob(p *gofp.Program, fix Fix) *job {
 	j := &job{p: p, fix: fix, changed: map[string]bool{}, hidden: map[string]string{}, outer: map[string]string{},
 		methods: map[string]bool{}, defined: map[string]bool{}, pushed: map[string]bool{}, present: map[string]bool{},
-		alone: map[string]bool{}, inlined: map[string]bool{}, inlining: inlineSize, results: map[compared]gofp.Result{}}
+		alone: map[string]bool{}, inlined: map[string]bool{}, inlining: inlineSize, results: map[compared]gofp.Result{},
+		taught: map[string][]lesson{}, unreadable: p.InlineUnknown()}
 	for _, f := range p.Funcs() {
 		j.alone[short(f.Name)] = true
 		for _, n := range f.Inlined {

@@ -4,6 +4,7 @@ package verdict
 
 import (
 	"fmt"
+	"maps"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -174,8 +175,15 @@ func judge(t *testing.T, b build, v variant) Report {
 	fix := Fix{ID: "test", Packages: b.pkgs, OtherCopies: b.copies, Systems: b.systems}
 	all := append(append([]string(nil), b.pkgs...), b.hosts...)
 	for i, c := range b.contexts {
-		x := Context{Name: fmt.Sprint(i), Before: archives(t, c.before, all, v), After: archives(t, c.after, all, v), SourceRead: !b.unread}
+		x := Context{Name: fmt.Sprint(i), Before: archives(t, c.before, all, v), After: archives(t, c.after, all, v), SourceRead: !b.unread,
+			Interfaces: source.Interfaces{Asked: map[string]bool{}, Types: map[string]bool{}}}
 		for _, k := range b.pkgs {
+			i, err := source.ReadInterfaces(k, append(goFiles(t, c.before, k), goFiles(t, c.after, k)...))
+			if err != nil {
+				t.Fatal(err)
+			}
+			maps.Copy(x.Interfaces.Asked, i.Asked)
+			maps.Copy(x.Interfaces.Types, i.Types)
 			u, err := source.Unseen(k, goFiles(t, c.before, k), goFiles(t, c.after, k))
 			if err != nil {
 				t.Fatal(err)

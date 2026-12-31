@@ -76,6 +76,10 @@ func (f *fit) add(name string, b, a match) {
 	case !b.ok && !a.ok:
 		f.neither = append(f.neither, Evidence{name, Neither, "against the version without the fix: " + b.why + "; with the fix: " + a.why})
 	case b.ok && a.ok:
+		if why, same := sameVersions(b.sym, a.sym); !same {
+			f.unsure = append(f.unsure, Evidence{name, Undecided, "the fix changes it, and the program fits both versions: " + why})
+			return
+		}
 		f.both++
 	case b.ok && b.certain:
 		f.before = append(f.before, Evidence{name, Before, "the version with the fix differs: " + a.why})
@@ -88,12 +92,29 @@ func (f *fit) add(name string, b, a match) {
 	}
 }
 
+// sameVersions says whether the fix leaves a function as it is. If it does not, a program that fits both versions has not
+// said which one it has: a stripped program does not name its variables, and the fix may only have taken another one.
+func sameVersions(b, a *gofp.Sym) (why string, same bool) {
+	if b == a { // one archive serves both sides, or this is a start-up function that both lack
+		return "", true
+	}
+	if b == nil || a == nil {
+		return "only one of them is there", false
+	}
+	r := gofp.CompareSym(b, a, gofp.Content|gofp.Meta|gofp.Inline)
+	if r.Answer == gofp.Same {
+		return "", true
+	}
+	return r.Why[0].String(), false
+}
+
 // match says whether a function of the program can be one of the definitions of a side.
 type match struct {
 	ok      bool // nothing contradicts it, and what could not be checked are only names
 	certain bool // everything was checked. Only then can it carry an answer
 	why     string
 	sym     *gofp.Sym
+	unnamed []string // variables that the program does not name
 }
 
 // matchAll finds the definition of every judged function on one side of a context. In a stripped program the names of
@@ -102,15 +123,28 @@ func (j *job) matchAll(s *side) map[*gofp.LinkedFunc]match {
 	res := map[*gofp.LinkedFunc]match{}
 	names := j.p.NewNames()
 	var open []*gofp.LinkedFunc
+	asked := map[string]bool{}
 	for _, f := range j.judged {
 		m := j.match(f, s)
-		if m.ok && !m.certain {
-			open = append(open, f)
-			if err := names.Learn(f, m.sym); errors.Is(err, gofp.ErrConflict) {
-				m = match{why: err.Error()}
+		res[f] = m
+		if !m.ok || m.certain {
+			continue
+		}
+		open = append(open, f)
+		for _, v := range m.unnamed {
+			if asked[v] {
+				continue
+			}
+			asked[v] = true
+			for _, l := range j.owners(v, s) {
+				_ = names.Learn(l.f, l.s) // if it contradicts the ones before, it only teaches less
 			}
 		}
-		res[f] = m
+	}
+	for _, f := range open {
+		if err := names.Learn(f, res[f].sym); errors.Is(err, gofp.ErrConflict) {
+			res[f] = match{why: err.Error()}
+		}
 	}
 	for _, f := range open {
 		if m := res[f]; m.ok {
@@ -166,6 +200,9 @@ func (s *side) weigh(f *gofp.LinkedFunc, d *gofp.Sym, r gofp.Result) match {
 		}
 		if w.Code != "data-name" || w.Name == "" || !s.private(w.Name, d.Key.Name) && !s.unmistakable(w.Name) {
 			m.certain, m.why = false, w.String()
+			if w.Code == "data-name" && w.Name != "" {
+				m.unnamed = append(m.unnamed, w.Name)
+			}
 		}
 	}
 	return m

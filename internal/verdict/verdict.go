@@ -37,7 +37,9 @@ type Context struct {
 	Before, After []*gofp.Archive
 	// Unseen is what the fix changes in the source without a trace in a program: see internal/source. It only counts if
 	// SourceRead is true. If it is false, nobody looked, and no answer is certain.
-	Unseen     []source.Change
+	Unseen []source.Change
+	// Interfaces is what the source of the changed packages, of both versions together, tells about them. It counts like Unseen.
+	Interfaces source.Interfaces
 	SourceRead bool
 }
 

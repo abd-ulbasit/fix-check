@@ -10,7 +10,9 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"os"
+	"slices"
 	"strings"
 	"unicode"
 
@@ -64,7 +66,8 @@ func load(goroot, file string) (fix verdict.Fix, err error) {
 	fix = verdict.Fix{ID: q.ID, Packages: q.Packages, Systems: q.Systems, OtherCopies: q.OtherCopies}
 	l := loader{builtins, q.Deps, map[string]*gofp.Archive{}}
 	for _, c := range q.Contexts {
-		x := verdict.Context{Name: c.Name, SourceRead: true}
+		x := verdict.Context{Name: c.Name, SourceRead: true,
+			Interfaces: source.Interfaces{Asked: map[string]bool{}, Types: map[string]bool{}}}
 		if x.Before, err = l.judged(c.Before); err != nil {
 			return fix, err
 		}
@@ -80,6 +83,12 @@ func load(goroot, file string) (fix verdict.Fix, err error) {
 				return fix, err
 			}
 			x.Unseen = append(x.Unseen, unseen...)
+			i, err := source.ReadInterfaces(k, append(slices.Clone(c.SourceBefore[k]), c.SourceAfter[k]...))
+			if err != nil {
+				return fix, err
+			}
+			maps.Copy(x.Interfaces.Asked, i.Asked)
+			maps.Copy(x.Interfaces.Types, i.Types)
 		}
 		fix.Contexts = append(fix.Contexts, x)
 	}

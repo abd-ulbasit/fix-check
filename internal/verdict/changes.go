@@ -2,6 +2,7 @@ package verdict
 
 import (
 	"fmt"
+	"go/ast"
 	"slices"
 	"strings"
 
@@ -47,7 +48,7 @@ func (j *job) learnChanges(w *world) {
 	}
 	for n := range w.changed {
 		j.changed[n] = true
-		if (len(b[n]) == 0) != (len(a[n]) == 0) && method(n, j.fix.Packages) {
+		if (len(b[n]) == 0) != (len(a[n]) == 0) && method(n, j.fix.Packages) && w.canAsk(n, j.fix.Packages) {
 			j.methods[n] = true
 		}
 		if len(b[n]) == 0 {
@@ -80,8 +81,8 @@ func union(x, y map[string][]*gofp.Sym) map[string]bool {
 func (j *job) doubts(fits []fit) []Evidence {
 	var res []Evidence
 	add := func(name, why string) { res = append(res, Evidence{name, Undecided, why}) }
-	if n := j.p.InlineUnknown(); n > 0 {
-		add("inlined functions", fmt.Sprintf("the records of %d functions cannot be read", n))
+	if j.unreadable > 0 {
+		add("inlined functions", fmt.Sprintf("the records of %d functions cannot be read", j.unreadable))
 	}
 	res = append(res, j.outside...)
 	gone := map[string]bool{}
@@ -195,6 +196,28 @@ func both(x, y map[string]bool) map[string]bool {
 		u[n] = true
 	}
 	return u
+}
+
+// canAsk says whether some code may find out at run time that a type has this method. Everybody can write an interface with
+// an exported method. For the others the source of the package tells. The compiler also makes functions for the methods of
+// an interface, but no value has an interface as its own type.
+func (w *world) canAsk(name string, pkgs []string) bool {
+	m := name[strings.LastIndexByte(name, '.')+1:]
+	if !w.SourceRead {
+		return true
+	}
+	if w.Interfaces.Types[strings.TrimSuffix(name, "."+m)] {
+		return false
+	}
+	if ast.IsExported(m) {
+		return true
+	}
+	for _, p := range pkgs {
+		if own(name, []string{p}) {
+			return w.Interfaces.Asked[p+"."+m]
+		}
+	}
+	return true
 }
 
 // startUp returns the functions that run when a program with this package starts. The list is in the start-up record of the
