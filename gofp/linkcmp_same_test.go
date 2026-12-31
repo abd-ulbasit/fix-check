@@ -93,6 +93,9 @@ func sameSource(t *testing.T, tc toolchain, o opts) {
 		}
 		if r.Answer == Unknown {
 			byCode[codes(r)]++
+			if strings.Contains(codes(r), "meta") {
+				t.Logf("%s: %v", f.Name, r.Why)
+			}
 		}
 	}
 	if total < 1400 {

@@ -30,7 +30,7 @@ func (c *linkCmp) target(r objfile.Reloc, s uint64) {
 	case call || c.isFunc(t, at):
 		c.funcTarget(t, at, uint64(r.Add), r.Off, r.Type&weakReloc != 0)
 	default:
-		c.data(t, s, r.Off)
+		c.data(dataItem{t: t, addr: s, off: r.Off})
 	}
 }
 

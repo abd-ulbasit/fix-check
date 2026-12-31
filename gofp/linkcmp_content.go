@@ -12,7 +12,7 @@ import (
 func (c *linkCmp) content(it dataItem, def *objfile.Sym) {
 	got, ok := c.read(it.addr, def.Size)
 	if !ok || int64(len(def.Data)) > def.Size {
-		c.doubt("data-content", it.off, "cannot read %d bytes of %s", def.Size, it.t.Name)
+		c.doubt(it.code(), it.off, "cannot read %d bytes of %s", def.Size, it.t.Name)
 		return
 	}
 	if f, _, in := c.p.funcAt(it.addr); in && def.Size > 0 && !def.Kind.IsText() {
@@ -99,8 +99,12 @@ func (c *linkCmp) dataReloc(it dataItem, def *objfile.Sym, r objfile.Reloc, v ui
 		if kind == relMethodOff && !isTypeName(r.Target.Name) {
 			base = c.p.text
 		}
+		code := "type"
+		if it.meta {
+			base, code = it.base, "meta"
+		}
 		if base == 0 {
-			c.doubt("type", it.off, "the start of the types was not found")
+			c.doubt(code, it.off, "the start of what an offset in %s counts from was not found", it.t.Name)
 			return
 		}
 		at = base + uint64(int64(int32(v)))
@@ -116,9 +120,9 @@ func (c *linkCmp) dataReloc(it dataItem, def *objfile.Sym, r objfile.Reloc, v ui
 	case t.Known && c.isFunc(t, at):
 		c.funcTarget(t, at, uint64(r.Add), it.off, weak)
 	case !t.Known:
-		c.doubt("data-content", it.off, "%s points at something without a name", it.t.Name)
+		c.doubt(it.code(), it.off, "%s points at something without a name", it.t.Name)
 	default:
-		c.data(t, at-uint64(r.Add), it.off)
+		c.data(dataItem{t: t, addr: at - uint64(r.Add), off: it.off, meta: it.meta})
 	}
 }
 
@@ -134,7 +138,7 @@ func (c *linkCmp) contentDiffers(it dataItem, def *objfile.Sym, why string) {
 		c.doubt("x-flag", it.off, "%s, and -X may have set it", why)
 		return
 	}
-	c.differ("data-content", it.off, "%s", why)
+	c.differ(it.code(), it.off, "%s", why)
 }
 
 // stringVariable says whether def has the shape of a string variable: what -X can set.

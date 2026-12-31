@@ -16,6 +16,7 @@ import (
 //	data-content D U  a constant, a string, a float or the initial value of a variable differs
 //	inline       D U  other functions were inlined, or at other places
 //	abi          D U  the calling convention (U: body and wrapper share the name and the program hides which is which)
+//	meta         D U  what the runtime knows about the stack: frame size, pointer maps, stack objects (see linkcmp_meta.go)
 //	funcid       D    the runtime treats the function as another special kind
 //	type           U  a type descriptor could not be identified
 //	generic        U  instances of a generic function share one name in the program
@@ -78,6 +79,7 @@ func (c *linkCmp) run() {
 	}
 	c.bytes()
 	c.padding()
+	c.meta()
 	c.drain()
 	c.inline()
 }

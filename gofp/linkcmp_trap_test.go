@@ -192,7 +192,7 @@ func asmTrap() trap {
 func traps() []trap {
 	table := edit("table gets an entry", tableSrc, `"bravo"}`, `"bravo", "charlie"}`, "main.known")
 	entry := edit("table entry changes", tableSrc, `"bravo"}`, `"brave"}`, "main.known")
-	return []trap{
+	return append(metaTraps(),
 		edit("constant", plainSrc, "x*7 + 3", "x*9 + 3", "main.scale"),
 		edit("other function", plainSrc, "return g(x) + 1", "return h(x) + 1", "main.call"),
 		edit("string of equal length", plainSrc, "hello, world", "hello, werld", "main.text"),
@@ -203,8 +203,7 @@ func traps() []trap {
 		edit("generic instance", genericSrc, "show(A(1000)) }", "show(B(1000)) }", "main.use"),
 		edit("generic of another shape", shapeSrc, "sink += size(1000) }", `sink += size("x") }`, "main.use"),
 		edit("type descriptor", typeSrc, "sink = one{n, n} }", "sink = two{n, n} }", "main.box"),
-		table, entry, asmTrap(),
-	}
+		table, entry, asmTrap())
 }
 
 // verdict compares every definition of a function of "before" with every function of that name in the program. Same

@@ -19,6 +19,8 @@ type rawFunc struct {
 	startLine                int32
 	funcID, flag             uint8
 	inlinePC, inlineFuncdata uint32 // 0 and ^0 if there is none
+	args                     uint32
+	pcdata, funcdata         []byte // a view of 4 bytes for each table, see Meta
 }
 
 func (p *Program) rawFunc(off uint64) (r rawFunc, err error) {
@@ -31,7 +33,7 @@ func (p *Program) rawFunc(off uint64) (r rawFunc, err error) {
 		return r, errors.New("function record outside pclntab")
 	}
 	u := func(i int) uint32 { return le.Uint32(h[i:]) }
-	r = rawFunc{nameOff: u(4), pcsp: u(16), pcfile: u(20), pcln: u(24), cuOffset: u(32), startLine: -1,
+	r = rawFunc{nameOff: u(4), args: u(8), pcsp: u(16), pcfile: u(20), pcln: u(24), cuOffset: u(32), startLine: -1,
 		funcID: h[size-4], flag: h[size-3], inlineFuncdata: ^uint32(0)}
 	if size == 44 {
 		r.startLine = int32(u(36))
@@ -44,6 +46,7 @@ func (p *Program) rawFunc(off uint64) (r rawFunc, err error) {
 	if !ok {
 		return r, errors.New("function record outside pclntab")
 	}
+	r.pcdata, r.funcdata = arr[:npc*4], arr[npc*4:]
 	if npc > pcdataInline {
 		r.inlinePC = le.Uint32(arr[pcdataInline*4:])
 	}

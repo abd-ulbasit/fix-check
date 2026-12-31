@@ -11,7 +11,17 @@ import (
 type dataItem struct {
 	t    objfile.Target
 	addr uint64
-	off  int32 // the field of the function that led here
+	off  int32  // the field of the function that led here
+	meta bool   // reached from the metadata of the function, not from its code
+	base uint64 // with meta: what the offsets in it count from. 0: not known
+}
+
+// code is the reason code for content that differs or cannot be read.
+func (it dataItem) code() string {
+	if it.meta {
+		return "meta"
+	}
+	return "data-content"
 }
 
 type seenKey struct {
@@ -23,11 +33,11 @@ type seenKey struct {
 // maxData bounds the data that hangs on one function.
 const maxData = 20000
 
-func (c *linkCmp) data(t objfile.Target, addr uint64, off int32) {
-	k := seenKey{t.Name, definitionOf(t), addr}
+func (c *linkCmp) data(it dataItem) {
+	k := seenKey{it.t.Name, definitionOf(it.t), it.addr}
 	if !c.seen[k] {
 		c.seen[k] = true
-		c.queue = append(c.queue, dataItem{t, addr, off})
+		c.queue = append(c.queue, it)
 	}
 }
 
@@ -166,7 +176,7 @@ func (c *linkCmp) byName(it dataItem) {
 		}
 		return
 	}
-	c.doubt("data-content", it.off, "the content of %s is not at hand", name)
+	c.doubt(it.code(), it.off, "the content of %s is not at hand", name)
 }
 
 // constantOfName reads $f32.3f800000, $f64.…, $i64.… and the like: the name is the value (obj/sym.go Float64Sym).

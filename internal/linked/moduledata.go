@@ -42,6 +42,7 @@ func gofuncWord(minor int) uint64 {
 type module struct {
 	text, etext      uint64
 	gofunc           uint64
+	rodata           uint64 // the word before gofunc in every release
 	funcnames, cutab []byte
 	filetab, pctab   []byte
 	pcln             []byte // _func records; starts with ftab
@@ -73,7 +74,7 @@ func moduleAt(img *image, minor int, md, head uint64) (*module, bool) {
 	}
 	h, _ := img.at(head, headerSize)
 	w := func(i int) uint64 { return le.Uint64(words[i*8:]) }
-	m := &module{text: w(22), etext: w(23), gofunc: w(int(gofuncWord(minor)))}
+	m := &module{text: w(22), etext: w(23), gofunc: w(int(gofuncWord(minor))), rodata: w(int(gofuncWord(minor)) - 1)}
 	// Each slice of moduledata must start where the header says.
 	sliceAt := func(i int, field int, size uint64) ([]byte, bool) {
 		off := le.Uint64(h[32+field*8:])
