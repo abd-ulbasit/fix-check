@@ -76,7 +76,7 @@ The earlier rule looked only at the functions that the fix changes. A second age
 ## Stop rules
 
 1. EKS-D: fewer than half confirmed, or one wrong answer, and the command is not built.
-2. If the library cannot tell the planted traps apart without marking more than 1 in 5 functions of the standard library *unknown* in compiled packages, `reach` is told to keep its own code. The review showed that this limit is easy to meet there. So the same limit also holds for a **stripped program**: of small planted changes in the standard library, at most 1 in 5 may end as *unknown* instead of *different*.
+2. If the library cannot tell the planted traps apart without marking more than 1 in 5 functions of the standard library *unknown* in compiled packages, `reach` is told to keep its own code. The review showed that this limit is easy to meet there. So the same limit also holds for a **stripped program**: of small planted changes in the standard library, at most 1 in 5 may end as *unknown* instead of *different*. **Result, 1 January 2027: met.** In the compiled standard library of Go 1.26.2, 13 of 39,631 functions have something unknown (`lab/gofp/raw/std-amd64.txt`). Of 1,200 planted changes, 832 reached a stripped program (Go 1.18.10 and 1.20.14). All 832 were *different*, none *unknown*, none *same* (`lab/gofp/raw/planted`). This holds for one function that changed. That about half of all unchanged functions are *unknown* in a stripped program is another number, see the README.
 3. If a free tool that does the same is found, say so and stop. Last checked: see `docs/RIVALS.md`.
 
 ## Order
