@@ -107,6 +107,30 @@ jobs:
         with:
           name: answers-go${{ matrix.go }}
           path: log.txt
+  planted:
+    if: inputs.long
+    name: planted changes, go${{ matrix.go }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        go: [1.18.10, 1.20.14]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.26.2
+          cache: false
+      - run: lab/toolchains.sh ${{ matrix.go }}
+      - name: 600 small changes in the standard library against a stripped program
+        run: go run ./lab/gofp/planted "$PWD/.lab/tc/go${{ matrix.go }}" 600 1 planted-go${{ matrix.go }}.tsv 2>&1 | tee planted-go${{ matrix.go }}.txt; exit "${PIPESTATUS[0]}"
+        shell: bash
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: planted-go${{ matrix.go }}
+          path: planted-go*
   mutate:
     if: inputs.mutate != ''
     name: mutate ${{ matrix.part }}
