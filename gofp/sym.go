@@ -20,6 +20,7 @@ type builder struct {
 	tables  map[*objfile.Sym]bool // symbols that functions point at from their aux entries
 	used    map[*objfile.Sym]bool // unnamed objects that are part of some digest
 	inlined map[numbered]string
+	nodes   map[*objfile.Sym]*node // objects that are hashed already
 }
 
 // Auxiliary entries (cmd/internal/goobj): the types that carry meaning for data.

@@ -89,10 +89,19 @@ func (d *decoder) byte() byte {
 	return 0
 }
 
-// count reads the length of a list. Every element takes at least one byte, which bounds what is allocated.
-func (d *decoder) count() int {
+// The fewest bytes that one element of a list takes: a number, a string or a flag is one byte, a digest 32.
+const (
+	leastRecord = 34
+	leastSym    = 41
+	leastRef    = 9
+	leastDoubt  = 4
+)
+
+// count reads the length of a list. More elements than the rest of the record can hold are an error, so a small record
+// cannot ask for much memory.
+func (d *decoder) count(least int) int {
 	n := d.num()
-	if n > uint64(len(d.b)) {
+	if n > uint64(len(d.b)/least) {
 		d.fail()
 		return 0
 	}
@@ -122,7 +131,7 @@ func (d *decoder) digest() (h Digest) {
 
 func (d *decoder) records() []Record {
 	var rs []Record
-	for range d.count() {
+	for n := d.count(leastRecord); n > 0 && d.err == nil; n-- {
 		rs = append(rs, Record{Name: d.str(), Hash: d.digest(), Repeats: d.byte() != 0})
 	}
 	return rs
@@ -135,10 +144,10 @@ func (d *decoder) key() Key {
 func (d *decoder) archive() *Archive {
 	a := &Archive{GoVersion: d.str(), GOOS: d.str(), GOARCH: d.str(), path: d.str(), Hash: d.digest(), rest: d.digest()}
 	a.Foreign, a.Other = d.records(), d.records()
-	for range d.count() {
+	for n := d.count(leastSym); n > 0 && d.err == nil; n-- {
 		a.Syms = append(a.Syms, d.sym())
 	}
-	for range d.count() {
+	for n := d.count(leastSym + 1); n > 0 && d.err == nil; n-- {
 		a.equal = append(a.equal, d.byte() != 0)
 		a.anon = append(a.anon, d.sym())
 	}
@@ -160,16 +169,19 @@ func (d *decoder) sym() *Sym {
 	if d.byte() != 0 {
 		s.Meta, s.Inline, s.Lines, s.LinesNoVersion = d.digest(), d.digest(), d.digest(), d.digest()
 	}
-	if n := d.count(); n > 0 {
+	if n := d.count(leastRef); n > 0 {
 		s.Refs = d.block(n)
 		for i := range s.Refs {
 			s.Refs[i] = Ref{Off: int32(d.int()), Kind: RefKind(d.byte()), Target: d.key(), Add: d.int(),
 				Anon: int(d.num()), Weak: d.byte() != 0, Known: d.byte() != 0}
 		}
 	}
-	for range d.count() {
-		s.Unknown = append(s.Unknown, Doubt{Parts: Parts(d.byte()),
-			Reason: Reason{Code: d.str(), Off: int32(d.int()), Detail: d.str()}})
+	if n := d.count(leastDoubt); n > 0 {
+		s.Unknown = make([]Doubt, n)
+		for i := range s.Unknown {
+			s.Unknown[i] = Doubt{Parts: Parts(d.byte()),
+				Reason: Reason{Code: d.str(), Off: int32(d.int()), Detail: d.str()}}
+		}
 	}
 	return s
 }

@@ -49,32 +49,67 @@ func halves(shape, full []byte) Digest {
 // in the order of first use, so "two pointers to one object" and "two equal objects" give different bytes. It uses a
 // queue and no recursion, so cycles and long chains are no problem.
 type walk struct {
-	b     *builder
-	res   *Sym // collects the doubts
-	part  Parts
-	buf   []byte
 	queue []*objfile.Sym
 	num   map[*objfile.Sym]int
 }
 
+// node is what one definition says by itself. Each object it points at is a mark in buf and an entry in children.
+type node struct {
+	buf      []byte // of the root: everything. Of an object: its hash
+	children []*objfile.Sym
+	doubts   []Reason
+}
+
 // content is the digest of root without its own name.
 func (b *builder) content(root *objfile.Sym, res *Sym, part Parts) Digest {
-	w := &walk{b: b, res: res, part: part, queue: []*objfile.Sym{root}}
-	w.buf = binary.AppendUvarint(nil, uint64(b.minor))
-	var shape []byte
+	w := &walk{queue: []*objfile.Sym{root}, num: map[*objfile.Sym]int{root: 0}}
+	buf := binary.AppendUvarint(nil, uint64(b.minor))
+	shape := shapeOf(buf, root)
 	for i := 0; i < len(w.queue); i++ {
-		at := len(w.buf)
-		w.node(w.queue[i], i == 0)
-		if i == 0 {
-			shape = w.shapeOf(root, at)
+		n := b.object(w.queue[i], i == 0)
+		buf = append(buf, n.buf...)
+		for _, c := range n.children {
+			buf = binary.AppendUvarint(buf, uint64(w.number(c)))
+		}
+		for _, d := range n.doubts {
+			res.doubt(part, d.Code, d.Off, d.Detail)
 		}
 	}
-	return halves(shape, w.buf)
+	return halves(shape, buf)
+}
+
+func (w *walk) number(s *objfile.Sym) int {
+	n, ok := w.num[s]
+	if !ok {
+		n = len(w.queue)
+		w.num[s] = n
+		w.queue = append(w.queue, s)
+	}
+	return n
+}
+
+// object is the node of s. An object is hashed once, however many definitions use it. Otherwise the time is its size
+// times the number of its users.
+func (b *builder) object(s *objfile.Sym, root bool) *node {
+	if root {
+		return b.node(s, true)
+	}
+	n := b.nodes[s]
+	if n == nil {
+		n = b.node(s, false)
+		h := sum(n.buf)
+		n.buf = h[:]
+		if b.nodes == nil {
+			b.nodes = map[*objfile.Sym]*node{}
+		}
+		b.nodes[s] = n
+	}
+	return n
 }
 
 // shapeOf is the part of the root that needs no name.
-func (w *walk) shapeOf(s *objfile.Sym, at int) []byte {
-	shape := appendHeader(append([]byte(nil), w.buf[:at]...), s)
+func shapeOf(start []byte, s *objfile.Sym) []byte {
+	shape := appendHeader(append([]byte(nil), start...), s)
 	for _, r := range s.Relocs {
 		shape = appendReloc(shape, r)
 	}
@@ -103,10 +138,11 @@ func appendReloc(b []byte, r objfile.Reloc) []byte {
 	return binary.AppendVarint(b, r.Add)
 }
 
-func (w *walk) node(s *objfile.Sym, root bool) {
-	w.buf = appendHeader(w.buf, s)
+func (b *builder) node(s *objfile.Sym, root bool) *node {
+	n := &node{}
+	n.buf = appendHeader(n.buf, s)
 	for _, r := range s.Relocs {
-		w.buf = appendReloc(w.buf, r)
+		n.buf = appendReloc(n.buf, r)
 		off := r.Off
 		if !root {
 			off = -1
@@ -115,14 +151,15 @@ func (w *walk) node(s *objfile.Sym, root bool) {
 		if isCall(r.Type) {
 			code = "call"
 		}
-		w.target(r.Target, code, off)
+		b.target(n, r.Target, code, off)
 	}
 	for _, x := range s.Aux {
 		if x.Type == auxGotype || x.Type >= auxWasmFirst && x.Type <= auxWasmLast {
-			w.buf = append(w.buf, x.Type)
-			w.target(x.Target, "data-name", -1)
+			n.buf = append(n.buf, x.Type)
+			b.target(n, x.Target, "data-name", -1)
 		}
 	}
+	return n
 }
 
 // definitionOf is the definition of a target, if it is at hand.
@@ -134,55 +171,47 @@ func definitionOf(t objfile.Target) *objfile.Sym {
 }
 
 // target writes what a reference points at. Never an index, never a number of a positional name.
-func (w *walk) target(t objfile.Target, code string, off int32) {
+func (b *builder) target(n *node, t objfile.Target, code string, off int32) {
 	def := definitionOf(t)
 	switch {
 	case t.Nil:
-		w.buf = append(w.buf, 'n')
+		n.buf = append(n.buf, 'n')
 	case !t.Known:
-		w.buf = append(w.buf, '?')
-		w.res.doubt(w.part, code, off, t.Why)
+		n.buf = append(n.buf, '?')
+		n.doubt(code, off, t.Why)
 	case def != nil && isUnnamed(def) || isPositional(t.Name, false):
-		w.buf = append(w.buf, 'p')
+		n.buf = append(n.buf, 'p')
 		if def == nil {
-			w.res.doubt(w.part, "data-content", off, "the content of "+t.Name+" is not in this archive")
+			n.doubt("data-content", off, "the content of "+t.Name+" is not in this archive")
 			return
 		}
-		w.child(def)
+		b.child(n, def)
 	case t.Static:
 		// Names that are local to a file can repeat, so the content counts too.
-		w.buf = appendString(append(w.buf, 'l'), t.Name)
-		w.buf = appendString(w.buf, w.b.a.path)
-		if w.b.a.path == "" {
-			w.res.doubt(w.part, code, off, "file-local name "+t.Name+" and the package path is not known")
+		n.buf = appendString(append(n.buf, 'l'), t.Name)
+		n.buf = appendString(n.buf, b.a.path)
+		if b.a.path == "" {
+			n.doubt(code, off, "file-local name "+t.Name+" and the package path is not known")
 		}
 		if def != nil {
-			w.child(def)
+			b.child(n, def)
 		}
 	default:
 		abi := byte(noABI)
 		if t.Pkg == "" && t.ABIKnown {
 			abi = byte(abiOf(t.ABI))
 		}
-		w.buf = appendString(append(w.buf, 's', abi), t.Name)
+		n.buf = appendString(append(n.buf, 's', abi), t.Name)
 	}
 }
 
-func (w *walk) child(s *objfile.Sym) {
-	n, ok := w.num[s]
-	if s == w.queue[0] {
-		n, ok = 0, true
-	}
-	w.b.used[s] = true
-	if !ok {
-		if w.num == nil {
-			w.num = map[*objfile.Sym]int{}
-		}
-		n = len(w.queue)
-		w.num[s] = n
-		w.queue = append(w.queue, s)
-	}
-	w.buf = binary.AppendUvarint(w.buf, uint64(n))
+func (b *builder) child(n *node, s *objfile.Sym) {
+	b.used[s] = true
+	n.children = append(n.children, s)
+}
+
+func (n *node) doubt(code string, off int32, detail string) {
+	n.doubts = append(n.doubts, Reason{Code: code, Off: off, Detail: detail})
 }
 
 // refs lists the address fields of s.
