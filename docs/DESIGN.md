@@ -6,7 +6,7 @@
 
 1. **Library `gofp`.** Read compiled Go code, from a finished program or from a compiled package, and answer "is this the same function?" with *same*, *different* or *unknown*, plus the reason.
 2. **One measured question.** When a vendor says "we put the fix for CVE X into our old Go", can this be confirmed from the program alone? Measured on the EKS-D builds of the Kubernetes 1.27 channel. The plan, the list and the rule are in [EKSD-PLAN.md](EKSD-PLAN.md), fixed before any result was seen.
-3. **A small command**, only if that measurement passes.
+3. **A small command**, only if that measurement passes. It did not, see [EKSD-RESULT.md](EKSD-RESULT.md).
 
 **Not in scope:** running exploits; saying that a fix is good; C, Rust or Java; Windows and macOS programs (macOS can come later if `reach` needs it); whether an attacker can reach the code.
 
@@ -75,7 +75,7 @@ The earlier rule looked only at the functions that the fix changes. A second age
 
 ## Stop rules
 
-1. EKS-D: fewer than half confirmed, or one wrong answer, and the command is not built.
+1. EKS-D: fewer than half confirmed, or one wrong answer, and the command is not built. **Result, 1 January 2027: not met.** 0 wrong answers, but 15 of 32 and 17 of 47 claims confirmed. The command is not built ([EKSD-RESULT.md](EKSD-RESULT.md)).
 2. If the library cannot tell the planted traps apart without marking more than 1 in 5 functions of the standard library *unknown* in compiled packages, `reach` is told to keep its own code. The review showed that this limit is easy to meet there. So the same limit also holds for a **stripped program**: of small planted changes in the standard library, at most 1 in 5 may end as *unknown* instead of *different*. **Result, 1 January 2027: met.** In the compiled standard library of Go 1.26.2, 13 of 39,631 functions have something unknown (`lab/gofp/raw/std-amd64.txt`). Of 1,200 planted changes, 832 reached a stripped program (Go 1.18.10 and 1.20.14). All 832 were *different*, none *unknown*, none *same* (`lab/gofp/raw/planted`). This holds for one function that changed. That about half of all unchanged functions are *unknown* in a stripped program is another number, see the README.
 3. If a free tool that does the same is found, say so and stop. Last checked: see `docs/RIVALS.md`.
 

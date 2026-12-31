@@ -2,9 +2,9 @@
 
 A vendor says "this CVE is fixed in our build", but the version number in the program is still the old one. Is the fix really in the compiled Go program?
 
-This repository holds a Go library that compares compiled Go functions by meaning instead of by address, and a measurement that decides whether a command built on it would be worth having. `fix-check` is a working name.
+This repository holds a Go library that compares compiled Go functions by meaning instead of by address, and a measurement that decided whether a command built on it would be worth having. `fix-check` is a working name.
 
-**Status: being built. There is no command yet.** Whether there will be one depends on a [stop rule](docs/EKSD-PLAN.md#the-stop-rule) that was written down before any result.
+**Status: the library works, the command is not built.** A [stop rule](docs/EKSD-PLAN.md#the-stop-rule) written down before any result asked for zero wrong answers and at least half of a vendor's fixes confirmed. The [result](docs/EKSD-RESULT.md): 0 wrong answers, but 15 of 32 fixes confirmed in one set of programs and 17 of 47 in a second one. For the rest the honest answer is "cannot tell".
 
 The code is written by Claude, an AI model, under the direction of the owner of this repository. Reviews are done by other sessions of the same model. Where a review is missing, the list below says so.
 
@@ -31,11 +31,12 @@ linux/amd64 and linux/arm64, programs built with Go 1.18 to 1.27, of which 1.23 
 
 [EKS Distro](https://github.com/aws/eks-distro) is a public build of Kubernetes. Amazon built parts of its 1.27 channel with old Go versions plus backported security fixes. The patch files are public and the programs still record the plain old Go version, so the truth can be known without the tool and without version numbers.
 
+- [docs/EKSD-RESULT.md](docs/EKSD-RESULT.md): the result, why the tool could not tell, and what the numbers do not show.
 - [docs/EKSD-PLAN.md](docs/EKSD-PLAN.md): the question, the truth and the stop rule, and every later change to them with its reason.
-- `lab/eksd/claims.tsv` and `claims2.tsv`: the rows with their right answers. The second set was fixed later and has not been compared with anything yet.
+- `lab/eksd/claims.tsv` and `claims2.tsv`: the rows with their right answers. The second set was fixed later, and nothing was compared with it before the count.
 - `lab/eksd/raw/`: raw output, also of an early run with a throwaway tool that fails the stop rule.
 
-There is no result that counts yet. While the library was being built it was run on the first set and changed afterwards, so the first set is not a blind test of it. That is why there is a second set. The raw output of that run is in `lab/eksd/raw/development/`. It has no rows for the two kubelet programs.
+While the library was being built it was run on the first set and changed afterwards, so the first set is not a blind test of it. That is why there is a second set. The raw output of that run is in `lab/eksd/raw/development/`. It has no rows for the two kubelet programs.
 
 To repeat it on linux/amd64 (needs Go 1.26, `git`, `jq`, `curl`, `python3` and a logged-in `gh`):
 
