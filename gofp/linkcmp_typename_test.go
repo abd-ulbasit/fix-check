@@ -1,9 +1,14 @@
 package gofp
 
 import (
+	"debug/elf"
 	"fmt"
+	"os"
+	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"fixcheck/internal/objfile"
 )
@@ -106,5 +111,69 @@ func TestTypeNameOfNothing(t *testing.T) {
 	}
 	if s, ok := b.p.typeName(0); ok {
 		t.Errorf("a type at address 0: %q", s)
+	}
+}
+
+// In a crafted file a type can hold itself, twice or 64 times. The walk must end soon.
+func TestTypeNameInCircles(t *testing.T) {
+	b := lcLocal(t).build(t, opts{arch: "amd64"}, map[string]string{"main.go": `package main
+
+var room = [3][80]uint64{{1}, {1}, {1}}
+
+func main() { println(room[len(room)-1][3]) }
+`})
+	f, err := elf.Open(b.path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer f.Close()
+	syms, err := f.Symbols()
+	if err != nil {
+		t.Fatal(err)
+	}
+	i := slices.IndexFunc(syms, func(s elf.Symbol) bool { return s.Name == "main.room" })
+	if i < 0 {
+		t.Fatal("no main.room")
+	}
+	room, sec := syms[i].Value, f.Sections[syms[i].Section]
+	file, err := os.ReadFile(b.path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Word 2 holds the kind in its last byte. A map has its key at word 6 and its element at word 7, a pointer its element
+	// at word 6, and a function 64 parameters from word 7 on.
+	for k, words := range []map[int]uint64{{6: 0, 7: 0}, {6: 0}, {6: 64}} {
+		at := room + uint64(k)*640
+		set := func(word int, v uint64) { le.PutUint64(file[at-sec.Addr+sec.Offset+uint64(word)*8:], v) }
+		set(2, []uint64{kindMap, kindPointer, kindFunc}[k]<<56)
+		for w, v := range words {
+			if v == 0 {
+				v = at
+			}
+			set(w, v)
+		}
+		for w := 7; k == 2 && w < 7+64; w++ {
+			set(w, at)
+		}
+	}
+	crafted := filepath.Join(t.TempDir(), "crafted")
+	if err := os.WriteFile(crafted, file, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	p, err := OpenProgram(crafted)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for k := range uint64(3) {
+		if head, ok := p.lp.Bytes(room+k*640, 24); !ok || head[23] == 0 {
+			t.Fatalf("type %d was not written: %v %v", k, head, ok)
+		}
+		start := time.Now()
+		if name, ok := p.typeName(room + k*640); ok {
+			t.Errorf("type %d has the name %.80q", k, name)
+		}
+		if d := time.Since(start); d > time.Second {
+			t.Errorf("type %d: %v", k, d)
+		}
 	}
 }

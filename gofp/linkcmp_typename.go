@@ -17,16 +17,23 @@ const (
 	kindSlice, kindStruct, kindUnsafePointer, kindMask    = 23, 25, 26, 0x1f
 )
 
-// typeDepth is enough for every type that people write, and ends a circle in a damaged file.
-const typeDepth = 32
+// typeSteps is enough for every type that people write. It bounds the whole walk and not only its depth: in a crafted file
+// a map type can be its own key and its own element, and each level would double the work.
+const typeSteps = 256
 
 // typeName returns the name that the compiler gives the type at addr, without "type:". It is not ok for types whose name
 // says too little or cannot be put together again: local types, structs, and interfaces with methods.
-func (p *Program) typeName(addr uint64) (string, bool) { return p.typeNameDeep(addr, typeDepth) }
+func (p *Program) typeName(addr uint64) (string, bool) {
+	steps := typeSteps
+	return p.typeNameIn(addr, &steps)
+}
 
-func (p *Program) typeNameDeep(addr uint64, depth int) (string, bool) {
+func (p *Program) typeNameIn(addr uint64, steps *int) (string, bool) {
+	if *steps--; *steps < 0 {
+		return "", false
+	}
 	head, ok := p.lp.Bytes(addr, 48)
-	if !ok || depth == 0 || addr == 0 {
+	if !ok {
 		return "", false
 	}
 	kind := int(head[23] & kindMask)
@@ -38,7 +45,7 @@ func (p *Program) typeNameDeep(addr uint64, depth int) (string, bool) {
 		if !ok {
 			return "", false
 		}
-		return p.typeNameDeep(le.Uint64(b), depth-1)
+		return p.typeNameIn(le.Uint64(b), steps)
 	}
 	switch kind {
 	case kindPointer:
@@ -55,11 +62,14 @@ func (p *Program) typeNameDeep(addr uint64, depth int) (string, bool) {
 		}
 		return fmt.Sprintf("[%d]%s", le.Uint64(n), e), true
 	case kindMap:
-		k, ok1 := part(48)
-		e, ok2 := part(56)
-		return "map[" + k + "]" + e, ok1 && ok2
+		k, ok := part(48)
+		if !ok {
+			return "", false
+		}
+		e, ok := part(56)
+		return "map[" + k + "]" + e, ok
 	case kindFunc:
-		return p.funcType(addr, head[20], depth)
+		return p.funcType(addr, head[20], steps)
 	}
 	text, ok := p.typeString(addr)
 	return text, ok && plainType(text)
@@ -115,7 +125,7 @@ func looksLikePath(path, pkg string) bool {
 }
 
 // funcType reads the parameters: their number is at 48, that of the results at 50, with the top bit for "...".
-func (p *Program) funcType(addr uint64, flags byte, depth int) (string, bool) {
+func (p *Program) funcType(addr uint64, flags byte, steps *int) (string, bool) {
 	b, ok := p.lp.Bytes(addr+48, 4)
 	if !ok || flags&tflagUncommon != 0 {
 		return "", false
@@ -132,7 +142,7 @@ func (p *Program) funcType(addr uint64, flags byte, depth int) (string, bool) {
 	}
 	names := make([]string, in+out)
 	for i := range names {
-		if names[i], ok = p.typeNameDeep(le.Uint64(list[i*8:]), depth-1); !ok {
+		if names[i], ok = p.typeNameIn(le.Uint64(list[i*8:]), steps); !ok {
 			return "", false
 		}
 	}
