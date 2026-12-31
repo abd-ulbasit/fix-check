@@ -183,6 +183,7 @@ func TestRefusals(t *testing.T) {
 		"record name":    func(d []byte) { put(d, dataOff+gofuncAt+4, 42) },
 		"record call":    func(d []byte) { put(d, dataOff+gofuncAt+8, 16) },
 		"record loop":    func(d []byte) { put(d, dataOff+gofuncAt+8, 12) },
+		"text symbol":    func(d []byte) { put64(d, symbolAt(d, "runtime.text")+8, fakeText+1) },
 		"go:func symbol": func(d []byte) {
 			i := bytes.Index(d, []byte("main..inittask"))
 			copy(d[i:], "go:func.*\x00")
