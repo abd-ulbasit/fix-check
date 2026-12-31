@@ -84,7 +84,9 @@ func (a *Archive) SetPath(importPath string) {
 }
 
 // Resolve gives references by number into other packages their ABI and name. dep returns the archive of an import
-// path from the same build, or nil. Content digests do not change for the ABI, see sym_content.go.
+// path (plain, as in an import) from the same build, or nil. References by name get their definition, for
+// CompareLinked. A package that is part of two programs needs a call for each: the last one counts for names.
+// Content digests do not change for the ABI, see sym_content.go.
 func (a *Archive) Resolve(dep func(path string) *Archive) error {
 	if a.src == nil {
 		return fmt.Errorf("resolving %s: a decoded archive has no relocations left to follow", a.path)

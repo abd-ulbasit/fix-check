@@ -134,11 +134,13 @@ func TestInstanceByBody(t *testing.T) {
 		}
 	}
 	f := b.p.Named("main.under[go.shape.int64]")[0]
+	hideInstances(b.p)
 	run := func(name string, depth int) string {
-		c := &linkCmp{p: b.p, f: f, s: int64s, seen: map[seenKey]bool{}, depth: depth}
+		c := &linkCmp{p: b.p, f: b.p.Named("main.use")[0], s: b.pkgs["main"].Named("main.use")[0], depth: depth}
 		c.instance(objfile.Target{Name: name, Known: true}, f, 0)
 		return codes(c.result())
 	}
+	// The instance for uint64 is another function of the program, so that this one is not it can be proven.
 	for name, want := range map[string]string{int64s.Key.Name: "", uint64s.Key.Name: "call",
 		"main.under[go.shape.int32]": "generic"} {
 		if got := run(name, 0); got != want {
@@ -147,5 +149,9 @@ func TestInstanceByBody(t *testing.T) {
 	}
 	if got := run(int64s.Key.Name, maxDepth); got != "generic" {
 		t.Errorf("too deep: %q", got)
+	}
+	b.p.named[f.Name] = []*LinkedFunc{f}
+	if got := run(uint64s.Key.Name, 0); got != "generic" {
+		t.Errorf("no other function has this name: %q", got)
 	}
 }

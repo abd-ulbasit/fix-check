@@ -63,11 +63,12 @@ func (r *resolver) check(a *Archive) error {
 
 // target resolves one reference. A missing package leaves it as it was.
 func (r *resolver) target(t *Target) error {
-	if t.Dep != nil {
+	if t.Pkg == "" {
+		// Looked up again each time: a name can mean another definition in the next program.
+		t.Dep = r.byName(t)
 		return nil
 	}
-	if t.Pkg == "" {
-		t.Dep = r.byName(t)
+	if t.Dep != nil {
 		return nil
 	}
 	d := r.dep(t.Pkg)

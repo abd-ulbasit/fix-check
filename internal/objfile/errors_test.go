@@ -292,3 +292,18 @@ func TestExported(t *testing.T) {
 		}
 	}
 }
+
+// A package can be part of several programs. The runtime names main..inittask, and that is another one in each of them.
+func TestResolveAgain(t *testing.T) {
+	target := Target{Name: "main..inittask", Known: true}
+	a := &Archive{Syms: []*Sym{{Name: "runtime.main", Relocs: []Reloc{{Target: target}}}}}
+	for i := range 2 {
+		def := &Sym{Name: "main..inittask", Data: []byte{byte(i)}}
+		if err := a.Resolve(func(string) *Archive { return &Archive{Syms: []*Sym{def}} }); err != nil {
+			t.Fatal(err)
+		}
+		if got := a.Syms[0].Relocs[0].Target.Dep; got != def {
+			t.Errorf("program %d: %+v", i, got)
+		}
+	}
+}

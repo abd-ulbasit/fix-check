@@ -19,7 +19,7 @@ import (
 //	meta         D U  what the runtime knows about the stack: frame size, pointer maps, stack objects (see linkcmp_meta.go)
 //	funcid       D    the runtime treats the function as another special kind
 //	type           U  a type descriptor could not be identified
-//	generic        U  instances of a generic function share one name in the program
+//	generic        U  instances of a generic function share one name in the program (see linkcmp_generic.go)
 //	local          U  functions local to one file share one name
 //	x-flag         U  a string variable differs, but -X may have set it and the build does not record its flags
 //	reloc          U  a relocation type that is not in the table for this Go version, or a form not understood
@@ -40,7 +40,8 @@ type linkCmp struct {
 	queue         []dataItem
 	seen          map[seenKey]bool
 	pairs         []varRef
-	depth         int // of generic bodies compared inside one another
+	bodies        map[genericBody]Result // of generic functions, shared by all comparisons inside this one
+	depth         int                    // of generic bodies compared inside one another
 }
 
 // CompareLinked says whether f is the function s of a package that was built with the same Go version and settings.
