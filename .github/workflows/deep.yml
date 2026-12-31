@@ -4,8 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       minutes:
-        description: Minutes per fuzz test
+        description: Minutes per fuzz test, 0 for none
         default: "15"
+      long:
+        description: Whole standard library, every byte, old Go versions
+        type: boolean
+        default: true
       mutate:
         description: Package for mutation tests, empty for none
         default: internal/verdict
@@ -24,6 +28,7 @@ jobs:
           grep -rHo --include='*_test.go' '^func Fuzz[A-Za-z0-9_]*' . | sed -E 's#^\./(.*)/[^/]*:func (.*)#{"pkg":"\1","name":"\2"}#' | jq -sc . > fuzz.json
           cat fuzz.json; echo "fuzz=$(cat fuzz.json)" >> "$GITHUB_OUTPUT"
   fuzz:
+    if: inputs.minutes != '0'
     needs: list
     name: ${{ matrix.f.name }}
     runs-on: ubuntu-24.04
@@ -46,6 +51,7 @@ jobs:
           name: fuzz-${{ matrix.f.name }}
           path: "**/testdata/fuzz"
   long:
+    if: inputs.long
     name: ${{ matrix.name }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -57,7 +63,7 @@ jobs:
           - {name: std amd64, env: GOFP_STD=amd64, run: "TestStd$"}
           - {name: std arm64, env: GOFP_STD=arm64, run: "TestStd$"}
           - {name: every byte, env: GOFP_ALLBYTES=1, run: "TestFlippedByte"}
-          - {name: old Go versions, env: FIXCHECK_SLOW=1, run: "TestSameSource|TestTraps|TestSwapped|TestSpeed|TestPointerToThis|TestGenericInstances|TestUnnamedCycle"}
+          - {name: old Go versions, env: FIXCHECK_SLOW=1, run: "TestSameSource|TestTraps|TestSwapped|TestSpeed|TestPointerToThis|TestGenericInstances|TestUnnamedCycle|TestTypeNames"}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
@@ -80,16 +86,16 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: 5
+      max-parallel: 6
       matrix:
-        part: [1, 2, 3, 4, 5]
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: 1.26.2
           cache: false
-      - run: python3 -I lab/mutate.py ${{ inputs.mutate }} mutate-${{ matrix.part }}.tsv ${{ matrix.part }}/5
+      - run: python3 -I lab/mutate.py ${{ inputs.mutate }} mutate-${{ matrix.part }}.tsv ${{ matrix.part }}/8
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
