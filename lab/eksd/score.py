@@ -17,7 +17,10 @@ for (g, c), d in claims.items():
     if (g, c) not in ans: continue
     for p, a in ans[g, c].items():
         inside = d['ap'] and p in d['progs']
-        if d['truth'] == 'partly' or a == 'cannot tell': continue
+        if a == 'cannot tell': continue
+        if d['truth'] == 'partly':   # some of the fix, or one of two copies: "fixed" is wrong
+            if a == 'fixed': wrong.append((g, p, c, 'tool: fixed', 'truth: partly (' + d['why'] + ')', note[g, c, p][2][:300]))
+            continue
         if inside: bad = a != d['truth']
         else: bad = a in ('fixed', 'vulnerable')
         if bad: wrong.append((g, p, c, 'tool: ' + a, 'truth: ' + (d['truth'] if inside else 'not in the program (' + d['why'] + ')'), note[g, c, p][2][:300]))

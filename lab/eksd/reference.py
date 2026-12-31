@@ -33,6 +33,18 @@ def fix_of(ver, cve):
         cs = [c for c in branch(b) if cve in c[3] and c[1] >= BASE[ver] and os.path.exists(f'{L}/patches/{c[0]}.patch')]
         if cs: return b, cs
     return None, []
+def database(cve):
+    """what the Go vulnerability database says about a flaw: the systems for which it counts (empty: all), and the packages outside
+    of Go that hold the same code"""
+    idx = {a: v['id'] for v in json.load(open(f'{L}/osv/index.json')) for a in v.get('aliases', [])}
+    if cve not in idx: return [], []
+    d = json.load(open(f'{L}/osv/{idx[cve]}.json')); s, o = set(), set()
+    for a in d['affected']:
+        for i in a.get('ecosystem_specific', {}).get('imports', []):
+            s |= set(i.get('goos') or ['all'])
+            if a['package']['name'] not in ('stdlib', 'toolchain'): o.add(i['path'])
+    if re.search(r'\bon Windows\b', d.get('summary', '')): s = {'windows'}
+    return [] if 'all' in s else sorted(s), sorted(o)
 LK, LOCKS = threading.Lock(), {}
 def tree(ver, shas):
     """official source of the touched files with these commits applied in order. Returns (overlay file, packages) or (None, reason)"""
@@ -76,20 +88,20 @@ def kubelet(ver, st):
     shutil.rmtree(d, ignore_errors=True); os.makedirs(d + '/pkg/volume/git_repo'); shutil.copy(f'{src}/{f}', f'{d}/{f}')
     x = [q for q in re.split(r'(?m)^(?=diff --git )', open(f'{L}/patches/k8s-6622b002f70a.patch').read()) if ' b/' + f in q][0]; open(d + '/p.diff', 'w').write(x)
     r = sh(['patch', '-p1', '--batch', '-N', '--no-backup-if-mismatch', '-F2', '-i', 'p.diff'], cwd=d)
-    if r.returncode: return [], [], [pkg], log + ['6622b002f7 does not apply; 0 of 1 contexts built']
+    if r.returncode: return [], [pkg], log + ['6622b002f7 does not apply; 0 of 1 contexts built']
     json.dump({'Replace': {f'{src}/{f}': f'{d}/{f}'}}, open(d + '/overlay.json', 'w'))
     o1, r1 = build(ver, '', [pkg], st, src); o2, r2 = build(ver, d + '/overlay.json', [pkg], st, src)
-    if not o1 or not o2: return [], [], [pkg], log + [(r1 or r2)[:300], '0 of 1 contexts built']
-    return o1, o2, [pkg], log + ['1 of 1 contexts built, 0 other commits']
+    if not o1 or not o2: return [], [pkg], log + [(r1 or r2)[:300], '0 of 1 contexts built']
+    return [dict(name='official source', before=o1, after=o2)], [pkg], log + ['1 of 1 contexts built, 0 other commits']
 def variants(ver, cve, st):
-    """-> (before archives, after archives, packages, log)"""
+    """-> (contexts, packages, log). A context is dict(name, before archives, after archives)"""
     if cve == 'CVE-2024-10220': return kubelet(ver, st)
     b, fix = fix_of(ver, cve)
-    if not fix: return [], [], [], ['no upstream fix on a tested branch']
+    if not fix: return [], [], ['no upstream fix on a tested branch']
     fs = {f for c in fix for f in parts(c[0])}; pk = sorted({os.path.dirname(f)[4:] for f in fs}); log = [b + ' ' + ' '.join(c[0][:10] for c in fix)]
-    if not fs: return [], [], [], log + ['the fix only touches cmd/']
+    if not fs: return [], [], log + ['the fix only touches cmd/']
     order = {c[0]: i for i, c in enumerate(branch(b))}; K = contexts(ver, b, fix); sets = [[]] + [[k] for k in K] + [K[:i] for i in range(2, len(K) + 1)]
-    seen, B, A = set(), [], []; exist = [p for p in pk if os.path.isdir(f'{L}/tc/go{ver}/src/{p}')]
+    seen, C = set(), []; exist = [p for p in pk if os.path.isdir(f'{L}/tc/go{ver}/src/{p}')]
     for s in sets:
         w = sorted(s + [c[0] for c in fix], key=order.get)
         if tuple(w) in seen: continue
@@ -97,5 +109,5 @@ def variants(ver, cve, st):
         if o1 is None or o2 is None: log.append(f'context {[x[:8] for x in s]}: {e1 or e2}'); continue
         x, r1 = build(ver, o1, exist, st); y, r2 = build(ver, o2, pk, st)
         if not x or not y: log.append(f'context {[q[:8] for q in s]}: {(r1 or r2)[:200]}'); continue
-        B += x; A += y
-    log.append(f'{len(A) // max(1, len(pk))} of {len(seen)} contexts built, {len(K)} other commits'); return B, A, pk, log
+        C.append(dict(name='+'.join(q[:8] for q in s) or 'official source', before=x, after=y))
+    log.append(f'{len(C)} of {len(seen)} contexts built, {len(K)} other commits'); return C, pk, log

@@ -8,7 +8,7 @@ Writes claims.tsv. Shares no code with the tool."""
 import subprocess, os, re, json, sys, shutil, glob, tempfile
 H = os.path.dirname(os.path.abspath(__file__)); L = os.path.normpath(H + '/../../.lab')
 # group: folder of programs, Go version, vendor patch folder, how many of its patches were current, published
-G = [('coredns-2', '1.18.10', 'go1.18', 9), ('cni-5', '1.18.10', 'go1.18', 12),
+G = [('coredns-2', '1.18.10', 'go1.18', 9), ('cni-4', '1.18.10', 'go1.18', 12),
      ('coredns-12', '1.19.12', 'go1.19', 2),
      ('etcd-17', '1.19.13', 'go1.19', 5), ('snap-17', '1.19.13', 'go1.19', 5), ('iam-18', '1.19.13', 'go1.19', 5),
      ('metrics-21', '1.19.13', 'go1.19', 8), ('etcd-29', '1.20.14', 'go1.20', 6), ('cni-40', '1.20.14', 'go1.20', 6),
@@ -106,6 +106,30 @@ def texts(p):
     """every NUL-ended text in the file that could be a function name"""
     return {x.decode('latin1') for x in re.findall(rb'(?<=\0)[!-~\x80-\xff]{3,400}(?=\0)', open(p, 'rb').read())}
 def inside(data, fn): return fn in data
+def recorded(p):
+    """what the program says about itself: Go version, and for each module its version and checksum"""
+    t = sh(['/opt/homebrew/bin/go', 'version', '-m', p]).stdout; mods = {}; last = None
+    for l in t.split('\n'):
+        c = l.strip().split('\t')
+        if c[0] == 'dep': last = c[1]; mods[last] = (c[2], c[3] if len(c) > 3 else '')
+        elif c[0] == '=>' and last: mods[last] = (c[2], c[3] if len(c) > 3 else '')
+    return re.search(r': go(\S+)', t)[1], mods
+def num(v): return tuple(int(x) for x in re.match(r'v?(\d+)\.(\d+)\.(\d+)', v).groups())
+def other_copies(cve, p, names):
+    """the same flaw in a module next to the standard library. The checksum in the program shows that it is the official module,
+    so its version says which source it is. Returns (still vulnerable, already fixed)"""
+    i = IDX.get(cve); old, new = [], []; mods = recorded(p)[1]
+    for a in json.load(open(f'{L}/osv/{i}.json'))['affected'] if i else []:
+        m = a['package']['name']
+        if m in ('stdlib', 'toolchain') or m not in mods: continue
+        pk = [x['path'] for x in a['ecosystem_specific']['imports']]
+        if not any(n.startswith(q + '.') for q in pk for n in names): continue
+        v, h = mods[m]; ev = a['ranges'][0]['events']; bad = False
+        for e in ev:
+            if 'introduced' in e and (e['introduced'] == '0' or num(v) >= num(e['introduced'])): bad = True
+            if 'fixed' in e and num(v) >= num(e['fixed']): bad = False
+        (old if bad else new).append(f'{m} {v}' + ('' if h else ' (no checksum)'))
+    return old, new
 def kubelet():
     """the one Kubernetes claim: the vendor's patch 0013 is in release 40 and not in release 33. Its one changed function must be in the program"""
     fn = 'k8s.io/kubernetes/pkg/volume/git_repo.validateVolume'
@@ -120,6 +144,8 @@ if __name__ == '__main__':
         ps = sorted(p for p in glob.glob(f'{L}/prog/{g}/*') if not p.endswith(('.txt', '.json')))
         if not ps: print('no programs yet:', g); continue
         blobs = {os.path.basename(p): texts(p) for p in ps}
+        for p in ps:
+            if recorded(p)[0] != ver: sys.exit(f'{p} was built with {recorded(p)[0]}, the table says {ver}')
         full = len(patches(d, 99)); ch = memo.setdefault((ver, d), changed(ver, d, full)); byc = {}
         for i, p in enumerate(patches(d, 99)):
             cs, fs, names = ch[os.path.basename(p)]
@@ -136,6 +162,9 @@ if __name__ == '__main__':
             elif o is not None and 'any' not in o and 'linux' not in o: ap, why = 'no', 'counts only on ' + ','.join(o)
             elif not hit: ap, why = 'no', 'no changed function in the program'
             else: ap, why = 'yes', ''
+            if ap == 'yes' and truth == 'fixed':
+                old = sorted({x for p in ps for x in other_copies(c, p, blobs[os.path.basename(p)])[0]})
+                if old: truth, ap, why = 'partly', 'no', 'Go is patched, but a second copy is not: ' + ', '.join(old)
             out.write('\t'.join(['patch' if n else 'before', g, ver, c, truth, ap, why, ','.join(hit), ';'.join(sorted({f for h in hit.values() for f in h}))]) + '\n')
         for c, shas in sorted(later(ver).items()):
             if c in byc: continue

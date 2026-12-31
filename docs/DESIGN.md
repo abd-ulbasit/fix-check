@@ -1,6 +1,6 @@
 # Design
 
-31 December 2026. Written before the code. Choices marked (choice) were made by the session that owns this project, not by the owner.
+31 December 2026. Written before the code, changed after a review the same day (`docs/review/design-attack.md`). Choices marked (choice) were made by the session that owns this project, not by the owner.
 
 ## Goal
 
@@ -44,19 +44,21 @@ The linker replaces names by addresses. The same function has other bytes in eve
 
 ## From functions to an answer
 
-A fix is a public upstream patch. The reference is built from source with the Go version and settings that the program itself records.
+A fix is a public upstream patch plus its entry in the Go vulnerability database. The reference is built from source with the Go version and settings that the program itself records.
 
-1. **Contexts.** Vendors stack patches. So a function is built many times: plain source, plus each upstream change to the same files, one at a time and in order of date. Each of these exists **without** and **with** the fix.
-2. A function the fix changes is evidence only if it can tell the two groups apart. If the program's copy equals versions **with** the fix only, it says "after". If it equals versions **without** the fix only, it says "before". If both, nothing. If none, "neither".
-3. **Fixed**: at least one "after", no "before", no "neither". **Vulnerable**: the reverse. **Not in this program**: none of the changed functions is there, not even inlined, or the fix changes no code for this system. **Cannot tell**: everything else, with the reason.
-4. Only functions of the packages that the fix changes count. A shared generated helper once gave a wrong "fixed".
-
-An unknown in a reference (for example, data without a name) never decides. If it is the only difference between with and without, the function says nothing.
+1. **System.** If the database says that the flaw counts only on other systems: **not in this program**.
+2. **Contexts.** Vendors stack patches. So a package is built many times: plain source, plus each upstream change to the same files, one at a time and in order of date. Each of these exists **without** and **with** the fix.
+3. **What changed.** Functions of the fixed packages whose code differs between without and with. Also functions that use a variable whose start value differs. Shared generated helpers do not count: one of them once gave a wrong "fixed".
+4. **Sides.** If the program's copy equals versions **with** the fix only, it says "after". **Without** only: "before". Both: "undecided". None: "neither". A name that a stripped program does not hold is no contradiction, but the other side has to be contradicted for certain.
+5. **Fixed** needs all of this: at least one "after"; no "before", "neither" or "undecided"; every place where a changed function was inlined is itself decided; no second copy of the flawed code (a module next to the standard library) that was not judged; no setting in the program that switches the fix off (a GODEBUG name that the fixed code reads).
+6. **Vulnerable**: at least one "before", no "after", no "neither". It means "the upstream fix is not in this program". A vendor who solved it in another way, or in another place, cannot be seen. The reason says so.
+7. **Not in this program**: no function of the changed packages is there, not even inlined. If the package is there and only the changed functions are not, the answer is "cannot tell": a changed constant or a tiny inlined function leaves no trace.
+8. **Cannot tell**: everything else, with the reason.
 
 ## Stop rules
 
 1. EKS-D: fewer than half confirmed, or one wrong answer, and the command is not built.
-2. If the library cannot tell the planted traps apart without marking more than 1 in 5 functions of the standard library *unknown* in compiled packages, `reach` is told to keep its own code.
+2. If the library cannot tell the planted traps apart without marking more than 1 in 5 functions of the standard library *unknown* in compiled packages, `reach` is told to keep its own code. The review showed that this limit is easy to meet there. So the same limit also holds for a **stripped program**: of small planted changes in the standard library, at most 1 in 5 may end as *unknown* instead of *different*.
 3. If a free tool that does the same is found, say so and stop. Last checked: see `docs/RIVALS.md`.
 
 ## Order

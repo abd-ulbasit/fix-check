@@ -1,0 +1,121 @@
+group	cve	truth	answers
+coredns-2	CVE-2022-41724	fixed (patch)	fixed 
+coredns-2	CVE-2022-41725	fixed (patch)	cannot tell    <- NO-REFERENCE go1.19 5c55ac9bf1; context []: 5c55ac9bf1 does not apply: multipart.go.rej; context ['d6759e7a']: 5c55ac9bf1 does not apply: multipart.go.rej; context ['ef41a4e 
+coredns-2	CVE-2023-24534	fixed (patch)	cannot tell    <- PARTLY-FIXED? go1.19 d6759e7a05; context ['5c55ac9b']: 5c55ac9bf1 does not apply: multipart.go.rej; context ['7a359a65']: 7a359a651c does not apply: formdata.go.rej,reader.go PARTLY-FIXED? before=0 after=1 neither=1 notlinked=3 either=0 | B:  | A: net/textproto.(*Reader).upcomingHeaderKeys | N: net/textproto.(*Reader).ReadMIMEHeader (shorter (63 < 1231) / shorter (63 < 1263))
+coredns-2	CVE-2023-24536	fixed (patch)	cannot tell    <- NO-REFERENCE go1.19 ef41a4e2fa 7a359a651c 7917b5f312; context []: ef41a4e2fa does not apply: formdata.go.rej; context ['5c55ac9b']: 5c55ac9bf1 does not apply: multipart.go.r 
+coredns-2	CVE-2023-24539	vulnerable (patch)	vulnerable 
+coredns-2	CVE-2023-24540	vulnerable (patch)	vulnerable 
+coredns-2	CVE-2023-29400	vulnerable (patch)	vulnerable 
+coredns-2	CVE-2023-29403	vulnerable (patch)	cannot tell    <- NO-REFERENCE go1.19 a7b1cd452d; context []: a7b1cd452d is already in go1.18.10; context ['130a7f8e']: 130a7f8e8d does not apply: rlimit.go.rej,rlimit_darwin.go.rej,rlimit_st 
+coredns-2	CVE-2023-29406	vulnerable (patch)	cannot tell    <- NO-REFERENCE go1.19 5fa6923b1e; context []: 5fa6923b1e does not apply: request.go.rej; context ['c08a5fa4']: c08a5fa413 does not apply: request.go.rej; 0 of 2 contexts built 
+coredns-2	CVE-2023-29409	vulnerable (patch)	vulnerable 
+coredns-2	CVE-2023-24538	vulnerable (never)	vulnerable 
+coredns-2	CVE-2023-39318	vulnerable (never)	cannot tell    <- NO-REFERENCE go1.20 023b542edf; context []: 023b542edf does not apply: state_string.go.rej,transition.go.rej; context ['20374d1d']: build: # html/template ~ 
+coredns-2	CVE-2023-39319	vulnerable (never)	cannot tell    <- NO-REFERENCE go1.20 2070531d2f; context []: build: # html/template .lab/ov/1.18.10-a1208cb0f46622f1/src/html/template/context.go:177:35: unde 
+coredns-2	CVE-2023-39325	vulnerable (never)	cannot tell    <- NO-REFERENCE go1.20 e175f27f58 c8fdffb790; context []: e175f27f58 does not apply: h2_bundle.go.rej; context ['998fdce3']: e175f27f58 does not apply: h2_bundle.go.rej; 0 of 2 
+coredns-2	CVE-2023-39326	vulnerable (never)	vulnerable 
+coredns-2	CVE-2023-45288	vulnerable (never)	vulnerable 
+coredns-2	CVE-2023-45289	vulnerable (never)	vulnerable 
+coredns-2	CVE-2023-45290	vulnerable (never)	cannot tell    <- NO-REFERENCE go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits 
+coredns-2	CVE-2024-24783	vulnerable (never)	cannot tell    <- NO-REFERENCE go1.21 be5b52bea6; context []: be5b52bea6 does not apply: verify.go.rej; 0 of 1 contexts built, 0 other commits 
+coredns-2	CVE-2024-24790	vulnerable (never)	vulnerable 
+coredns-12	CVE-2023-39318	fixed (patch)	fixed 
+coredns-12	CVE-2023-39319	fixed (patch)	fixed 
+coredns-12	CVE-2023-39325	vulnerable (patch)	cannot tell    <- NO-REFERENCE go1.20 e175f27f58 c8fdffb790; context []: e175f27f58 does not apply: h2_bundle.go.rej; context ['998fdce3']: e175f27f58 does not apply: h2_bundle.go.rej; 0 of 2 
+coredns-12	CVE-2023-39326	vulnerable (patch)	vulnerable 
+coredns-12	CVE-2023-45288	vulnerable (never)	vulnerable 
+coredns-12	CVE-2023-45289	vulnerable (never)	vulnerable 
+coredns-12	CVE-2023-45290	vulnerable (never)	cannot tell    <- NO-REFERENCE go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits 
+coredns-12	CVE-2024-24783	vulnerable (never)	vulnerable 
+coredns-12	CVE-2024-24790	vulnerable (never)	vulnerable 
+etcd-17	CVE-2023-39318	fixed (patch)	fixed 
+etcd-17	CVE-2023-39319	fixed (patch)	fixed 
+etcd-17	CVE-2023-39326	vulnerable (patch)	vulnerable 
+etcd-17	CVE-2023-45288	vulnerable (never)	vulnerable 
+etcd-17	CVE-2023-45289	vulnerable (never)	vulnerable 
+etcd-17	CVE-2023-45290	vulnerable (never)	cannot tell    <- NO-REFERENCE go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits  // NO-REFERENCE go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits 
+etcd-17	CVE-2024-24783	vulnerable (never)	vulnerable 
+etcd-17	CVE-2024-24790	vulnerable (never)	vulnerable 
+snap-17	CVE-2023-39325	fixed (patch)	cannot tell    <- NO-REFERENCE go1.20 e175f27f58 c8fdffb790; context []: e175f27f58 does not apply: h2_bundle.go.rej; context ['998fdce3']: e175f27f58 does not apply: h2_bundle.go.rej; 0 of 2 
+snap-17	CVE-2023-39326	vulnerable (patch)	vulnerable 
+snap-17	CVE-2023-45288	vulnerable (never)	vulnerable 
+snap-17	CVE-2023-45289	vulnerable (never)	vulnerable 
+snap-17	CVE-2023-45290	vulnerable (never)	cannot tell    <- NO-REFERENCE go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits 
+snap-17	CVE-2024-24783	vulnerable (never)	vulnerable 
+snap-17	CVE-2024-24790	vulnerable (never)	vulnerable 
+iam-18	CVE-2023-39318	fixed (patch)	fixed 
+iam-18	CVE-2023-39319	fixed (patch)	fixed 
+iam-18	CVE-2023-39325	fixed (patch)	cannot tell    <- NO-REFERENCE go1.20 e175f27f58 c8fdffb790; context []: e175f27f58 does not apply: h2_bundle.go.rej; context ['998fdce3']: e175f27f58 does not apply: h2_bundle.go.rej; 0 of 2 
+iam-18	CVE-2023-39326	vulnerable (patch)	vulnerable 
+iam-18	CVE-2023-45288	vulnerable (never)	vulnerable 
+iam-18	CVE-2023-45289	vulnerable (never)	vulnerable 
+iam-18	CVE-2023-45290	vulnerable (never)	cannot tell    <- NO-REFERENCE go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits 
+iam-18	CVE-2024-24783	vulnerable (never)	vulnerable 
+iam-18	CVE-2024-24790	vulnerable (never)	vulnerable 
+metrics-21	CVE-2023-39318	fixed (patch)	fixed 
+metrics-21	CVE-2023-39319	fixed (patch)	fixed 
+metrics-21	CVE-2023-39325	fixed (patch)	cannot tell    <- NO-REFERENCE go1.20 e175f27f58 c8fdffb790; context []: e175f27f58 does not apply: h2_bundle.go.rej; context ['998fdce3']: e175f27f58 does not apply: h2_bundle.go.rej; 0 of 2 
+metrics-21	CVE-2023-39326	fixed (patch)	fixed 
+metrics-21	CVE-2023-45288	vulnerable (never)	vulnerable 
+metrics-21	CVE-2023-45289	vulnerable (never)	vulnerable 
+metrics-21	CVE-2023-45290	vulnerable (never)	cannot tell    <- NO-REFERENCE go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits 
+metrics-21	CVE-2024-24783	vulnerable (never)	vulnerable 
+metrics-21	CVE-2024-24790	vulnerable (never)	vulnerable 
+etcd-29	CVE-2023-45289	fixed (patch)	cannot tell    <- PARTLY-FIXED? go1.21 20586c0dbe; 1 of 1 contexts built, 0 other commits PARTLY-FIXED? before=0 after=1 neither=1 notlinked=3 either=0 | B:  | A: net/http.isDomainOrSubdomain | N: net/http.shouldCopyHeaderOnRedirect (shorter (335 < 584) / calls net/http.idnaASCIIFromURL, expected net/http.canonicalAddr) // PARTLY-FIXED? go1.21 20586c0dbe; 1 of 1 contexts built, 0 other commits PARTLY-FIXED? before=0 after=1 neither=1 notlinked=3 either=0 | B:  | A: net/http.isDomainOrSubdomain | N: net/http.shouldCopyHeaderOnRedirect (shorter (335 < 584) / calls net/http.idnaASCIIFromURL, expected net/http.canonicalAddr)
+etcd-29	CVE-2023-45290	fixed (patch)	fixed 
+etcd-29	CVE-2024-24783	fixed (patch)	fixed 
+etcd-29	CVE-2024-24785	fixed (patch)	fixed 
+etcd-29	CVE-2023-45288	vulnerable (never)	vulnerable 
+etcd-29	CVE-2024-24790	vulnerable (never)	vulnerable 
+cni-40	CVE-2023-45290	fixed (patch)	fixed 
+cni-40	CVE-2024-24783	fixed (patch)	fixed 
+cni-40	CVE-2024-24785	fixed (patch)	fixed 
+cni-40	CVE-2023-45288	vulnerable (never)	vulnerable 
+cni-40	CVE-2024-24790	vulnerable (never)	vulnerable 
+etcd-11	CVE-2023-39318	vulnerable (before)	vulnerable 
+etcd-11	CVE-2023-39319	vulnerable (before)	vulnerable 
+etcd-11	CVE-2023-39325	vulnerable (before)	cannot tell    <- NO-REFERENCE go1.20 e175f27f58 c8fdffb790; context []: e175f27f58 does not apply: h2_bundle.go.rej; context ['998fdce3']: e175f27f58 does not apply: h2_bundle.go.rej; 0 of 2 
+etcd-11	CVE-2023-39326	vulnerable (before)	vulnerable 
+etcd-11	CVE-2023-45288	vulnerable (never)	vulnerable 
+etcd-11	CVE-2023-45289	vulnerable (never)	vulnerable 
+etcd-11	CVE-2023-45290	vulnerable (never)	cannot tell    <- NO-REFERENCE go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits  // NO-REFERENCE go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits 
+etcd-11	CVE-2024-24783	vulnerable (never)	vulnerable 
+etcd-11	CVE-2024-24790	vulnerable (never)	vulnerable 
+metrics-11	CVE-2023-39318	vulnerable (before)	vulnerable 
+metrics-11	CVE-2023-39319	vulnerable (before)	vulnerable 
+metrics-11	CVE-2023-39325	vulnerable (before)	cannot tell    <- NO-REFERENCE go1.20 e175f27f58 c8fdffb790; context []: e175f27f58 does not apply: h2_bundle.go.rej; context ['998fdce3']: e175f27f58 does not apply: h2_bundle.go.rej; 0 of 2 
+metrics-11	CVE-2023-39326	vulnerable (before)	vulnerable 
+metrics-11	CVE-2023-45288	vulnerable (never)	vulnerable 
+metrics-11	CVE-2023-45289	vulnerable (never)	vulnerable 
+metrics-11	CVE-2023-45290	vulnerable (never)	cannot tell    <- NO-REFERENCE go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits 
+metrics-11	CVE-2024-24783	vulnerable (never)	vulnerable 
+metrics-11	CVE-2024-24790	vulnerable (never)	vulnerable 
+coredns-11	CVE-2023-39318	vulnerable (before)	vulnerable 
+coredns-11	CVE-2023-39319	vulnerable (before)	vulnerable 
+coredns-11	CVE-2023-39325	vulnerable (before)	cannot tell    <- NO-REFERENCE go1.20 e175f27f58 c8fdffb790; context []: e175f27f58 does not apply: h2_bundle.go.rej; context ['998fdce3']: e175f27f58 does not apply: h2_bundle.go.rej; 0 of 2 
+coredns-11	CVE-2023-39326	vulnerable (before)	vulnerable 
+coredns-11	CVE-2023-45288	vulnerable (never)	vulnerable 
+coredns-11	CVE-2023-45289	vulnerable (never)	vulnerable 
+coredns-11	CVE-2023-45290	vulnerable (never)	cannot tell    <- NO-REFERENCE go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits 
+coredns-11	CVE-2024-24783	vulnerable (never)	vulnerable 
+coredns-11	CVE-2024-24790	vulnerable (never)	vulnerable 
+etcd-24	CVE-2023-45289	vulnerable (before)	vulnerable 
+etcd-24	CVE-2023-45290	vulnerable (before)	vulnerable 
+etcd-24	CVE-2024-24783	vulnerable (before)	vulnerable 
+etcd-24	CVE-2024-24785	vulnerable (before)	vulnerable 
+etcd-24	CVE-2023-45288	vulnerable (never)	vulnerable 
+etcd-24	CVE-2024-24790	vulnerable (never)	vulnerable 
+cni-24	CVE-2023-45290	vulnerable (before)	vulnerable 
+cni-24	CVE-2024-24783	vulnerable (before)	vulnerable 
+cni-24	CVE-2024-24785	vulnerable (before)	vulnerable 
+cni-24	CVE-2023-45288	vulnerable (never)	vulnerable 
+cni-24	CVE-2024-24790	vulnerable (never)	vulnerable 
+
+claims confirmed: 16 of 23
+CVEs confirmed (more than half of their groups): 7 of 12; not: ['CVE-2022-41725', 'CVE-2023-24534', 'CVE-2023-24536', 'CVE-2023-39325', 'CVE-2023-45289']
+controls "before" called vulnerable: 16 of 19
+controls "never" called vulnerable: 45 of 58
+controls "patch" called vulnerable: 8 of 11
+wrong answers: 2
+  WRONG	coredns-2	coredns	CVE-2022-41722	tool: fixed	truth: not in the program (counts only on windows)	FIXED before=0 after=1 neither=0 notlinked=0 either=0 | B:  | A: path/filepath.Clean | N:
+  WRONG	coredns-2	coredns	CVE-2022-41723	tool: fixed	truth: partly (Go is patched, but a second copy is not: golang.org/x/net v0.0.0-20220520000938-2e3eb7b945c2)	FIXED before=0 after=3 neither=0 notlinked=1 either=0 | B:  | A: vendor/golang.org/x/net/http2/hpack.(*Decoder).decodeString; vendor/golang.org/x/net/http2/hpack.(*Decoder).parseFieldLiteral; vendor/golang.org/x/net/http2/hpack.(*Decoder).readString | N:
