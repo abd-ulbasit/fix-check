@@ -1,0 +1,139 @@
+group	cve	truth	answers
+coredns-2	CVE-2022-41724	fixed (patch)	fixed 
+coredns-2	CVE-2022-41725	fixed (patch)	cannot tell    <- CANNOT-TELL go1.19 5c55ac9bf1; context []: 5c55ac9bf1 does not apply: multipart.go.rej; context ['d6759e7a']: 5c55ac9bf1 does not apply: multipart.go.rej; context ['ef41a4e CANNOT-TELL no reference could be built from public source
+coredns-2	CVE-2023-24534	fixed (patch)	cannot tell    <- CANNOT-TELL go1.19 d6759e7a05; context ['5c55ac9b']: 5c55ac9bf1 does not apply: multipart.go.rej; context ['7a359a65']: 7a359a651c does not apply: formdata.go.rej,reader.go  66 bytes long, compiled 1263 | net/textproto.(*Reader).upcomingHeaderKeys: with the fix context official source (not checked: data-name, for example data-name at 0x79: the program does not say that this is net/textproto.nl); against the old version: not there
+coredns-2	CVE-2023-24536	fixed (patch)	cannot tell    <- CANNOT-TELL go1.19 ef41a4e2fa 7a359a651c 7917b5f312; context []: ef41a4e2fa does not apply: formdata.go.rej; context ['5c55ac9b']: 5c55ac9bf1 does not apply: multipart.go.r CANNOT-TELL no reference could be built from public source
+coredns-2	CVE-2023-24539	vulnerable (patch)	vulnerable 
+coredns-2	CVE-2023-24540	vulnerable (patch)	vulnerable 
+coredns-2	CVE-2023-29400	vulnerable (patch)	vulnerable 
+coredns-2	CVE-2023-29403	vulnerable (patch)	cannot tell    <- CANNOT-TELL go1.19 a7b1cd452d; context []: a7b1cd452d is already in go1.18.10; context ['130a7f8e']: 130a7f8e8d does not apply: rlimit.go.rej,rlimit_darwin.go.rej,rlimit_st CANNOT-TELL no reference could be built from public source
+coredns-2	CVE-2023-29406	vulnerable (patch)	cannot tell    <- CANNOT-TELL go1.19 5fa6923b1e; context []: 5fa6923b1e does not apply: request.go.rej; context ['c08a5fa4']: c08a5fa413 does not apply: request.go.rej; 0 of 2 contexts built CANNOT-TELL no reference could be built from public source
+coredns-2	CVE-2023-29409	vulnerable (patch)	vulnerable 
+coredns-2	CVE-2023-24538	vulnerable (never)	vulnerable 
+coredns-2	CVE-2023-39318	vulnerable (never)	cannot tell    <- CANNOT-TELL go1.20 023b542edf; context []: 023b542edf does not apply: state_string.go.rej,transition.go.rej; context ['20374d1d']: build: 8ce36b5079-d text/template/parse / CANNOT-TELL no reference could be built from public source
+coredns-2	CVE-2023-39319	vulnerable (never)	cannot tell    <- CANNOT-TELL go1.20 2070531d2f; context []: build: 8ce36b5079-d text/template/parse .lab/gocache-ref/83/837ed19a3519ff7e89ccb8863f18e2bf0937c CANNOT-TELL no reference could be built from public source
+coredns-2	CVE-2023-39325	vulnerable (never)	cannot tell    <- CANNOT-TELL go1.20 e175f27f58 c8fdffb790; context []: e175f27f58 does not apply: h2_bundle.go.rej; context ['998fdce3']: e175f27f58 does not apply: h2_bundle.go.rej; 0 of 2 CANNOT-TELL no reference could be built from public source
+coredns-2	CVE-2023-39326	vulnerable (never)	vulnerable 
+coredns-2	CVE-2023-45288	vulnerable (never)	vulnerable 
+coredns-2	CVE-2023-45289	vulnerable (never)	vulnerable 
+coredns-2	CVE-2023-45290	vulnerable (never)	cannot tell    <- CANNOT-TELL go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits CANNOT-TELL no reference could be built from public source
+coredns-2	CVE-2024-24783	vulnerable (never)	cannot tell    <- CANNOT-TELL go1.21 be5b52bea6; context []: be5b52bea6 does not apply: verify.go.rej; 0 of 1 contexts built, 0 other commits CANNOT-TELL no reference could be built from public source
+coredns-2	CVE-2024-24790	vulnerable (never)	vulnerable 
+cni-4	CVE-2022-41723	fixed (patch)	fixed 
+cni-4	CVE-2022-41724	fixed (patch)	fixed 
+cni-4	CVE-2022-41725	fixed (patch)	cannot tell    <- CANNOT-TELL go1.19 5c55ac9bf1; context []: 5c55ac9bf1 does not apply: multipart.go.rej; context ['d6759e7a']: 5c55ac9bf1 does not apply: multipart.go.rej; context ['ef41a4e CANNOT-TELL no reference could be built from public source
+cni-4	CVE-2023-24534	fixed (patch)	cannot tell    <- CANNOT-TELL go1.19 d6759e7a05; context ['5c55ac9b']: 5c55ac9bf1 does not apply: multipart.go.rej; context ['7a359a65']: 7a359a651c does not apply: formdata.go.rej,reader.go  66 bytes long, compiled 1263 | net/textproto.(*Reader).upcomingHeaderKeys: with the fix context official source (not checked: data-name, for example data-name at 0x79: the program does not say that this is net/textproto.nl); against the old version: not there
+cni-4	CVE-2023-24536	fixed (patch)	cannot tell    <- CANNOT-TELL go1.19 ef41a4e2fa 7a359a651c 7917b5f312; context []: ef41a4e2fa does not apply: formdata.go.rej; context ['5c55ac9b']: 5c55ac9bf1 does not apply: multipart.go.r CANNOT-TELL no reference could be built from public source
+cni-4	CVE-2023-24539	fixed (patch)	fixed 
+cni-4	CVE-2023-24540	fixed (patch)	fixed 
+cni-4	CVE-2023-29400	fixed (patch)	fixed 
+cni-4	CVE-2023-29403	vulnerable (patch)	cannot tell    <- CANNOT-TELL go1.19 a7b1cd452d; context []: a7b1cd452d is already in go1.18.10; context ['130a7f8e']: 130a7f8e8d does not apply: rlimit.go.rej,rlimit_darwin.go.rej,rlimit_st CANNOT-TELL no reference could be built from public source // CANNOT-TELL go1.19 a7b1cd452d; context []: a7b1cd452d is already in go1.18.10; context ['130a7f8e']: 130a7f8e8d does not apply: rlimit.go.rej,rlimit_darwin.go.rej,rlimit_st CANNOT-TELL no reference could be built from public source // CANNOT-TELL go1.19 a7b1cd452d; context []: a7b1cd452d is already in go1.18.10; context ['130a7f8e']: 130a7f8e8d does not apply: rlimit.go.rej,rlimit_darwin.go.rej,rlimit_st CANNOT-TELL no reference could be built from public sourc
+cni-4	CVE-2023-29406	vulnerable (patch)	cannot tell    <- CANNOT-TELL go1.19 5fa6923b1e; context []: 5fa6923b1e does not apply: request.go.rej; context ['c08a5fa4']: c08a5fa413 does not apply: request.go.rej; 0 of 2 contexts built CANNOT-TELL no reference could be built from public source
+cni-4	CVE-2023-29409	vulnerable (patch)	vulnerable 
+cni-4	CVE-2023-24538	vulnerable (never)	vulnerable 
+cni-4	CVE-2023-39318	vulnerable (never)	cannot tell    <- CANNOT-TELL go1.20 023b542edf; context []: 023b542edf does not apply: state_string.go.rej,transition.go.rej; context ['20374d1d']: build: 8ce36b5079-d text/template/parse / CANNOT-TELL no reference could be built from public source
+cni-4	CVE-2023-39319	vulnerable (never)	cannot tell    <- CANNOT-TELL go1.20 2070531d2f; context []: build: 8ce36b5079-d text/template/parse .lab/gocache-ref/83/837ed19a3519ff7e89ccb8863f18e2bf0937c CANNOT-TELL no reference could be built from public source
+cni-4	CVE-2023-39325	vulnerable (never)	cannot tell    <- CANNOT-TELL go1.20 e175f27f58 c8fdffb790; context []: e175f27f58 does not apply: h2_bundle.go.rej; context ['998fdce3']: e175f27f58 does not apply: h2_bundle.go.rej; 0 of 2 CANNOT-TELL no reference could be built from public source
+cni-4	CVE-2023-39326	vulnerable (never)	vulnerable 
+cni-4	CVE-2023-45288	vulnerable (never)	vulnerable 
+cni-4	CVE-2023-45290	vulnerable (never)	cannot tell    <- CANNOT-TELL go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits CANNOT-TELL no reference could be built from public source
+cni-4	CVE-2024-24783	vulnerable (never)	cannot tell    <- CANNOT-TELL go1.21 be5b52bea6; context []: be5b52bea6 does not apply: verify.go.rej; 0 of 1 contexts built, 0 other commits CANNOT-TELL no reference could be built from public source
+cni-4	CVE-2024-24790	vulnerable (never)	vulnerable 
+coredns-12	CVE-2023-39318	fixed (patch)	fixed 
+coredns-12	CVE-2023-39319	fixed (patch)	fixed 
+coredns-12	CVE-2023-39325	vulnerable (patch)	cannot tell    <- CANNOT-TELL go1.20 e175f27f58 c8fdffb790; context []: e175f27f58 does not apply: h2_bundle.go.rej; context ['998fdce3']: e175f27f58 does not apply: h2_bundle.go.rej; 0 of 2 CANNOT-TELL no reference could be built from public source
+coredns-12	CVE-2023-39326	vulnerable (patch)	vulnerable 
+coredns-12	CVE-2023-45288	vulnerable (never)	vulnerable 
+coredns-12	CVE-2023-45289	vulnerable (never)	vulnerable 
+coredns-12	CVE-2023-45290	vulnerable (never)	cannot tell    <- CANNOT-TELL go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits CANNOT-TELL no reference could be built from public source
+coredns-12	CVE-2024-24783	vulnerable (never)	vulnerable 
+coredns-12	CVE-2024-24790	vulnerable (never)	vulnerable 
+etcd-17	CVE-2023-39318	fixed (patch)	fixed 
+etcd-17	CVE-2023-39319	fixed (patch)	fixed 
+etcd-17	CVE-2023-39326	vulnerable (patch)	vulnerable 
+etcd-17	CVE-2023-45288	vulnerable (never)	vulnerable 
+etcd-17	CVE-2023-45289	vulnerable (never)	vulnerable 
+etcd-17	CVE-2023-45290	vulnerable (never)	cannot tell    <- CANNOT-TELL go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits CANNOT-TELL no reference could be built from public source // CANNOT-TELL go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits CANNOT-TELL no reference could be built from public source
+etcd-17	CVE-2024-24783	vulnerable (never)	vulnerable 
+etcd-17	CVE-2024-24790	vulnerable (never)	vulnerable 
+snap-17	CVE-2023-39325	fixed (patch)	cannot tell    <- CANNOT-TELL go1.20 e175f27f58 c8fdffb790; context []: e175f27f58 does not apply: h2_bundle.go.rej; context ['998fdce3']: e175f27f58 does not apply: h2_bundle.go.rej; 0 of 2 CANNOT-TELL no reference could be built from public source
+snap-17	CVE-2023-39326	vulnerable (patch)	vulnerable 
+snap-17	CVE-2023-45288	vulnerable (never)	vulnerable 
+snap-17	CVE-2023-45289	vulnerable (never)	vulnerable 
+snap-17	CVE-2023-45290	vulnerable (never)	cannot tell    <- CANNOT-TELL go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits CANNOT-TELL no reference could be built from public source
+snap-17	CVE-2024-24783	vulnerable (never)	vulnerable 
+snap-17	CVE-2024-24790	vulnerable (never)	vulnerable 
+iam-18	CVE-2023-39318	fixed (patch)	cannot tell    <- CANNOT-TELL go1.20 023b542edf; 2 of 2 contexts built, 1 other commits s); against the old version: code at 0xa6: byte 0x03, compiled 0x01 | html/template.tTag: matches no known version against the old version: code at 0x3b2: byte 0x1b, compiled 0x19; against the fixed version: data-content at 0x316: bytes of type.*[]uint8 differ
+iam-18	CVE-2023-39319	fixed (patch)	cannot tell    <- CANNOT-TELL go1.20 2070531d2f; 2 of 2 contexts built, 1 other commits he fix context 023b542e (not checked: data-name, for example data-name at 0x11e: the program does not say that this is html/template.specialTagEndMarkers); against the old version: call at 0xb3: leads to no function, compiled leads to html/template.indexTagEnd
+iam-18	CVE-2023-39325	fixed (patch)	cannot tell    <- CANNOT-TELL go1.20 e175f27f58 c8fdffb790; context []: e175f27f58 does not apply: h2_bundle.go.rej; context ['998fdce3']: e175f27f58 does not apply: h2_bundle.go.rej; 0 of 2 CANNOT-TELL no reference could be built from public source
+iam-18	CVE-2023-39326	vulnerable (patch)	vulnerable 
+iam-18	CVE-2023-45288	vulnerable (never)	cannot tell    <- CANNOT-TELL go1.21 ae5913347d 7450117243; context ['24ae2d92']: 24ae2d9272 does not apply: h2_bundle.go.rej; context ['434af853']: build: 83342ec-d net/http/internal /Users me.func1: without the fix context official source (not checked: data-name, for example data-name at 0x84: the program does not say that this is net/http.http2VerboseLogs); against the fixed version: code at 0x529: the function is 1321 bytes long, compiled 1330
+iam-18	CVE-2023-45289	vulnerable (never)	vulnerable 
+iam-18	CVE-2023-45290	vulnerable (never)	cannot tell    <- CANNOT-TELL go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits CANNOT-TELL no reference could be built from public source
+iam-18	CVE-2024-24783	vulnerable (never)	cannot tell    <- CANNOT-TELL go1.21 be5b52bea6; 1 of 1 contexts built, 0 other commits  | crypto/x509.(*Certificate).buildChains.func1: matches no known version against the old version: data-content at 0x27b: bytes of type.*[]uint8 differ; against the fixed version: call at 0xb6: leads to no function, compiled leads to crypto/x509.alreadyInChain
+iam-18	CVE-2024-24790	vulnerable (never)	vulnerable 
+metrics-21	CVE-2023-39318	fixed (patch)	fixed 
+metrics-21	CVE-2023-39319	fixed (patch)	fixed 
+metrics-21	CVE-2023-39325	fixed (patch)	cannot tell    <- CANNOT-TELL go1.20 e175f27f58 c8fdffb790; context []: e175f27f58 does not apply: h2_bundle.go.rej; context ['998fdce3']: e175f27f58 does not apply: h2_bundle.go.rej; 0 of 2 CANNOT-TELL no reference could be built from public source
+metrics-21	CVE-2023-39326	fixed (patch)	fixed 
+metrics-21	CVE-2023-45288	vulnerable (never)	vulnerable 
+metrics-21	CVE-2023-45289	vulnerable (never)	vulnerable 
+metrics-21	CVE-2023-45290	vulnerable (never)	cannot tell    <- CANNOT-TELL go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits CANNOT-TELL no reference could be built from public source
+metrics-21	CVE-2024-24783	vulnerable (never)	vulnerable 
+metrics-21	CVE-2024-24790	vulnerable (never)	vulnerable 
+etcd-29	CVE-2023-45289	fixed (patch)	cannot tell    <- CANNOT-TELL go1.21 20586c0dbe; 1 of 1 contexts built, 0 other commits  net/http.shouldCopyHeaderOnRedirect: matches no known version against the old version: code at 0x154: the function is 340 bytes long, compiled 584; against the fixed version: call at 0xe2: leads to net/http.idnaASCIIFromURL, compiled to net/http.canonicalAddr // CANNOT-TELL go1.21 20586c0dbe; 1 of 1 contexts built, 0 other commits  net/http.shouldCopyHeaderOnRedirect: matches no known version against the old version: code at 0x154: the function is 340 bytes long, compiled 584; against the fixed version: call at 0xe2: leads to net/http.idnaASCIIFromURL, compiled to net/http.canonicalAddr
+etcd-29	CVE-2023-45290	fixed (patch)	cannot tell | fixed    <- FIXED go1.21 bf80213b12; 1 of 1 contexts built, 0 other commits l source (not checked: data-name, for example data-name at 0x41: the program does not say that this is net/textproto.errMessageTooLarge); against the old version: code at 0x0: byte 0x49, compiled 0xc3 | net/textproto.readMIMEHeader: with the fix context offici // CANNOT-TELL go1.21 bf80213b12; 1 of 1 contexts built, 0 other commits oto.readMIMEHeader: with the fix context official source (not checked: data-name, for example data-name at 0x1e9: the program does not say that this is net/textproto.colon); against the old version: code at 0x719: the function is 1817 bytes long, compiled 1831
+etcd-29	CVE-2024-24783	fixed (patch)	fixed 
+etcd-29	CVE-2024-24785	fixed (patch)	fixed 
+etcd-29	CVE-2023-45288	vulnerable (never)	vulnerable 
+etcd-29	CVE-2024-24790	vulnerable (never)	vulnerable 
+cni-40	CVE-2023-45290	fixed (patch)	fixed 
+cni-40	CVE-2024-24783	fixed (patch)	fixed 
+cni-40	CVE-2024-24785	fixed (patch)	fixed 
+cni-40	CVE-2023-45288	vulnerable (never)	vulnerable 
+cni-40	CVE-2024-24790	vulnerable (never)	vulnerable 
+etcd-11	CVE-2023-39318	vulnerable (before)	vulnerable 
+etcd-11	CVE-2023-39319	vulnerable (before)	vulnerable 
+etcd-11	CVE-2023-39325	vulnerable (before)	cannot tell    <- CANNOT-TELL go1.20 e175f27f58 c8fdffb790; context []: e175f27f58 does not apply: h2_bundle.go.rej; context ['998fdce3']: e175f27f58 does not apply: h2_bundle.go.rej; 0 of 2 CANNOT-TELL no reference could be built from public source
+etcd-11	CVE-2023-39326	vulnerable (before)	vulnerable 
+etcd-11	CVE-2023-45288	vulnerable (never)	vulnerable 
+etcd-11	CVE-2023-45289	vulnerable (never)	vulnerable 
+etcd-11	CVE-2023-45290	vulnerable (never)	cannot tell    <- CANNOT-TELL go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits CANNOT-TELL no reference could be built from public source // CANNOT-TELL go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits CANNOT-TELL no reference could be built from public source
+etcd-11	CVE-2024-24783	vulnerable (never)	vulnerable 
+etcd-11	CVE-2024-24790	vulnerable (never)	vulnerable 
+metrics-11	CVE-2023-39318	vulnerable (before)	vulnerable 
+metrics-11	CVE-2023-39319	vulnerable (before)	vulnerable 
+metrics-11	CVE-2023-39325	vulnerable (before)	cannot tell    <- CANNOT-TELL go1.20 e175f27f58 c8fdffb790; context []: e175f27f58 does not apply: h2_bundle.go.rej; context ['998fdce3']: e175f27f58 does not apply: h2_bundle.go.rej; 0 of 2 CANNOT-TELL no reference could be built from public source
+metrics-11	CVE-2023-39326	vulnerable (before)	vulnerable 
+metrics-11	CVE-2023-45288	vulnerable (never)	vulnerable 
+metrics-11	CVE-2023-45289	vulnerable (never)	vulnerable 
+metrics-11	CVE-2023-45290	vulnerable (never)	cannot tell    <- CANNOT-TELL go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits CANNOT-TELL no reference could be built from public source
+metrics-11	CVE-2024-24783	vulnerable (never)	vulnerable 
+metrics-11	CVE-2024-24790	vulnerable (never)	vulnerable 
+coredns-11	CVE-2023-39318	vulnerable (before)	vulnerable 
+coredns-11	CVE-2023-39319	vulnerable (before)	vulnerable 
+coredns-11	CVE-2023-39325	vulnerable (before)	cannot tell    <- CANNOT-TELL go1.20 e175f27f58 c8fdffb790; context []: e175f27f58 does not apply: h2_bundle.go.rej; context ['998fdce3']: e175f27f58 does not apply: h2_bundle.go.rej; 0 of 2 CANNOT-TELL no reference could be built from public source
+coredns-11	CVE-2023-39326	vulnerable (before)	vulnerable 
+coredns-11	CVE-2023-45288	vulnerable (never)	vulnerable 
+coredns-11	CVE-2023-45289	vulnerable (never)	vulnerable 
+coredns-11	CVE-2023-45290	vulnerable (never)	cannot tell    <- CANNOT-TELL go1.21 bf80213b12; context []: bf80213b12 does not apply: reader.go.rej; 0 of 1 contexts built, 0 other commits CANNOT-TELL no reference could be built from public source
+coredns-11	CVE-2024-24783	vulnerable (never)	vulnerable 
+coredns-11	CVE-2024-24790	vulnerable (never)	vulnerable 
+etcd-24	CVE-2023-45289	vulnerable (before)	vulnerable 
+etcd-24	CVE-2023-45290	vulnerable (before)	vulnerable 
+etcd-24	CVE-2024-24783	vulnerable (before)	vulnerable 
+etcd-24	CVE-2024-24785	vulnerable (before)	vulnerable 
+etcd-24	CVE-2023-45288	vulnerable (never)	vulnerable 
+etcd-24	CVE-2024-24790	vulnerable (never)	vulnerable 
+cni-24	CVE-2023-45290	vulnerable (before)	vulnerable 
+cni-24	CVE-2024-24783	vulnerable (before)	vulnerable 
+cni-24	CVE-2024-24785	vulnerable (before)	vulnerable 
+cni-24	CVE-2023-45288	vulnerable (never)	vulnerable 
+cni-24	CVE-2024-24790	vulnerable (never)	vulnerable 
+
+claims confirmed: 18 of 31
+CVEs confirmed (more than half of their groups): 10 of 16; not: ['CVE-2022-41725', 'CVE-2023-24534', 'CVE-2023-24536', 'CVE-2023-39325', 'CVE-2023-45289', 'CVE-2023-45290']
+controls "before" called vulnerable: 16 of 19
+controls "never" called vulnerable: 47 of 67
+controls "patch" called vulnerable: 9 of 14
+wrong answers: 0

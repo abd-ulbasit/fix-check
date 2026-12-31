@@ -142,7 +142,7 @@ func testProg(t *testing.T, arch, k string) string {
 	t.Helper()
 	progOnce.Do(func() {
 		progs = map[string]string{}
-		for _, a := range arches { // one build at a time: this Mac has 16 GB
+		for _, a := range arches { // one build at a time, to keep memory low
 			for _, k := range kinds {
 				p, err := buildOne("", progFiles, a+"-"+k.name, a, k.args...)
 				progs[a+"/"+k.name] = p

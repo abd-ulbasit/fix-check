@@ -32,13 +32,24 @@ linux/amd64 and linux/arm64, programs built with Go 1.18 or later. See [docs/DES
 - `lab/eksd/claims.tsv` and `claims2.tsv`: the rows with their right answers. The second set was fixed later and has not been compared with anything yet.
 - `lab/eksd/raw/`: raw output, also of an early run with a throwaway tool that fails the stop rule.
 
-There is no result that counts yet.
+There is no result that counts yet. While the library was being built it was run on the first set and changed afterwards, so the first set is not a blind test of it. That is why there is a second set. The raw output of that run is in `lab/eksd/raw/development/`.
 
-To repeat it on linux/amd64 (needs Go 1.26, `git`, `jq`, `curl`, `python3` and a logged-in `gh`): `lab/toolchains.sh`, then `lab/eksd/setup.sh patches`, `osv`, `kubernetes` and `programs`, then `lab/eksd/run.py`. The steps are in [.github/workflows/eksd.yml](.github/workflows/eksd.yml). The programs are downloaded from Amazon, checked against `lab/eksd/programs.tsv`, and only read, never run.
+To repeat it on linux/amd64 (needs Go 1.26, `git`, `jq`, `curl`, `python3` and a logged-in `gh`):
+
+```sh
+lab/toolchains.sh
+for part in patches osv kubernetes programs; do lab/eksd/setup.sh $part; done
+go build -o .lab/bin/judge ./lab/eksd/judge
+python3 lab/eksd/run.py .lab/bin/judge first.tsv cni-4 coredns-2      # some program groups, or none for all
+python3 lab/eksd/score.py first.tsv
+CLAIMS=claims2.tsv python3 lab/eksd/run.py .lab/bin/judge second.tsv  # the second set
+```
+
+[.github/workflows/eksd.yml](.github/workflows/eksd.yml) does the same in parts. The programs are downloaded from Amazon, checked against `lab/eksd/programs.tsv`, and only read, never run.
 
 ## About the history of this repository
 
-The history was cleaned once before it was published: paths of the computer it was written on, two compiled Python files and a draft of a letter to another project were taken out. One commit is empty because of that. The order, messages and dates of the commits were kept, because they show that claims, truth table and stop rule were written before any comparison. Nobody outside can check those local dates. The dates of the pushes are GitHub's.
+The history was cleaned once before it was published: paths of the computer it was written on, two compiled Python files and a draft of a letter to another project were taken out. The commit "Draft of the Trivy report" now holds only the raw output that the draft was about. The order, messages and dates of the commits were kept, because they show that claims, truth table and stop rule were written before any comparison. Nobody outside can check those local dates. The dates of the pushes are GitHub's.
 
 ## Earlier work
 
