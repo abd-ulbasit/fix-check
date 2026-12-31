@@ -52,7 +52,7 @@ type referrer struct {
 	anon int
 }
 
-func (a *Archive) referrers() (byName map[string][]referrer, byAnon map[int][]referrer) {
+func (a *Archive) findReferrers() (byName map[string][]referrer, byAnon map[int][]referrer) {
 	byName, byAnon = map[string][]referrer{}, map[int][]referrer{}
 	add := func(from referrer, refs []Ref) {
 		for _, r := range refs {

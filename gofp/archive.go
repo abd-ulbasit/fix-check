@@ -6,6 +6,7 @@ import (
 	"os"
 	"slices"
 	"strings"
+	"sync"
 
 	"fixcheck/internal/objfile"
 )
@@ -35,6 +36,8 @@ type Archive struct {
 	names map[string][]*Sym
 	deps  []*Archive        // what Resolve was given
 	short map[string][]*Sym // functions with type arguments or an array length in the name, by the name with [...]
+
+	referrers func() (byName map[string][]referrer, byAnon map[int][]referrer) // see findReferrers; found once, when asked
 }
 
 // ReadArchive reads the archive at path. b may be nil: numbered runtime calls are then unknown.
@@ -123,6 +126,7 @@ func (a *Archive) index() {
 			a.short[shorten(n)] = append(a.short[shorten(n)], s)
 		}
 	}
+	a.referrers = sync.OnceValues(a.findReferrers)
 }
 
 // SharedAnon lists the groups of definitions that point, directly or through other unnamed data, at one unnamed
