@@ -192,7 +192,7 @@ func asmTrap() trap {
 func traps() []trap {
 	table := edit("table gets an entry", tableSrc, `"bravo"}`, `"bravo", "charlie"}`, "main.known")
 	entry := edit("table entry changes", tableSrc, `"bravo"}`, `"brave"}`, "main.known")
-	return append(metaTraps(),
+	return append(append(metaTraps(), fieldTraps()...),
 		edit("constant", plainSrc, "x*7 + 3", "x*9 + 3", "main.scale"),
 		edit("other function", plainSrc, "return g(x) + 1", "return h(x) + 1", "main.call"),
 		edit("string of equal length", plainSrc, "hello, world", "hello, werld", "main.text"),
