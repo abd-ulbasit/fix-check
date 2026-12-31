@@ -1,0 +1,50 @@
+s2-go-runner-12	2023-02-24	1.18.10	dropped: timing unclear: a Go build came out less than 3 days before
+s2-go-runner-13	2023-02-24	1.18.10	dropped: same file as in s2-go-runner-12
+s2-coredns-12	2023-04-17	1.18.10	dropped: same file as in coredns-2
+s2-cni-12	2023-04-27	1.17.13	dropped: Go 1.17.13
+s2-coredns-13	2023-05-09	1.18.10	kept, 12 patches
+s2-cni-13	2023-05-11	1.18.10	dropped: same file as in cni-4
+s2-coredns-17	2023-06-28	1.18.10	kept, 16 patches
+s2-go-runner-17	2023-07-04	1.19.10	dropped: Go 1.19.10
+s2-cni-17	2023-07-06	1.20.5	dropped: Go 1.20.5
+s2-coredns-19	2023-07-15	1.18.10	dropped: timing unclear: a Go build came out less than 3 days before
+s2-coredns-20	2023-07-15	1.18.10	dropped: same file as in s2-coredns-19
+s2-go-runner-19	2023-07-19	1.19.11	dropped: Go 1.19.11
+s2-go-runner-20	2023-07-19	1.19.11	dropped: Go 1.19.11
+s2-cni-19	2023-08-04	1.20.6	dropped: Go 1.20.6
+s2-cni-20	2023-08-17	1.20.6	dropped: Go 1.20.6
+s2-go-runner-22	2023-09-06	1.19.12	kept, 0 patches
+s2-snapshot-controller-22	2023-09-06	1.19.12	kept, 0 patches
+s2-aws-iam-authenticator-22	2023-09-09	1.19.12	dropped: timing unclear: a Go build came out less than 3 days before
+s2-etcd-22	2023-09-09	1.19.12	dropped: timing unclear: a Go build came out less than 3 days before
+s2-coredns-22	2023-09-14	1.18.10	kept, 18 patches
+s2-metrics-server-22	2023-09-14	1.19.12	kept, 2 patches
+s2-cni-22	2023-09-15	1.20.8	dropped: Go 1.20.8
+s2-aws-iam-authenticator-25	2023-10-13	1.19.13	dropped: timing unclear: a Go build came out less than 3 days before
+s2-etcd-25	2023-10-13	1.19.13	dropped: timing unclear: a Go build came out less than 3 days before
+s2-go-runner-25	2023-10-13	1.19.13	dropped: timing unclear: a Go build came out less than 3 days before
+s2-metrics-server-25	2023-10-13	1.19.13	dropped: timing unclear: a Go build came out less than 3 days before
+s2-coredns-25	2023-10-27	1.20.10	dropped: Go 1.20.10
+s2-snapshot-controller-25	2023-10-27	1.19.13	kept, 4 patches
+s2-cni-25	2023-10-28	1.20.10	dropped: Go 1.20.10
+s2-go-runner-27	2023-11-16	1.19.13	kept, 5 patches
+s2-go-runner-29	2023-11-16	1.19.13	dropped: same file as in s2-go-runner-27
+s2-go-runner-35	2023-11-16	1.19.13	dropped: same file as in s2-go-runner-27
+s2-aws-iam-authenticator-27	2023-11-17	1.19.13	kept, 5 patches
+s2-snapshot-controller-27	2023-11-17	1.19.13	dropped: same file as in snap-17
+s2-coredns-27	2023-11-27	1.21.4	dropped: Go 1.21.4
+s2-cni-27	2023-11-28	1.20.11	dropped: Go 1.20.11
+s2-etcd-27	2023-11-28	1.19.13	dropped: same file as in etcd-17
+s2-metrics-server-27	2023-11-28	1.19.13	kept, 5 patches
+s2-coredns-29	2023-12-08	1.21.5	dropped: Go 1.21.5
+s2-etcd-29	2023-12-08	1.20.12	dropped: Go 1.20.12
+s2-snapshot-controller-29	2023-12-08	1.20.12	dropped: Go 1.20.12
+s2-aws-iam-authenticator-29	2023-12-22	1.21.5	dropped: Go 1.21.5
+s2-metrics-server-29	2023-12-22	1.19.13	kept, 8 patches
+s2-cni-29	2023-12-23	1.20.12	dropped: Go 1.20.12
+s2-aws-iam-authenticator-35	2024-03-15	1.21.8	dropped: Go 1.21.8
+s2-cni-35	2024-03-15	1.20.14	kept, 6 patches
+s2-coredns-35	2024-03-15	1.21.8	dropped: Go 1.21.8
+s2-etcd-35	2024-03-15	1.20.14	kept, 6 patches
+s2-metrics-server-35	2024-03-15	1.21.8	dropped: Go 1.21.8
+s2-snapshot-controller-35	2024-03-15	1.21.8	dropped: Go 1.21.8

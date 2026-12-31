@@ -1,0 +1,15 @@
+DISAGREES	never	s2-coredns-13	1.18.10	CVE-2023-39320	vulnerable	applicable=no	patch only touches cmd/	| database says affected =	False
+DISAGREES	never	s2-coredns-17	1.18.10	CVE-2023-39320	vulnerable	applicable=no	patch only touches cmd/	| database says affected =	False
+DISAGREES	never	s2-go-runner-22	1.19.12	CVE-2023-29409	vulnerable	applicable=no	the fix, or most of it, is already in the official source	| database says affected =	False
+DISAGREES	never	s2-go-runner-22	1.19.12	CVE-2023-39320	vulnerable	applicable=no	patch only touches cmd/	| database says affected =	False
+DISAGREES	never	s2-snapshot-controller-22	1.19.12	CVE-2023-29409	vulnerable	applicable=no	the fix, or most of it, is already in the official source	| database says affected =	False
+DISAGREES	never	s2-snapshot-controller-22	1.19.12	CVE-2023-39320	vulnerable	applicable=no	patch only touches cmd/	| database says affected =	False
+DISAGREES	never	s2-coredns-22	1.18.10	CVE-2023-39320	vulnerable	applicable=no	patch only touches cmd/	| database says affected =	False
+DISAGREES	never	s2-metrics-server-22	1.19.12	CVE-2023-29409	vulnerable	applicable=no	the fix, or most of it, is already in the official source	| database says affected =	False
+DISAGREES	never	s2-metrics-server-22	1.19.12	CVE-2023-39320	vulnerable	applicable=no	patch only touches cmd/	| database says affected =	False
+DISAGREES	never	s2-snapshot-controller-25	1.19.13	CVE-2023-39320	vulnerable	applicable=no	patch only touches cmd/	| database says affected =	False
+DISAGREES	never	s2-go-runner-27	1.19.13	CVE-2023-39320	vulnerable	applicable=no	patch only touches cmd/	| database says affected =	False
+DISAGREES	never	s2-aws-iam-authenticator-27	1.19.13	CVE-2023-39320	vulnerable	applicable=no	patch only touches cmd/	| database says affected =	False
+DISAGREES	never	s2-metrics-server-27	1.19.13	CVE-2023-39320	vulnerable	applicable=no	patch only touches cmd/	| database says affected =	False
+DISAGREES	never	s2-metrics-server-29	1.19.13	CVE-2023-39320	vulnerable	applicable=no	patch only touches cmd/	| database says affected =	False
+235 rows checked, 14 disagree
