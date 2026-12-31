@@ -1,6 +1,7 @@
 package gofp
 
 import (
+	"slices"
 	"strings"
 
 	"fixcheck/internal/objfile"
@@ -108,15 +109,13 @@ func (c *linkCmp) funcName(t objfile.Target, f *LinkedFunc, field int32) {
 const maxDepth = 4
 
 // instance settles which instance of a generic function is called when the program calls them all F[...]: of the
-// instances that the package holds, the body there must fit the one compiled for t and no other. "Fit" is "not
-// Different": what that body itself uses is judged when the caller compares it.
+// instances that this package and the ones it refers to hold, the body there must fit the one compiled for t and no other.
+// "Fit" is "not Different": what that body itself uses is judged when the caller compares it. The function that compares
+// two arrays, type:.eq.[3]T, is written with [...] too.
 func (c *linkCmp) instance(t objfile.Target, f *LinkedFunc, field int32) {
 	fits, wanted := map[string]bool{}, false
 	if c.depth < maxDepth {
-		for _, s := range c.s.from.Syms {
-			if s.Kind != Func || shorten(s.Key.Name) != shorten(t.Name) {
-				continue
-			}
+		for _, s := range c.s.from.instances(shorten(t.Name)) {
 			sub := &linkCmp{p: c.p, f: f, s: s, seen: map[seenKey]bool{}, depth: c.depth + 1}
 			sub.run()
 			wanted = wanted || s.Key.Name == t.Name
@@ -131,6 +130,15 @@ func (c *linkCmp) instance(t objfile.Target, f *LinkedFunc, field int32) {
 	case !wanted || len(fits) != 1:
 		c.doubt("generic", field, "the program cannot say which instance of %s this is", shorten(t.Name))
 	}
+}
+
+// instances returns the functions with this shortened name, in this package and in the ones that it refers to.
+func (a *Archive) instances(name string) []*Sym {
+	res := slices.Clone(a.short[name])
+	for _, d := range a.deps {
+		res = append(res, d.short[name]...)
+	}
+	return res
 }
 
 // twins says whether another function has the name of f and passes the test.

@@ -56,10 +56,13 @@ func (c *linkCmp) read(addr uint64, size int64) ([]byte, bool) {
 	if size < 0 || size > 1<<24 {
 		return nil, false
 	}
+	if size == 0 { // a value of type struct{}: the linker may put it behind the last byte
+		return nil, true
+	}
 	if b, ok := c.p.lp.Bytes(addr, int(size)); ok {
 		return b, true
 	}
-	if size > 0 && c.p.lp.InBSS(addr) && c.p.lp.InBSS(addr+uint64(size)-1) {
+	if c.p.lp.InBSS(addr) && c.p.lp.InBSS(addr+uint64(size)-1) {
 		return make([]byte, size), true
 	}
 	return nil, false

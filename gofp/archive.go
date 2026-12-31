@@ -33,6 +33,8 @@ type Archive struct {
 	data  []byte           // the file, nil after DecodeArchive
 	rest  Digest           // of the file without its build ids
 	names map[string][]*Sym
+	deps  []*Archive        // what Resolve was given
+	short map[string][]*Sym // functions with type arguments or an array length in the name, by the name with [...]
 }
 
 // ReadArchive reads the archive at path. b may be nil: numbered runtime calls are then unknown.
@@ -87,8 +89,12 @@ func (a *Archive) Resolve(dep func(path string) *Archive) error {
 	if a.src == nil {
 		return fmt.Errorf("resolving %s: a decoded archive has no relocations left to follow", a.path)
 	}
+	a.deps = nil
 	err := a.src.Resolve(func(path string) *objfile.Archive {
 		if d := dep(path); d != nil {
+			if !slices.Contains(a.deps, d) {
+				a.deps = append(a.deps, d)
+			}
 			return d.src
 		}
 		return nil
@@ -106,9 +112,13 @@ func (a *Archive) Named(name string) []*Sym {
 }
 
 func (a *Archive) index() {
-	a.names = make(map[string][]*Sym, len(a.Syms))
+	a.names, a.short = make(map[string][]*Sym, len(a.Syms)), map[string][]*Sym{}
 	for _, s := range a.Syms {
-		a.names[s.Key.Name] = append(a.names[s.Key.Name], s)
+		n := s.Key.Name
+		a.names[n] = append(a.names[n], s)
+		if s.Kind == Func && strings.Contains(n, "[") {
+			a.short[shorten(n)] = append(a.short[shorten(n)], s)
+		}
 	}
 }
 

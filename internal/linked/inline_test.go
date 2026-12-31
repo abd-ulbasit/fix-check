@@ -103,6 +103,13 @@ func checkAgainstDWARF(t *testing.T, path string) {
 			continue
 		}
 		funcs++
+		for _, r := range f.Inline {
+			for _, fr := range r.Stack {
+				if !p.Mentions(fr.Name) {
+					t.Errorf("%s: nobody mentions %s", f.Name, fr.Name)
+				}
+			}
+		}
 		for o := uint64(0); o < f.End-f.Entry; o++ {
 			bytesChecked++
 			if got[o] != collapse(p, w[o]) {

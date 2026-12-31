@@ -68,9 +68,18 @@ func (p *Program) stack(f *Func, tree uint64, runs []run, idx int32, b *budget) 
 			return nil, err
 		}
 		s = append(s, InlFrame{rec.name, rec.parentPC, rec.startLine})
+		p.mentioned[rec.name] = true
 		up, ok := valueAt(runs, uint64(rec.parentPC))
-		if !ok || rec.parent != -2 && rec.parent != int(max(up, -1)) {
-			return nil, fmt.Errorf("%w: it and its pc table disagree", errBadTree)
+		if !ok {
+			return nil, fmt.Errorf("%w: a call is outside of the function", errBadTree)
+		}
+		if rec.parent != -2 {
+			// Go 1.18 and 1.19 write the parent down. The pc table should lead to the same one, but a compiler bug puts a few
+			// calls at a wrong place, for example in net/http.readTransfer. The compiled package has the same two.
+			if rec.parent < -1 || rec.parent >= int(idx) {
+				return nil, fmt.Errorf("%w: call %d says that it is inside call %d", errBadTree, idx, rec.parent)
+			}
+			up = int32(rec.parent)
 		}
 		idx = up
 	}

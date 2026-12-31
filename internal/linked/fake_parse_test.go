@@ -203,6 +203,21 @@ func TestRefusals(t *testing.T) {
 	if p, err := Parse(d); err != nil || p.InlineUnknown() != 1 {
 		t.Errorf("wrong parent accepted: %v", err)
 	}
+	// If it is a possible one, it counts, and not the pc table: this call says that it is made at offset 12, which is inside
+	// of itself, and that nothing is around it.
+	d = fakeProgram(fakeSpec{19, "amd64", false})
+	put(d, dataOff+gofuncAt+16, 12)
+	p, err := Parse(d)
+	if err != nil || p.InlineUnknown() != 0 || !p.Mentions("main.inlined") {
+		t.Fatalf("a compiler bug makes the names unknown: %v", err)
+	}
+	if f := p.Funcs()[1]; f.InlineErr != nil || len(f.Inline) != 1 || len(f.Inline[0].Stack) != 1 || f.Inline[0].Stack[0].ParentPC != 12 {
+		t.Errorf("inline %+v, error %v", f.Inline, f.InlineErr)
+	}
+	put(d, dataOff+gofuncAt+16, 1<<20)
+	if p, err := Parse(d); err != nil || p.InlineUnknown() != 1 {
+		t.Errorf("a call outside of the function was accepted: %v", err)
+	}
 }
 
 func TestOpenErrors(t *testing.T) {

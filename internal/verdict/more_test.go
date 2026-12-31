@@ -84,3 +84,18 @@ func TestProfile(t *testing.T) {
 		t.Errorf("with a profile: %v (%s)", r.Answer, r.Reason)
 	}
 }
+
+// Two functions use one variable and only one of them is in the program. In a stripped program nobody else says which
+// variable it is, but no other one holds a pointer to these bytes.
+func TestVariableKnownByItsValue(t *testing.T) {
+	t.Parallel()
+	ver := func(other, use string) files {
+		return lib("import \"bytes\"\n\nvar lax, strict = []byte(\"lax\"), []byte(\"" + other + "\")\n\n//go:noinline\nfunc Check(b []byte) bool { return bytes.Equal(b, " + use +
+			") }\n\n//go:noinline\nfunc Unused(b []byte) bool { return bytes.Equal(b, lax) && bytes.Equal(b, strict) }\n")
+	}
+	main := mainWith("println(lib.Check([]byte(os.Args[n-1])))")
+	expect(t, "fixed", one(ver("strict", "lax"), ver("strict", "strict"), ver("strict", "strict"), main), Fixed, Fixed)
+	expect(t, "old", one(ver("strict", "lax"), ver("strict", "strict"), ver("strict", "lax"), main), Vulnerable, Vulnerable)
+	expect(t, "same value, fixed", one(ver("lax", "lax"), ver("lax", "strict"), ver("lax", "strict"), main), Fixed, CannotTell)
+	expect(t, "same value, old", one(ver("lax", "lax"), ver("lax", "strict"), ver("lax", "lax"), main), Vulnerable, CannotTell)
+}

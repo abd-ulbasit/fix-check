@@ -164,7 +164,7 @@ func (s *side) weigh(f *gofp.LinkedFunc, d *gofp.Sym, r gofp.Result) match {
 		if !slices.Contains(nameDoubts, w.Code) {
 			return match{why: w.String(), sym: d}
 		}
-		if w.Code != "data-name" || w.Name == "" || !s.private(w.Name, d.Key.Name) {
+		if w.Code != "data-name" || w.Name == "" || !s.private(w.Name, d.Key.Name) && !s.unmistakable(w.Name) {
 			m.certain, m.why = false, w.String()
 		}
 	}
@@ -183,4 +183,9 @@ func (s *side) private(variable, user string) bool {
 		}
 	}
 	return true
+}
+
+// unmistakable says whether no other variable of the package holds the same start value. The value was compared.
+func (s *side) unmistakable(variable string) bool {
+	return slices.ContainsFunc(s.as, func(a *gofp.Archive) bool { return own(variable, []string{a.Path()}) && a.Unmistakable(variable) })
 }
