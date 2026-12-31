@@ -41,6 +41,7 @@ type build struct {
 	built    files
 	main     string
 	pkgs     []string // packages of the fix, m/lib if empty
+	hosts    []string // packages that are in the contexts too, but are not part of the fix
 	copies   []string
 	systems  []string
 }
@@ -153,9 +154,10 @@ func judge(t *testing.T, b build, v variant) Report {
 		b.pkgs = []string{"m/lib"}
 	}
 	fix := Fix{ID: "test", Packages: b.pkgs, OtherCopies: b.copies, Systems: b.systems}
+	all := append(append([]string(nil), b.pkgs...), b.hosts...)
 	for i, c := range b.contexts {
 		fix.Contexts = append(fix.Contexts, Context{Name: fmt.Sprint("context ", i),
-			Before: archives(t, c.before, b.pkgs, v), After: archives(t, c.after, b.pkgs, v)})
+			Before: archives(t, c.before, all, v), After: archives(t, c.after, all, v)})
 	}
 	dir := module(t, b.built, b.main)
 	args := append(append([]string{"build"}, v.list...), v.linker...)

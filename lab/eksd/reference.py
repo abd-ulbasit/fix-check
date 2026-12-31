@@ -3,7 +3,7 @@
 
 Input is only public upstream source: the official Go source of the version that the program records, and commits of the
 upstream release branches. The vendor's patches are never read here."""
-import subprocess, os, re, json, shutil, hashlib, threading
+import subprocess, os, re, json, shutil, hashlib, threading, functools
 H = os.path.dirname(os.path.abspath(__file__)); L = os.path.normpath(H + '/../../.lab')
 BASE = {'1.18.10': '2023-01-10', '1.19.12': '2023-08-01', '1.19.13': '2023-09-06', '1.20.14': '2024-02-06'}   # release dates
 BRANCH = {'1.18': ['go1.19', 'go1.20', 'go1.21'], '1.19': ['go1.20', 'go1.21'], '1.20': ['go1.21']}
@@ -45,6 +45,12 @@ def database(cve):
             if a['package']['name'] not in ('stdlib', 'toolchain'): o.add(i['path'])
     if re.search(r'\bon Windows\b', d.get('summary', '')): s = {'windows'}
     return [] if 'all' in s else sorted(s), sorted(o)
+@functools.lru_cache(None)
+def importers(ver, pkgs):
+    """packages of the standard library that import one of these directly: small functions may have been inlined there"""
+    r = sh([f'{L}/tc/go{ver}/bin/go', 'list', '-f', '{{.ImportPath}} {{join .Imports " "}}', 'std'], env=dict(ENV, GOROOT=f'{L}/tc/go{ver}', GOOS='linux', GOARCH='amd64', CGO_ENABLED='0'), cwd='/').stdout
+    q = [l.split() for l in r.splitlines()]; q = sorted(x[0] for x in q if set(pkgs) & set(x[1:]) and x[0] not in pkgs)
+    return q if len(q) <= 30 else []
 LK, LOCKS, DEPS = threading.Lock(), {}, {}
 def tree(ver, shas):
     """official source of the touched files with these commits applied in order. Returns (overlay file, packages) or (None, reason)"""
@@ -102,13 +108,13 @@ def variants(ver, cve, st):
     fs = {f for c in fix for f in parts(c[0])}; pk = sorted({os.path.dirname(f)[4:] for f in fs}); log = [b + ' ' + ' '.join(c[0][:10] for c in fix)]
     if not fs: return [], [], log + ['the fix only touches cmd/']
     order = {c[0]: i for i, c in enumerate(branch(b))}; K = contexts(ver, b, fix); sets = [[]] + [[k] for k in K] + [K[:i] for i in range(2, len(K) + 1)]
-    seen, C = set(), []; exist = [p for p in pk if os.path.isdir(f'{L}/tc/go{ver}/src/{p}')]
+    near = importers(ver, tuple(pk)); seen, C = set(), []; exist = [p for p in pk if os.path.isdir(f'{L}/tc/go{ver}/src/{p}')]
     for s in sets:
         w = sorted(s + [c[0] for c in fix], key=order.get)
         if tuple(w) in seen: continue
         seen.add(tuple(w)); o1, e1 = tree(ver, s) if s else ('', ''); o2, e2 = tree(ver, w)
         if o1 is None or o2 is None: log.append(f'context {[x[:8] for x in s]}: {e1 or e2}'); continue
-        x, r1 = build(ver, o1, exist, st); y, r2 = build(ver, o2, pk, st)
+        x, r1 = build(ver, o1, exist + near, st); y, r2 = build(ver, o2, pk + near, st)
         if not x or not y: log.append(f'context {[q[:8] for q in s]}: {(r1 or r2)[:200]}'); continue
         C.append(dict(name='+'.join(q[:8] for q in s) or 'official source', before=x, after=y))
     log.append(f'{len(C)} of {len(seen)} contexts built, {len(K)} other commits'); return C, pk, log

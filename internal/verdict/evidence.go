@@ -202,24 +202,55 @@ func (j *job) side(name string, judged map[string]bool) Evidence {
 	return e
 }
 
-// missing handles a name that the program does not have as a function. If it was inlined, and all the functions around
-// it are judged themselves, its code is judged with them. If one is not, it stays open. If there is no trace, it may
-// still be there for the kinds of names in hidden.
+// missing handles a name that the program does not have as a function. If it was inlined, the functions around it speak
+// for it: those of the changed packages are judged on their own, others by hosted. If there is no trace, it may still be
+// there for the kinds of names in hidden.
 func (j *job) missing(name string, judged map[string]bool) Evidence {
 	outer := name
 	if o := j.outer[name]; o != "" && len(j.p.Named(o)) == 0 {
 		outer = o // the closure is compiled with the function around it, under the name of whatever that was inlined into
 	}
 	hosts := j.p.HostsOf(outer)
+	res := Evidence{Func: name}
 	for _, h := range hosts {
-		if !judged[short(h.Name)] {
-			return Evidence{name, Undecided, outer + " was inlined into " + h.Name + ", which is not compared"}
+		if judged[short(h.Name)] {
+			continue
 		}
+		side, detail := j.hosted(h)
+		detail = outer + " was inlined into " + h.Name + ", " + detail
+		if side != Before && side != After || res.Side != Absent && res.Side != side {
+			return Evidence{name, Undecided, detail}
+		}
+		res.Side, res.Detail = side, detail
 	}
 	if why := j.hidden[name]; why != "" && len(hosts) == 0 {
 		return Evidence{name, Undecided, "not found, but it may be there: " + why}
 	}
-	return Evidence{Func: name}
+	return res
+}
+
+// hosted judges a function of another package that took in changed code. This needs that package in the contexts.
+func (j *job) hosted(f *gofp.LinkedFunc) (Side, string) {
+	name, known := short(f.Name), false
+	for _, d := range j.deltas {
+		b, a := allOf(d.Before, name), allOf(d.After, name)
+		known = known || len(b)+len(a) > 0
+		if gofp.CompareAll(b, a, gofp.Content).Answer != gofp.Same {
+			d.changed[name] = true
+		}
+	}
+	if !known {
+		return Undecided, "which is not compared"
+	}
+	return j.sideOf(name, f)
+}
+
+func allOf(as []*gofp.Archive, name string) []*gofp.Sym {
+	var res []*gofp.Sym
+	for _, a := range as {
+		res = append(res, definitions(a, name)...)
+	}
+	return res
 }
 
 func (j *job) sideOf(name string, f *gofp.LinkedFunc) (Side, string) {

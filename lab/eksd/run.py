@@ -24,7 +24,7 @@ def ask(cve, ps):
         lines = [sh([tool, 'verdict', f'{L}/tc/go{ver}', p, *(','.join(x for c in ctx for x in c[w]) for w in ('before', 'after'))], env=dict(ENV, PKGS=','.join(pk))).stdout.strip().replace('\n', ' ') for g, p in ps]
     else:
         with tempfile.NamedTemporaryFile('w', suffix='.json') as t:
-            sy, ot = database(cve); fs = {x.split('=', 1)[1] for c in ctx for w in ('before', 'after') for x in c[w]}
+            sy, ot = database(cve); ot = sorted(set(ot) - set(pk)); fs = {x.split('=', 1)[1] for c in ctx for w in ('before', 'after') for x in c[w]}
             json.dump(dict(id=cve, packages=pk, systems=sy, otherCopies=ot, contexts=ctx, deps={f: DEPS[f] for f in fs}), t); t.flush()
             r = sh([tool, f'{L}/tc/go{ver}', t.name, *(p for g, p in ps)], env=ENV).stdout; lines = r.splitlines()
             if len(lines) != len(ps): lines = ['CRASH ' + r[-400:].replace('\n', ' ')] * len(ps)

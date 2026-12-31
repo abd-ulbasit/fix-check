@@ -28,7 +28,8 @@ func (a Answer) String() string {
 	return [...]string{"cannot tell", "fixed", "vulnerable", "not in this program"}[a]
 }
 
-// Context is one state of the public source, compiled without and with the fix. Everything else is equal.
+// Context is one state of the public source, compiled without and with the fix. Everything else is equal. It can hold more
+// packages than the ones the fix changes: code of the fix that was inlined into one of those can then be judged there.
 type Context struct {
 	Name          string
 	Before, After []*gofp.Archive
