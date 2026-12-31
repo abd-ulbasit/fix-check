@@ -1,6 +1,7 @@
-// Command judge asks the library about one fix in one program. run.py calls it. It is a lab tool, not the product.
+// Command judge asks the library about one fix in some programs that were built with the same Go. It prints one line per
+// program. run.py calls it. It is a lab tool, not the product.
 //
-//	judge GOROOT PROGRAM CONTEXTS.json
+//	judge GOROOT CONTEXTS.json PROGRAM...
 //
 // CONTEXTS.json: {"id": CVE, "packages": [...], "systems": [...], "otherCopies": [...], "contexts": [{"name": ..., "before": ["pkg=/x.a"], "after": [...]}],
 // "deps": {"/x.a": {"other/pkg": "/y.a"}}}. deps are the other packages of the same build.
@@ -30,42 +31,48 @@ type input struct {
 }
 
 func main() {
-	if err := run(os.Args[1], os.Args[2], os.Args[3]); err != nil {
-		fmt.Println("CANNOT-TELL error:", err)
+	programs := os.Args[3:]
+	fix, err := load(os.Args[1], os.Args[2])
+	for _, path := range programs {
+		if err != nil {
+			fmt.Printf("CANNOT-TELL error: %v\n", err)
+			continue
+		}
+		p, err := gofp.OpenProgram(path)
+		if err != nil {
+			fmt.Printf("CANNOT-TELL error: %v\n", err)
+			continue
+		}
+		show(verdict.Judge(p, fix))
 	}
 }
 
-func run(goroot, program, contexts string) error {
+func load(goroot, contexts string) (fix verdict.Fix, err error) {
 	data, err := os.ReadFile(contexts)
 	if err != nil {
-		return err
+		return fix, err
 	}
 	var in input
 	if err := json.Unmarshal(data, &in); err != nil {
-		return err
+		return fix, err
 	}
 	builtins, err := gofp.LoadBuiltins(goroot)
 	if err != nil {
-		return err
+		return fix, err
 	}
-	fix := verdict.Fix{ID: in.ID, Packages: in.Packages, Systems: in.Systems, OtherCopies: in.OtherCopies}
+	fix = verdict.Fix{ID: in.ID, Packages: in.Packages, Systems: in.Systems, OtherCopies: in.OtherCopies}
 	l := loader{builtins, in.Deps, map[string]*gofp.Archive{}}
 	for _, c := range in.Contexts {
 		x := verdict.Context{Name: c.Name}
 		if x.Before, err = l.judged(c.Before); err != nil {
-			return err
+			return fix, err
 		}
 		if x.After, err = l.judged(c.After); err != nil {
-			return err
+			return fix, err
 		}
 		fix.Contexts = append(fix.Contexts, x)
 	}
-	p, err := gofp.OpenProgram(program)
-	if err != nil {
-		return err
-	}
-	show(verdict.Judge(p, fix))
-	return nil
+	return fix, nil
 }
 
 type loader struct {

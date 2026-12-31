@@ -16,7 +16,7 @@ def program(name, overlay):
 def ask(p, cve, ctx, pk):
     sy, ot = database(cve); j = f'{w}/ctx.json'
     json.dump(dict(id=cve, packages=pk, systems=sy, otherCopies=ot, contexts=ctx, deps={x.split('=', 1)[1]: DEPS[x.split('=', 1)[1]] for c in ctx for k in ('before', 'after') for x in c[k]}), open(j, 'w'))
-    return sh([tool, gr, p, j], env=ENV).stdout.strip()[:1500].replace('\t', ' ').replace('\n', ' ')
+    return sh([tool, gr, j, p], env=ENV).stdout.strip()[:1500].replace('\t', ' ').replace('\n', ' ')
 cves = only or sorted({l.split('\t')[3] for l in open(E + '/claims.tsv')} - {'cve', 'CVE-2024-10220'}); base = program('base', '')
 with open(out, 'w') as fh:
     for cve in cves:
