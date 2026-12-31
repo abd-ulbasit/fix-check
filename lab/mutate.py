@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""mutate.py PACKAGE OUT.tsv [SHARD/SHARDS]: change one thing in the code of a package, run its tests, and see whether a test fails.
+"""mutate.py PACKAGE OUT.tsv [SHARD/SHARDS or SHARD+SKIP/SHARDS]: change one thing in the code of a package, run its tests, and see whether a test fails.
 
 A change that no test notices is a hole in the tests, or a change that makes no difference. Those are listed as "survived" and have
 to be looked at by a person or a reviewer. The files of the package are never touched: go test reads the changed file through -overlay.
 Changes: swapped comparisons and logic, a condition fixed to true or false, true and false swapped, numbers off by one, and
 single statements left out (continue, break, returns without a value, assignments with = and calls)."""
 import sys, os, re, json, subprocess, tempfile, glob, time
-pkg, out = sys.argv[1].strip('./'), sys.argv[2]; shard, shards = map(int, (sys.argv[3] if len(sys.argv) > 3 else '1/1').split('/'))
+pkg, out = sys.argv[1].strip('./'), sys.argv[2]; shard, shards = (sys.argv[3] if len(sys.argv) > 3 else '1/1').split('/')
+shard, _, skip = shard.partition('+'); shard, shards, skip = int(shard), int(shards), int(skip or 0)   # SKIP: how many of this shard are done already
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SWAP = {'==': '!=', '!=': '==', '&&': '||', '||': '&&', '<=': '<', '>=': '>', '<': '<=', '>': '>=', 'true': 'false', 'false': 'true'}
 TOKEN = re.compile(r'"(?:\\.|[^"\\])*"|`[^`]*`|\'(?:\\.|[^\'\\])+\'|//.*|<-|<<|>>|:=|==|!=|&&|\|\||<=|>=|<|>|\btrue\b|\bfalse\b|\b\d+\b')
@@ -35,7 +36,7 @@ for f in sorted(glob.glob(f'{R}/{pkg}/*.go')):
     for i, l in enumerate(lines):
         if raw or l.count('`') % 2: raw ^= l.count('`') % 2 == 1; continue   # inside of a text over several lines
         jobs += [(f, i, what, lines[:i] + [new] + lines[i + 1:]) for what, new in changes(l)]
-mine = jobs[shard - 1::shards]; print(f'{len(jobs)} changes, {len(mine)} in this part', flush=True)
+mine = jobs[shard - 1::shards][skip:]; print(f'{len(jobs)} changes, {len(mine)} in this part', flush=True)
 def test(overlay):
     c = ['go', 'test', '-count=1', '-failfast', '-vet=off', '-timeout', '6m', f'./{pkg}'] + (['-overlay', overlay] if overlay else [])
     return subprocess.run(c, cwd=R, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors='replace')
