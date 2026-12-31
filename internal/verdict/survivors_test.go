@@ -135,7 +135,7 @@ func TestNames(t *testing.T) {
 
 // Records that cannot be read may hold code of the fix.
 func TestUnreadableInlineRecordsAreADoubt(t *testing.T) {
-	if d := (&job{unreadable: 2}).doubts(nil); len(d) != 1 || !strings.Contains(d[0].Detail, "2 functions") {
+	if d := (&job{unreadable: 1}).doubts(nil); len(d) != 1 || !strings.Contains(d[0].Detail, "1 functions") {
 		t.Errorf("doubts: %v", d)
 	}
 }
