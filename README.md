@@ -11,6 +11,7 @@ The code is written and reviewed by Claude, an AI model, under the direction of 
 ## What works
 
 - `gofp` reads the compiled packages (`go list -export`) of one build of Go code and turns every function and variable into a record: its code with the addresses taken out, and next to it the name and content of everything it refers to. Two records compare as *same*, *different* or *unknown*, with a reason. Unknown is never equal to anything, not even to the same unknown.
+- `gofp` also opens a finished program and compares its functions with those compiled packages, through every pointer it can follow.
 - `internal/objfile`, `internal/linked` and `internal/decode` read compiled packages, finished programs with or without a symbol table, and the places in machine code that hold an address.
 - `internal/verdict` holds the answer rule: given builds of the official source with and without a fix, is a program *fixed*, *vulnerable*, *not in this program*, or can it *not be told*?
 
@@ -18,7 +19,10 @@ linux/amd64 and linux/arm64, programs built with Go 1.18 or later. See [docs/DES
 
 ## What does not work, or was not tested
 
-- Comparing a finished program with compiled packages is being finished. Its interface can still change.
+- The comparison of a finished program with compiled packages is new and has not been reviewed yet.
+- In a program without a symbol table the names of variables are gone, so about half of the functions compare as *unknown* on their own. The answer rule can use some of them, see the design.
+- Very large arm64 programs in which the linker adds jump helpers ("trampolines") are refused with an error.
+- Programs linked by an external linker, with C code, or built as shared libraries.
 - Programs for macOS and Windows, C code inside a Go program, and other languages.
 - A changed constant that another package uses leaves no name in that package. The tool cannot see that such code is there.
 - Compiled packages were tested in depth with Go 1.26.2. Older versions were tested less.
