@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""truth.py: what is true for every (program group, CVE), without the tool that is being measured.
+
+fixed or not : the vendor's patch files that were current when the program was published
+in the program: names of the functions that the VENDOR's patch changes in the source, looked up as plain text in the file
+other systems : the "goos" list of the Go vulnerability database
+Writes claims.tsv. Shares no code with the tool."""
+import subprocess, os, re, json, sys, shutil, glob
+H = os.path.dirname(os.path.abspath(__file__)); L = os.path.normpath(H + '/../../.lab')
+# group: folder of programs, Go version, vendor patch folder, how many of its patches were current, published
+G = [('coredns-2', '1.18.10', 'go1.18', 9), ('cni-5', '1.18.10', 'go1.18', 12),
+     ('coredns-12', '1.19.12', 'go1.19', 2),
+     ('etcd-17', '1.19.13', 'go1.19', 5), ('snap-17', '1.19.13', 'go1.19', 5), ('iam-18', '1.19.13', 'go1.19', 5),
+     ('metrics-21', '1.19.13', 'go1.19', 8), ('etcd-29', '1.20.14', 'go1.20', 6), ('cni-40', '1.20.14', 'go1.20', 6),
+     # controls: same component before the vendor had any patch
+     ('etcd-11', '1.19.12', 'go1.19', 0), ('metrics-11', '1.19.12', 'go1.19', 0), ('coredns-11', '1.19.12', 'go1.19', 0),
+     ('etcd-24', '1.20.14', 'go1.20', 0), ('cni-24', '1.20.14', 'go1.20', 0)]
+NAMED = {'0005-go-1.20.14-eks-html-template': ['CVE-2024-24785'], '0006-go-1.20.14-eks-net-mail': ['CVE-2024-24784'],
+         '0008-go-1.19.13-eks-cmd-go-internal-vcs': ['CVE-2023-45285'], '0007-go-1.19.13-eks-path-filepath': ['CVE-2023-45283'],
+         '0004-go-1.20.14-eks-net-http-keep': []}   # patch files without a CVE number in their text; a follow-up fix without a CVE
+def sh(c, **k): return subprocess.run(c, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors='replace', **k)
+def cves(p):
+    b = os.path.basename(p)
+    for k, v in NAMED.items():
+        if b.startswith(k): return v
+    return sorted(set(re.findall(r'CVE-20\d\d-\d+', open(p, errors='replace').read())))
+def patches(d, n): return sorted(glob.glob(f'{H}/vendor/{d}/00*.patch'))[:n]
+def parts(p):
+    for x in re.split(r'(?m)^(?=diff --git )', open(p, encoding='utf-8', errors='surrogateescape').read()):
+        m = re.match(r'diff --git a/(\S+) b/(\S+)', x)
+        if m and m[2].startswith('src/') and re.search(r'\.(go|s)$', m[2]) and not m[2].endswith('_test.go') and 'testdata' not in m[2]:
+            yield m[2], x.split('\n-- \n')[0] + '\n'
+def changed(ver, d, n):
+    """apply the vendor's patches one after another to the official source; say which functions each one changes"""
+    gr = f'{L}/tc/go{ver}'; w = f'{L}/truth/{ver}-{n}'; shutil.rmtree(w, ignore_errors=True); out = {}
+    for p in patches(d, n):
+        fs = dict(parts(p)); old = {}
+        for f in fs:
+            t = f'{w}/{f}'; os.makedirs(os.path.dirname(t), exist_ok=True)
+            if not os.path.exists(t) and os.path.exists(f'{gr}/{f}'): shutil.copy(f'{gr}/{f}', t); os.chmod(t, 0o644)
+            old[f] = t + '.old' if os.path.exists(t) else '-'
+            if old[f] != '-': shutil.copy(t, old[f])
+        open(w + '/p.diff', 'w', encoding='utf-8', errors='surrogateescape').write(''.join(fs.values()))
+        r = sh(['patch', '-p1', '--batch', '-N', '--no-backup-if-mismatch', '-i', 'p.diff'], cwd=w)
+        if r.returncode: sys.exit(f'{os.path.basename(p)} does not apply to official go{ver}: {r.stdout[-400:]}')
+        names = []
+        for f in fs:
+            t = f'{w}/{f}'; asm = f.endswith('.s')
+            if asm: names.append('asm ' + f); continue
+            r = sh([L + '/bin/srcfuncs', os.path.dirname(f)[4:], old[f], t if os.path.exists(t) else '-'])
+            if r.returncode: sys.exit(r.stdout)
+            names += [l.split('\t')[1] + ' @' + f for l in r.stdout.splitlines()]
+        out[os.path.basename(p)] = (cves(p), sorted(fs), names)
+    return out
+IDX = {a: v['id'] for v in json.load(open(L + '/osv/index.json')) for a in v.get('aliases', [])}
+def goos(cve):
+    i = IDX.get(cve)
+    if not i: return None
+    f = f'{L}/osv/{i}.json'
+    if not os.path.exists(f): open(f, 'w').write(sh(['curl', '-s', '--retry', '5', f'https://vuln.go.dev/ID/{i}.json']).stdout)
+    s = set()
+    for a in json.load(open(f)).get('affected', []):
+        for im in a.get('ecosystem_specific', {}).get('imports', []): s |= set(im.get('goos') or ['any'])
+    return sorted(s)
+def symbols(cve):
+    """functions that the Go vulnerability database lists for a CVE, as linker names"""
+    i = IDX.get(cve); r = set()
+    if not i: return r
+    goos(cve)
+    for a in json.load(open(f'{L}/osv/{i}.json')).get('affected', []):
+        for im in a.get('ecosystem_specific', {}).get('imports', []):
+            for y in im.get('symbols') or []:
+                t = y.split('.'); r |= {f'{im["path"]}.{y}'} | ({f'{im["path"]}.(*{t[0]}).{t[1]}'} if len(t) == 2 else set())
+    return r
+BASE = {'1.18.10': ('go1.18', '2023-01-10'), '1.19.12': ('go1.19', '2023-08-01'), '1.19.13': ('go1.19', '2023-09-06'), '1.20.14': ('go1.20', '2024-02-06')}
+def later(ver):
+    """CVE fixes on the upstream branches 1.19, 1.20 and 1.21 that are newer than this Go version: cve -> newest commits"""
+    own, d = BASE[ver]; r = {}
+    for b in ('go1.19', 'go1.20', 'go1.21'):
+        if b <= own: continue
+        for l in open(f'{H}/upstream/{b}.tsv'):
+            s, dt, t, c = (l.rstrip('\n').split('\t') + [''])[:4]
+            for x in c.split(','):
+                if x and dt >= d: r.setdefault(x, []).append(s)
+    return r
+def absent(ver, shas):
+    """none of the fix is in the official source: at least one long added line of each commit's Go code is missing there"""
+    new = tot = 0
+    for s in shas:
+        for f, x in parts(f'{L}/patches/{s}.patch'):
+            if f.startswith('src/cmd/') or not os.path.exists(f'{L}/tc/go{ver}/{f}'): continue
+            src = {z.strip() for z in open(f'{L}/tc/go{ver}/{f}', errors='replace')}
+            for z in x.split('\n'):
+                q = z[1:].strip()
+                if z.startswith('+') and not z.startswith('+++') and len(q) > 24 and not q.startswith('//'): tot += 1; new += q not in src
+    return tot > 0 and new * 2 > tot
+def texts(p):
+    """every NUL-ended text in the file that could be a function name"""
+    return {x.decode('latin1') for x in re.findall(rb'(?<=\0)[!-~\x80-\xff]{3,400}(?=\0)', open(p, 'rb').read())}
+def inside(data, fn): return fn in data
+if __name__ == '__main__':
+    out = open(H + '/claims.tsv', 'w'); out.write('kind\tgroup\tgo\tcve\ttruth\tapplicable\twhy\tprograms with the code\tchanged functions found\n'); memo = {}
+    for g, ver, d, n in G:
+        ps = sorted(p for p in glob.glob(f'{L}/prog/{g}/*') if not p.endswith(('.txt', '.json')))
+        if not ps: print('no programs yet:', g); continue
+        blobs = {os.path.basename(p): texts(p) for p in ps}
+        full = len(patches(d, 99)); ch = memo.setdefault((ver, d), changed(ver, d, full)); byc = {}
+        for i, p in enumerate(patches(d, 99)):
+            cs, fs, names = ch[os.path.basename(p)]
+            for c in cs: e = byc.setdefault(c, dict(i=[], fs=set(), names=set())); e['i'].append(i); e['fs'] |= set(fs); e['names'] |= set(names)
+        for c, e in sorted(byc.items()):
+            have = [i < n for i in e['i']]
+            truth = 'fixed' if all(have) else 'vulnerable' if not any(have) else 'partly'
+            fs = [f for f in e['fs'] if not f.startswith('src/cmd/')]; o = goos(c)
+            fn = sorted({x.split(' @')[0][5:] for x in e['names'] if x.startswith('func ')}); hit = {}
+            for b, data in blobs.items():
+                h = [f for f in fn if inside(data, f)]
+                if h: hit[b] = h
+            if not fs: ap, why = 'no', 'patch only touches cmd/'
+            elif o is not None and 'any' not in o and 'linux' not in o: ap, why = 'no', 'counts only on ' + ','.join(o)
+            elif not hit: ap, why = 'no', 'no changed function in the program'
+            else: ap, why = 'yes', ''
+            out.write('\t'.join(['patch' if n else 'before', g, ver, c, truth, ap, why, ','.join(hit), ';'.join(sorted({f for h in hit.values() for f in h}))]) + '\n')
+        for c, shas in sorted(later(ver).items()):
+            if c in byc: continue
+            o = goos(c); fn = symbols(c); hit = {b: h for b, data in blobs.items() if (h := [f for f in fn if inside(data, f)])}
+            if all(f.startswith('src/cmd/') for s in shas for f, _ in parts(f'{L}/patches/{s}.patch')): ap, why = 'no', 'patch only touches cmd/'
+            elif o is not None and 'any' not in o and 'linux' not in o: ap, why = 'no', 'counts only on ' + ','.join(o)
+            elif not absent(ver, shas): ap, why = 'no', 'the fix, or most of it, is already in the official source'
+            elif not hit: ap, why = 'no', 'no listed function in the program'
+            else: ap, why = 'yes', ''
+            out.write('\t'.join(['never', g, ver, c, 'vulnerable', ap, why, ','.join(hit), ';'.join(sorted({f for h in hit.values() for f in h})[:8])]) + '\n')
+    out.close()
