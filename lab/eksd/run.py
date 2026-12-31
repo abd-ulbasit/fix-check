@@ -12,7 +12,7 @@ def settings(p):
     t = sh(['/opt/homebrew/bin/go', 'version', '-m', p]).stdout; st = dict(re.findall(r'(?m)^\tbuild\t([^=\n]+)=(.*)$', t))
     return re.search(r': go(\S+)', t)[1], {k: v.strip('"') for k, v in st.items()}
 tool, out, only = sys.argv[1], sys.argv[2], sys.argv[3:]
-rows = [l.rstrip('\n').split('\t') for l in open(H + '/claims.tsv')][1:]; want = {}
+rows = [l.rstrip('\n').split('\t') for l in open(H + '/' + os.environ.get('CLAIMS', 'claims.tsv'))][1:]; want = {}
 for r in rows:
     if not only or r[1] in only: want.setdefault(r[1], []).append(r[3])
 memo = {}

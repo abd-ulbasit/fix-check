@@ -5,7 +5,7 @@ fixed or not : the vendor's patch files that were current when the program was p
 in the program: names of the functions that the VENDOR's patch changes in the source, looked up as plain text in the file
 other systems : the "goos" list of the Go vulnerability database
 Writes claims.tsv. Shares no code with the tool."""
-import subprocess, os, re, json, sys, shutil, glob, tempfile
+import subprocess, os, re, json, sys, shutil, glob, tempfile, datetime, hashlib
 H = os.path.dirname(os.path.abspath(__file__)); L = os.path.normpath(H + '/../../.lab')
 # group: folder of programs, Go version, vendor patch folder, how many of its patches were current, published
 G = [('coredns-2', '1.18.10', 'go1.18', 9), ('cni-4', '1.18.10', 'go1.18', 12),
@@ -136,10 +136,37 @@ def kubelet():
     for g, ver, kind, truth in (('kubelet-40', '1.22.5', 'patch', 'fixed'), ('kubelet-33', '1.21.9', 'before', 'vulnerable')):
         ok = inside(texts(f'{L}/prog/{g}/kubelet'), fn)
         yield '\t'.join([kind, g, ver, 'CVE-2024-10220', truth, 'yes' if ok else 'no', '' if ok else 'no changed function in the program', 'kubelet' if ok else '', fn if ok else '']) + '\n'
+LINE = {'1.18.10': 'go1.18', '1.19.12': 'go1.19', '1.19.13': 'go1.19', '1.20.14': 'go1.20'}
+def second():
+    """the second set: the patch level of each program follows from its creation date and the dates of the vendor's Go builds"""
+    day = datetime.date.fromisoformat; builds = {}
+    for l in open(H + '/raw/eks-go-releases.txt'):
+        m = re.match(r'(\S+) \S+ tag=go(\S+) rel=\d+ npatch=(\d+)', l)
+        if m: builds.setdefault(m[2], []).append((day(m[1]), int(m[3])))
+    made = {l.split()[0]: day(l.split()[1][:10]) for l in open(L + '/created.txt') if l.startswith('s2-')}
+    for f in glob.glob(L + '/prog/s2-cni-*/date.txt'):   # "-rwxr-xr-x 0 0 0 10862404 Apr 17 2023 ./dhcp"
+        made[f.split('/')[-2]] = datetime.datetime.strptime(re.search(r'([A-Z][a-z]{2}\s+\d+\s+\d{4})', open(f).read())[1], '%b %d %Y').date()
+    seen = {hashlib.sha256(open(p, 'rb').read()).hexdigest(): p.split('/')[-2] for g in G for p in glob.glob(f'{L}/prog/{g[0]}/*')}; r = []
+    for g in sorted(made, key=lambda g: (made[g], g)):
+        ps = [p for p in glob.glob(f'{L}/prog/{g}/*') if not p.endswith(('.txt', '.json'))]; why = ''
+        if not ps: print(g, made[g], 'dropped: no Go program found', sep='\t'); continue
+        ver = recorded(ps[0])[0]; h = [hashlib.sha256(open(p, 'rb').read()).hexdigest() for p in ps]
+        if ver not in LINE: why = 'Go ' + ver
+        elif all(x in seen for x in h): why = 'same file as in ' + seen[h[0]]
+        else:
+            old = [n for d, n in builds[ver] if (made[g] - d).days >= 3]; new = [n for d, n in builds[ver] if 0 <= (made[g] - d).days < 3]
+            if new: why = 'timing unclear: a Go build came out less than 3 days before'
+            elif not old: why = 'no Go build of the vendor before this date'
+        for x in h: seen.setdefault(x, g)
+        if why: print(g, made[g], ver, 'dropped: ' + why, sep='\t'); continue
+        print(g, made[g], ver, f'kept, {old[-1]} patches', sep='\t'); r.append((g, ver, LINE[ver], old[-1]))
+    return r
 if __name__ == '__main__':
+    out_name = H + '/claims.tsv'
+    if sys.argv[1:] == ['second']: G = second(); kubelet = lambda: []; out_name = H + '/claims2.tsv'
     if sys.argv[1:] == ['kubelet']:
         old = [l for l in open(H + '/claims.tsv') if '\tkubelet-' not in l]; open(H + '/claims.tsv', 'w').writelines(old + list(kubelet())); sys.exit()
-    out = open(H + '/claims.tsv.new', 'w'); out.write('kind\tgroup\tgo\tcve\ttruth\tapplicable\twhy\tprograms with the code\tchanged functions found\n'); memo = {}
+    out = open(out_name + '.new', 'w'); out.write('kind\tgroup\tgo\tcve\ttruth\tapplicable\twhy\tprograms with the code\tchanged functions found\n'); memo = {}
     for g, ver, d, n in G:
         ps = sorted(p for p in glob.glob(f'{L}/prog/{g}/*') if not p.endswith(('.txt', '.json')))
         if not ps: print('no programs yet:', g); continue
@@ -175,4 +202,4 @@ if __name__ == '__main__':
             elif not hit: ap, why = 'no', 'no listed function in the program'
             else: ap, why = 'yes', ''
             out.write('\t'.join(['never', g, ver, c, 'vulnerable', ap, why, ','.join(hit), ';'.join(sorted({f for h in hit.values() for f in h})[:8])]) + '\n')
-    out.writelines(kubelet()); out.close(); os.replace(H + '/claims.tsv.new', H + '/claims.tsv')
+    out.writelines(kubelet()); out.close(); os.replace(out_name + '.new', out_name)

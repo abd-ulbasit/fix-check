@@ -130,10 +130,12 @@ cni-24	CVE-2024-24783	vulnerable (before)	vulnerable
 cni-24	CVE-2024-24785	vulnerable (before)	vulnerable 
 cni-24	CVE-2023-45288	vulnerable (never)	vulnerable 
 cni-24	CVE-2024-24790	vulnerable (never)	vulnerable 
+kubelet-40	CVE-2024-10220	fixed (patch)	fixed 
+kubelet-33	CVE-2024-10220	vulnerable (before)	vulnerable 
 
-claims confirmed: 21 of 31
-CVEs confirmed (more than half of their groups): 11 of 16; not: ['CVE-2022-41725', 'CVE-2023-24534', 'CVE-2023-24536', 'CVE-2023-39325', 'CVE-2023-45289']
-controls "before" called vulnerable: 16 of 19
+claims confirmed: 22 of 32
+CVEs confirmed (more than half of their groups): 12 of 17; not: ['CVE-2022-41725', 'CVE-2023-24534', 'CVE-2023-24536', 'CVE-2023-39325', 'CVE-2023-45289']
+controls "before" called vulnerable: 17 of 20
 controls "never" called vulnerable: 49 of 67
 controls "patch" called vulnerable: 9 of 14
 wrong answers: 14

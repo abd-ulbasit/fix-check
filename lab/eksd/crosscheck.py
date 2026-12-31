@@ -18,7 +18,7 @@ def affected(cve, go):
             if 'fixed' in e and num(go) >= num(e['fixed']): r = False
     return r
 n = bad = 0
-for l in list(open(H + '/claims.tsv'))[1:]:
+for l in list(open(H + '/' + os.environ.get('CLAIMS', 'claims.tsv')))[1:]:
     k, g, go, c, truth, ap, why = l.rstrip('\n').split('\t')[:7]
     if g.startswith('kubelet'): continue   # not a flaw of Go
     n += 1; a = affected(c, go)

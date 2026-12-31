@@ -5,7 +5,7 @@ H = os.path.dirname(os.path.abspath(__file__))
 MEANS = {'FIXED': 'fixed', 'VULNERABLE': 'vulnerable', 'NOT-LINKED': 'not in this program', 'NO-CODE-CHANGE': 'not in this program',
          'NO-LINUX-CODE': 'not in this program', 'NOT-IN-PROGRAM': 'not in this program'}   # every other word means "cannot tell"
 claims = {}
-for l in list(open(H + '/claims.tsv'))[1:]:
+for l in list(open(H + '/' + os.environ.get('CLAIMS', 'claims.tsv')))[1:]:
     k, g, go, c, truth, ap, why, progs, fns = (l.rstrip('\n').split('\t') + [''] * 9)[:9]
     claims[g, c] = dict(kind=k, truth=truth, ap=ap == 'yes', progs=set(filter(None, progs.split(','))), why=why)
 ans = collections.defaultdict(dict); note = {}
