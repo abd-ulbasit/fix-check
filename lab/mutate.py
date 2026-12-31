@@ -6,7 +6,7 @@ to be looked at by a person or a reviewer. The files of the package are never to
 Changes: swapped comparisons and logic, a condition fixed to true or false, true and false swapped, numbers off by one, and
 single statements left out (continue, break, returns without a value, assignments with = and calls).
 With EARLIER.tsv, a result of this script for the same code, the changes that a test caught there are not tried again."""
-import sys, os, re, json, subprocess, tempfile, glob, time
+import sys, os, re, json, subprocess, tempfile, glob, time, resource
 pkg, out = sys.argv[1].strip('./'), sys.argv[2]; shard, shards = (sys.argv[3] if len(sys.argv) > 3 else '1/1').split('/')
 shard, _, skip = shard.partition('+'); shard, shards, skip = int(shard), int(shards), int(skip or 0)   # SKIP: how many of this shard are done already
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -41,15 +41,17 @@ if len(sys.argv) > 4:
     old = {tuple(l.split('\t')[1:3]): l.split('\t')[0] for l in open(sys.argv[4])}
     jobs = [j for j in jobs if old.get((f'{os.path.relpath(j[0], R)}:{j[1] + 1}', j[2])) not in ('caught', 'does not compile')]
 mine = jobs[shard - 1::shards][skip:]; print(f'{len(jobs)} changes, {len(mine)} in this part', flush=True)
+def limit():   # a change can make a loop that asks for memory without an end: that must stop the test, not the machine
+    if sys.platform == "linux": resource.setrlimit(resource.RLIMIT_AS, (10 << 30, 10 << 30))
 def test(overlay):
     c = ['go', 'test', '-count=1', '-failfast', '-vet=off', '-timeout', '6m', f'./{pkg}'] + (['-overlay', overlay] if overlay else [])
-    return subprocess.run(c, cwd=R, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors='replace')
+    return subprocess.run(c, cwd=R, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors='replace', preexec_fn=limit)
 if test('').returncode: sys.exit('the tests fail without any change')
 n = {}
 with open(out, 'w') as fh, tempfile.TemporaryDirectory() as d:
     for f, i, what, text in mine:
         open(d + '/x.go', 'w').write(''.join(text)); json.dump({'Replace': {f: d + '/x.go'}}, open(d + '/o.json', 'w')); t = time.time(); r = test(d + '/o.json')
-        a = 'survived' if not r.returncode else 'does not compile' if '[build failed]' in r.stdout or '[setup failed]' in r.stdout else 'time' if 'test timed out' in r.stdout else 'caught'
+        a = 'survived' if not r.returncode else 'does not compile' if '[build failed]' in r.stdout or '[setup failed]' in r.stdout else 'time' if 'test timed out' in r.stdout else 'memory' if 'out of memory' in r.stdout or 'cannot allocate memory' in r.stdout else 'caught'
         n[a] = n.get(a, 0) + 1; k = re.search(r'--- FAIL: (\S+)', r.stdout)
         fh.write('\t'.join([a, f'{os.path.relpath(f, R)}:{i + 1}', what, k[1] if k else '', f'{time.time() - t:.0f}s', text[i].strip()]) + '\n'); fh.flush()
         if a == 'survived': print('survived', f'{os.path.relpath(f, R)}:{i + 1}', what, '|', text[i].strip(), flush=True)
