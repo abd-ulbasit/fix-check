@@ -114,7 +114,16 @@ def recorded(p):
         if c[0] == 'dep': last = c[1]; mods[last] = (c[2], c[3] if len(c) > 3 else '')
         elif c[0] == '=>' and last: mods[last] = (c[2], c[3] if len(c) > 3 else '')
     return re.search(r': go(\S+)', t)[1], mods
-def num(v): return tuple(int(x) for x in re.match(r'v?(\d+)\.(\d+)\.(\d+)', v).groups())
+def affected(ver, cve):
+    """what the Go vulnerability database says about the official Go of this version"""
+    r = False
+    for a in json.load(open(f'{L}/osv/{IDX[cve]}.json'))['affected']:
+        if a['package']['name'] != 'stdlib': continue
+        for e in a['ranges'][0]['events']:
+            if 'introduced' in e and (e['introduced'] == '0' or num(ver) >= num(e['introduced'])): r = True
+            if 'fixed' in e and num(ver) >= num(e['fixed']): r = False
+    return r
+def num(v): return tuple(int(x) for x in re.match(r'v?(\d+)\.(\d+)(?:\.(\d+))?', v).groups(default='0'))
 def other_copies(cve, p, names):
     """the same flaw in a module next to the standard library. The checksum in the program shows that it is the official module,
     so its version says which source it is. Returns (still vulnerable, already fixed)"""
@@ -143,9 +152,7 @@ def second():
     for l in open(H + '/raw/eks-go-releases.txt'):
         m = re.match(r'(\S+) \S+ tag=go(\S+) rel=\d+ npatch=(\d+)', l)
         if m: builds.setdefault(m[2], []).append((day(m[1]), int(m[3])))
-    made = {l.split()[0]: day(l.split()[1][:10]) for l in open(L + '/created.txt') if l.startswith('s2-')}
-    for f in glob.glob(L + '/prog/s2-cni-*/date.txt'):   # "-rwxr-xr-x 0 0 0 10862404 Apr 17 2023 ./dhcp"
-        made[f.split('/')[-2]] = datetime.datetime.strptime(re.search(r'([A-Z][a-z]{2}\s+\d+\s+\d{4})', open(f).read())[1], '%b %d %Y').date()
+    made = {l.split('\t')[0]: day(l.split('\t')[1]) for l in open(H + '/raw/second-set-list.tsv')}   # creation dates, read once from the images and archives
     seen = {hashlib.sha256(open(p, 'rb').read()).hexdigest(): p.split('/')[-2] for g in G for p in glob.glob(f'{L}/prog/{g[0]}/*')}; r = []
     for g in sorted(made, key=lambda g: (made[g], g)):
         ps = [p for p in glob.glob(f'{L}/prog/{g}/*') if not p.endswith(('.txt', '.json'))]; why = ''
@@ -201,5 +208,7 @@ if __name__ == '__main__':
             elif not absent(ver, shas): ap, why = 'no', 'the fix, or most of it, is already in the official source'
             elif not hit: ap, why = 'no', 'no listed function in the program'
             else: ap, why = 'yes', ''
-            out.write('\t'.join(['never', g, ver, c, 'vulnerable', ap, why, ','.join(hit), ';'.join(sorted({f for h in hit.values() for f in h})[:8])]) + '\n')
+            kind, truth = 'never', 'vulnerable'
+            if why.startswith('the fix, or most of it') and not affected(ver, c): kind, truth, why = 'own', 'fixed', f'Go {ver} itself has this fix: not a claim of the vendor'
+            out.write('\t'.join([kind, g, ver, c, truth, ap, why, ','.join(hit), ';'.join(sorted({f for h in hit.values() for f in h})[:8])]) + '\n')
     out.writelines(kubelet()); out.close(); os.replace(out_name + '.new', out_name)

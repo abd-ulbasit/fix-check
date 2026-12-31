@@ -71,7 +71,7 @@ before	s2-go-runner-22	1.19.12	CVE-2023-39326	vulnerable	no	no changed function 
 before	s2-go-runner-22	1.19.12	CVE-2023-45283	vulnerable	no	counts only on windows	go-runner	path/filepath.Clean;path/filepath.IsAbs;path/filepath.join
 before	s2-go-runner-22	1.19.12	CVE-2023-45284	vulnerable	no	counts only on windows	go-runner	path/filepath.Clean;path/filepath.IsAbs;path/filepath.join
 before	s2-go-runner-22	1.19.12	CVE-2023-45285	vulnerable	no	patch only touches cmd/		
-never	s2-go-runner-22	1.19.12	CVE-2023-29409	vulnerable	no	the fix, or most of it, is already in the official source		
+own	s2-go-runner-22	1.19.12	CVE-2023-29409	fixed	no	Go 1.19.12 itself has this fix: not a claim of the vendor		
 never	s2-go-runner-22	1.19.12	CVE-2023-39320	vulnerable	no	patch only touches cmd/		
 never	s2-go-runner-22	1.19.12	CVE-2023-45288	vulnerable	no	no listed function in the program		
 never	s2-go-runner-22	1.19.12	CVE-2023-45289	vulnerable	no	no listed function in the program		
@@ -87,7 +87,7 @@ before	s2-snapshot-controller-22	1.19.12	CVE-2023-39326	vulnerable	yes		snapshot
 before	s2-snapshot-controller-22	1.19.12	CVE-2023-45283	vulnerable	no	counts only on windows	snapshot-controller	path/filepath.Clean;path/filepath.IsAbs;path/filepath.join
 before	s2-snapshot-controller-22	1.19.12	CVE-2023-45284	vulnerable	no	counts only on windows	snapshot-controller	path/filepath.Clean;path/filepath.IsAbs;path/filepath.join
 before	s2-snapshot-controller-22	1.19.12	CVE-2023-45285	vulnerable	no	patch only touches cmd/		
-never	s2-snapshot-controller-22	1.19.12	CVE-2023-29409	vulnerable	no	the fix, or most of it, is already in the official source	snapshot-controller	crypto/tls.(*Conn).Handshake;crypto/tls.(*Conn).HandshakeContext;crypto/tls.(*Conn).Read;crypto/tls.(*Conn).Write;crypto/tls.(*Conn).processCertsFromClient;crypto/tls.(*Conn).verifyServerCertificate;crypto/tls.(*Dialer).DialContext
+own	s2-snapshot-controller-22	1.19.12	CVE-2023-29409	fixed	no	Go 1.19.12 itself has this fix: not a claim of the vendor	snapshot-controller	crypto/tls.(*Conn).Handshake;crypto/tls.(*Conn).HandshakeContext;crypto/tls.(*Conn).Read;crypto/tls.(*Conn).Write;crypto/tls.(*Conn).processCertsFromClient;crypto/tls.(*Conn).verifyServerCertificate;crypto/tls.(*Dialer).DialContext
 never	s2-snapshot-controller-22	1.19.12	CVE-2023-39320	vulnerable	no	patch only touches cmd/		
 never	s2-snapshot-controller-22	1.19.12	CVE-2023-45288	vulnerable	yes		snapshot-controller	golang.org/x/net/http2.(*ClientConn).Close;golang.org/x/net/http2.(*ClientConn).Ping;golang.org/x/net/http2.(*ClientConn).RoundTrip;golang.org/x/net/http2.(*ClientConn).Shutdown;golang.org/x/net/http2.(*ConnectionError).Error;golang.org/x/net/http2.(*ErrCode).String;golang.org/x/net/http2.(*FrameHeader).String;golang.org/x/net/http2.(*FrameType).String
 never	s2-snapshot-controller-22	1.19.12	CVE-2023-45289	vulnerable	yes		snapshot-controller	net/http.(*Client).Do;net/http.(*Client).Get;net/http.(*Client).Head;net/http.(*Client).Post;net/http.(*Client).PostForm;net/http.Get;net/http.isDomainOrSubdomain
@@ -135,7 +135,7 @@ patch	s2-metrics-server-22	1.19.12	CVE-2023-39326	vulnerable	yes		metrics-server
 patch	s2-metrics-server-22	1.19.12	CVE-2023-45283	vulnerable	no	counts only on windows	metrics-server	path/filepath.Clean;path/filepath.IsAbs;path/filepath.join
 patch	s2-metrics-server-22	1.19.12	CVE-2023-45284	vulnerable	no	counts only on windows	metrics-server	path/filepath.Clean;path/filepath.IsAbs;path/filepath.join
 patch	s2-metrics-server-22	1.19.12	CVE-2023-45285	vulnerable	no	patch only touches cmd/		
-never	s2-metrics-server-22	1.19.12	CVE-2023-29409	vulnerable	no	the fix, or most of it, is already in the official source	metrics-server	crypto/tls.(*Conn).Handshake;crypto/tls.(*Conn).HandshakeContext;crypto/tls.(*Conn).Read;crypto/tls.(*Conn).Write;crypto/tls.(*Conn).processCertsFromClient;crypto/tls.(*Conn).verifyServerCertificate;crypto/tls.(*Dialer).DialContext
+own	s2-metrics-server-22	1.19.12	CVE-2023-29409	fixed	no	Go 1.19.12 itself has this fix: not a claim of the vendor	metrics-server	crypto/tls.(*Conn).Handshake;crypto/tls.(*Conn).HandshakeContext;crypto/tls.(*Conn).Read;crypto/tls.(*Conn).Write;crypto/tls.(*Conn).processCertsFromClient;crypto/tls.(*Conn).verifyServerCertificate;crypto/tls.(*Dialer).DialContext
 never	s2-metrics-server-22	1.19.12	CVE-2023-39320	vulnerable	no	patch only touches cmd/		
 never	s2-metrics-server-22	1.19.12	CVE-2023-45288	vulnerable	yes		metrics-server	golang.org/x/net/http2.(*ClientConn).Close;golang.org/x/net/http2.(*ClientConn).Ping;golang.org/x/net/http2.(*ClientConn).RoundTrip;golang.org/x/net/http2.(*ClientConn).Shutdown;golang.org/x/net/http2.(*ConnectionError).Error;golang.org/x/net/http2.(*ErrCode).String;golang.org/x/net/http2.(*FrameHeader).String;golang.org/x/net/http2.(*FrameType).String
 never	s2-metrics-server-22	1.19.12	CVE-2023-45289	vulnerable	yes		metrics-server	net/http.(*Client).Do;net/http.(*Client).Get;net/http.(*Client).Head;net/http.(*Client).Post;net/http.(*Client).PostForm;net/http.Get;net/http.isDomainOrSubdomain
