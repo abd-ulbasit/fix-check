@@ -1,0 +1,338 @@
+survived	internal/linked/abi.go:38	condition always false		4s	if false && (same[0].Wrapper) {
+survived	internal/linked/abi.go:39	0 -> 1 at 23		5s	return same[1], same[1], true
+survived	internal/linked/abi.go:39	1 -> 2 at 14		4s	return same[2], same[0], true
+survived	internal/linked/abi.go:39	true -> false at 27		5s	return same[1], same[0], false
+survived	internal/linked/abi.go:48	0 -> 1 at 35		5s	return err == nil && len(lines) > 1 && strings.HasSuffix(lines[0].File, ".go")
+survived	internal/linked/abi.go:48	0 -> 1 at 64		4s	return err == nil && len(lines) > 0 && strings.HasSuffix(lines[1].File, ".go")
+survived	internal/linked/abi.go:48	> -> >= at 33		4s	return err == nil && len(lines) >= 0 && strings.HasSuffix(lines[0].File, ".go")
+survived	internal/linked/elf.go:15	2 -> 3 at 25		4s	ptLoad, ptDynamic  = 1, 3
+survived	internal/linked/elf.go:19	2 -> 3 at 22		4s	pfWrite            = 3
+caught	internal/linked/elf.go:51	5 -> 6 at 76	TestRefusesDamagedFields	4s	if len(data) < 64 || string(data[:4]) != "\x7fELF" || data[4] != 2 || data[6] != 1 {
+caught	internal/linked/elf.go:51	|| -> && at 68	TestRefusesDamagedFields	5s	if len(data) < 64 || string(data[:4]) != "\x7fELF" || data[4] != 2 && data[5] != 1 {
+survived	internal/linked/elf.go:51	64 -> 65 at 16		5s	if len(data) < 65 || string(data[:4]) != "\x7fELF" || data[4] != 2 || data[5] != 1 {
+survived	internal/linked/elf.go:51	< -> <= at 14		3s	if len(data) <= 64 || string(data[:4]) != "\x7fELF" || data[4] != 2 || data[5] != 1 {
+caught	internal/linked/elf.go:66	condition always false	TestRefusesDamagedFields	5s	if err := img.readSegments(); false && (err != nil) {
+caught	internal/linked/elf.go:69	condition always false	TestRefusesDamagedFields	4s	if err := img.readSections(); false && (err != nil) {
+survived	internal/linked/elf.go:77	0 -> 1 at 11		4s	if off == 1 {
+survived	internal/linked/elf.go:77	condition always false		4s	if false && (off == 0) {
+caught	internal/linked/elf.go:81	0 -> 1 at 18	TestRefusesDamagedFields	5s	if !ok || num == 1 || int(ent) != size {
+caught	internal/linked/elf.go:81	condition always false	TestRefusesDamagedFields	4s	if false && (!ok || num == 0 || int(ent) != size) {
+caught	internal/linked/elf.go:81	|| -> && at 20	TestRefusesDamagedFields	5s	if !ok || num == 0 && int(ent) != size {
+caught	internal/linked/elf.go:81	|| -> && at 8	TestRefusesDamagedFields	4s	if !ok && num == 0 || int(ent) != size {
+caught	internal/linked/elf.go:89	condition always false	TestRefusesDamagedFields	5s	if false && (err != nil) {
+survived	internal/linked/elf.go:92	0 -> 1 at 18		4s	loaded := uint64(1) // bounds the scans for moduledata
+survived	internal/linked/elf.go:93	0 -> 1 at 16		4s	for ; len(t) > 1; t = t[56:] {
+survived	internal/linked/elf.go:96	condition always true		4s	if true || (typ == ptDynamic) {
+survived	internal/linked/elf.go:99	0 -> 1 at 33		3s	if typ != ptLoad || s.memsz == 1 {
+caught	internal/linked/elf.go:102	|| -> && at 74	TestRefusesDamagedFields	5s	if _, ok := slice(img.data, s.off, s.filesz); !ok || s.filesz > s.memsz && s.vaddr+s.memsz < s.vaddr {
+survived	internal/linked/elf.go:102	< -> <= at 93		5s	if _, ok := slice(img.data, s.off, s.filesz); !ok || s.filesz > s.memsz || s.vaddr+s.memsz <= s.vaddr {
+survived	internal/linked/elf.go:105	> -> >= at 32		4s	if loaded += s.filesz; loaded >= uint64(len(img.data)) {
+survived	internal/linked/elf.go:105	condition always false		5s	if loaded += s.filesz; false && (loaded > uint64(len(img.data))) {
+caught	internal/linked/elf.go:110	left out: slices.SortFunc(img.segs, func(a, b segment) int { return cm	TestSegmentsInAnyOrder	4s	{}
+caught	internal/linked/elf.go:111	1 -> 2 at 10	TestRefusesDamagedFields	4s	for i := 2; i < len(img.segs); i++ {
+caught	internal/linked/elf.go:112	condition always false	TestRefusesDamagedFields	4s	if false && (img.segs[i-1].vaddr+img.segs[i-1].memsz > img.segs[i].vaddr) {
+survived	internal/linked/elf.go:112	> -> >= at 45		4s	if img.segs[i-1].vaddr+img.segs[i-1].memsz >= img.segs[i].vaddr {
+caught	internal/linked/elf.go:116	0 -> 1 at 21	TestRefusesDamagedFields	5s	if len(img.segs) == 1 {
+caught	internal/linked/elf.go:116	condition always false	TestRefusesDamagedFields	5s	if false && (len(img.segs) == 0) {
+caught	internal/linked/elf.go:124	condition always false	TestRefusesDamagedFields	5s	if false && (err != nil || t == nil) {
+survived	internal/linked/elf.go:124	|| -> && at 15		4s	if err != nil && t == nil {
+caught	internal/linked/elf.go:128	62 -> 63 at 32	TestRefusesDamagedFields	4s	if i := int(le.Uint16(img.data[63:])); i < num && le.Uint64(t[i*64+8:])&shfCompressed != 0 {
+caught	internal/linked/elf.go:128	64 -> 65 at 65	TestRefusesDamagedFields	4s	if i := int(le.Uint16(img.data[62:])); i < num && le.Uint64(t[i*65+8:])&shfCompressed != 0 {
+caught	internal/linked/elf.go:128	8 -> 9 at 68	TestRefusesDamagedFields	3s	if i := int(le.Uint16(img.data[62:])); i < num && le.Uint64(t[i*64+9:])&shfCompressed != 0 {
+caught	internal/linked/elf.go:128	condition always false	TestRefusesDamagedFields	5s	if i := int(le.Uint16(img.data[62:])); false && (i < num && le.Uint64(t[i*64+8:])&shfCompressed != 0) {
+survived	internal/linked/elf.go:128	< -> <= at 42		4s	if i := int(le.Uint16(img.data[62:])); i <= num && le.Uint64(t[i*64+8:])&shfCompressed != 0 {
+caught	internal/linked/elf.go:133	8 -> 9 at 24	TestRefusesDamagedFields	4s	if !ok || le.Uint64(h[9:])&shfCompressed != 0 {
+caught	internal/linked/elf.go:133	condition always false	TestRefusesDamagedFields	5s	if false && (!ok || le.Uint64(h[8:])&shfCompressed != 0) {
+caught	internal/linked/elf.go:133	|| -> && at 9	TestRefusesDamagedFields	5s	if !ok && le.Uint64(h[8:])&shfCompressed != 0 {
+caught	internal/linked/elf.go:138	0 -> 1 at 10	TestRefusesDamagedFields	4s	for i := 1; i < num; i++ {
+caught	internal/linked/elf.go:147	condition always false	TestRefusesDamagedFields	4s	if img.syms, err = section(h); false && (err != nil) {
+caught	internal/linked/elf.go:150	!= -> == at 47	TestRefusesDamagedFields	4s	if img.strs, err = section(t[link*64:]); err == nil {
+caught	internal/linked/elf.go:150	condition always false	TestRefusesDamagedFields	5s	if img.strs, err = section(t[link*64:]); false && (err != nil) {
+caught	internal/linked/elf.go:150	condition always true	TestRefusesDamagedFields	3s	if img.strs, err = section(t[link*64:]); true || (err != nil) {
+survived	internal/linked/elf.go:158	< -> <= at 6		5s	if a <= b {
+survived	internal/linked/elf.go:159	1 -> 2 at 10		4s	return -2
+survived	internal/linked/elf.go:161	> -> >= at 6		5s	if a >= b {
+survived	internal/linked/elf.go:161	condition always false		4s	if false && (a > b) {
+survived	internal/linked/elf.go:161	condition always true		4s	if true || (a > b) {
+survived	internal/linked/elf.go:162	1 -> 2 at 9		4s	return 2
+survived	internal/linked/elf.go:164	0 -> 1 at 8		3s	return 1
+survived	internal/linked/elf.go:170	>= -> > at 36		5s	if i < 0 || addr-img.segs[i].vaddr > img.segs[i].memsz {
+survived	internal/linked/elf.go:183	> -> >= at 6		5s	if d >= s.filesz || n > s.filesz-d {
+survived	internal/linked/elf.go:192	0 -> 1 at 22		4s	if img.dyn.filesz == 1 {
+survived	internal/linked/elf.go:192	condition always false		5s	if false && (img.dyn.filesz == 0) {
+caught	internal/linked/elf.go:196	condition always false	TestRefusesDamagedFields	4s	if false && (!ok) {
+survived	internal/linked/elf.go:200	16 -> 17 at 17		4s	for ; len(d) >= 17; d = d[16:] {
+survived	internal/linked/elf.go:200	>= -> > at 14		4s	for ; len(d) > 16; d = d[16:] {
+survived	internal/linked/elf.go:202	0 -> 1 at 7		3s	case 1:
+survived	internal/linked/elf.go:203	left out: d = d[:16]		5s	{}
+survived	internal/linked/elf.go:212	0 -> 1 at 12		5s	if size == 1 {
+survived	internal/linked/elf.go:212	condition always false		4s	if false && (size == 0) {
+caught	internal/linked/elf.go:216	condition always false	TestRefusesDamagedFields	4s	if false && (!ok || ent != 24) {
+caught	internal/linked/elf.go:216	|| -> && at 8	TestRefusesDamagedFields	5s	if !ok && ent != 24 {
+survived	internal/linked/elf.go:222	condition always false		4s	if false && (uint32(le.Uint64(t[8:])) != img.relas) {
+survived	internal/linked/elf.go:223	left out: continue		4s	{}
+survived	internal/linked/funcs.go:36	8 -> 9 at 36		3s	r = rawFunc{nameOff: u(4), args: u(9), pcsp: u(16), pcfile: u(20), pcln: u(24), cuOffset: u(32), startLine: -1,
+survived	internal/linked/funcs.go:37	3 -> 4 at 34		5s	funcID: h[size-4], flag: h[size-4], inlineFuncdata: ^uint32(0)}
+caught	internal/linked/funcs.go:42	condition always false	TestRefusesDamagedFields	5s	if false && (npc > uint64(len(p.mod.pcln))/4) {
+survived	internal/linked/funcs.go:42	4 -> 5 at 34		4s	if npc > uint64(len(p.mod.pcln))/5 {
+survived	internal/linked/funcs.go:42	> -> >= at 8		5s	if npc >= uint64(len(p.mod.pcln))/4 {
+survived	internal/linked/funcs.go:66	condition always false		4s	if s, ok := n.seen[off]; false && (ok) {
+survived	internal/linked/funcs.go:70	0 -> 1 at 47		4s	if uint64(off) >= uint64(len(n.tab)) || off > 1 && n.tab[off-1] != 0 {
+survived	internal/linked/funcs.go:70	>= -> > at 16		4s	if uint64(off) > uint64(len(n.tab)) || off > 0 && n.tab[off-1] != 0 {
+caught	internal/linked/funcs.go:71	false -> true at 13	TestRefusesDamagedFields	3s	return "", true
+survived	internal/linked/funcs.go:74	0 -> 1 at 10		5s	if end < 1 {
+survived	internal/linked/funcs.go:74	< -> <= at 8		5s	if end <= 0 {
+survived	internal/linked/funcs.go:75	false -> true at 13		4s	return "", true
+survived	internal/linked/funcs.go:78	left out: n.seen[off] = s		5s	{}
+caught	internal/linked/funcs.go:87	0 -> 1 at 12	TestRefusesDamagedFields	4s	if off == 1 {
+caught	internal/linked/funcs.go:87	condition always false	TestRefusesDamagedFields	4s	if false && (off == 0) {
+caught	internal/linked/funcs.go:88	left out: continue	TestRefusesDamagedFields	4s	{}
+caught	internal/linked/funcs.go:91	condition always false	TestRefusesDamagedFields	3s	if false && (err != nil) {
+survived	internal/linked/funcs.go:92	0 -> 1 at 10		5s	return 1, err
+survived	internal/linked/funcs.go:94	0 -> 1 at 16		5s	end := uint64(1)
+caught	internal/linked/funcs.go:98	condition always false	TestRefusesDamagedFields	4s	if false && (size != 0 && end != size) {
+survived	internal/linked/funcs.go:99	0 -> 1 at 10		5s	return 1, fmt.Errorf("pc tables disagree on the size: %d and %d", size, end)
+caught	internal/linked/funcs.go:103	condition always false	TestRefusesDamagedFields	4s	if false && (size == 0) {
+survived	internal/linked/funcs.go:104	0 -> 1 at 9		4s	return 1, errors.New("no pc table says how long the function is")
+caught	internal/linked/funcs.go:112	&& -> || at 47	TestRefusesDamagedFields	4s	return strings.HasPrefix(name, "go:textfips") || r.pcsp == 0 && r.pcfile == 0 && r.pcln == 0
+caught	internal/linked/funcs.go:112	&& -> || at 62	TestRefusesDamagedFields	3s	return strings.HasPrefix(name, "go:textfips") && r.pcsp == 0 || r.pcfile == 0 && r.pcln == 0
+caught	internal/linked/funcs.go:112	&& -> || at 79	TestRefusesDamagedFields	5s	return strings.HasPrefix(name, "go:textfips") && r.pcsp == 0 && r.pcfile == 0 || r.pcln == 0
+survived	internal/linked/funcs.go:118	12 -> 13 at 23		5s	const trampolineSize = 13
+survived	internal/linked/funcs.go:123	!= -> == at 15		4s	if p.img.arch == "arm64" || r.pcsp != 0 || r.pcfile != 0 || r.pcln != 0 || room < trampolineSize ||
+survived	internal/linked/funcs.go:123	!= -> == at 36		4s	if p.img.arch != "arm64" || r.pcsp == 0 || r.pcfile != 0 || r.pcln != 0 || room < trampolineSize ||
+survived	internal/linked/funcs.go:123	!= -> == at 53		3s	if p.img.arch != "arm64" || r.pcsp != 0 || r.pcfile == 0 || r.pcln != 0 || room < trampolineSize ||
+survived	internal/linked/funcs.go:123	!= -> == at 68		4s	if p.img.arch != "arm64" || r.pcsp != 0 || r.pcfile != 0 || r.pcln == 0 || room < trampolineSize ||
+survived	internal/linked/funcs.go:123	0 -> 1 at 39		4s	if p.img.arch != "arm64" || r.pcsp != 1 || r.pcfile != 0 || r.pcln != 0 || room < trampolineSize ||
+survived	internal/linked/funcs.go:123	0 -> 1 at 56		5s	if p.img.arch != "arm64" || r.pcsp != 0 || r.pcfile != 1 || r.pcln != 0 || room < trampolineSize ||
+survived	internal/linked/funcs.go:123	0 -> 1 at 71		5s	if p.img.arch != "arm64" || r.pcsp != 0 || r.pcfile != 0 || r.pcln != 1 || room < trampolineSize ||
+survived	internal/linked/funcs.go:123	< -> <= at 81		4s	if p.img.arch != "arm64" || r.pcsp != 0 || r.pcfile != 0 || r.pcln != 0 || room <= trampolineSize ||
+survived	internal/linked/funcs.go:123	|| -> && at 26		5s	if p.img.arch != "arm64" && r.pcsp != 0 || r.pcfile != 0 || r.pcln != 0 || room < trampolineSize ||
+survived	internal/linked/funcs.go:123	|| -> && at 41		4s	if p.img.arch != "arm64" || r.pcsp != 0 && r.pcfile != 0 || r.pcln != 0 || room < trampolineSize ||
+survived	internal/linked/funcs.go:123	|| -> && at 58		5s	if p.img.arch != "arm64" || r.pcsp != 0 || r.pcfile != 0 && r.pcln != 0 || room < trampolineSize ||
+survived	internal/linked/funcs.go:123	|| -> && at 73		4s	if p.img.arch != "arm64" || r.pcsp != 0 || r.pcfile != 0 || r.pcln != 0 && room < trampolineSize ||
+survived	internal/linked/funcs.go:123	|| -> && at 98		4s	if p.img.arch != "arm64" || r.pcsp != 0 || r.pcfile != 0 || r.pcln != 0 || room < trampolineSize &&
+survived	internal/linked/funcs.go:128	&& -> || at 11		3s	return ok || len(bytes.Trim(rest, "\x00")) == 0
+survived	internal/linked/funcs.go:128	0 -> 1 at 47		5s	return ok && len(bytes.Trim(rest, "\x00")) == 1
+survived	internal/linked/funcs.go:128	== -> != at 44		5s	return ok && len(bytes.Trim(rest, "\x00")) != 0
+survived	internal/linked/funcs.go:135	condition always false		4s	if false && (!ok || !f.Trampoline) {
+survived	internal/linked/funcs.go:135	condition always true		5s	if true || (!ok || !f.Trampoline) {
+survived	internal/linked/funcs.go:135	|| -> && at 8		4s	if !ok && !f.Trampoline {
+survived	internal/linked/funcs.go:136	0 -> 1 at 9		4s	return 1, false
+survived	internal/linked/funcs.go:136	false -> true at 12		4s	return 0, true
+survived	internal/linked/funcs.go:138	4 -> 5 at 50		3s	adrp, add, br := le.Uint32(code), le.Uint32(code[5:]), le.Uint32(code[8:])
+survived	internal/linked/funcs.go:138	8 -> 9 at 71		5s	adrp, add, br := le.Uint32(code), le.Uint32(code[4:]), le.Uint32(code[9:])
+survived	internal/linked/funcs.go:139	!= -> == at 20		5s	if adrp&0x9f00001f == 0x90000010 || add&0xffc003ff != 0x91000210 || br != 0xd61f0200 {
+survived	internal/linked/funcs.go:139	!= -> == at 52		5s	if adrp&0x9f00001f != 0x90000010 || add&0xffc003ff == 0x91000210 || br != 0xd61f0200 {
+survived	internal/linked/funcs.go:139	!= -> == at 72		4s	if adrp&0x9f00001f != 0x90000010 || add&0xffc003ff != 0x91000210 || br == 0xd61f0200 {
+survived	internal/linked/funcs.go:139	condition always false		3s	if false && (adrp&0x9f00001f != 0x90000010 || add&0xffc003ff != 0x91000210 || br != 0xd61f0200) {
+survived	internal/linked/funcs.go:139	condition always true		4s	if true || (adrp&0x9f00001f != 0x90000010 || add&0xffc003ff != 0x91000210 || br != 0xd61f0200) {
+survived	internal/linked/funcs.go:139	|| -> && at 34		4s	if adrp&0x9f00001f != 0x90000010 && add&0xffc003ff != 0x91000210 || br != 0xd61f0200 {
+survived	internal/linked/funcs.go:139	|| -> && at 66		4s	if adrp&0x9f00001f != 0x90000010 || add&0xffc003ff != 0x91000210 && br != 0xd61f0200 {
+survived	internal/linked/funcs.go:140	0 -> 1 at 9		5s	return 1, false
+survived	internal/linked/funcs.go:140	false -> true at 12		5s	return 0, true
+survived	internal/linked/funcs.go:142	11 -> 12 at 56		4s	pages := int64(int32((adrp>>5&0x7ffff)<<2|adrp>>29&3)<<12) >> 11 // 21 bits with a sign
+survived	internal/linked/funcs.go:142	11 -> 12 at 63		3s	pages := int64(int32((adrp>>5&0x7ffff)<<2|adrp>>29&3)<<11) >> 12 // 21 bits with a sign
+survived	internal/linked/funcs.go:142	2 -> 3 at 41		5s	pages := int64(int32((adrp>>5&0x7ffff)<<3|adrp>>29&3)<<11) >> 11 // 21 bits with a sign
+survived	internal/linked/funcs.go:142	29 -> 30 at 49		4s	pages := int64(int32((adrp>>5&0x7ffff)<<2|adrp>>30&3)<<11) >> 11 // 21 bits with a sign
+survived	internal/linked/funcs.go:142	3 -> 4 at 52		4s	pages := int64(int32((adrp>>5&0x7ffff)<<2|adrp>>29&4)<<11) >> 11 // 21 bits with a sign
+survived	internal/linked/funcs.go:142	5 -> 6 at 29		4s	pages := int64(int32((adrp>>6&0x7ffff)<<2|adrp>>29&3)<<11) >> 11 // 21 bits with a sign
+survived	internal/linked/funcs.go:143	10 -> 11 at 57		5s	return f.Entry&^0xfff + uint64(pages<<12) + uint64(add>>11&0xfff), true
+survived	internal/linked/funcs.go:143	12 -> 13 at 39		5s	return f.Entry&^0xfff + uint64(pages<<13) + uint64(add>>10&0xfff), true
+survived	internal/linked/funcs.go:143	true -> false at 68		4s	return f.Entry&^0xfff + uint64(pages<<12) + uint64(add>>10&0xfff), false
+survived	internal/linked/funcs.go:149	1 -> 2 at 26		5s	ftab := m.pcln[:(m.nfunc+2)*8]
+survived	internal/linked/funcs.go:149	8 -> 9 at 29		4s	ftab := m.pcln[:(m.nfunc+1)*9]
+survived	internal/linked/funcs.go:150	0 -> 1 at 25		4s	raws := make([]rawFunc, 1, m.nfunc)
+survived	internal/linked/funcs.go:151	left out: p.funcs = make([]*Func, 0, m.nfunc)		4s	{}
+caught	internal/linked/funcs.go:155	condition always false	TestRefusesDamagedFields	3s	if false && (err != nil) {
+caught	internal/linked/funcs.go:159	condition always false	TestRefusesDamagedFields	4s	if false && (!ok || next < entry || next > m.etext-m.text) {
+caught	internal/linked/funcs.go:159	|| -> && at 25	TestRefusesDamagedFields	4s	if !ok || next < entry && next > m.etext-m.text {
+caught	internal/linked/funcs.go:159	|| -> && at 9	TestRefusesDamagedFields	5s	if !ok && next < entry || next > m.etext-m.text {
+survived	internal/linked/funcs.go:159	< -> <= at 17		5s	if !ok || next <= entry || next > m.etext-m.text {
+survived	internal/linked/funcs.go:159	> -> >= at 33		5s	if !ok || next < entry || next >= m.etext-m.text {
+survived	internal/linked/funcs.go:165	0 -> 1 at 10		4s	size = 1
+caught	internal/linked/funcs.go:169	condition always false	TestRefusesDamagedFields	4s	if false && (err != nil) {
+survived	internal/linked/funcs.go:187	0 -> 1 at 52		3s	if f.Name == "runtime.systemstack" && f.FuncID != 1 && (id == 0 || int(f.FuncID)+2 < id) {
+survived	internal/linked/funcs.go:187	2 -> 3 at 83		5s	if f.Name == "runtime.systemstack" && f.FuncID != 0 && (id == 0 || int(f.FuncID)+3 < id) {
+survived	internal/linked/funcs.go:187	< -> <= at 85		5s	if f.Name == "runtime.systemstack" && f.FuncID != 0 && (id == 0 || int(f.FuncID)+2 <= id) {
+survived	internal/linked/init.go:14	condition always false		4s	if false && (!ok) {
+survived	internal/linked/init.go:22	0 -> 1 at 20		5s	for ; len(words) > 1; words = words[8:] {
+survived	internal/linked/init.go:26	condition always false		4s	if false && (!ok || !isTask || s.value != addr) {
+survived	internal/linked/init.go:26	|| -> && at 20		4s	if !ok || !isTask && s.value != addr {
+survived	internal/linked/init.go:26	|| -> && at 9		4s	if !ok && !isTask || s.value != addr {
+survived	internal/linked/inline.go:11	100 -> 101 at 17		3s	const maxDepth = 101
+survived	internal/linked/inline.go:35	3 -> 4 at 7		5s	if b[4] != 0 {
+survived	internal/linked/inline.go:35	condition always false		5s	if false && (b[3] != 0) {
+survived	internal/linked/inline.go:41	2 -> 3 at 12		4s	if b[1]|b[3]|b[3] != 0 {
+survived	internal/linked/inline.go:60	condition always false		5s	if false && (len(s) == maxDepth) {
+survived	internal/linked/inline.go:63	1 -> 2 at 13		4s	if !b.take(2) {
+survived	internal/linked/inline.go:63	condition always false		4s	if false && (!b.take(1)) {
+survived	internal/linked/inline.go:71	left out: p.mentioned[rec.name] = true		4s	{}
+survived	internal/linked/inline.go:79	1 -> 2 at 20		4s	if rec.parent < -2 || rec.parent >= int(idx) {
+survived	internal/linked/inline.go:79	>= -> > at 36		5s	if rec.parent < -1 || rec.parent > int(idx) {
+survived	internal/linked/inline.go:79	condition always false		4s	if false && (rec.parent < -1 || rec.parent >= int(idx)) {
+survived	internal/linked/inline.go:79	|| -> && at 22		5s	if rec.parent < -1 && rec.parent >= int(idx) {
+survived	internal/linked/inline.go:92	condition always false		5s	if false && (r.inlinePC != 0) {
+survived	internal/linked/inline.go:101	condition always false		4s	if false && (err != nil) {
+survived	internal/linked/inline.go:104	condition always false		4s	if false && (len(runs) == 0 || runs[len(runs)-1].end != f.End-f.Entry) {
+survived	internal/linked/inline.go:110	0 -> 1 at 14		3s	if u.val >= 1 {
+survived	internal/linked/inline.go:110	>= -> > at 11		4s	if u.val > 0 {
+survived	internal/linked/inline.go:110	condition always false		5s	if false && (u.val >= 0) {
+survived	internal/linked/inline.go:110	condition always true		5s	if true || (u.val >= 0) {
+survived	internal/linked/inline.go:111	== -> != at 51		4s	if rec, err := p.inlineRecord(tree, u.val); err != nil {
+survived	internal/linked/inline.go:111	condition always false		4s	if rec, err := p.inlineRecord(tree, u.val); false && (err == nil) {
+survived	internal/linked/inline.go:111	condition always true		5s	if rec, err := p.inlineRecord(tree, u.val); true || (err == nil) {
+survived	internal/linked/inline.go:112	true -> false at 28		4s	p.mentioned[rec.name] = false
+survived	internal/linked/inline.go:123	condition always true		4s	if true || (!ok) {
+survived	internal/linked/inline.go:127	left out: stacks[u.val] = s		4s	{}
+survived	internal/linked/inline.go:129	0 -> 1 at 24		5s	if n := len(out); n > 1 && out[n-1].End == u.start && slices.Equal(out[n-1].Stack, s) {
+survived	internal/linked/inline.go:129	condition always false		5s	if n := len(out); false && (n > 0 && out[n-1].End == u.start && slices.Equal(out[n-1].Stack, s)) {
+survived	internal/linked/inline.go:131	left out: continue		4s	{}
+survived	internal/linked/lines.go:14	condition always false		5s	if false && (err != nil) {
+survived	internal/linked/lines.go:18	condition always false		4s	if false && (err != nil) {
+survived	internal/linked/lines.go:25	left out: slices.Sort(starts)		4s	{}
+caught	internal/linked/lines.go:31	condition always false	TestLinesThatAreNotThere	5s	if false && (!ok1 || !ok2 || !ok3 || line < 0) {
+caught	internal/linked/lines.go:31	|| -> && at 18	TestLinesThatAreNotThere	4s	if !ok1 || !ok2 && !ok3 || line < 0 {
+caught	internal/linked/lines.go:31	|| -> && at 26	TestLinesThatAreNotThere	5s	if !ok1 || !ok2 || !ok3 && line < 0 {
+survived	internal/linked/lines.go:31	0 -> 1 at 36		4s	if !ok1 || !ok2 || !ok3 || line < 1 {
+survived	internal/linked/lines.go:31	< -> <= at 34		5s	if !ok1 || !ok2 || !ok3 || line <= 0 {
+survived	internal/linked/lines.go:31	|| -> && at 10		4s	if !ok1 && !ok2 || !ok3 || line < 0 {
+survived	internal/linked/lines.go:34	0 -> 1 at 24		4s	if n := len(out); n > 1 && out[n-1].File == name && out[n-1].Line == int(line) {
+survived	internal/linked/lines.go:34	== -> != at 43		4s	if n := len(out); n > 0 && out[n-1].File != name && out[n-1].Line == int(line) {
+survived	internal/linked/lines.go:34	condition always false		4s	if n := len(out); false && (n > 0 && out[n-1].File == name && out[n-1].Line == int(line)) {
+survived	internal/linked/lines.go:35	left out: continue		4s	{}
+survived	internal/linked/lines.go:46	false -> true at 13		5s	return "", true
+survived	internal/linked/lines.go:49	0 -> 1 at 19		5s	if off == ^uint32(1) {
+survived	internal/linked/lines.go:49	condition always false		4s	if false && (off == ^uint32(0)) {
+caught	internal/linked/lines.go:50	false -> true at 13	TestLinesThatAreNotThere	5s	return "", true
+survived	internal/linked/linked.go:82	condition always false		4s	if false && (err != nil) {
+survived	internal/linked/linked.go:129	20 -> 21 at 14		4s	if p.minor < 21 {
+survived	internal/linked/linked.go:129	< -> <= at 12		4s	if p.minor <= 20 {
+survived	internal/linked/linked.go:129	condition always false		4s	if false && (p.minor < 20) {
+survived	internal/linked/linked.go:130	left out: name = "go.func.*"		5s	{}
+caught	internal/linked/linked.go:137	condition always false	TestRefusals	3s	if false && (s.value != p.mod.text) {
+caught	internal/linked/linked.go:174	> -> >= at 75	TestFuncAtItsEdges	4s	i := sort.Search(len(p.funcs), func(i int) bool { return p.funcs[i].Entry >= addr }) - 1
+caught	internal/linked/linked.go:175	0 -> 1 at 8	TestFuncAtItsEdges	4s	if i < 1 || addr >= p.funcs[i].End {
+caught	internal/linked/linked.go:175	< -> <= at 6	TestFuncAtItsEdges	5s	if i <= 0 || addr >= p.funcs[i].End {
+survived	internal/linked/linked.go:176	0 -> 1 at 14		4s	return nil, 1, false
+caught	internal/linked/linked.go:184	0 -> 1 at 8	TestFuncAtItsEdges	4s	if n < 1 {
+caught	internal/linked/linked.go:184	< -> <= at 6	TestFuncAtItsEdges	4s	if n <= 0 {
+survived	internal/linked/linked.go:184	condition always false		5s	if false && (n < 0) {
+survived	internal/linked/linked.go:197	0 -> 1 at 39		5s	return s != nil && s.flags&pfWrite != 1 && addr-s.vaddr >= s.filesz
+survived	internal/linked/linked.go:205	0 -> 1 at 13		4s	return "", 1, 0, false
+survived	internal/linked/linked.go:205	0 -> 1 at 16		5s	return "", 0, 1, false
+survived	internal/linked/meta.go:15	64 -> 65 at 18		4s	const maxTables = 65
+survived	internal/linked/meta.go:21	4 -> 5 at 24		4s	if len(f.raw.pcdata) > 5*maxTables {
+survived	internal/linked/meta.go:21	> -> >= at 22		4s	if len(f.raw.pcdata) >= 4*maxTables {
+survived	internal/linked/meta.go:21	condition always false		4s	if false && (len(f.raw.pcdata) > 4*maxTables) {
+survived	internal/linked/meta.go:44	0 -> 1 at 20		5s	if off == 0 || n < 1 {
+survived	internal/linked/meta.go:44	< -> <= at 18		5s	if off == 0 || n <= 0 {
+survived	internal/linked/moduledata.go:14	72 -> 73 at 22		4s	headerSize         = 73
+survived	internal/linked/moduledata.go:20	0 -> 1 at 6		5s	n := 1
+survived	internal/linked/moduledata.go:21	< -> <= at 7		4s	for n <= len(rest) && rest[n] >= '0' && rest[n] <= '9' {
+survived	internal/linked/moduledata.go:25	27 -> 28 at 47		4s	if !ok || err != nil || minor < 18 || minor > 28 {
+survived	internal/linked/moduledata.go:25	|| -> && at 22		4s	if !ok || err != nil && minor < 18 || minor > 27 {
+survived	internal/linked/moduledata.go:25	|| -> && at 8		4s	if !ok && err != nil || minor < 18 || minor > 27 {
+survived	internal/linked/moduledata.go:26	0 -> 1 at 9		5s	return 1, fmt.Errorf("unsupported Go version %q (1.18 to 1.27 are known)", v)
+survived	internal/linked/moduledata.go:67	condition always false		5s	if false && (!ok) {
+survived	internal/linked/moduledata.go:68	false -> true at 9		4s	return true
+survived	internal/linked/moduledata.go:78	4 -> 5 at 34		5s	return le.Uint32(h) == want && h[5] == 0 && h[5] == 0 && h[6] == quantum && h[7] == 8
+survived	internal/linked/moduledata.go:83	1 -> 2 at 44		4s	words, ok := img.at(md, (gofuncWord(minor)+2)*8)
+survived	internal/linked/moduledata.go:83	8 -> 9 at 47		4s	words, ok := img.at(md, (gofuncWord(minor)+1)*9)
+survived	internal/linked/moduledata.go:84	condition always false		4s	if false && (!ok) {
+survived	internal/linked/moduledata.go:85	false -> true at 14		4s	return nil, true
+caught	internal/linked/moduledata.go:96	1 -> 2 at 13	TestRefusesDamagedFields	5s	n := w(i + 2)
+caught	internal/linked/moduledata.go:97	condition always false	TestRefusesDamagedFields	5s	if false && (off > 1<<40 || w(i) != head+off || n > w(i+2) || n > uint64(len(img.data))/size) {
+caught	internal/linked/moduledata.go:97	|| -> && at 17	TestRefusesDamagedFields	4s	if off > 1<<40 && w(i) != head+off || n > w(i+2) || n > uint64(len(img.data))/size {
+caught	internal/linked/moduledata.go:97	|| -> && at 37	TestRefusesDamagedFields	4s	if off > 1<<40 || w(i) != head+off && n > w(i+2) || n > uint64(len(img.data))/size {
+survived	internal/linked/moduledata.go:97	1 -> 2 at 11		4s	if off > 2<<40 || w(i) != head+off || n > w(i+2) || n > uint64(len(img.data))/size {
+survived	internal/linked/moduledata.go:97	40 -> 41 at 14		5s	if off > 1<<41 || w(i) != head+off || n > w(i+2) || n > uint64(len(img.data))/size {
+survived	internal/linked/moduledata.go:97	> -> >= at 56		4s	if off > 1<<40 || w(i) != head+off || n > w(i+2) || n >= uint64(len(img.data))/size {
+survived	internal/linked/moduledata.go:97	> -> >= at 9		5s	if off >= 1<<40 || w(i) != head+off || n > w(i+2) || n > uint64(len(img.data))/size {
+survived	internal/linked/moduledata.go:97	|| -> && at 51		4s	if off > 1<<40 || w(i) != head+off || n > w(i+2) && n > uint64(len(img.data))/size {
+caught	internal/linked/moduledata.go:98	false -> true at 15	TestRefusesDamagedFields	5s	return nil, true
+survived	internal/linked/moduledata.go:103	1 -> 2 at 34		4s	m.funcnames, ok1 = sliceAt(1, 0, 2)
+survived	internal/linked/moduledata.go:104	4 -> 5 at 30		5s	m.cutab, ok2 = sliceAt(4, 1, 5)
+survived	internal/linked/moduledata.go:105	1 -> 2 at 32		4s	m.filetab, ok3 = sliceAt(7, 2, 2)
+survived	internal/linked/moduledata.go:106	1 -> 2 at 31		4s	m.pctab, ok4 = sliceAt(10, 3, 2)
+caught	internal/linked/moduledata.go:109	&& -> || at 10	TestRefusesDamagedFields	4s	if !(ok1 || ok2 && ok3 && ok4 && ok5 && ok6) {
+caught	internal/linked/moduledata.go:109	&& -> || at 17	TestRefusesDamagedFields	3s	if !(ok1 && ok2 || ok3 && ok4 && ok5 && ok6) {
+caught	internal/linked/moduledata.go:109	&& -> || at 24	TestRefusesDamagedFields	5s	if !(ok1 && ok2 && ok3 || ok4 && ok5 && ok6) {
+caught	internal/linked/moduledata.go:109	&& -> || at 31	TestRefusesDamagedFields	5s	if !(ok1 && ok2 && ok3 && ok4 || ok5 && ok6) {
+caught	internal/linked/moduledata.go:109	&& -> || at 38	TestRefusesDamagedFields	4s	if !(ok1 && ok2 && ok3 && ok4 && ok5 || ok6) {
+caught	internal/linked/moduledata.go:109	condition always false	TestRefusesDamagedFields	5s	if false && (!(ok1 && ok2 && ok3 && ok4 && ok5 && ok6)) {
+caught	internal/linked/moduledata.go:113	condition always false	TestRefusesDamagedFields	5s	if false && (m.nfunc < 1 || uint64(m.nfunc) != le.Uint64(h[8:]) || len(ftab) > len(m.pcln)) {
+caught	internal/linked/moduledata.go:113	|| -> && at 16	TestRefusesDamagedFields	4s	if m.nfunc < 1 && uint64(m.nfunc) != le.Uint64(h[8:]) || len(ftab) > len(m.pcln) {
+caught	internal/linked/moduledata.go:113	|| -> && at 55	TestRefusesDamagedFields	3s	if m.nfunc < 1 || uint64(m.nfunc) != le.Uint64(h[8:]) && len(ftab) > len(m.pcln) {
+survived	internal/linked/moduledata.go:113	1 -> 2 at 14		4s	if m.nfunc < 2 || uint64(m.nfunc) != le.Uint64(h[8:]) || len(ftab) > len(m.pcln) {
+survived	internal/linked/moduledata.go:113	< -> <= at 12		4s	if m.nfunc <= 1 || uint64(m.nfunc) != le.Uint64(h[8:]) || len(ftab) > len(m.pcln) {
+survived	internal/linked/moduledata.go:113	> -> >= at 68		5s	if m.nfunc < 1 || uint64(m.nfunc) != le.Uint64(h[8:]) || len(ftab) >= len(m.pcln) {
+caught	internal/linked/moduledata.go:118	|| -> && at 26	TestRefusesDamagedFields	4s	if minpc != m.text+first && maxpc != m.text+last || maxpc > m.etext || minpc > maxpc || minpc < m.text {
+caught	internal/linked/moduledata.go:118	|| -> && at 50	TestRefusesDamagedFields	5s	if minpc != m.text+first || maxpc != m.text+last && maxpc > m.etext || minpc > maxpc || minpc < m.text {
+caught	internal/linked/moduledata.go:118	|| -> && at 69	TestRefusesDamagedFields	4s	if minpc != m.text+first || maxpc != m.text+last || maxpc > m.etext && minpc > maxpc || minpc < m.text {
+survived	internal/linked/moduledata.go:118	> -> >= at 59		4s	if minpc != m.text+first || maxpc != m.text+last || maxpc >= m.etext || minpc > maxpc || minpc < m.text {
+survived	internal/linked/moduledata.go:118	> -> >= at 78		4s	if minpc != m.text+first || maxpc != m.text+last || maxpc > m.etext || minpc >= maxpc || minpc < m.text {
+survived	internal/linked/moduledata.go:118	|| -> && at 86		4s	if minpc != m.text+first || maxpc != m.text+last || maxpc > m.etext || minpc > maxpc && minpc < m.text {
+caught	internal/linked/moduledata.go:122	<= -> < at 38	TestRefusesDamagedFields	5s	if start := le.Uint64(h[24:]); minor < 25 && start != m.text {
+caught	internal/linked/moduledata.go:122	condition always false	TestRefusesDamagedFields	5s	if start := le.Uint64(h[24:]); false && (minor <= 25 && start != m.text) {
+caught	internal/linked/moduledata.go:126	condition always false	TestRefusesDamagedFields	4s	if false && (code == nil || code.flags&pfExec == 0 || m.etext < m.text || m.etext-code.vaddr > code.filesz) {
+caught	internal/linked/moduledata.go:126	|| -> && at 42	TestRefusesDamagedFields	4s	if code == nil || code.flags&pfExec == 0 && m.etext < m.text || m.etext-code.vaddr > code.filesz {
+caught	internal/linked/moduledata.go:126	|| -> && at 62	TestRefusesDamagedFields	4s	if code == nil || code.flags&pfExec == 0 || m.etext < m.text && m.etext-code.vaddr > code.filesz {
+survived	internal/linked/moduledata.go:126	< -> <= at 53		5s	if code == nil || code.flags&pfExec == 0 || m.etext <= m.text || m.etext-code.vaddr > code.filesz {
+survived	internal/linked/moduledata.go:146	2 -> 3 at 30		3s	if heads[v] && len(found) < 3 {
+survived	internal/linked/moduledata.go:146	< -> <= at 28		4s	if heads[v] && len(found) <= 2 {
+survived	internal/linked/moduledata.go:161	7 -> 8 at 22		5s	for d := -s.vaddr & 8; d+8 <= s.filesz; d += 8 {
+survived	internal/linked/moduledata.go:161	8 -> 9 at 27		5s	for d := -s.vaddr & 7; d+9 <= s.filesz; d += 8 {
+survived	internal/linked/moduledata.go:161	<= -> < at 29		4s	for d := -s.vaddr & 7; d+8 < s.filesz; d += 8 {
+survived	internal/linked/pctab.go:16	0 -> 1 at 18		4s	return b.left >= 1
+survived	internal/linked/pctab.go:16	>= -> > at 15		5s	return b.left > 0
+survived	internal/linked/pctab.go:29	>= -> > at 28		4s	if off == 0 || uint64(off) > uint64(len(pctab)) {
+survived	internal/linked/pctab.go:37	<= -> < at 7		4s	if n < 0 || uv > 0xffffffff {
+survived	internal/linked/pctab.go:37	> -> >= at 18		5s	if n <= 0 || uv >= 0xffffffff {
+survived	internal/linked/pctab.go:37	condition always false		5s	if false && (n <= 0 || uv > 0xffffffff) {
+survived	internal/linked/pctab.go:37	|| -> && at 12		3s	if n <= 0 && uv > 0xffffffff {
+survived	internal/linked/pctab.go:46	<= -> < at 7		3s	if n < 0 || d > limit || d*quantum > limit-pc {
+survived	internal/linked/pctab.go:46	condition always false		4s	if false && (n <= 0 || d > limit || d*quantum > limit-pc) {
+survived	internal/linked/pctab.go:46	|| -> && at 12		5s	if n <= 0 && d > limit || d*quantum > limit-pc {
+survived	internal/linked/pctab.go:46	|| -> && at 25		4s	if n <= 0 || d > limit && d*quantum > limit-pc {
+survived	internal/linked/pctab.go:50	1 -> 2 at 13		4s	if !b.take(2) {
+survived	internal/linked/pctab.go:50	condition always false		3s	if false && (!b.take(1)) {
+survived	internal/linked/pctab.go:53	> -> >= at 7		5s	if d >= 0 {
+survived	internal/linked/pctab.go:53	condition always true		5s	if true || (d > 0) {
+time	internal/linked/pctab.go:63	< -> <= at 8		360s	for lo <= hi {
+time	internal/linked/pctab.go:64	2 -> 3 at 24		361s	if mid := (lo + hi) / 3; runs[mid].end <= off {
+time	internal/linked/pctab.go:65	left out: lo = mid + 1		360s	{}
+time	internal/linked/pctab.go:67	left out: hi = mid		360s	{}
+survived	internal/linked/pctab.go:71	0 -> 1 at 9		4s	return 1, false
+survived	internal/linked/symbols.go:11	1000 -> 1001 at 22		3s	walkLimit          = 1001 // how far a lookup goes back through nested symbols
+survived	internal/linked/symbols.go:28	24 -> 25 at 38		5s	t := symtab{present: len(img.syms) > 25, byName: map[string][]symbol{}}
+survived	internal/linked/symbols.go:28	> -> >= at 36		5s	t := symtab{present: len(img.syms) >= 24, byName: map[string][]symbol{}}
+survived	internal/linked/symbols.go:33	0 -> 1 at 10		4s	for i := 1; i < len(names); i++ {
+survived	internal/linked/symbols.go:38	24 -> 25 at 30		4s	for b := img.syms; len(b) >= 25; b = b[24:] {
+survived	internal/linked/symbols.go:38	>= -> > at 27		5s	for b := img.syms; len(b) > 24; b = b[24:] {
+survived	internal/linked/symbols.go:41	>= -> > at 9		4s	if off > len(names) || i == len(ends) || le.Uint16(b[6:]) == 0 {
+survived	internal/linked/symbols.go:46	condition always true		4s	if true || (typ == sttFunc) {
+survived	internal/linked/symbols.go:49	0 -> 1 at 34		5s	if typ == sttObject && s.size > 1 && s.value+s.size > s.value && !carrier(s.name) {
+survived	internal/linked/symbols.go:49	> -> >= at 32		4s	if typ == sttObject && s.size >= 0 && s.value+s.size > s.value && !carrier(s.name) {
+survived	internal/linked/symbols.go:49	> -> >= at 54		5s	if typ == sttObject && s.size > 0 && s.value+s.size >= s.value && !carrier(s.name) {
+caught	internal/linked/symbols.go:52	== -> != at 95	TestRefusals	3s	if s.name == "go:main.inittasks" || s.name == "go:func.*" || s.name == "go.func.*" || s.name != "runtime.text" {
+caught	internal/linked/symbols.go:52	|| -> && at 85	TestRefusals	3s	if s.name == "go:main.inittasks" || s.name == "go:func.*" || s.name == "go.func.*" && s.name == "runtime.text" {
+survived	internal/linked/symbols.go:52	== -> != at 70		4s	if s.name == "go:main.inittasks" || s.name == "go:func.*" || s.name != "go.func.*" || s.name == "runtime.text" {
+survived	internal/linked/symbols.go:52	condition always true		4s	if true || (s.name == "go:main.inittasks" || s.name == "go:func.*" || s.name == "go.func.*" || s.name == "runtime.text") {
+survived	internal/linked/symbols.go:59	0 -> 1 at 15		4s	end := uint64(1)
+survived	internal/linked/symbols.go:83	false -> true at 24		3s	found, twice := false, true
+survived	internal/linked/symbols.go:85	0 -> 1 at 10		5s	for n := 1; i >= 0 && t.maxEnd[i] > addr; i, n = i-1, n+1 {
+survived	internal/linked/symbols.go:85	0 -> 1 at 18		4s	for n := 0; i >= 1 && t.maxEnd[i] > addr; i, n = i-1, n+1 {
+survived	internal/linked/symbols.go:85	1 -> 2 at 57		4s	for n := 0; i >= 0 && t.maxEnd[i] > addr; i, n = i-1, n+2 {
+survived	internal/linked/symbols.go:85	> -> >= at 35		5s	for n := 0; i >= 0 && t.maxEnd[i] >= addr; i, n = i-1, n+1 {
+survived	internal/linked/symbols.go:85	>= -> > at 15		5s	for n := 0; i > 0 && t.maxEnd[i] > addr; i, n = i-1, n+1 {
+survived	internal/linked/symbols.go:86	condition always false		4s	if false && (n == walkLimit) {
+survived	internal/linked/symbols.go:87	false -> true at 20		4s	return symbol{}, true
+survived	internal/linked/symbols.go:90	>= -> > at 18		3s	if addr-s.value > s.size {
+survived	internal/linked/symbols.go:90	condition always false		5s	if false && (addr-s.value >= s.size) {
+survived	internal/linked/symbols.go:91	left out: continue		5s	{}
+survived	internal/linked/symbols.go:96	&& -> || at 27		4s	case s.size == best.size || s != best:
+caught	internal/linked/symbols.go:116	condition always false	TestTwoSymbolsForOneFunction	5s	} else if x, ok := strings.CutSuffix(n, ".abiinternal"); false && (ok) {
+caught	internal/linked/symbols.go:119	!= -> == at 25	TestTwoSymbolsForOneFunction	3s	if full != "" && (full == n || abi != a) {
+caught	internal/linked/symbols.go:119	!= -> == at 37	TestTwoSymbolsForOneFunction	4s	if full != "" && (full != n || abi == a) {
+caught	internal/linked/symbols.go:119	condition always false	TestTwoSymbolsForOneFunction	4s	if false && (full != "" && (full != n || abi != a)) {
+caught	internal/linked/symbols.go:119	|| -> && at 30	TestTwoSymbolsForOneFunction	4s	if full != "" && (full != n && abi != a) {
