@@ -75,6 +75,9 @@ func (c *linkCmp) judge(it dataItem) {
 		c.variable(it)
 	case def != nil:
 		c.content(it, def)
+		if ownObject(t, def) {
+			c.pairs = append(c.pairs, varRef{varID{def: def}, c.s.from, labelOf(t), it.addr, it.off, def.Size > 0})
+		}
 		if t.Static && isVariable(t) && writable(def) {
 			c.doubt("data-name", it.off, "file-local variable %s: another one may hold the same", t.Name)
 		}
@@ -102,6 +105,19 @@ func (c *linkCmp) dataDef(t objfile.Target) *objfile.Sym {
 	return d
 }
 
+// ownObject says whether t is memory of its own that its name does not identify. The linker merges equal data only if
+// it is read-only or named after its content.
+func ownObject(t objfile.Target, def *objfile.Sym) bool {
+	return writable(def) && !def.ContentAddressed && (t.Static || isPositional(t.Name, false))
+}
+
+func labelOf(t objfile.Target) string {
+	if t.Name == "" {
+		return "an unnamed object"
+	}
+	return t.Name
+}
+
 func writable(d *objfile.Sym) bool {
 	switch d.Kind {
 	case objfile.KindROData, objfile.KindRODataFIPS:
@@ -122,7 +138,7 @@ func (c *linkCmp) variable(it dataItem) {
 		named = true
 	}
 	// Two names of one address, or one name at two, can only be told across references: see Names.
-	c.pairs = append(c.pairs, varRef{t.Name, it.addr, it.off, def != nil && def.Size > 0})
+	c.pairs = append(c.pairs, varRef{varID{name: t.Name}, c.s.from, t.Name, it.addr, it.off, def != nil && def.Size > 0})
 	if def != nil && !slices.Contains(linkerSet, t.Name) {
 		c.content(it, def)
 	}

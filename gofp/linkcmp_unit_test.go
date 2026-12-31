@@ -215,15 +215,28 @@ func TestNotComparable(t *testing.T) {
 
 func TestNamesContradict(t *testing.T) {
 	n := (&Program{}).NewNames()
+	old, cur := &Archive{}, &Archive{}
+	d1, d2, d3 := &objfile.Sym{}, &objfile.Sym{}, &objfile.Sym{}
+	named := func(name string, addr uint64, sized bool) varRef {
+		return varRef{id: varID{name: name}, from: old, label: name, addr: addr, sized: sized}
+	}
+	unnamed := func(d *objfile.Sym, from *Archive, addr uint64) varRef {
+		return varRef{id: varID{def: d}, from: from, addr: addr, sized: true}
+	}
 	steps := []struct {
 		ref  varRef
 		fits bool
 	}{
-		{varRef{name: "a", addr: 8, sized: true}, true},
-		{varRef{name: "a", addr: 8, sized: true}, true},
-		{varRef{name: "a", addr: 16, sized: true}, false},
-		{varRef{name: "b", addr: 8, sized: true}, false},
-		{varRef{name: "c", addr: 8}, true}, // a variable without a known size may share its address
+		{named("a", 8, true), true},
+		{named("a", 8, true), true},
+		{named("a", 16, true), false},
+		{named("b", 8, true), false},
+		{named("c", 8, false), true}, // a variable without a known size may share its address
+		{unnamed(d1, old, 24), true},
+		{unnamed(d1, old, 32), false}, // one object at two addresses
+		{unnamed(d2, old, 24), false}, // two objects at one
+		{unnamed(d3, cur, 24), true},  // the definition of another build may be the same object
+		{unnamed(d2, old, 8), false},  // a variable is there
 	}
 	for i, s := range steps {
 		if err := n.add(s.ref); (err == nil) != s.fits {

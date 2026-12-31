@@ -3,7 +3,10 @@ package gofp
 import (
 	"errors"
 	"fmt"
+	"maps"
 	"slices"
+
+	"fixcheck/internal/objfile"
 )
 
 // ErrConflict says that what one function says about variables contradicts what others said. One of them is not the
@@ -12,18 +15,29 @@ var ErrConflict = errors.New("two functions do not agree where a variable is")
 
 // Names holds what is known about where the variables of one program are. Inside one program a variable has one
 // address and two variables have two, so functions that are already trusted say something about all others. This is
-// how a swap of two variables shows in a stripped program.
+// how a swap of two variables shows in a stripped program. The same holds for objects without a lasting name: two equal
+// objects are not one shared object, and the program can tell the difference as soon as it writes to one.
 type Names struct {
 	p    *Program
-	addr map[string]uint64
-	name map[uint64]string        // only variables that are known to take up room
-	from map[string][]*LinkedFunc // who said so: at most two, that is enough to know whether another one agrees
+	addr map[varID]uint64
+	at   map[uint64][]varRef      // only objects that are known to take up room, each once
+	from map[string][]*LinkedFunc // who named it: at most two, that is enough to know whether another one agrees
 }
 
-// varRef is one reference to a variable. sized is false if the size of the variable is not known: a variable without
-// size may share its address with another one.
+// varID says which object a reference means. A variable is known by its name, whichever build of its package says it.
+// For an unnamed object (pkg..stmp_N) and a variable local to one file only the definition itself is certain: the
+// numbers move with unrelated edits, and two files may use one name.
+type varID struct {
+	name string
+	def  *objfile.Sym
+}
+
+// varRef is one reference to a variable or to a writable object without a name. sized is false if the size is not
+// known: a variable without size may share its address with another one.
 type varRef struct {
-	name  string
+	id    varID
+	from  *Archive // whose function refers to it
+	label string   // for people
 	addr  uint64
 	off   int32
 	sized bool
@@ -31,22 +45,28 @@ type varRef struct {
 
 // NewNames returns an empty collection for this program.
 func (p *Program) NewNames() *Names {
-	return &Names{p: p, addr: map[string]uint64{}, name: map[uint64]string{}, from: map[string][]*LinkedFunc{}}
+	return &Names{p: p, addr: map[varID]uint64{}, at: map[uint64][]varRef{}, from: map[string][]*LinkedFunc{}}
 }
 
-// add records one pair and returns what contradicts it.
+// add records one reference and returns what contradicts it.
 func (n *Names) add(x varRef) error {
-	if at, ok := n.addr[x.name]; ok && at != x.addr {
-		return fmt.Errorf("%s is at %#x here and at %#x elsewhere", x.name, x.addr, at)
+	if at, ok := n.addr[x.id]; ok && at != x.addr {
+		return fmt.Errorf("%s is at %#x here and at %#x elsewhere", x.label, x.addr, at)
 	}
-	n.addr[x.name] = x.addr
+	n.addr[x.id] = x.addr
 	if !x.sized {
 		return nil
 	}
-	if other, ok := n.name[x.addr]; ok && other != x.name {
-		return fmt.Errorf("%s and %s would be at one address", x.name, other)
+	for _, other := range n.at[x.addr] {
+		if other.id == x.id {
+			return nil
+		}
+		// Definitions of two builds of one package are never the same definition, so they say nothing about each other.
+		if other.id.def == nil && x.id.def == nil || other.from == x.from {
+			return fmt.Errorf("%s and %s would be at one address", x.label, other.label)
+		}
 	}
-	n.name[x.addr] = x.name
+	n.at[x.addr] = append(slices.Clip(n.at[x.addr]), x)
 	return nil
 }
 
@@ -72,8 +92,8 @@ func (n *Names) Learn(f *LinkedFunc, s *Sym) error {
 		if err := n.add(x); err != nil {
 			return fmt.Errorf("learning from %s: %w: %w", f.Name, ErrConflict, err)
 		}
-		if by := n.from[x.name]; len(by) < 2 && !slices.Contains(by, f) {
-			n.from[x.name] = append(by, f)
+		if by := n.from[x.id.name]; x.id.def == nil && len(by) < 2 && !slices.Contains(by, f) {
+			n.from[x.id.name] = append(by, f)
 		}
 	}
 	return nil
@@ -92,12 +112,8 @@ func (c *linkCmp) checkNames(n *Names) {
 	}
 	all := c.p.NewNames()
 	if n != nil {
-		for name, at := range n.addr {
-			all.addr[name] = at
-		}
-		for at, name := range n.name {
-			all.name[at] = name
-		}
+		maps.Copy(all.addr, n.addr)
+		maps.Copy(all.at, n.at)
 	}
 	for _, x := range c.pairs {
 		if err := all.add(x); err != nil {
