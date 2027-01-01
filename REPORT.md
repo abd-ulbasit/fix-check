@@ -18,6 +18,10 @@ A vendor says "this CVE is fixed in our build". The program still records the ol
 
 Vendor: Amazon's EKS Distro, which builds Kubernetes parts with old Go versions plus backported fixes. Its patch files are public, so the truth is known without the tool and without version numbers.
 
+**A mistake in the truth table does not change this.** The table had one CVE wrong (CVE-2023-45288). It was corrected in a commit of its own, and both scores are kept: with the mistake left in, 8 and 2 answers would count as wrong. The rule says no either way.
+
+**What would have helped, seen only afterwards:** the vendor left one fix (CVE-2023-24538) out of Go 1.18, so no series of fixes that the tool built matched. With that one series added, both sets would pass. This does not count, because it was chosen after seeing the answers. A fair second try needs programs that nobody has looked at.
+
 The rest of the answers is "cannot tell". The largest causes: the upstream fix does not apply to the old Go version, so there is nothing to compare with; or the program holds a mix of changes that the tool never built. Details, controls and limits: [docs/EKSD-RESULT.md](docs/EKSD-RESULT.md).
 
 ## What there is
