@@ -56,8 +56,10 @@ absent     demo/limit.Unused
 | `same` | The code and everything it refers to are equal |
 | `different` | At least one thing is not, and the reason names it |
 | `unknown` | Nothing speaks against it, but something cannot be checked. Here the program does not say which variable `Greet` prints. Built without `-ldflags="-s -w"` it does, and the answer is `same` |
-| `absent` | The program does not have the function. The linker drops what nobody calls |
-| `inlined` | The compiler copied it into the function that calls it. **This is no answer about the function.** Ask about the caller that the line names. If that one is `different`, this function or the caller itself has changed, and the tool cannot say which |
+| `inlined` | It is there only as a part of the function that calls it, and the line names one. **This is no answer about the function.** Ask about the caller |
+| `absent` | The program shows no trace of it. Mostly nobody calls it, and the linker dropped it. **But a small function can leave no trace although it is used:** the compiler can work out its result and keep only that. Then ask about the functions that call it in the source |
+
+If a caller is `different`, either the small function has changed or the caller itself. The tool cannot say which.
 
 ## Your own program
 
@@ -69,7 +71,7 @@ go run ./examples/compare DIR PACKAGE PROGRAM [FUNCTION]
 
 - `DIR`: a folder of the Go module that you think the program was built from.
 - `PACKAGE`: any package that it uses, as in an `import` line: `example.com/shop/price` or `net/http`. For the main package, `DIR` is its folder and `PACKAGE` is a dot.
-- `FUNCTION`: only this one, for example `Get` or `"(*Client).Do"`.
+- `FUNCTION`: only this one, for example `Get` or `"(*Client).Do"`. The full name, `net/http.Get`, works too. Without it you get every function of the package. If the program has nothing of the package, you get one line that says so.
 
 The go command must have the version that built the program (`go version PROGRAM` shows it). If yours is another one, set `GO=/path/to/that/go`.
 
@@ -107,7 +109,10 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	for _, f := range p.Named(function) { // empty if the function is absent or inlined: see p.HostsOf
+	if len(p.Named(function)) == 0 {
+		fmt.Println(function, "is not there on its own. It is a part of", len(p.HostsOf(function)), "other functions")
+	}
+	for _, f := range p.Named(function) {
 		for _, s := range source.Named(function) {
 			r := gofp.CompareLinked(p, f, s)
 			fmt.Println(f.Name, "is", r.Answer, r.Why)
@@ -122,7 +127,7 @@ go run . ../fix-check/examples/demo/program ../fix-check/examples/demo/old demo/
 demo/limit.Allowed is different [code at 0x3: byte 0x0a, compiled 0x64]
 ```
 
-Names are written with the package, as here. In the main package they start with `main.`. Two compiled packages can be compared with each other too: `Changes`, `CompareSym`. `go doc fixcheck/gofp` lists everything.
+The library knows functions by their full name, as here. In the main package it starts with `main.`. Two compiled packages can be compared with each other too: `Changes`, `CompareSym`. `go doc fixcheck/gofp` lists everything.
 
 ## What it cannot do
 
