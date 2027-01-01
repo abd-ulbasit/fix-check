@@ -1,0 +1,7 @@
+GitHub run 53062917030, 1 January 2027, linux/amd64: every fuzz test for 15 minutes. Package, test, last count, longest time without a new count, end.
+internal/decode	FuzzScan	86904602 inputs	254 new kinds	3 s	PASS
+gofp	FuzzDamagedProgram	102796 inputs	306 new kinds	18 s	PASS
+internal/objfile	FuzzParse	4068948 inputs	75 new kinds	48 s	PASS
+gofp	FuzzDamagedArchive	8699000 inputs	645 new kinds	0 s	PASS
+gofp	FuzzDecodeArchive	26785251 inputs	102 new kinds	51 s	PASS
+internal/linked	FuzzParse	372897 inputs	41 new kinds	114 s	PASS

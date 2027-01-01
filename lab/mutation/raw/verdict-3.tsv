@@ -1,0 +1,55 @@
+caught	internal/verdict/changes.go:179	condition always true			if true || (has) {
+caught	internal/verdict/changes.go:182	true -> false at 21			return match{ok: false, certain: true}
+caught	internal/verdict/changes.go:182	true -> false at 36			return match{ok: true, certain: false}
+survived	internal/verdict/changes.go:193	true -> false at 9			u[n] = false
+survived	internal/verdict/changes.go:196	true -> false at 9			u[n] = false
+survived	internal/verdict/changes.go:228	condition always false			if false && (a.Path() != pkg) {
+survived	internal/verdict/changes.go:229	left out: continue			{}
+survived	internal/verdict/fit.go:43	0 -> 1 at 22			case len(f.before) > 1:
+survived	internal/verdict/fit.go:81	left out: return			{}
+survived	internal/verdict/fit.go:101	condition always false			if false && (b == nil || a == nil) {
+survived	internal/verdict/fit.go:101	|| -> && at 13			if b == nil && a == nil {
+survived	internal/verdict/fit.go:102	false -> true at 38			return "only one of them is there", true
+survived	internal/verdict/fit.go:130	condition always false			if false && (!m.ok || m.certain) {
+survived	internal/verdict/fit.go:130	|| -> && at 11			if !m.ok && m.certain {
+survived	internal/verdict/fit.go:131	left out: continue			{}
+survived	internal/verdict/fit.go:135	condition always false			if false && (asked[v]) {
+survived	internal/verdict/fit.go:136	left out: continue			{}
+survived	internal/verdict/fit.go:138	left out: asked[v] = true			{}
+survived	internal/verdict/fit.go:138	true -> false at 14			asked[v] = false
+survived	internal/verdict/fit.go:145	condition always false			if err := names.Learn(f, res[f].sym); false && (errors.Is(err, gofp.ErrConflict)) {
+survived	internal/verdict/fit.go:146	left out: res[f] = match{why: err.Error()}			{}
+survived	internal/verdict/fit.go:150	condition always true			if m := res[f]; true || (m.ok) {
+survived	internal/verdict/fit.go:161	condition always false			if false && (m.certain) {
+caught	internal/verdict/fit.go:161	condition always true			if true || (m.certain) {
+survived	internal/verdict/fit.go:164	&& -> || at 10			if m.ok || !best.ok || best.sym == nil {
+caught	internal/verdict/fit.go:164	== -> != at 34			if m.ok && !best.ok || best.sym != nil {
+caught	internal/verdict/fit.go:164	condition always true			if true || (m.ok && !best.ok || best.sym == nil) {
+survived	internal/verdict/fit.go:164	|| -> && at 22			if m.ok && !best.ok && best.sym == nil {
+survived	internal/verdict/fit.go:180	condition always true			if true || (!ok) {
+survived	internal/verdict/fit.go:182	left out: j.results[k] = r			{}
+survived	internal/verdict/fit.go:199	&& -> || at 28			if w.Code == "data-name" || w.Name != "" {
+survived	internal/verdict/fit.go:199	condition always true			if true || (w.Code == "data-name" && w.Name != "") {
+survived	internal/verdict/names.go:17	1024 -> 1025 at 19			const inlineSize = 1025
+survived	internal/verdict/names.go:28	< -> <= at 27			if least == 0 || s.Size <= least {
+survived	internal/verdict/names.go:38	1 -> 2 at 38			case m != nil && strings.HasSuffix(m[2], ".glob."): // a closure in the start value of a variable stays where it is
+caught	internal/verdict/names.go:41	1 -> 2 at 9			o := m[2]
+caught	internal/verdict/names.go:42	0 -> 1 at 17			for size(o) == 1 && strings.LastIndexByte(o, '.') > strings.LastIndexByte(o, '/') {
+caught	internal/verdict/names.go:42	== -> != at 14			for size(o) != 0 && strings.LastIndexByte(o, '.') > strings.LastIndexByte(o, '/') {
+survived	internal/verdict/names.go:42	> -> >= at 52			for size(o) == 0 && strings.LastIndexByte(o, '.') >= strings.LastIndexByte(o, '/') {
+caught	internal/verdict/names.go:43	left out: o = o[:strings.LastIndexByte(o, '.')]			{}
+survived	internal/verdict/names.go:45	left out: j.outer[name] = o			{}
+caught	internal/verdict/names.go:46	&& -> || at 33			if size(o) == 0 || exported(o) || size(o) <= j.inlining {
+survived	internal/verdict/names.go:46	0 -> 1 at 16			if size(o) == 1 || exported(o) && size(o) <= j.inlining {
+survived	internal/verdict/names.go:46	<= -> < at 44			if size(o) == 0 || exported(o) && size(o) < j.inlining {
+caught	internal/verdict/names.go:46	== -> != at 13			if size(o) != 0 || exported(o) && size(o) <= j.inlining {
+caught	internal/verdict/names.go:46	condition always true			if true || (size(o) == 0 || exported(o) && size(o) <= j.inlining) {
+survived	internal/verdict/names.go:49	<= -> < at 55			case (exported(name) || j.pushed[name]) && size(name) < j.inlining:
+survived	internal/verdict/names.go:71	0 -> 1 at 44			if i := strings.IndexByte(name, '['); i >= 1 {
+survived	internal/verdict/names.go:71	>= -> > at 41			if i := strings.IndexByte(name, '['); i > 0 {
+survived	internal/verdict/names.go:82	0 -> 1 at 8			if i < 1 || j < i {
+survived	internal/verdict/names.go:82	< -> <= at 15			if i < 0 || j <= i {
+survived	internal/verdict/names.go:82	< -> <= at 6			if i <= 0 || j < i {
+survived	internal/verdict/names.go:103	> -> >= at 45			if c := path[i]; c <= ' ' || c == '.' && i >= slash || c == '%' || c == '"' || c >= 0x7f {
+caught	internal/verdict/verdict.go:102	condition always false			if false && (res.Answer != Fixed) {
+survived	internal/verdict/verdict.go:136	< -> <= at 50			if len(closest.neither) == 0 || len(f.neither) <= len(closest.neither) {

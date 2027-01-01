@@ -25,8 +25,8 @@ The rest of the answers is "cannot tell". The largest causes: the upstream fix d
 - **`gofp`**, a Go library. It reads compiled Go packages and finished programs (linux, amd64 and arm64, with or without symbol table) and says for each function *same*, *different* or *unknown*, with the reason.
   - Test programs held against compiled packages of the same source, 7 Go versions, 1,438 to 2,058 functions each: none "different". With a symbol table at most 10 are "unknown". Without one it is about half, because the names of variables are gone ([raw](lab/gofp/raw/old-go-versions.txt)).
   - 1,200 small planted changes, of which 832 reached a stripped program: all 832 "different" ([raw](lab/gofp/raw/planted)).
-  - Six fuzz tests for the file readers, 15 minutes each, without a crash.
-- **The answer rule** (`internal/verdict`), tested with programs built from planted source. Built from official source without and with a fix: 64 of 64 right ([raw](lab/eksd/raw/self-check-3)).
+  - Six fuzz tests for the file readers, 15 minutes each ([raw](lab/gofp/raw/fuzz.txt)). No crash and no endless loop. One found that a small damaged file makes Go's own `debug/buildinfo` set 20 MB aside. That is the most it can be.
+- **The answer rule** (`internal/verdict`), tested with programs built from planted source. Built from official source without and with a fix: 64 of 64 right ([raw](lab/eksd/raw/self-check-3)). Of 604 one-line changes planted in the rule, 111 are noticed by no test. They were read: two would make the rule bolder, in corners that are written down ([list](docs/review/mutation.md)).
 - Design, library, answer rule and result were each attacked by a second session of the same AI model. It found real mistakes every time ([docs/review](docs/review)). All were fixed.
 
 ## What was not tested
