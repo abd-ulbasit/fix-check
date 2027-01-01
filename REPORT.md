@@ -16,7 +16,7 @@ A vendor says "this CVE is fixed in our build". The program still records the ol
 | Claimed fixes confirmed | 15 of 32 | 17 of 47 | half |
 | CVEs confirmed | 7 of 17 | 8 of 19 | half |
 
-**Two of the 47 rows with claims are wrong in our table.** A review found this after the count, and it is confirmed: the vendor lists a fix, and the program does not have it. The tool had said "cannot tell" for both rows. The plan does not allow to change a row by hand, so the tables here keep them. Without them the second set is 17 of 45 claims and 8 of 18 CVEs. The answer stays no. Which rows they are, and why, is not said here yet, because the vendor has not been told.
+**Two of the 47 rows with claims are wrong in our table.** A review found this after the count, and it is confirmed: the vendor lists a fix, and the program does not have it. The tool had said "cannot tell" for both rows. The plan does not allow to change a row by hand, so the tables here keep them. Without them the second set is 17 of 45 claims and 8 of 18 CVEs. The answer stays no. The vendor was told on 1 January 2027. Which rows they are, and why, is added here after its answer.
 
 **What a team sees today:** `govulncheck`, the scanner of the Go team, goes by the recorded version. It reports every one of the 78 claimed Go fixes in the two sets as an open flaw. For 76 of them that is wrong, as far as the vendor's list is right: this tool confirmed 31 of these fixes, and for the other 45 we go by the list, which was wrong for two rows.
 

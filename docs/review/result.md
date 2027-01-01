@@ -21,7 +21,7 @@ The same agent then read the corrected text at commit `f3a91a2`. The numbers wer
 
 | Finding | Done |
 |---|---|
-| 1. Two rows of the second set are wrong in the truth table: the vendor lists a fix, and the program does not have it | Checked again for both rows: true. Reported next to the result, the table is not changed. Which rows they are, and why, is not said here yet, because the vendor has not been told |
+| 1. Two rows of the second set are wrong in the truth table: the vendor lists a fix, and the program does not have it | Checked again for both rows: true. Reported next to the result, the table is not changed. The vendor was told on 1 January 2027. Which rows they are, and why, is added here after its answer |
 | 2. Rows were called "programs" | Corrected |
 | 3, 4. "No public patch fits" was false, and "cannot be closed" too strong for two causes | Corrected |
 | 5. Two survivors stood in the wrong group | Corrected, 35 and not 33 give "cannot tell" more often |

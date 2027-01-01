@@ -24,7 +24,7 @@ Zero wrong answers is met. The other two conditions are not, in either set. The 
 | Of these, the hard ones | 5 of 18 | 5 of 20 |
 | govulncheck, claims and controls | 0 of 47, 76 of 76 | 0 of 45, 78 of 78 |
 
-The verdict is the same. All other tables on this page are as counted. Which rows they are, and why, is not said here yet, because the vendor has not been told.
+The verdict is the same. All other tables on this page are as counted. The vendor was told on 1 January 2027. Which rows they are, and why, is added here after its answer.
 
 **Two of the 15 confirmed claims in the first set stand on a thin date.** The program of coredns release 12 was built on 9 September 2023, two days after the patched Go came out on the 7th. The plan does not count a claim if there are fewer than three days between the patched Go and the program. For the first set it took the date of publication, 14 September, so these two count. By the date of the build, which the second set uses, they would not, and the first set would be 13 of 30 claims (43%), still 7 of 17 CVEs.
 
