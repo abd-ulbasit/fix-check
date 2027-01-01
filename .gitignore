@@ -1,3 +1,4 @@
 .lab/
 *.test
 __pycache__/
+examples/demo/program

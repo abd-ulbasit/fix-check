@@ -41,6 +41,7 @@ jobs:
           cache: false
       - run: test -z "$(gofmt -l .)"
       - run: go vet ./...
+      - run: go test ./examples/... -count=1
       - run: bash -n lab/toolchains.sh && bash -n lab/eksd/setup.sh && python3 -m compileall -q lab
       - run: python3 -I lab/eksd/test_score.py
       - run: python3 -I lab/eksd/test_govulncheck.py

@@ -1,32 +1,118 @@
 # fix-check
 
-A vendor says "this CVE is fixed in our build", but the version number in the program is still the old one. Is the fix really in the compiled Go program?
+**A Go library that says whether a function in a finished Go program is the one you have as source.** It compares meaning, not bytes: the linker gives every program other addresses, so equal functions rarely have equal bytes. The answer is *same*, *different* or *unknown*, with the reason. It works without a symbol table too.
 
-This repository holds a Go library that compares compiled Go functions by meaning instead of by address, and a measurement that decided whether a command built on it would be worth having. `fix-check` is a working name.
+It was built for one question: a vendor says "this CVE is fixed in our build", but the version number in the program is still the old one. Is the fix really in there? We measured how often that can be answered. The result is on [one page](REPORT.md): **never wrong in two sets of real programs, but silent for more than half of the fixes. So there is no command for that question, only the library.**
 
-**Status: the library works, the command is not built.** A [stop rule](docs/EKSD-PLAN.md#the-stop-rule) written down before any result asked for zero wrong answers and at least half of a vendor's fixes confirmed. The result, on [one page](REPORT.md) and [in full](docs/EKSD-RESULT.md): 0 wrong answers, but 15 of 32 fixes confirmed in one set of programs and 17 of 47 in a second one. For the rest the honest answer is "cannot tell".
+`fix-check` is a working name. The code is written by Claude, an AI model, under the direction of the owner of this repository. Reviews are done by other sessions of the same model. No person has reviewed it.
 
-The code is written by Claude, an AI model, under the direction of the owner of this repository. Reviews are done by other sessions of the same model. Where a review is missing, the list below says so.
+## Try it
 
-## What works
+You need Go 1.26 or newer and `git`. This was tried on Linux and macOS. The programs that are read are always Linux ones.
 
-- `gofp` reads the compiled packages (`go list -export`) of one build of Go code and turns every function and variable into a record: its code with the addresses taken out, and next to it the name and content of everything it refers to. Two records compare as *same*, *different* or *unknown*, with a reason. Unknown is never equal to anything, not even to the same unknown.
-- `gofp` also opens a finished program and compares its functions with those compiled packages, through every pointer it can follow.
-- `internal/objfile`, `internal/linked` and `internal/decode` read compiled packages, finished programs with or without a symbol table, and the places in machine code that hold an address.
-- `internal/verdict` holds the answer rule: given builds of the official source with and without a fix, is a program *fixed*, *vulnerable*, *not in this program*, or can it *not be told*?
+```sh
+git clone https://github.com/abd-ulbasit/fix-check
+cd fix-check
+```
 
-linux/amd64 and linux/arm64, programs built with Go 1.18 to 1.27, of which 1.23 to 1.25 and 1.27 were not tried. See [docs/DESIGN.md](docs/DESIGN.md).
+The folder `examples/demo` has two versions of a small program. They differ in one number: `Allowed` checks `n < 100` in the old one and `n < 10` in the fixed one. Build the fixed one for Linux, without a symbol table:
 
-## What does not work, or was not tested
+```sh
+(cd examples/demo/fixed && GOOS=linux GOARCH=amd64 go build -ldflags="-s -w" -o ../program .)
+```
 
-- The comparison of a finished program with compiled packages is new. It was [reviewed once](docs/review/library.md) by a second agent, which found 13 mistakes. They are fixed, each with a test. Not compared: the size of a variable, and the table of files and lines.
-- In a program without a symbol table the names of variables are gone, so about half of the functions compare as *unknown* on their own ([raw numbers](lab/gofp/raw/same-source-1.26.2.txt)). The answer rule can use some of them, see the design.
-- **Four kinds of programs are known that the answer rule wrongly calls "fixed".** They were built on purpose. See [REPORT.md](REPORT.md#known-wrong-answers).
-- Programs linked by an external linker, with C code, or built as shared libraries.
-- Programs for macOS and Windows, C code inside a Go program, and other languages.
-- A changed constant that another package uses leaves no name in that package. The tool cannot see that such code is there.
-- Compiled packages were tested in depth with Go 1.26.2. Older versions were tested less.
-- It does not say whether a fix is good, or whether an attacker can reach the code. It never runs exploit code.
+Now ask which version is in the program. This is the package `demo/limit` from the old source:
+
+```sh
+go run ./examples/compare examples/demo/old demo/limit examples/demo/program
+```
+
+```text
+absent     demo/limit.init
+different  demo/limit.Allowed: code at 0x3: byte 0x0a, compiled 0x64
+unknown    demo/limit.Greet: data-name at 0x17: the program does not say that this is demo/limit.greeting
+same       demo/limit.Sum
+absent     demo/limit.Unused
+```
+
+And from the fixed source:
+
+```sh
+go run ./examples/compare examples/demo/fixed demo/limit examples/demo/program
+```
+
+```text
+absent     demo/limit.init
+same       demo/limit.Allowed
+unknown    demo/limit.Greet: data-name at 0x17: the program does not say that this is demo/limit.greeting
+same       demo/limit.Sum
+absent     demo/limit.Unused
+```
+
+`Allowed` gives it away. What the words mean:
+
+| Word | Meaning |
+|---|---|
+| `same` | The code, everything it refers to and what the runtime is told about it are equal |
+| `different` | At least one thing is not, and the reason names it |
+| `unknown` | Nothing contradicts it, but something cannot be checked. Here the program does not say which variable `Greet` prints. Built without `-ldflags="-s -w"`, it does, and the answer is `same` |
+| `absent` | The program does not have the function. The linker drops what nobody calls |
+| `inlined` | It is there only inside of other functions |
+
+**Your own program:** `go run ./examples/compare DIR PACKAGE PROGRAM`. `DIR` is a folder of the Go module that you think it was built from, `PACKAGE` any package that it uses, such as `net/http`. The go command has to be the version that built the program (`go version PROGRAM` shows it). If yours is another one, set `GO=/path/to/that/go`.
+
+## Use it in your own code
+
+The module is called `fixcheck` and has no release. Use it from the folder next to yours:
+
+```sh
+mkdir ../mytool && cd ../mytool
+go mod init mytool
+go mod edit -require=fixcheck@v0.0.0 -replace=fixcheck=../fix-check
+cat > main.go <<'EOF'
+package main
+
+import (
+	"fmt"
+	"log"
+	"os"
+
+	"fixcheck/gofp"
+)
+
+func main() {
+	p, err := gofp.OpenProgram(os.Args[1])
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(p.Build().GoVersion, "symbol table:", p.HasSymbols())
+	for _, f := range p.Named("main.main") {
+		fmt.Println(f.Name, f.Size, "bytes, inlined into it:", f.Inlined)
+	}
+}
+EOF
+go run . ../fix-check/examples/demo/program
+```
+
+To compare, copy from [examples/compare/main.go](examples/compare/main.go): `OpenProgram` reads the program, `ReadArchive` and `Resolve` read the compiled packages that `go list -export` names, `CompareLinked` compares one function. `go doc fixcheck/gofp` lists the rest. Two compiled packages can be compared with each other too (`Changes`, `CompareSym`).
+
+## What it cannot do
+
+- **It is no scanner.** It does not know CVEs, does not say whether a fix is good, and not whether an attacker can reach the code.
+- **Without a symbol table about half of the functions are `unknown` on their own,** because the names of variables are gone ([raw numbers](lab/gofp/raw/old-go-versions.txt)). `Names` can settle some of them from other functions.
+- **You need the source and the same Go version and settings.** Another compiler makes other code, and then nearly everything is `different`.
+- **Only Linux programs, amd64 and arm64, built with Go 1.18 to 1.27.** Not tried: 1.23 to 1.25 and 1.27, programs built with the race detector or with profile data, an external linker, C code, shared libraries.
+- **Not compared:** the size of a variable, and the table of files and lines.
+- **A changed constant that another package uses** leaves no name there. The library shows that the other function differs, not why.
+- **The answer rule for fixes (`internal/verdict`) is known to be wrong for four kinds of programs,** built on purpose. See [REPORT.md](REPORT.md#known-wrong-answers).
+- Names and functions of the library can still change.
+
+## What is inside
+
+- `gofp`: the library.
+- `internal/objfile`, `internal/linked`, `internal/decode`: read compiled packages, finished programs, and the places in machine code that hold an address.
+- `internal/verdict`: the answer rule of the measurement. Given builds of the official source with and without a fix, is a program *fixed*, *vulnerable*, *not in this program*, or can it *not be told*?
+- [docs/DESIGN.md](docs/DESIGN.md): how it works and how each part is tested. [docs/review](docs/review): what the reviews found.
 
 ## The measurement
 
