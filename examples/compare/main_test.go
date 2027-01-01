@@ -18,7 +18,7 @@ func TestReadme(t *testing.T) {
 	program := buildDemo(t, "-ldflags=-s -w")
 	for _, version := range []string{"old", "fixed"} {
 		var out bytes.Buffer
-		if err := compare(&out, "../demo/"+version, "demo/limit", program); err != nil {
+		if err := compare(&out, "../demo/"+version, "demo/limit", program, ""); err != nil {
 			t.Fatal(err)
 		}
 		if !strings.Contains(string(readme), "```text\n"+out.String()+"```\n") {
@@ -36,7 +36,7 @@ func TestWithSymbols(t *testing.T) {
 		"fmt":        "inlined    fmt.Println: only inside of ",
 	} {
 		var out bytes.Buffer
-		if err := compare(&out, "../demo/fixed", pkg, program); err != nil {
+		if err := compare(&out, "../demo/fixed", pkg, program, ""); err != nil {
 			t.Fatal(err)
 		}
 		if !strings.Contains(out.String(), want) || strings.Contains(out.String(), "different ") {
@@ -45,11 +45,64 @@ func TestWithSymbols(t *testing.T) {
 	}
 }
 
+// The README has a program that uses the library. It must compile as it stands and print what the README shows.
+func TestReadmeOwnCode(t *testing.T) {
+	readme, err := os.ReadFile("../../README.md")
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, rest, _ := strings.Cut(string(readme), "cat > main.go <<'EOF'\n")
+	code, rest, ok := strings.Cut(rest, "EOF\n")
+	_, rest, _ = strings.Cut(rest, "```text\n")
+	want, _, _ := strings.Cut(rest, "```")
+	if !ok || want == "" {
+		t.Fatal("README.md has no such program")
+	}
+	root, err := filepath.Abs("../..")
+	if err != nil {
+		t.Fatal(err)
+	}
+	build, err := os.ReadFile("build.go")
+	if err != nil {
+		t.Fatal(err)
+	}
+	dir, program := t.TempDir(), buildDemo(t, "-ldflags=-s -w")
+	mod := "module mytool\n\ngo 1.26\n\nrequire fixcheck v0.0.0\n\nreplace fixcheck => " + root + "\n"
+	for name, text := range map[string]string{"main.go": code, "build.go": string(build), "go.mod": mod} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(text), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	c := exec.Command("go", "run", ".", program, filepath.Join(root, "examples/demo/old"), "demo/limit", "demo/limit.Allowed")
+	c.Dir = dir
+	got, err := c.CombinedOutput()
+	if err != nil || string(got) != want {
+		t.Errorf("README.md shows\n%sand the program prints\n%s%v", want, got, err)
+	}
+}
+
+// One function can be asked for, with or without its package. A name that is not in the source is an error, not "absent".
+func TestOneFunction(t *testing.T) {
+	program := buildDemo(t)
+	for _, name := range []string{"Sum", "demo/limit.Sum"} {
+		var out bytes.Buffer
+		if err := compare(&out, "../demo/fixed", "demo/limit", program, name); err != nil || out.String() != "same       demo/limit.Sum\n" {
+			t.Errorf("%s: %q, %v", name, out.String(), err)
+		}
+	}
+	var out bytes.Buffer
+	if err := compare(&out, "../demo/fixed", "net/http", program, ""); err != nil || !strings.HasPrefix(out.String(), "absent     net/http: ") {
+		t.Errorf("a package that is not in the program: %q, %v", out.String(), err)
+	}
+}
+
 func TestErrors(t *testing.T) {
 	program := buildDemo(t)
-	for what, args := range map[string][3]string{
+	for what, args := range map[string][4]string{
 		"opening program":            {"../demo/old", "demo/limit", "main.go"},
 		"demo/nothing":               {"../demo/old", "demo/nothing", program},
+		"GOOS=linux":                 {"../demo/old", "demo/limit", "../demo/old/main.go"},
+		"has no function Nope":       {"../demo/old", "demo/limit", program, "Nope"},
 		"go command of that version": {"../demo/old", "demo/limit", program},
 	} {
 		if what == "go command of that version" {
@@ -57,7 +110,7 @@ func TestErrors(t *testing.T) {
 		} else {
 			t.Setenv("GO", "")
 		}
-		if err := compare(&bytes.Buffer{}, args[0], args[1], args[2]); err == nil || !strings.Contains(err.Error(), what) {
+		if err := compare(&bytes.Buffer{}, args[0], args[1], args[2], args[3]); err == nil || !strings.Contains(err.Error(), what) {
 			t.Errorf("want an error with %q, got %v", what, err)
 		}
 	}

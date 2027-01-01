@@ -1,0 +1,229 @@
+coredns-2	CVE-2022-41722	fixed	not counted	not reported	right
+coredns-2	CVE-2022-41723	partly	not counted	reported	right
+coredns-2	CVE-2022-41724	fixed	claim (Go)	reported	wrong
+coredns-2	CVE-2022-41725	fixed	claim (Go)	reported	wrong
+coredns-2	CVE-2023-24534	fixed	claim (Go)	reported	wrong
+coredns-2	CVE-2023-24536	fixed	claim (Go)	reported	wrong
+coredns-2	CVE-2023-24537	fixed	not counted	reported	wrong
+coredns-2	CVE-2023-24539	vulnerable	control (Go)	reported	right
+coredns-2	CVE-2023-24540	vulnerable	control (Go)	reported	right
+coredns-2	CVE-2023-29400	vulnerable	control (Go)	reported	right
+coredns-2	CVE-2023-29402	vulnerable	not counted	not reported	wrong
+coredns-2	CVE-2023-29403	vulnerable	control (Go)	reported	right
+coredns-2	CVE-2023-29404	vulnerable	not counted	not reported	wrong
+coredns-2	CVE-2023-29405	vulnerable	not counted	not reported	wrong
+coredns-2	CVE-2023-29406	vulnerable	control (Go)	reported	right
+coredns-2	CVE-2023-29409	vulnerable	control (Go)	reported	right
+coredns-2	CVE-2023-24532	vulnerable	not counted	reported	right
+coredns-2	CVE-2023-24538	vulnerable	control (Go)	reported	right
+coredns-2	CVE-2023-39318	vulnerable	control (Go)	reported	right
+coredns-2	CVE-2023-39319	vulnerable	control (Go)	reported	right
+coredns-2	CVE-2023-39320	vulnerable	not counted	not reported	wrong
+coredns-2	CVE-2023-39323	vulnerable	not counted	not reported	wrong
+coredns-2	CVE-2023-39325	vulnerable	control (Go)	reported	right
+coredns-2	CVE-2023-39326	vulnerable	control (Go)	reported	right
+coredns-2	CVE-2023-45283	vulnerable	not counted	not reported	wrong
+coredns-2	CVE-2023-45284	vulnerable	not counted	reported	right
+coredns-2	CVE-2023-45288	vulnerable	control (Go)	reported	right
+coredns-2	CVE-2023-45289	vulnerable	control (Go)	reported	right
+coredns-2	CVE-2023-45290	vulnerable	control (Go)	reported	right
+coredns-2	CVE-2024-24783	vulnerable	control (Go)	reported	right
+coredns-2	CVE-2024-24787	vulnerable	not counted	not reported	wrong
+coredns-2	CVE-2024-24790	vulnerable	control (Go)	reported	right
+cni-4	CVE-2022-41722	fixed	not counted	not reported	right
+cni-4	CVE-2022-41723	fixed	claim (Go)	reported	wrong
+cni-4	CVE-2022-41724	fixed	claim (Go)	reported	wrong
+cni-4	CVE-2022-41725	fixed	claim (Go)	reported	wrong
+cni-4	CVE-2023-24534	fixed	claim (Go)	reported	wrong
+cni-4	CVE-2023-24536	fixed	claim (Go)	reported	wrong
+cni-4	CVE-2023-24537	fixed	not counted	reported	wrong
+cni-4	CVE-2023-24539	fixed	claim (Go)	reported	wrong
+cni-4	CVE-2023-24540	fixed	claim (Go)	reported	wrong
+cni-4	CVE-2023-29400	fixed	claim (Go)	reported	wrong
+cni-4	CVE-2023-29402	vulnerable	not counted	not reported	wrong
+cni-4	CVE-2023-29403	vulnerable	control (Go)	reported	right
+cni-4	CVE-2023-29404	vulnerable	not counted	not reported	wrong
+cni-4	CVE-2023-29405	vulnerable	not counted	not reported	wrong
+cni-4	CVE-2023-29406	vulnerable	control (Go)	reported	right
+cni-4	CVE-2023-29409	vulnerable	control (Go)	reported	right
+cni-4	CVE-2023-24532	vulnerable	not counted	reported	right
+cni-4	CVE-2023-24538	vulnerable	control (Go)	reported	right
+cni-4	CVE-2023-39318	vulnerable	control (Go)	reported	right
+cni-4	CVE-2023-39319	vulnerable	control (Go)	reported	right
+cni-4	CVE-2023-39320	vulnerable	not counted	not reported	wrong
+cni-4	CVE-2023-39323	vulnerable	not counted	not reported	wrong
+cni-4	CVE-2023-39325	vulnerable	control (Go)	reported	right
+cni-4	CVE-2023-39326	vulnerable	control (Go)	reported	right
+cni-4	CVE-2023-45283	vulnerable	not counted	not reported	wrong
+cni-4	CVE-2023-45284	vulnerable	not counted	reported	right
+cni-4	CVE-2023-45288	vulnerable	control (Go)	reported	right
+cni-4	CVE-2023-45289	vulnerable	not counted	reported	right
+cni-4	CVE-2023-45290	vulnerable	control (Go)	reported	right
+cni-4	CVE-2024-24783	vulnerable	control (Go)	reported	right
+cni-4	CVE-2024-24787	vulnerable	not counted	not reported	wrong
+cni-4	CVE-2024-24790	vulnerable	control (Go)	reported	right
+coredns-12	CVE-2023-39318	fixed	claim (Go)	reported	wrong
+coredns-12	CVE-2023-39319	fixed	claim (Go)	reported	wrong
+coredns-12	CVE-2023-39323	vulnerable	not counted	not reported	wrong
+coredns-12	CVE-2023-39325	vulnerable	control (Go)	reported	right
+coredns-12	CVE-2023-39326	vulnerable	control (Go)	reported	right
+coredns-12	CVE-2023-45283	vulnerable	not counted	not reported	wrong
+coredns-12	CVE-2023-45284	vulnerable	not counted	reported	right
+coredns-12	CVE-2023-45285	vulnerable	not counted	not reported	wrong
+coredns-12	CVE-2023-29409	fixed	Go itself has the fix	not reported	right
+coredns-12	CVE-2023-39320	vulnerable	not counted	not reported	wrong
+coredns-12	CVE-2023-45288	vulnerable	control (Go)	reported	right
+coredns-12	CVE-2023-45289	vulnerable	control (Go)	reported	right
+coredns-12	CVE-2023-45290	vulnerable	control (Go)	reported	right
+coredns-12	CVE-2024-24783	vulnerable	control (Go)	reported	right
+coredns-12	CVE-2024-24787	vulnerable	not counted	not reported	wrong
+coredns-12	CVE-2024-24790	vulnerable	control (Go)	reported	right
+etcd-17	CVE-2023-39318	fixed	claim (Go)	reported	wrong
+etcd-17	CVE-2023-39319	fixed	claim (Go)	reported	wrong
+etcd-17	CVE-2023-39323	fixed	not counted	not reported	right
+etcd-17	CVE-2023-39325	partly	not counted	reported	right
+etcd-17	CVE-2023-39326	vulnerable	control (Go)	reported	right
+etcd-17	CVE-2023-45283	partly	not counted	not reported	wrong
+etcd-17	CVE-2023-45284	fixed	not counted	reported	wrong
+etcd-17	CVE-2023-45285	vulnerable	not counted	not reported	wrong
+etcd-17	CVE-2023-39320	vulnerable	not counted	not reported	wrong
+etcd-17	CVE-2023-45288	vulnerable	control (Go)	reported	right
+etcd-17	CVE-2023-45289	vulnerable	control (Go)	reported	right
+etcd-17	CVE-2023-45290	vulnerable	control (Go)	reported	right
+etcd-17	CVE-2024-24783	vulnerable	control (Go)	reported	right
+etcd-17	CVE-2024-24787	vulnerable	not counted	not reported	wrong
+etcd-17	CVE-2024-24790	vulnerable	control (Go)	reported	right
+snap-17	CVE-2023-39318	fixed	not counted	reported	wrong
+snap-17	CVE-2023-39319	fixed	not counted	reported	wrong
+snap-17	CVE-2023-39323	fixed	not counted	not reported	right
+snap-17	CVE-2023-39325	fixed	claim (Go)	reported	wrong
+snap-17	CVE-2023-39326	vulnerable	control (Go)	reported	right
+snap-17	CVE-2023-45283	partly	not counted	not reported	wrong
+snap-17	CVE-2023-45284	fixed	not counted	reported	wrong
+snap-17	CVE-2023-45285	vulnerable	not counted	not reported	wrong
+snap-17	CVE-2023-39320	vulnerable	not counted	not reported	wrong
+snap-17	CVE-2023-45288	vulnerable	control (Go)	reported	right
+snap-17	CVE-2023-45289	vulnerable	control (Go)	reported	right
+snap-17	CVE-2023-45290	vulnerable	control (Go)	reported	right
+snap-17	CVE-2024-24783	vulnerable	control (Go)	reported	right
+snap-17	CVE-2024-24787	vulnerable	not counted	not reported	wrong
+snap-17	CVE-2024-24790	vulnerable	control (Go)	reported	right
+iam-18	CVE-2023-39318	fixed	claim (Go)	reported	wrong
+iam-18	CVE-2023-39319	fixed	claim (Go)	reported	wrong
+iam-18	CVE-2023-39323	fixed	not counted	not reported	right
+iam-18	CVE-2023-39325	fixed	claim (Go)	reported	wrong
+iam-18	CVE-2023-39326	vulnerable	control (Go)	reported	right
+iam-18	CVE-2023-45283	partly	not counted	not reported	wrong
+iam-18	CVE-2023-45284	fixed	not counted	reported	wrong
+iam-18	CVE-2023-45285	vulnerable	not counted	not reported	wrong
+iam-18	CVE-2023-39320	vulnerable	not counted	not reported	wrong
+iam-18	CVE-2023-45288	vulnerable	control (Go)	reported	right
+iam-18	CVE-2023-45289	vulnerable	control (Go)	reported	right
+iam-18	CVE-2023-45290	vulnerable	control (Go)	reported	right
+iam-18	CVE-2024-24783	vulnerable	control (Go)	reported	right
+iam-18	CVE-2024-24787	vulnerable	not counted	not reported	wrong
+iam-18	CVE-2024-24790	vulnerable	control (Go)	reported	right
+metrics-21	CVE-2023-39318	fixed	claim (Go)	reported	wrong
+metrics-21	CVE-2023-39319	fixed	claim (Go)	reported	wrong
+metrics-21	CVE-2023-39323	fixed	not counted	not reported	right
+metrics-21	CVE-2023-39325	fixed	claim (Go)	reported	wrong
+metrics-21	CVE-2023-39326	fixed	claim (Go)	reported	wrong
+metrics-21	CVE-2023-45283	fixed	not counted	not reported	right
+metrics-21	CVE-2023-45284	fixed	not counted	reported	wrong
+metrics-21	CVE-2023-45285	fixed	not counted	not reported	right
+metrics-21	CVE-2023-39320	vulnerable	not counted	not reported	wrong
+metrics-21	CVE-2023-45288	vulnerable	control (Go)	reported	right
+metrics-21	CVE-2023-45289	vulnerable	control (Go)	reported	right
+metrics-21	CVE-2023-45290	vulnerable	control (Go)	reported	right
+metrics-21	CVE-2024-24783	vulnerable	control (Go)	reported	right
+metrics-21	CVE-2024-24787	vulnerable	not counted	not reported	wrong
+metrics-21	CVE-2024-24790	vulnerable	control (Go)	reported	right
+etcd-29	CVE-2023-45289	fixed	claim (Go)	reported	wrong
+etcd-29	CVE-2023-45290	fixed	claim (Go)	reported	wrong
+etcd-29	CVE-2024-24783	fixed	claim (Go)	reported	wrong
+etcd-29	CVE-2024-24784	fixed	not counted	reported	wrong
+etcd-29	CVE-2024-24785	fixed	claim (Go)	reported	wrong
+etcd-29	CVE-2023-45288	vulnerable	control (Go)	reported	right
+etcd-29	CVE-2024-24787	vulnerable	not counted	not reported	wrong
+etcd-29	CVE-2024-24790	vulnerable	control (Go)	reported	right
+cni-40	CVE-2023-45289	fixed	not counted	reported	wrong
+cni-40	CVE-2023-45290	fixed	claim (Go)	reported	wrong
+cni-40	CVE-2024-24783	fixed	claim (Go)	reported	wrong
+cni-40	CVE-2024-24784	fixed	not counted	reported	wrong
+cni-40	CVE-2024-24785	fixed	claim (Go)	reported	wrong
+cni-40	CVE-2023-45288	vulnerable	control (Go)	reported	right
+cni-40	CVE-2024-24787	vulnerable	not counted	not reported	wrong
+cni-40	CVE-2024-24790	vulnerable	control (Go)	reported	right
+etcd-11	CVE-2023-39318	vulnerable	control (Go)	reported	right
+etcd-11	CVE-2023-39319	vulnerable	control (Go)	reported	right
+etcd-11	CVE-2023-39323	vulnerable	not counted	not reported	wrong
+etcd-11	CVE-2023-39325	vulnerable	control (Go)	reported	right
+etcd-11	CVE-2023-39326	vulnerable	control (Go)	reported	right
+etcd-11	CVE-2023-45283	vulnerable	not counted	not reported	wrong
+etcd-11	CVE-2023-45284	vulnerable	not counted	reported	right
+etcd-11	CVE-2023-45285	vulnerable	not counted	not reported	wrong
+etcd-11	CVE-2023-29409	fixed	Go itself has the fix	not reported	right
+etcd-11	CVE-2023-39320	vulnerable	not counted	not reported	wrong
+etcd-11	CVE-2023-45288	vulnerable	control (Go)	reported	right
+etcd-11	CVE-2023-45289	vulnerable	control (Go)	reported	right
+etcd-11	CVE-2023-45290	vulnerable	control (Go)	reported	right
+etcd-11	CVE-2024-24783	vulnerable	control (Go)	reported	right
+etcd-11	CVE-2024-24787	vulnerable	not counted	not reported	wrong
+etcd-11	CVE-2024-24790	vulnerable	control (Go)	reported	right
+metrics-11	CVE-2023-39318	vulnerable	control (Go)	reported	right
+metrics-11	CVE-2023-39319	vulnerable	control (Go)	reported	right
+metrics-11	CVE-2023-39323	vulnerable	not counted	not reported	wrong
+metrics-11	CVE-2023-39325	vulnerable	control (Go)	reported	right
+metrics-11	CVE-2023-39326	vulnerable	control (Go)	reported	right
+metrics-11	CVE-2023-45283	vulnerable	not counted	not reported	wrong
+metrics-11	CVE-2023-45284	vulnerable	not counted	reported	right
+metrics-11	CVE-2023-45285	vulnerable	not counted	not reported	wrong
+metrics-11	CVE-2023-29409	fixed	Go itself has the fix	not reported	right
+metrics-11	CVE-2023-39320	vulnerable	not counted	not reported	wrong
+metrics-11	CVE-2023-45288	vulnerable	control (Go)	reported	right
+metrics-11	CVE-2023-45289	vulnerable	control (Go)	reported	right
+metrics-11	CVE-2023-45290	vulnerable	control (Go)	reported	right
+metrics-11	CVE-2024-24783	vulnerable	control (Go)	reported	right
+metrics-11	CVE-2024-24787	vulnerable	not counted	not reported	wrong
+metrics-11	CVE-2024-24790	vulnerable	control (Go)	reported	right
+coredns-11	CVE-2023-39318	vulnerable	control (Go)	reported	right
+coredns-11	CVE-2023-39319	vulnerable	control (Go)	reported	right
+coredns-11	CVE-2023-39323	vulnerable	not counted	not reported	wrong
+coredns-11	CVE-2023-39325	vulnerable	control (Go)	reported	right
+coredns-11	CVE-2023-39326	vulnerable	control (Go)	reported	right
+coredns-11	CVE-2023-45283	vulnerable	not counted	not reported	wrong
+coredns-11	CVE-2023-45284	vulnerable	not counted	reported	right
+coredns-11	CVE-2023-45285	vulnerable	not counted	not reported	wrong
+coredns-11	CVE-2023-29409	fixed	Go itself has the fix	not reported	right
+coredns-11	CVE-2023-39320	vulnerable	not counted	not reported	wrong
+coredns-11	CVE-2023-45288	vulnerable	control (Go)	reported	right
+coredns-11	CVE-2023-45289	vulnerable	control (Go)	reported	right
+coredns-11	CVE-2023-45290	vulnerable	control (Go)	reported	right
+coredns-11	CVE-2024-24783	vulnerable	control (Go)	reported	right
+coredns-11	CVE-2024-24787	vulnerable	not counted	not reported	wrong
+coredns-11	CVE-2024-24790	vulnerable	control (Go)	reported	right
+etcd-24	CVE-2023-45289	vulnerable	control (Go)	reported	right
+etcd-24	CVE-2023-45290	vulnerable	control (Go)	reported	right
+etcd-24	CVE-2024-24783	vulnerable	control (Go)	reported	right
+etcd-24	CVE-2024-24784	vulnerable	not counted	reported	right
+etcd-24	CVE-2024-24785	vulnerable	control (Go)	reported	right
+etcd-24	CVE-2023-45288	vulnerable	control (Go)	reported	right
+etcd-24	CVE-2024-24787	vulnerable	not counted	not reported	wrong
+etcd-24	CVE-2024-24790	vulnerable	control (Go)	reported	right
+cni-24	CVE-2023-45289	vulnerable	not counted	reported	right
+cni-24	CVE-2023-45290	vulnerable	control (Go)	reported	right
+cni-24	CVE-2024-24783	vulnerable	control (Go)	reported	right
+cni-24	CVE-2024-24784	vulnerable	not counted	reported	right
+cni-24	CVE-2024-24785	vulnerable	control (Go)	reported	right
+cni-24	CVE-2023-45288	vulnerable	control (Go)	reported	right
+cni-24	CVE-2024-24787	vulnerable	not counted	not reported	wrong
+cni-24	CVE-2024-24790	vulnerable	control (Go)	reported	right
+kubelet-40	CVE-2024-10220	fixed	claim (Kubernetes)	not reported	right
+kubelet-33	CVE-2024-10220	vulnerable	control (Kubernetes)	not reported	wrong
+
+Go itself has the fix: 4 of 4 right
+claim (Go): 0 of 31 right
+claim (Kubernetes): 1 of 1 right
+control (Go): 100 of 100 right
+control (Kubernetes): 0 of 1 right
+reported as: function 338

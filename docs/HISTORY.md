@@ -1,0 +1,3 @@
+# About the history of this repository
+
+The history was cleaned once before it was published: paths of the computer it was written on, two compiled Python files and a draft of a letter to another project were taken out. The commit "Draft of the Trivy report" now holds only the raw output that the draft was about and the script that made it. The report itself was posted later, as [a discussion in the Trivy project](https://github.com/aquasecurity/trivy/discussions/12100). The order, messages and dates of the commits were kept, because they show that claims, truth table and stop rule were written before any comparison. Nobody outside can check those local dates. The dates of the pushes are GitHub's.

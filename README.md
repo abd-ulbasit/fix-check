@@ -1,14 +1,14 @@
 # fix-check
 
-**A Go library that says whether a function in a finished Go program is the one you have as source.** It compares meaning, not bytes: the linker gives every program other addresses, so equal functions rarely have equal bytes. The answer is *same*, *different* or *unknown*, with the reason. It works without a symbol table too.
+**A Go library that says whether a function in a finished Go program is the one you have as source.** The linker gives every program different addresses, so the same function has different bytes in each. The library looks at what the addresses point to. The answer is *same*, *different* or *unknown*, with the reason. It works without a symbol table too.
 
-It was built for one question: a vendor says "this CVE is fixed in our build", but the version number in the program is still the old one. Is the fix really in there? We measured how often that can be answered. The result is on [one page](REPORT.md): **never wrong in two sets of real programs, but silent for more than half of the fixes. So there is no command for that question, only the library.**
+It was built for one question. A vendor says "this CVE is fixed in our build", but the version number in the program is still the old one. Is the fix really in there? We measured how often that can be answered, and [one page](REPORT.md) has the result: **never wrong in two sets of real programs, but no answer for more than half of the fixes.** So there is no command that takes a CVE number. There is the library, and an example that compares a program with source code.
 
 `fix-check` is a working name. The code is written by Claude, an AI model, under the direction of the owner of this repository. Reviews are done by other sessions of the same model. No person has reviewed it.
 
 ## Try it
 
-You need Go 1.26 or newer and `git`. This was tried on Linux and macOS. The programs that are read are always Linux ones.
+You need Go 1.26 or newer and `git`. It was tried on Linux and macOS.
 
 ```sh
 git clone https://github.com/abd-ulbasit/fix-check
@@ -21,7 +21,7 @@ The folder `examples/demo` has two versions of a small program. They differ in o
 (cd examples/demo/fixed && GOOS=linux GOARCH=amd64 go build -ldflags="-s -w" -o ../program .)
 ```
 
-Now ask which version is in the program. This is the package `demo/limit` from the old source:
+Is the old version of the package `demo/limit` in that program?
 
 ```sh
 go run ./examples/compare examples/demo/old demo/limit examples/demo/program
@@ -35,7 +35,7 @@ same       demo/limit.Sum
 absent     demo/limit.Unused
 ```
 
-And from the fixed source:
+And the fixed one?
 
 ```sh
 go run ./examples/compare examples/demo/fixed demo/limit examples/demo/program
@@ -53,22 +53,35 @@ absent     demo/limit.Unused
 
 | Word | Meaning |
 |---|---|
-| `same` | The code, everything it refers to and what the runtime is told about it are equal |
+| `same` | The code and everything it refers to are equal |
 | `different` | At least one thing is not, and the reason names it |
-| `unknown` | Nothing contradicts it, but something cannot be checked. Here the program does not say which variable `Greet` prints. Built without `-ldflags="-s -w"`, it does, and the answer is `same` |
+| `unknown` | Nothing speaks against it, but something cannot be checked. Here the program does not say which variable `Greet` prints. Built without `-ldflags="-s -w"` it does, and the answer is `same` |
 | `absent` | The program does not have the function. The linker drops what nobody calls |
-| `inlined` | It is there only inside of other functions |
+| `inlined` | The compiler copied it into the function that calls it. **This is no answer about the function.** Ask about the caller that the line names. If that one is `different`, this function or the caller itself has changed, and the tool cannot say which |
 
-**Your own program:** `go run ./examples/compare DIR PACKAGE PROGRAM`. `DIR` is a folder of the Go module that you think it was built from, `PACKAGE` any package that it uses, such as `net/http`. The go command has to be the version that built the program (`go version PROGRAM` shows it). If yours is another one, set `GO=/path/to/that/go`.
+## Your own program
+
+Build it for Linux (`GOOS=linux`), and stay in the folder `fix-check`:
+
+```sh
+go run ./examples/compare DIR PACKAGE PROGRAM [FUNCTION]
+```
+
+- `DIR`: a folder of the Go module that you think the program was built from.
+- `PACKAGE`: any package that it uses, as in an `import` line: `example.com/shop/price` or `net/http`. For the main package, `DIR` is its folder and `PACKAGE` is a dot.
+- `FUNCTION`: only this one, for example `Get` or `"(*Client).Do"`.
+
+The go command must have the version that built the program (`go version PROGRAM` shows it). If yours is another one, set `GO=/path/to/that/go`.
 
 ## Use it in your own code
 
-The module is called `fixcheck` and has no release. Use it from the folder next to yours:
+The module is called `fixcheck` and has no release. Make a folder next to `fix-check` and point to it. `build.go` from the example compiles a package in the way in which the program was built, and can be copied as it is:
 
 ```sh
 mkdir ../mytool && cd ../mytool
 go mod init mytool
 go mod edit -require=fixcheck@v0.0.0 -replace=fixcheck=../fix-check
+cp ../fix-check/examples/compare/build.go .
 cat > main.go <<'EOF'
 package main
 
@@ -81,66 +94,53 @@ import (
 )
 
 func main() {
-	p, err := gofp.OpenProgram(os.Args[1])
+	program, dir, pkg, function := os.Args[1], os.Args[2], os.Args[3], os.Args[4]
+	p, err := gofp.OpenProgram(program)
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Println(p.Build().GoVersion, "symbol table:", p.HasSymbols())
-	for _, f := range p.Named("main.main") {
-		fmt.Println(f.Name, f.Size, "bytes, inlined into it:", f.Inlined)
+	b, err := newBuild(dir, p)
+	if err != nil {
+		log.Fatal(err)
+	}
+	source, err := b.compile(pkg)
+	if err != nil {
+		log.Fatal(err)
+	}
+	for _, f := range p.Named(function) { // empty if the function is absent or inlined: see p.HostsOf
+		for _, s := range source.Named(function) {
+			r := gofp.CompareLinked(p, f, s)
+			fmt.Println(f.Name, "is", r.Answer, r.Why)
+		}
 	}
 }
 EOF
-go run . ../fix-check/examples/demo/program
+go run . ../fix-check/examples/demo/program ../fix-check/examples/demo/old demo/limit demo/limit.Allowed
 ```
 
-To compare, copy from [examples/compare/main.go](examples/compare/main.go): `OpenProgram` reads the program, `ReadArchive` and `Resolve` read the compiled packages that `go list -export` names, `CompareLinked` compares one function. `go doc fixcheck/gofp` lists the rest. Two compiled packages can be compared with each other too (`Changes`, `CompareSym`).
+```text
+demo/limit.Allowed is different [code at 0x3: byte 0x0a, compiled 0x64]
+```
+
+Names are written with the package, as here. In the main package they start with `main.`. Two compiled packages can be compared with each other too: `Changes`, `CompareSym`. `go doc fixcheck/gofp` lists everything.
 
 ## What it cannot do
 
 - **It is no scanner.** It does not know CVEs, does not say whether a fix is good, and not whether an attacker can reach the code.
-- **Without a symbol table about half of the functions are `unknown` on their own,** because the names of variables are gone ([raw numbers](lab/gofp/raw/old-go-versions.txt)). `Names` can settle some of them from other functions.
-- **You need the source and the same Go version and settings.** Another compiler makes other code, and then nearly everything is `different`.
+- **Without a symbol table about half of the functions are `unknown` on their own,** because the names of variables are gone ([raw numbers](lab/gofp/raw/old-go-versions.txt)). Functions that are already known can settle some of these (`Names`).
+- **You need the source, the same Go version and the same settings.** Another compiler makes other code, and then nearly everything is `different`.
 - **Only Linux programs, amd64 and arm64, built with Go 1.18 to 1.27.** Not tried: 1.23 to 1.25 and 1.27, programs built with the race detector or with profile data, an external linker, C code, shared libraries.
 - **Not compared:** the size of a variable, and the table of files and lines.
-- **A changed constant that another package uses** leaves no name there. The library shows that the other function differs, not why.
-- **The answer rule for fixes (`internal/verdict`) is known to be wrong for four kinds of programs,** built on purpose. See [REPORT.md](REPORT.md#known-wrong-answers).
+- **A changed constant** of another package shows as a `different` function. The reason does not name the constant.
+- **The rule that turns comparisons into "fixed" or "vulnerable" (`internal/verdict`) is wrong for four kinds of programs,** built on purpose. See [REPORT.md](REPORT.md#known-wrong-answers).
 - Names and functions of the library can still change.
 
 ## What is inside
 
-- `gofp`: the library.
-- `internal/objfile`, `internal/linked`, `internal/decode`: read compiled packages, finished programs, and the places in machine code that hold an address.
-- `internal/verdict`: the answer rule of the measurement. Given builds of the official source with and without a fix, is a program *fixed*, *vulnerable*, *not in this program*, or can it *not be told*?
-- [docs/DESIGN.md](docs/DESIGN.md): how it works and how each part is tested. [docs/review](docs/review): what the reviews found.
-
-## The measurement
-
-[EKS Distro](https://github.com/aws/eks-distro) is a public build of Kubernetes. Amazon built parts of its 1.27 channel with old Go versions plus backported security fixes. The patch files are public and the programs still record the plain old Go version, so the truth does not rest on the answers of the tool. It rests on dates: a program is taken to hold the patches that were current when it was made.
-
-- [docs/EKSD-RESULT.md](docs/EKSD-RESULT.md): the result, why the tool could not tell, and what the numbers do not show.
-- [docs/EKSD-PLAN.md](docs/EKSD-PLAN.md): the question, the truth and the stop rule, and every later change to them with its reason.
-- `lab/eksd/claims.tsv` and `claims2.tsv`: the rows with their right answers. The second set was fixed later, and nothing was compared with it before the count.
-- `lab/eksd/raw/`: raw output, also of an early run with a throwaway tool that fails the stop rule.
-
-While the library was being built it was run on the first set and changed afterwards, so the first set is not a blind test of it. That is why there is a second set. The raw output of that run is in `lab/eksd/raw/development/`. It has no rows for the two kubelet programs.
-
-To repeat it on linux/amd64 (needs Go 1.26, `git`, `jq`, `curl`, `python3` and a logged-in `gh`):
-
-```sh
-lab/toolchains.sh
-for part in patches osv kubernetes programs; do lab/eksd/setup.sh $part; done
-go build -o .lab/bin/judge ./lab/eksd/judge
-python3 lab/eksd/run.py .lab/bin/judge first.tsv cni-4 coredns-2      # some program groups, or none for all
-python3 lab/eksd/score.py first.tsv
-CLAIMS=claims2.tsv python3 lab/eksd/run.py .lab/bin/judge second.tsv  # the second set
-```
-
-[.github/workflows/eksd.yml](.github/workflows/eksd.yml) does the same in parts. The programs are downloaded from Amazon, checked against `lab/eksd/programs.tsv`, and only read, never run.
-
-## About the history of this repository
-
-The history was cleaned once before it was published: paths of the computer it was written on, two compiled Python files and a draft of a letter to another project were taken out. The commit "Draft of the Trivy report" now holds only the raw output that the draft was about and the script that made it. The order, messages and dates of the commits were kept, because they show that claims, truth table and stop rule were written before any comparison. Nobody outside can check those local dates. The dates of the pushes are GitHub's.
+- `gofp`: the library. `internal/objfile`, `internal/linked` and `internal/decode` read compiled packages, finished programs, and the places in machine code that hold an address.
+- `internal/verdict`: the rule of the measurement. Given builds of the official source with and without a fix, is a program *fixed*, *vulnerable*, *not in this program*, or can it *not be told*?
+- [REPORT.md](REPORT.md): the result on one page. [docs/EKSD-RESULT.md](docs/EKSD-RESULT.md): the details, and how to repeat it. [docs/EKSD-PLAN.md](docs/EKSD-PLAN.md): the question, the right answers and the rule for stopping, written before the result.
+- [docs/DESIGN.md](docs/DESIGN.md): how it works and how each part is tested. [docs/review](docs/review): what the reviews found. [docs/HISTORY.md](docs/HISTORY.md): what was taken out of the history before it was published.
 
 ## Earlier work
 

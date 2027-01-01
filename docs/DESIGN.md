@@ -47,7 +47,7 @@ Not compared: the file and line table of a program, and the size of a function's
 | `internal/objfile` | Compiled package to symbols, with every relocation | Names and sizes against `go tool nm`; relocations against `go tool objdump`; 20 repeats; fuzz | Both tools share one reader in Go. So a second check compiles two sources with one known difference and demands exactly that difference |
 | `internal/linked` | Program to functions, inline tables, bytes at an address | Against `go tool nm` with symbols, then the same program stripped must give the same list; Go 1.18 to 1.27; PIE; fuzz | A wrong text start shifts every function by the same amount. So bytes of each function are compared with the compiled package |
 | `internal/decode` | Where are the address fields in this machine code | The compiler's own relocation list is the judge, over the whole standard library | A field without relocation would be missed on both sides. Counted and listed |
-| `gofp` | Names, fingerprints, comparison | Planted traps built from real Go source, one per row above and per item in the needs of `reach`; mutation tests | The traps are the ones we know. So a second agent has to find a new one |
+| `gofp` | Names, fingerprints, comparison | Planted traps built from real Go source, one per row above and per item in the needs of `reach`; 1,200 planted changes in the standard library | The traps are the ones we know. So a second agent has to find a new one |
 | `internal/verdict` | Before, after and program to one of four answers | Programs built here, with and without a planted fix, stripped and not | Same compiler on both sides hides compiler differences. The EKS-D programs were built elsewhere |
 
 ## From functions to an answer

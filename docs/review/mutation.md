@@ -13,12 +13,16 @@
 
 Rounds 1 and 2 ran on GitHub with all tests of the package, rounds 3 and 4 on one computer with the new tests alone. The line numbers are those of the code of each round. Seven changes that round 4 caught had been caught in round 3 too.
 
-So 105 survivors are left of 623 different changes. All were read twice: by the AI that wrote the code, and by a second agent ([result.md](result.md)). They are of these kinds:
+So 105 survivors are left of 623 different changes. All were read by the AI that wrote the code, twice, and once by a second agent ([result.md](result.md)). [`verdict-left.tsv`](../../lab/mutation/verdict-left.tsv) has one line for each, with what it does:
 
-- **No difference.** A map is filled with `false`, and only its keys are used. A stored result is computed again. A guard for a case that an earlier check has refused.
-- **More careful.** With the change, the rule asks for more or doubts more, so it says "cannot tell" more often.
-- **Only the text or the order of the reasons.**
-- **A limit moved by one** to the careful side.
+| What the change can do | Survivors |
+|---|---|
+| Lead to a wrong "fixed" | none known |
+| "Cannot tell" more often: the rule asks for more, or doubts more | 33 |
+| Nothing (59), or another wording, order or count in the reasons (10) | 69 |
+| Stop the tool without an answer: two would run forever if variables point to each other, one would crash | 3 |
+
+This comes from reading and not from a test. Eight of the 59 let more functions say where a variable is. That could give an answer more often, and each of these functions is checked like the others first.
 
 The writer had overlooked two that make the rule bolder. The second agent found them and built a program for each: `names.go:45`, where a closure comes into the program inside of a large function, and `copies.go:158`, where a text in a type name hides a doubt. Both have a test now, and so have four more that do harm at the edge (`names.go:46` twice, `names.go:49`, `copies.go:129`).
 

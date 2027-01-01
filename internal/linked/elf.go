@@ -49,7 +49,7 @@ func slice(data []byte, off, n uint64) ([]byte, bool) {
 
 func parseELF(data []byte) (*image, error) {
 	if len(data) < 64 || string(data[:4]) != "\x7fELF" || data[4] != 2 || data[5] != 1 {
-		return nil, errors.New("not a 64-bit little-endian ELF file")
+		return nil, errors.New("not a 64-bit little-endian ELF file, which is what a Go program for Linux is (GOOS=linux)")
 	}
 	img := &image{data: data}
 	switch m := le.Uint16(data[18:]); m {

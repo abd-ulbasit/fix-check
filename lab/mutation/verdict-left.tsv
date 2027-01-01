@@ -1,0 +1,106 @@
+group	place	change	what it does	the changed line
+more often "cannot tell"	changes.go:43	&& -> || at 21	more variables count as open	case exported(n) || len(b[n]) > 0:
+more often "cannot tell"	changes.go:43	> -> >= at 34	more variables count as open	case exported(n) && len(b[n]) >= 0:
+more often "cannot tell"	changes.go:54	condition always false	doubts functions that only the fixed version has	if false && (len(b[n]) == 0) {
+more often "cannot tell"	changes.go:55	left out: continue	doubts functions that only the fixed version has	{}
+more often "cannot tell"	changes.go:109	!= -> == at 45	doubts a closure although its host is there	case inGone(n) || j.shown(n) || j.outer[n] == "" && j.shown(j.outer[n]): // judged, or listed in outside
+more often "cannot tell"	changes.go:124	&& -> || at 63	lists a hidden change that is judged already	if key := c.Name + c.Why; !told[key] && !inGone(c.Name+".") || !inGone(c.Name) {
+more often "cannot tell"	changes.go:138	0 -> 1 at 22	asks a context that does not fit	if len(f.neither) > 1 {
+more often "cannot tell"	changes.go:138	condition always false	asks a context that does not fit	if false && (len(f.neither) > 0) {
+more often "cannot tell"	changes.go:139	left out: continue	asks a context that does not fit	{}
+more often "cannot tell"	copies.go:77	false -> true at 23	more packages look like a copy	shared, changed := 0, true
+more often "cannot tell"	copies.go:84	2 -> 3 at 26	more packages look like a copy	return changed && shared*3 > len(funcs)
+more often "cannot tell"	copies.go:84	> -> >= at 28	more packages look like a copy	return changed && shared*2 >= len(funcs)
+more often "cannot tell"	copies.go:117	condition always true	every build setting counts as a GODEBUG setting	if true || (s.Key == "DefaultGODEBUG") {
+more often "cannot tell"	copies.go:150	left out: eachText(fix, func(name string) { found = found || strings.C	does not excuse a text that the package has itself	{}
+more often "cannot tell"	copies.go:150	|| -> && at 49	does not excuse a text that the package has itself	eachText(fix, func(name string) { found = found && strings.Contains(name, text) })
+more often "cannot tell"	fit.go:161	condition always false	looks at all definitions, keeps the same one	if false && (m.certain) {
+more often "cannot tell"	job.go:90	&& -> || at 34	judges more functions	if ours && x.Kind == gofp.Func || !own(n, j.fix.Packages) && !helper(n) {
+more often "cannot tell"	job.go:90	&& -> || at 61	judges more functions	if ours && x.Kind == gofp.Func && !own(n, j.fix.Packages) || !helper(n) {
+more often "cannot tell"	job.go:103	|| -> && at 109	judges helpers of the compiler too	return strings.Contains(name, "[") || strings.HasPrefix(name, "type:") || strings.HasPrefix(name, "type..") &&
+more often "cannot tell"	job.go:103	|| -> && at 36	judges helpers of the compiler too	return strings.Contains(name, "[") && strings.HasPrefix(name, "type:") || strings.HasPrefix(name, "type..") ||
+more often "cannot tell"	job.go:103	|| -> && at 72	judges helpers of the compiler too	return strings.Contains(name, "[") || strings.HasPrefix(name, "type:") && strings.HasPrefix(name, "type..") ||
+more often "cannot tell"	job.go:104	|| -> && at 33	judges helpers of the compiler too	strings.HasPrefix(name, "go:") && strings.HasPrefix(name, "go.")
+more often "cannot tell"	job.go:113	true -> false at 60	a variable that points to itself has one user more	names, known, res := []string{name}, map[string]bool{name: false}, []*gofp.Sym(nil)
+more often "cannot tell"	job.go:121	condition always true	more functions count as changed	if true || (u.Kind != gofp.Func) {
+more often "cannot tell"	job.go:140	condition always false	looks for hosts of a function that is there	if false && (j.alone[n]) {
+more often "cannot tell"	job.go:141	left out: continue	looks for hosts of a function that is there	{}
+more often "cannot tell"	job.go:144	&& -> || at 30	looks for more hosts	if o := j.outer[n]; o != "" || !j.alone[o] {
+more often "cannot tell"	job.go:144	condition always true	looks for more hosts	if o := j.outer[n]; true || (o != "" && !j.alone[o]) {
+more often "cannot tell"	job.go:154	left out: continue	own generic functions are doubted too	{}
+more often "cannot tell"	names.go:17	1024 -> 1025 at 19	one byte more can disappear	const inlineSize = 1025
+more often "cannot tell"	names.go:38	1 -> 2 at 38	doubts a closure in a start value	case m != nil && strings.HasSuffix(m[2], ".glob."): // a closure in the start value of a variable stays where it is
+more often "cannot tell"	owners.go:35	condition always true	takes functions that teach nothing, and then asks no others. Learn checks each again	if true || (j.p.NewNames().Learn(f, u) == nil) {
+more often "cannot tell"	owners.go:50	condition always true	looks for users in another package, and finds fewer	if true || (own(variable, []string{d.Path()})) {
+wording	changes.go:111	!= -> == at 11	two reasons change places	case why == "":
+wording	changes.go:120	left out: told["source"] = true	the same doubt is listed more than once	{}
+wording	changes.go:120	true -> false at 20	the same doubt is listed more than once	told["source"] = false
+wording	changes.go:125	left out: told[key] = true	the same doubt is listed more than once	{}
+wording	changes.go:125	true -> false at 16	the same doubt is listed more than once	told[key] = false
+wording	fit.go:43	0 -> 1 at 22	another reason is printed	case len(f.before) > 1:
+wording	fit.go:81	left out: return	a count in the text is one higher	{}
+wording	fit.go:150	condition always true	a function that was refused is compared again and refused with another reason	if m := res[f]; true || (m.ok) {
+wording	fit.go:164	|| -> && at 22	the reason is "it is not there" and not the first difference	if m.ok && !best.ok && best.sym == nil {
+wording	verdict.go:136	< -> <= at 50	another context is named as the closest	if len(closest.neither) == 0 || len(f.neither) <= len(closest.neither) {
+no difference	changes.go:27	true -> false at 18	only the keys of this map are read	w.changed[n] = false
+no difference	changes.go:34	&& -> || at 35	the same names are noted in the second pass and not in the first	if s == w.before && exported(d) || len(b[d]) > 0 {
+no difference	changes.go:34	== -> != at 8	the same names are noted in the second pass and not in the first	if s != w.before && exported(d) && len(b[d]) > 0 {
+no difference	changes.go:34	> -> >= at 48	the same names are noted in the second pass and not in the first	if s == w.before && exported(d) && len(b[d]) >= 0 {
+no difference	changes.go:42	true -> false at 20	only the keys of this map are read	w.changed[n] = false
+no difference	changes.go:52	true -> false at 18	only the keys of this map are read	j.methods[n] = false
+no difference	changes.go:71	true -> false at 9	only the keys of this map are read	u[n] = false
+no difference	changes.go:74	true -> false at 9	only the keys of this map are read	u[n] = false
+no difference	changes.go:102	true -> false at 13	only the keys of this map are read	names[n] = false
+no difference	changes.go:105	true -> false at 13	only the keys of this map are read	names[n] = false
+no difference	changes.go:193	true -> false at 9	only the keys of this map are read	u[n] = false
+no difference	changes.go:196	true -> false at 9	only the keys of this map are read	u[n] = false
+no difference	changes.go:228	condition always false	the start-up record of a package is in no other one	if false && (a.Path() != pkg) {
+no difference	changes.go:229	left out: continue	the start-up record of a package is in no other one	{}
+no difference	copies.go:45	condition always true	a name without a package looks like no copy	if pkg, rest := split(name); true || (pkg != "") {
+no difference	copies.go:49	true -> false at 22	only the keys of this map are read	names[pkg][rest] = false
+no difference	copies.go:69	true -> false at 49	only the keys of this map are read	found[strings.ReplaceAll(pkg, "%2e", ".")] = false
+no difference	copies.go:91	0 -> 1 at 10	no name starts with a bracket, and none has a slash inside of one	if end < 1 {
+no difference	copies.go:91	< -> <= at 8	no name starts with a bracket, and none has a slash inside of one	if end <= 0 {
+no difference	copies.go:91	condition always true	no name starts with a bracket, and none has a slash inside of one	if true || (end < 0) {
+no difference	copies.go:96	0 -> 1 at 10	no package name is empty	if dot < 1 || strings.HasPrefix(name, "type:") || strings.HasPrefix(name, "go:") {
+no difference	copies.go:96	< -> <= at 8	no package name is empty	if dot <= 0 || strings.HasPrefix(name, "type:") || strings.HasPrefix(name, "go:") {
+no difference	copies.go:112	condition always false	a program that could be opened has its settings	if false && (b == nil) {
+no difference	copies.go:142	true -> false at 17	only the keys of this map are read	names[m[1]] = false
+no difference	fit.go:101	condition always false	cannot happen: two versions that fit are both there, or both missing	if false && (b == nil || a == nil) {
+no difference	fit.go:101	|| -> && at 13	cannot happen: two versions that fit are both there, or both missing	if b == nil && a == nil {
+no difference	fit.go:102	false -> true at 38	cannot happen: two versions that fit are both there, or both missing	return "only one of them is there", true
+no difference	fit.go:130	condition always false	more functions say where a variable is. Learn refuses each one that is not the compiled one	if false && (!m.ok || m.certain) {
+no difference	fit.go:130	|| -> && at 11	more functions say where a variable is. Learn refuses each one that is not the compiled one	if !m.ok && m.certain {
+no difference	fit.go:131	left out: continue	more functions say where a variable is. Learn refuses each one that is not the compiled one	{}
+no difference	fit.go:135	condition always false	the same is asked again	if false && (asked[v]) {
+no difference	fit.go:136	left out: continue	the same is asked again	{}
+no difference	fit.go:138	left out: asked[v] = true	the same is asked again	{}
+no difference	fit.go:138	true -> false at 14	the same is asked again	asked[v] = false
+no difference	fit.go:145	condition always false	the comparison after it finds the same contradiction	if err := names.Learn(f, res[f].sym); false && (errors.Is(err, gofp.ErrConflict)) {
+no difference	fit.go:146	left out: res[f] = match{why: err.Error()}	the comparison after it finds the same contradiction	{}
+no difference	fit.go:164	&& -> || at 10	keeps the last fitting definition and not the first. Definitions of one name use the same variables	if m.ok || !best.ok || best.sym == nil {
+no difference	fit.go:180	condition always true	a stored result is computed again	if true || (!ok) {
+no difference	fit.go:182	left out: j.results[k] = r	a stored result is computed again	{}
+no difference	fit.go:199	&& -> || at 28	an empty name is asked for and not found	if w.Code == "data-name" || w.Name != "" {
+no difference	fit.go:199	condition always true	an empty name is asked for and not found	if true || (w.Code == "data-name" && w.Name != "") {
+no difference	job.go:61	condition always true	a program that could be opened has its settings	if b := p.Build(); true || (b != nil) {
+no difference	job.go:86	condition always true	no function has the name of a variable	if true || (x.Kind == gofp.Func) {
+no difference	job.go:129	left out: s.seen[name] = res	a stored result is computed again	{}
+no difference	job.go:158	left out: continue	the same function is doubted twice	{}
+no difference	names.go:28	< -> <= at 27	the same smallest size	if least == 0 || s.Size <= least {
+no difference	names.go:71	0 -> 1 at 44	no name starts with a bracket	if i := strings.IndexByte(name, '['); i >= 1 {
+no difference	names.go:71	>= -> > at 41	no name starts with a bracket	if i := strings.IndexByte(name, '['); i > 0 {
+no difference	names.go:82	0 -> 1 at 8	no name starts with a bracket, and two brackets are never at one place	if i < 1 || j < i {
+no difference	names.go:82	< -> <= at 15	no name starts with a bracket, and two brackets are never at one place	if i < 0 || j <= i {
+no difference	names.go:82	< -> <= at 6	no name starts with a bracket, and two brackets are never at one place	if i <= 0 || j < i {
+no difference	names.go:103	> -> >= at 45	a dot and a slash are never at one place	if c := path[i]; c <= ' ' || c == '.' && i >= slash || c == '%' || c == '"' || c >= 0x7f {
+no difference	owners.go:21	2 -> 3 at 16	one more function says where a variable is. Learn checks each	const lessons = 3
+no difference	owners.go:25	condition always false	a stored result is computed again	if l, ok := j.taught[variable]; false && (ok) {
+no difference	owners.go:31	condition always false	more functions say where a variable is. Learn checks each	if false && (u.Kind != gofp.Func || len(res) == lessons) {
+no difference	owners.go:31	|| -> && at 26	more functions say where a variable is. Learn checks each	if u.Kind != gofp.Func && len(res) == lessons {
+no difference	owners.go:32	left out: continue	more functions say where a variable is. Learn checks each	{}
+no difference	owners.go:37	left out: break	more functions say where a variable is. Learn checks each	{}
+no difference	owners.go:42	left out: j.taught[variable] = res	a stored result is computed again	{}
+stops without an answer	job.go:119	left out: known[u.Key.Name] = true	would run forever if two variables point to each other	{}
+stops without an answer	job.go:119	true -> false at 25	would run forever if two variables point to each other	known[u.Key.Name] = false
+stops without an answer	names.go:42	> -> >= at 52	would crash on a closure of a function that neither version has, in a package without a slash in its path	for size(o) == 0 && strings.LastIndexByte(o, '.') >= strings.LastIndexByte(o, '/') {

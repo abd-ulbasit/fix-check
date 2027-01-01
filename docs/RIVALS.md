@@ -2,7 +2,7 @@
 
 Checked 31 December 2026. Questions: "Is the fix for CVE X in this compiled Go program's machine code?" and "Is there a function fingerprint for Go that survives relinking?"
 
-I did not find a free tool that checks a Go program's code for a CVE fix. Parts of both exist. I read pages and some source. I ran none of these tools.
+I did not find a free tool that checks a Go program's code for a CVE fix. Parts of both exist. I read pages and some source. I ran none of these tools for this list. Later govulncheck was run on the programs of the measurement ([result](EKSD-RESULT.md#what-govulncheck-says-about-the-same-programs)), and Trivy on two programs of k3s: there it reports CVE-2026-95839 for a build that has the fix, because it reads `v2.2.10-k3s1+dirty` as older than `2.2.10` ([discussion](https://github.com/aquasecurity/trivy/discussions/12100), [raw](../lab/trivy)).
 
 Dates are the latest release (rel) or commit (com) seen today, in 2026 unless a year is given.
 
