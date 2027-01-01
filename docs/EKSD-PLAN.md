@@ -117,3 +117,13 @@ A first version of this section took other components of channel 1.25 (kube-apis
 - **How it counts:** the stop rule holds for both sets. A single wrong answer in the second set also means "do not build the command".
 
 For the first set, the same creation dates were read afterwards (`lab/eksd/raw/build-dates-first-set.tsv`). Every "fixed" program was built after the patched Go it is said to hold: 2 days for coredns release 12, 3 days for coredns release 2, a week or more for the others.
+
+## A comparison with govulncheck, added on 1 January 2027 after the count
+
+This part changes no rule and no number above. The stop rule has been applied already, and nothing here can change its answer. It is written before govulncheck was run on any of these programs.
+
+- **Why:** the result says what the idea can confirm. It does not say what a team sees today. `govulncheck` is the tool of the Go team and can read a finished program.
+- **What:** `govulncheck -mode binary`, version v1.11.0, on every program of both sets, with the Go vulnerability database of that day. The version and the date of the database are in the raw output.
+- **How it counts:** the rows and the truth are the same as above, and only rows that are applicable count. If govulncheck reports the CVE for a program, it says "vulnerable". If it does not, that counts as "nothing to do". A claim is right if govulncheck reports nothing for any program of the group that has the code. A control is right if it reports the CVE for all of them. There is no "cannot tell".
+- **What I expect:** govulncheck goes by the Go version that the program records, and the vendor does not change that version. So I expect that it calls every claimed fix in the Go standard library "vulnerable": 0 of 31 claims right in the first set and 0 of 47 in the second. For the same reason I expect that it is right for every control there. For the one claim and the one control about Kubernetes itself (CVE-2024-10220) I do not know.
+- **What would make me doubt the comparison:** a row where Go itself has the fix (kind "own") and govulncheck still reports it, or a run without a single silent row. Then the script may be wrong, and not govulncheck.
