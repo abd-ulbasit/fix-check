@@ -1,7 +1,25 @@
-GitHub run 53062917030, 1 January 2027, linux/amd64: every fuzz test for 15 minutes. Package, test, last count, longest time without a new count, end.
-internal/decode	FuzzScan	86904602 inputs	254 new kinds	3 s	PASS
-gofp	FuzzDamagedProgram	102796 inputs	306 new kinds	18 s	PASS
-internal/objfile	FuzzParse	4068948 inputs	75 new kinds	48 s	PASS
-gofp	FuzzDamagedArchive	8699000 inputs	645 new kinds	0 s	PASS
-gofp	FuzzDecodeArchive	26785251 inputs	102 new kinds	51 s	PASS
-internal/linked	FuzzParse	372897 inputs	41 new kinds	114 s	PASS
+Fuzz tests on GitHub, 1 January 2027, linux/amd64, 15 minutes each. Package, test, inputs tried, inputs that reached new code, longest time without a new count, end.
+
+Run 53062917030, commit 24134d5. Go makes new inputs smaller for up to a minute each. That took most of the time in internal/linked.
+gofp	FuzzDamagedArchive	8699000	645	0 s	PASS
+gofp	FuzzDamagedProgram	102796	306	18 s	PASS
+gofp	FuzzDecodeArchive	26785251	102	51 s	PASS
+internal/decode	FuzzScan	86904602	254	3 s	PASS
+internal/linked	FuzzParse	372897	41	114 s	PASS
+internal/objfile	FuzzParse	4068948	75	48 s	PASS
+
+Run 53069026135, commit 4eafd0a. -fuzzminimizetime 10x: more new inputs. The failure: 11,890 bytes of input, 20,971,520 bytes asked for, the test allowed 19,821,056. (The message of commit b2e2751 says 4 MB too much. It is 1.2 MB.) All of it is in debug/buildinfo (two texts, steps of 10 MiB). The input is in internal/linked/testdata/fuzz.
+gofp	FuzzDamagedArchive	7485287	749	0 s	PASS
+gofp	FuzzDamagedProgram	208899	539	0 s	PASS
+gofp	FuzzDecodeArchive	38437392	480	0 s	PASS
+internal/decode	FuzzScan	97653087	325	0 s	PASS
+internal/linked	FuzzParse	1694794	343	0 s	FAIL after 24 s
+internal/objfile	FuzzParse	29299378	486	0 s	PASS
+
+Run 53070883259, commit b2e2751. The same, with the limit of that test set to what debug/buildinfo can ask for.
+gofp	FuzzDamagedArchive	6960796	828	0 s	PASS
+gofp	FuzzDamagedProgram	237994	522	0 s	PASS
+gofp	FuzzDecodeArchive	36924211	466	0 s	PASS
+internal/decode	FuzzScan	65549893	325	0 s	PASS
+internal/linked	FuzzParse	29974195	625	0 s	PASS
+internal/objfile	FuzzParse	26734989	472	0 s	PASS

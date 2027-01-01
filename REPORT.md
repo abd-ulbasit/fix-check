@@ -33,7 +33,7 @@ The rest of the answers is "cannot tell". The largest causes: the upstream fix d
 - **`gofp`**, a Go library. It reads compiled Go packages and finished programs (linux, amd64 and arm64, with or without symbol table) and says for each function *same*, *different* or *unknown*, with the reason.
   - Test programs held against compiled packages of the same source, 7 Go versions, 1,438 to 2,058 functions each: none "different". With a symbol table at most 10 are "unknown". Without one it is about half, because the names of variables are gone ([raw](lab/gofp/raw/old-go-versions.txt)).
   - 1,200 small planted changes, of which 832 reached a stripped program: all 832 "different" ([raw](lab/gofp/raw/planted)). Of the others, 253 were not in the program and 80 do not compile. For 35 the library saw no change in the compiled package either, and nobody checked those another way.
-@FUZZ@
+  - Six fuzz tests for the file readers, 15 minutes each, 238,000 to 65 million inputs each ([raw](lab/gofp/raw/fuzz.txt)). No crash and no endless loop. An earlier run failed: a damaged file of 12 KB makes Go's own `debug/buildinfo` set 20 MB aside. For a small file that is the most it can be, so the limit in the test was raised by that.
 - **The answer rule** (`internal/verdict`), tested with programs built from planted source. On programs built from official source without and with a fix, 64 of 64 answers are right ([raw](lab/eksd/raw/self-check-3)). The tool was improved with these same programs, and fixes that do not apply are left out.
 - **Planted changes in our own code** ([list](docs/review/mutation.md)). Of 623 in the answer rule, 105 are noticed by no test. They were read twice, and none is known to make the rule bolder. In the reader of finished programs 221 of 1,131 are left, and most of those were not read. `gofp` itself was not tried this way.
 - **Reviews.** Design, library, answer rule and result were each attacked by a second session of the same AI model ([docs/review](docs/review)). It found real mistakes every time. Most are fixed.
@@ -45,7 +45,7 @@ Programs built on purpose, where the tool says "fixed" and the truth is "vulnera
 - a setting that another package reads, or that comes from outside, switches the fix off,
 - two fields of a struct are swapped and half of the fix is missing,
 - a helper in a package outside of the fix was changed,
-- a function of more than 1024 bytes is inlined and computed away. Found after the count. The rule was not changed, so that the code is the one that was measured.
+- a function of more than 1024 bytes is inlined and computed away. Found after the count. The rule was not changed, so that it is the one that was measured. (The reader got one stricter check after the count, for programs of Go 1.18 and 1.19.)
 
 ## What was not tested
 

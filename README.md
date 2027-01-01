@@ -4,7 +4,7 @@ A vendor says "this CVE is fixed in our build", but the version number in the pr
 
 This repository holds a Go library that compares compiled Go functions by meaning instead of by address, and a measurement that decided whether a command built on it would be worth having. `fix-check` is a working name.
 
-**Status: the library works, the command is not built.** A [stop rule](docs/EKSD-PLAN.md#the-stop-rule) written down before any result asked for zero wrong answers and at least half of a vendor's fixes confirmed. The [result](docs/EKSD-RESULT.md): 0 wrong answers, but 15 of 32 fixes confirmed in one set of programs and 17 of 47 in a second one. For the rest the honest answer is "cannot tell".
+**Status: the library works, the command is not built.** A [stop rule](docs/EKSD-PLAN.md#the-stop-rule) written down before any result asked for zero wrong answers and at least half of a vendor's fixes confirmed. The result, on [one page](REPORT.md) and [in full](docs/EKSD-RESULT.md): 0 wrong answers, but 15 of 32 fixes confirmed in one set of programs and 17 of 47 in a second one. For the rest the honest answer is "cannot tell".
 
 The code is written by Claude, an AI model, under the direction of the owner of this repository. Reviews are done by other sessions of the same model. Where a review is missing, the list below says so.
 
@@ -21,6 +21,7 @@ linux/amd64 and linux/arm64, programs built with Go 1.18 to 1.27, of which 1.23 
 
 - The comparison of a finished program with compiled packages is new. It was [reviewed once](docs/review/library.md) by a second agent, which found 13 mistakes. They are fixed, each with a test. Not compared: the size of a variable, and the table of files and lines.
 - In a program without a symbol table the names of variables are gone, so about half of the functions compare as *unknown* on their own ([raw numbers](lab/gofp/raw/same-source-1.26.2.txt)). The answer rule can use some of them, see the design.
+- **Four kinds of programs are known that the answer rule wrongly calls "fixed".** They were built on purpose. See [REPORT.md](REPORT.md#known-wrong-answers).
 - Programs linked by an external linker, with C code, or built as shared libraries.
 - Programs for macOS and Windows, C code inside a Go program, and other languages.
 - A changed constant that another package uses leaves no name in that package. The tool cannot see that such code is there.
@@ -29,7 +30,7 @@ linux/amd64 and linux/arm64, programs built with Go 1.18 to 1.27, of which 1.23 
 
 ## The measurement
 
-[EKS Distro](https://github.com/aws/eks-distro) is a public build of Kubernetes. Amazon built parts of its 1.27 channel with old Go versions plus backported security fixes. The patch files are public and the programs still record the plain old Go version, so the truth can be known without the tool and without version numbers.
+[EKS Distro](https://github.com/aws/eks-distro) is a public build of Kubernetes. Amazon built parts of its 1.27 channel with old Go versions plus backported security fixes. The patch files are public and the programs still record the plain old Go version, so the truth does not rest on the answers of the tool. It rests on dates: a program is taken to hold the patches that were current when it was made.
 
 - [docs/EKSD-RESULT.md](docs/EKSD-RESULT.md): the result, why the tool could not tell, and what the numbers do not show.
 - [docs/EKSD-PLAN.md](docs/EKSD-PLAN.md): the question, the truth and the stop rule, and every later change to them with its reason.
