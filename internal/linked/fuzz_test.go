@@ -11,6 +11,10 @@ func allocCount() uint64 {
 	return s[0].Value.Uint64()
 }
 
+// goReads is what debug/buildinfo may ask for on top: it sets 10 MB aside before it sees that a text is shorter than its
+// length says, and the build record has two texts. Found by this test.
+const goReads = 2 * 10 << 20
+
 func FuzzParse(f *testing.F) {
 	for _, s := range fakeSpecs() {
 		f.Add(fakeProgram(s))
@@ -21,7 +25,7 @@ func FuzzParse(f *testing.F) {
 		}
 		before := allocCount()
 		p, err := parseAll(data)
-		if used := allocCount() - before; used > uint64(256*len(data))+16<<20 {
+		if used := allocCount() - before; used > uint64(256*len(data))+16<<20+goReads {
 			t.Fatalf("%d bytes allocated for %d bytes of input", used, len(data))
 		}
 		if (p == nil) == (err == nil) {
