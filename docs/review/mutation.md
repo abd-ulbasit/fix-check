@@ -18,11 +18,12 @@ So 105 survivors are left of 623 different changes. All were read by the AI that
 | What the change can do | Survivors |
 |---|---|
 | Lead to a wrong "fixed" | none known |
-| "Cannot tell" more often: the rule asks for more, or doubts more | 33 |
-| Nothing (59), or another wording, order or count in the reasons (10) | 69 |
+| "Cannot tell" more often: the rule asks for more, or doubts more | 35 |
+| Nothing (49), or another wording, order or count in the reasons (10) | 59 |
+| Give an answer more often: more functions say where a variable is | 8 |
 | Stop the tool without an answer: two would run forever if variables point to each other, one would crash | 3 |
 
-This comes from reading and not from a test. Eight of the 59 let more functions say where a variable is. That could give an answer more often, and each of these functions is checked like the others first.
+This comes from reading and not from a test. In the file the 8 are in the group "no difference", because each of these functions is checked like the others first. A third agent checked the list and ran some of the changes: two of them stood in the wrong group, and that is corrected. It had a doubt about `job.go:121`, which could let a changed variable count as compared. It could not build a wrong answer from it.
 
 The writer had overlooked two that make the rule bolder. The second agent found them and built a program for each: `names.go:45`, where a closure comes into the program inside of a large function, and `copies.go:158`, where a text in a type name hides a doubt. Both have a test now, and so have four more that do harm at the edge (`names.go:46` twice, `names.go:49`, `copies.go:129`).
 

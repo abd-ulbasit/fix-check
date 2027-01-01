@@ -1,6 +1,6 @@
 # Reviews of the result, 1 January 2027
 
-Two agents that had not seen how the numbers came about checked the documents against the raw files. Both are sessions of the AI model that wrote the code.
+Three agents that had not seen how the numbers came about checked the documents against the raw files. All are sessions of the AI model that wrote the code.
 
 **The first** read `docs/EKSD-RESULT.md`. All headline numbers, the freeze, the split of the controls and the counts of the reasons were right. Seven sentences were wrong or too kind. They are corrected in commit `f8f6fa0`, and its text was not kept here.
 
@@ -16,6 +16,17 @@ Two agents that had not seen how the numbers came about checked the documents ag
 | 10. Small ones | Corrected |
 
 The same agent then read the corrected text at commit `f3a91a2`. The numbers were right. It found four more sentences that were wrong or too kind, and they are corrected too.
+
+**The third** read `REPORT.md` at commit `d0f6c94`, after govulncheck, the causes and the sorted survivors had been added. It counted everything again with its own scripts, and the numbers were right. What it found:
+
+| Finding | Done |
+|---|---|
+| 1. Two claims of the second set are wrong in the truth table: the vendor lists the fix, and the programs do not have it | Checked again in both programs: true. Reported next to the result, the table is not changed. The details are left out here until the vendor could hear them |
+| 2. Rows were called "programs" | Corrected |
+| 3, 4. "No public patch fits" was false, and "cannot be closed" too strong for two causes | Corrected |
+| 5. Two survivors stood in the wrong group | Corrected, 35 and not 33 give "cannot tell" more often |
+| 6. Eight survivors could give an answer more often | The report says it |
+| 7. The page said that it was checked, and parts were newer than the check | This entry |
 
 ---
 

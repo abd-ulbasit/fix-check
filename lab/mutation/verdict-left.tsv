@@ -1,4 +1,6 @@
 group	place	change	what it does	the changed line
+more often "cannot tell"	changes.go:34	&& -> || at 35	more variables count as open	if s == w.before && exported(d) || len(b[d]) > 0 {
+more often "cannot tell"	changes.go:34	> -> >= at 48	more variables count as open	if s == w.before && exported(d) && len(b[d]) >= 0 {
 more often "cannot tell"	changes.go:43	&& -> || at 21	more variables count as open	case exported(n) || len(b[n]) > 0:
 more often "cannot tell"	changes.go:43	> -> >= at 34	more variables count as open	case exported(n) && len(b[n]) >= 0:
 more often "cannot tell"	changes.go:54	condition always false	doubts functions that only the fixed version has	if false && (len(b[n]) == 0) {
@@ -43,9 +45,7 @@ wording	fit.go:150	condition always true	a function that was refused is compared
 wording	fit.go:164	|| -> && at 22	the reason is "it is not there" and not the first difference	if m.ok && !best.ok && best.sym == nil {
 wording	verdict.go:136	< -> <= at 50	another context is named as the closest	if len(closest.neither) == 0 || len(f.neither) <= len(closest.neither) {
 no difference	changes.go:27	true -> false at 18	only the keys of this map are read	w.changed[n] = false
-no difference	changes.go:34	&& -> || at 35	the same names are noted in the second pass and not in the first	if s == w.before && exported(d) || len(b[d]) > 0 {
 no difference	changes.go:34	== -> != at 8	the same names are noted in the second pass and not in the first	if s != w.before && exported(d) && len(b[d]) > 0 {
-no difference	changes.go:34	> -> >= at 48	the same names are noted in the second pass and not in the first	if s == w.before && exported(d) && len(b[d]) >= 0 {
 no difference	changes.go:42	true -> false at 20	only the keys of this map are read	w.changed[n] = false
 no difference	changes.go:52	true -> false at 18	only the keys of this map are read	j.methods[n] = false
 no difference	changes.go:71	true -> false at 9	only the keys of this map are read	u[n] = false

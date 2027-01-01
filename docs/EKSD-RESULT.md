@@ -14,6 +14,18 @@
 
 Zero wrong answers is met. The other two conditions are not, in either set. The first set misses by one claim and two CVEs, the second by seven claims and two CVEs.
 
+**Two of the 47 claims in the second set are wrong in the truth table.** The vendor lists the fix, and the two programs do not have it. A reviewer found this after the count by reading the vendor's patch. It was confirmed in both programs, and no other patch of the vendor has the same fault. The tool had said "cannot tell" for both, so there is still no wrong answer. The plan says that a wrong row is not changed by hand and is reported next to the result:
+
+| Second set | As counted | Without the two rows as claims, and with them as controls |
+|---|---|---|
+| Claims confirmed | 17 of 47 (36%) | 17 of 45 (38%) |
+| CVEs confirmed | 8 of 19 (42%) | 8 of 18 (44%) |
+| Controls called "vulnerable" | 34 of 76 | 34 of 78 |
+| Of these, the hard ones | 5 of 18 | 5 of 20 |
+| govulncheck, claims and controls | 0 of 47, 76 of 76 | 0 of 45, 78 of 78 |
+
+The verdict is the same. All other tables on this page are as counted. Which fix it is, and why it is not there, will be added later: the vendor should be able to hear it first.
+
 **Two of the 15 confirmed claims in the first set stand on a thin date.** The program of coredns release 12 was built on 9 September 2023, two days after the patched Go came out on the 7th. The plan does not count a claim if there are fewer than three days between the patched Go and the program. For the first set it took the date of publication, 14 September, so these two count. By the date of the build, which the second set uses, they would not, and the first set would be 13 of 30 claims (43%), still 7 of 17 CVEs.
 
 **The table had a mistake, and it was found because of the tool.** It called CVE-2023-45288 already fixed in four Go versions. They have the flaw, and the tool said so. With the mistake left in, these right answers of the tool count as wrong ones:
@@ -62,10 +74,10 @@ Which of these could be closed:
 | The fix for CVE-2023-24538 was left out in the middle | 3 and 9 | Yes, with more series of fixes. See the next section |
 | A second copy of the code | 0 and 3 | Perhaps, by judging the copy too. Not tried |
 | Two things at once (CVE-2023-45289) | 1 and 1 | Perhaps, with commits of neighbouring packages. Not tried |
-| No upstream patch fits the old version, for the fix itself (7 and 12) or for one before it (2 and 3) | 9 and 15 | No, not with public upstream source alone |
-| Too little can be seen | 4 and 2 | No, not in a program without a symbol table |
+| No upstream patch, as it stands, applies and compiles on the old version, for the fix itself (7 and 12) or for one before it (2 and 3) | 9 and 15 | No, not with upstream source alone |
+| Too little can be seen | 4 and 2 | Not with this tool. Not tried further |
 
-So 13 of the 32 claims and 17 of the 47 are out of reach for this idea, however good the code is.
+So 9 of the 32 claims and 15 of the 47 are out of reach for this idea, however good the code is.
 
 ## What a second try would need
 
@@ -87,7 +99,7 @@ The first cause can be closed. With a series that leaves out CVE-2023-24538, all
 | The control in Kubernetes: right | 0 of 1 | none |
 | Fixes that Go itself has (not counted above): right | 4 of 4 | 3 of 3 |
 
-- **It came out as expected for Go.** govulncheck goes by the Go version that the program records, and the vendor does not change it. So every backported fix is reported as a flaw. This is how the tool is meant to work, and not a mistake in it.
+- **It came out as expected for Go.** govulncheck goes by the Go version that the program records, and the vendor does not change it. So every backported fix is reported as a flaw. This is how the tool is meant to work, and not a mistake in it. For the two claims that are wrong in our table, it is right.
 - **It is silent about both kubelets,** the fixed one and the one with the flaw. Both record the version of Kubernetes as `(devel)`, so there is no version to go by. The one right answer for a claim is right by accident.
 - It lists functions for every CVE it reports. That does not mean that it has seen them: its [source](RIVALS.md) says that for a program without package symbols it goes by the version.
 
@@ -102,7 +114,7 @@ So a team that scans these programs today gets every one of the 78 claimed Go fi
 - "0 wrong" is about these programs. Four kinds of planted programs are known that the rule wrongly calls "fixed" ([DESIGN.md](DESIGN.md), "What this rule cannot see"). One of them was found after the count.
 - The truth table was corrected several times, each time with a note in the plan. For CVE-2023-45288 an answer of the tool led to the mistake, so that correction is not blind.
 - For flaws that count only on Windows, the truth and the tool both use the Go vulnerability database.
-- All code, and all reviews, are by one AI model. This document was checked against the raw files by a second session of it, which found seven sentences that were wrong or too kind. They are corrected.
+- All code, and all reviews, are by one AI model. This document was checked against the raw files by other sessions of it, twice. They found sentences that were wrong or too kind, and the two wrong rows. What they found is in [review/result.md](review/result.md).
 
 ## Where the raw output is
 
