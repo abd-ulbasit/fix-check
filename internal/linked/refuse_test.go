@@ -132,6 +132,9 @@ func TestFuncAtItsEdges(t *testing.T) {
 			t.Errorf("%#x: %v, %d, %v, want %q", addr, f, off, ok, want)
 		}
 	}
+	if to, ok := p.Leads(p.Funcs()[0]); ok {
+		t.Errorf("a normal function leads to %#x", to)
+	}
 	if _, ok := p.Bytes(fakeText, -1); ok {
 		t.Error("less than nothing was read")
 	}

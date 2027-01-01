@@ -1,0 +1,42 @@
+caught	internal/linked/funcs.go:118	12 -> 13 at 23	const trampolineSize = 13
+caught	internal/linked/funcs.go:123	!= -> == at 15	if p.img.arch == "arm64" || r.pcsp != 0 || r.pcfile != 0 || r.pcln != 0 || room < trampoli
+caught	internal/linked/funcs.go:123	!= -> == at 36	if p.img.arch != "arm64" || r.pcsp == 0 || r.pcfile != 0 || r.pcln != 0 || room < trampoli
+caught	internal/linked/funcs.go:123	!= -> == at 53	if p.img.arch != "arm64" || r.pcsp != 0 || r.pcfile == 0 || r.pcln != 0 || room < trampoli
+caught	internal/linked/funcs.go:123	!= -> == at 68	if p.img.arch != "arm64" || r.pcsp != 0 || r.pcfile != 0 || r.pcln == 0 || room < trampoli
+caught	internal/linked/funcs.go:123	0 -> 1 at 39	if p.img.arch != "arm64" || r.pcsp != 1 || r.pcfile != 0 || r.pcln != 0 || room < trampoli
+caught	internal/linked/funcs.go:123	0 -> 1 at 56	if p.img.arch != "arm64" || r.pcsp != 0 || r.pcfile != 1 || r.pcln != 0 || room < trampoli
+caught	internal/linked/funcs.go:123	0 -> 1 at 71	if p.img.arch != "arm64" || r.pcsp != 0 || r.pcfile != 0 || r.pcln != 1 || room < trampoli
+survived	internal/linked/funcs.go:123	< -> <= at 81	if p.img.arch != "arm64" || r.pcsp != 0 || r.pcfile != 0 || r.pcln != 0 || room <= trampol
+survived	internal/linked/funcs.go:123	|| -> && at 26	if p.img.arch != "arm64" && r.pcsp != 0 || r.pcfile != 0 || r.pcln != 0 || room < trampoli
+survived	internal/linked/funcs.go:123	|| -> && at 41	if p.img.arch != "arm64" || r.pcsp != 0 && r.pcfile != 0 || r.pcln != 0 || room < trampoli
+survived	internal/linked/funcs.go:123	|| -> && at 58	if p.img.arch != "arm64" || r.pcsp != 0 || r.pcfile != 0 && r.pcln != 0 || room < trampoli
+survived	internal/linked/funcs.go:123	|| -> && at 73	if p.img.arch != "arm64" || r.pcsp != 0 || r.pcfile != 0 || r.pcln != 0 && room < trampoli
+survived	internal/linked/funcs.go:123	|| -> && at 98	if p.img.arch != "arm64" || r.pcsp != 0 || r.pcfile != 0 || r.pcln != 0 || room < trampoli
+caught	internal/linked/funcs.go:128	&& -> || at 11	return ok || len(bytes.Trim(rest, "\x00")) == 0
+caught	internal/linked/funcs.go:128	0 -> 1 at 47	return ok && len(bytes.Trim(rest, "\x00")) == 1
+caught	internal/linked/funcs.go:128	== -> != at 44	return ok && len(bytes.Trim(rest, "\x00")) != 0
+survived	internal/linked/funcs.go:135	condition always false	if false && (!ok || !f.Trampoline) {
+caught	internal/linked/funcs.go:135	condition always true	if true || (!ok || !f.Trampoline) {
+survived	internal/linked/funcs.go:135	|| -> && at 8	if !ok && !f.Trampoline {
+survived	internal/linked/funcs.go:136	0 -> 1 at 9	return 1, false
+survived	internal/linked/funcs.go:136	false -> true at 12	return 0, true
+caught	internal/linked/funcs.go:138	4 -> 5 at 50	adrp, add, br := le.Uint32(code), le.Uint32(code[5:]), le.Uint32(code[8:])
+caught	internal/linked/funcs.go:138	8 -> 9 at 71	adrp, add, br := le.Uint32(code), le.Uint32(code[4:]), le.Uint32(code[9:])
+caught	internal/linked/funcs.go:139	!= -> == at 20	if adrp&0x9f00001f == 0x90000010 || add&0xffc003ff != 0x91000210 || br != 0xd61f0200 {
+caught	internal/linked/funcs.go:139	!= -> == at 52	if adrp&0x9f00001f != 0x90000010 || add&0xffc003ff == 0x91000210 || br != 0xd61f0200 {
+caught	internal/linked/funcs.go:139	!= -> == at 72	if adrp&0x9f00001f != 0x90000010 || add&0xffc003ff != 0x91000210 || br == 0xd61f0200 {
+caught	internal/linked/funcs.go:139	condition always false	if false && (adrp&0x9f00001f != 0x90000010 || add&0xffc003ff != 0x91000210 || br != 0xd61f
+caught	internal/linked/funcs.go:139	condition always true	if true || (adrp&0x9f00001f != 0x90000010 || add&0xffc003ff != 0x91000210 || br != 0xd61f0
+survived	internal/linked/funcs.go:139	|| -> && at 34	if adrp&0x9f00001f != 0x90000010 && add&0xffc003ff != 0x91000210 || br != 0xd61f0200 {
+caught	internal/linked/funcs.go:139	|| -> && at 66	if adrp&0x9f00001f != 0x90000010 || add&0xffc003ff != 0x91000210 && br != 0xd61f0200 {
+survived	internal/linked/funcs.go:140	0 -> 1 at 9	return 1, false
+caught	internal/linked/funcs.go:140	false -> true at 12	return 0, true
+caught	internal/linked/funcs.go:142	11 -> 12 at 56	pages := int64(int32((adrp>>5&0x7ffff)<<2|adrp>>29&3)<<12) >> 11 // 21 bits with a sign
+caught	internal/linked/funcs.go:142	11 -> 12 at 63	pages := int64(int32((adrp>>5&0x7ffff)<<2|adrp>>29&3)<<11) >> 12 // 21 bits with a sign
+caught	internal/linked/funcs.go:142	2 -> 3 at 41	pages := int64(int32((adrp>>5&0x7ffff)<<3|adrp>>29&3)<<11) >> 11 // 21 bits with a sign
+caught	internal/linked/funcs.go:142	29 -> 30 at 49	pages := int64(int32((adrp>>5&0x7ffff)<<2|adrp>>30&3)<<11) >> 11 // 21 bits with a sign
+caught	internal/linked/funcs.go:142	3 -> 4 at 52	pages := int64(int32((adrp>>5&0x7ffff)<<2|adrp>>29&4)<<11) >> 11 // 21 bits with a sign
+caught	internal/linked/funcs.go:142	5 -> 6 at 29	pages := int64(int32((adrp>>6&0x7ffff)<<2|adrp>>29&3)<<11) >> 11 // 21 bits with a sign
+caught	internal/linked/funcs.go:143	10 -> 11 at 57	return f.Entry&^0xfff + uint64(pages<<12) + uint64(add>>11&0xfff), true
+caught	internal/linked/funcs.go:143	12 -> 13 at 39	return f.Entry&^0xfff + uint64(pages<<13) + uint64(add>>10&0xfff), true
+caught	internal/linked/funcs.go:143	true -> false at 68	return f.Entry&^0xfff + uint64(pages<<12) + uint64(add>>10&0xfff), false
