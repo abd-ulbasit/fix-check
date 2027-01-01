@@ -220,6 +220,9 @@ func TestOtherCopies(t *testing.T) {
 		b.copies = []string{"m/oldlib"}
 		expect(t, name, b, c.want, c.want)
 	}
+	old := one(oldCheck, newCheck, with(oldCheck), both) // one old copy is enough
+	old.copies = []string{"m/oldlib"}
+	expect(t, "old, and a copy", old, Vulnerable, Vulnerable)
 	copyOnly := "package main\n\nimport (\n\t\"os\"\n\t\"m/oldlib\"\n)\n\nfunc main() { println(oldlib.Check(len(os.Args))) }\n"
 	b := one(oldCheck, newCheck, with(newCheck), copyOnly)
 	b.copies = []string{"m/oldlib"}
