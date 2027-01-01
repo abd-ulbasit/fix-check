@@ -205,3 +205,27 @@ func TestFunctionThatNoVersionHas(t *testing.T) {
 	main := mainWith("println(lib.Check(n), lib.Extra(n))")
 	expect(t, "fixed and more", one(oldCheck, newCheck, more, main), CannotTell, CannotTell)
 }
+
+// The closure of a function that is inlined into another one is called after both: m/lib.Outer.keep.func1. Whether it can
+// be in a program without that name depends on Outer.
+func TestClosureNamedAfterTwoFunctions(t *testing.T) {
+	t.Parallel()
+	ver := func(limit, body string) files {
+		return lib("var kept func(int) bool\n\nfunc keep() { kept = func(x int) bool { return x < " + limit + " } }\n\n" +
+			"func Outer(n int) bool {\n" + body + "\tkeep()\n\treturn kept(n)\n}\n\n" +
+			"//go:noinline\nfunc Check(n int) bool { return n < " + limit + " }\n")
+	}
+	both, check := mainWith("println(lib.Check(n), lib.Outer(n))"), useCheck
+	for name, c := range map[string]struct {
+		body, main    string
+		fixed, before Answer
+	}{
+		"there":                        {strings.Repeat(large, 8), both, Fixed, Vulnerable},
+		"not there, too large to hide": {strings.Repeat(large, 8), check, Fixed, Vulnerable},
+		"not there, can be hidden":     {"", check, CannotTell, CannotTell},
+	} {
+		old, fixed := ver("100", c.body), ver("10", c.body)
+		expect(t, name+", fixed", one(old, fixed, fixed, c.main), c.fixed, c.fixed)
+		expect(t, name+", old", one(old, fixed, old, c.main), c.before, c.before)
+	}
+}
