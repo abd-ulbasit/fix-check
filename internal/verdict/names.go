@@ -12,8 +12,10 @@ import (
 )
 
 // inlineSize is a size in bytes of machine code. The compiler inlines functions up to a cost of 80 steps, and the code of
-// such functions is well below this. An inlined function can disappear: if its result is computed while compiling, no
+// nearly all such functions is below this. An inlined function can disappear: if its result is computed while compiling, no
 // instruction is left that belongs to it. Too large only costs answers ("cannot tell"), too small can cost a wrong one.
+// It is too small for a few: TestLimitLargeFunctionThatFoldsAway has one. That was found after the count, and the number
+// stayed as it was, so that the code is the one that was measured.
 const inlineSize = 1024
 
 // closure matches what the compiler puts behind the name of the function that holds a closure or a wrapped call.

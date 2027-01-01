@@ -1,6 +1,9 @@
 package verdict
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 // limit is a case where the answer is wrong and the program does not hold what would be needed to do better. If one of
 // these changes, docs/DESIGN.md, "What this rule cannot see", has to change too.
@@ -47,4 +50,16 @@ func TestLimitOtherPackage(t *testing.T) {
 		return f
 	}
 	limit(t, "helper", one(ver("100", "n == 7"), ver("10", "n == 7"), ver("10", "n > 0"), useCheck), Vulnerable, Fixed)
+}
+
+// A function with few steps and much machine code: every argument of println costs one step and about 17 bytes. It is
+// larger than inlineSize and is inlined all the same. Its result is known while compiling, so nothing of it is left.
+func TestLimitLargeFunctionThatFoldsAway(t *testing.T) {
+	t.Parallel()
+	ver := func(limit, check string) files {
+		return lib("func Max(n int, debug bool) int {\n\tif debug {\n\t\tprintln(" + strings.Repeat("n, ", 59) + "n)\n\t}\n\treturn " + limit + "\n}\n\n" +
+			"//go:noinline\nfunc Check(n int) bool { return n < " + check + " }\n")
+	}
+	main := mainWith("\tif lib.Max(n, false) == 100 {\n\t\tprintln(lib.Check(n))\n\t}")
+	limit(t, "half", one(ver("100", "100"), ver("10", "10"), ver("100", "10"), main), Vulnerable, Fixed)
 }

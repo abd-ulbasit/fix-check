@@ -1,6 +1,6 @@
 # Report
 
-1 January 2027. One page. Everything here has a raw file in this repository.
+1 January 2027. The numbers come from raw files in this repository. A second agent checked this page against them ([review](docs/review/result.md)).
 
 ## The question
 
@@ -16,11 +16,15 @@ A vendor says "this CVE is fixed in our build". The program still records the ol
 | Claimed fixes confirmed | 15 of 32 | 17 of 47 | half |
 | CVEs confirmed | 7 of 17 | 8 of 19 | half |
 
-Vendor: Amazon's EKS Distro, which builds Kubernetes parts with old Go versions plus backported fixes. Its patch files are public, so the truth is known without the tool and without version numbers.
+Vendor: Amazon's EKS Distro, which builds Kubernetes parts with old Go versions plus backported fixes. Its patch files are public, so the truth does not rest on the tool's answers. It rests on dates: a program is taken to hold the patches that were current when it was made.
 
-**A mistake in the truth table does not change this.** The table had one CVE wrong (CVE-2023-45288). It was corrected in a commit of its own, and both scores are kept: with the mistake left in, 8 and 2 answers would count as wrong. The rule says no either way.
+**A mistake in the truth table does not change this.** The table was corrected several times, each time with a note in the [plan](docs/EKSD-PLAN.md). One correction (CVE-2023-45288) came after an answer of the tool pointed to it. With that mistake left in, 8 and 2 answers would count as wrong. The rule says no either way.
 
-**What would have helped, seen only afterwards:** the vendor left one fix (CVE-2023-24538) out of Go 1.18, so no series of fixes that the tool built matched. With that one series added, both sets would pass. This does not count, because it was chosen after seeing the answers. A fair second try needs programs that nobody has looked at.
+**"0 wrong" stands on few hard cases.** Of the programs that do have the flaw, the tool called 59 of 101 and 34 of 76 "vulnerable". Where the vendor had changed the same files for another reason, it was 3 of 11 and 5 of 18. The rest is "cannot tell".
+
+**The first set is not blind.** An earlier rule had passed the bar on it (18 of 31 claims, 10 of 16 CVEs, 0 wrong). Then a review built 27 programs that this rule answered wrongly, and it was made stricter. In the second set, three releases of one program give 28 of the 47 claims.
+
+**What would have helped, seen only afterwards:** the vendor left one fix (CVE-2023-24538) out of Go 1.18, so no series of fixes that the tool built matched. With a series that leaves it out, both shares would be above half in both sets. Whether there would still be no wrong answer was not checked. This does not count, because it was chosen after seeing the answers. A fair second try needs programs that nobody has looked at.
 
 The rest of the answers is "cannot tell". The largest causes: the upstream fix does not apply to the old Go version, so there is nothing to compare with; or the program holds a mix of changes that the tool never built. Details, controls and limits: [docs/EKSD-RESULT.md](docs/EKSD-RESULT.md).
 
@@ -28,10 +32,20 @@ The rest of the answers is "cannot tell". The largest causes: the upstream fix d
 
 - **`gofp`**, a Go library. It reads compiled Go packages and finished programs (linux, amd64 and arm64, with or without symbol table) and says for each function *same*, *different* or *unknown*, with the reason.
   - Test programs held against compiled packages of the same source, 7 Go versions, 1,438 to 2,058 functions each: none "different". With a symbol table at most 10 are "unknown". Without one it is about half, because the names of variables are gone ([raw](lab/gofp/raw/old-go-versions.txt)).
-  - 1,200 small planted changes, of which 832 reached a stripped program: all 832 "different" ([raw](lab/gofp/raw/planted)).
-  - Six fuzz tests for the file readers, 15 minutes each ([raw](lab/gofp/raw/fuzz.txt)). No crash and no endless loop. One found that a small damaged file makes Go's own `debug/buildinfo` set 20 MB aside. That is the most it can be.
-- **The answer rule** (`internal/verdict`), tested with programs built from planted source. Built from official source without and with a fix: 64 of 64 right ([raw](lab/eksd/raw/self-check-3)). Of 604 one-line changes planted in the rule, 111 are noticed by no test. They were read: two would make the rule bolder, in corners that are written down ([list](docs/review/mutation.md)).
-- Design, library, answer rule and result were each attacked by a second session of the same AI model. It found real mistakes every time ([docs/review](docs/review)). All were fixed.
+  - 1,200 small planted changes, of which 832 reached a stripped program: all 832 "different" ([raw](lab/gofp/raw/planted)). Of the others, 253 were not in the program and 80 do not compile. For 35 the library saw no change in the compiled package either, and nobody checked those another way.
+@FUZZ@
+- **The answer rule** (`internal/verdict`), tested with programs built from planted source. On programs built from official source without and with a fix, 64 of 64 answers are right ([raw](lab/eksd/raw/self-check-3)). The tool was improved with these same programs, and fixes that do not apply are left out.
+- **Planted changes in our own code** ([list](docs/review/mutation.md)). Of 623 in the answer rule, 105 are noticed by no test. They were read twice, and none is known to make the rule bolder. In the reader of finished programs 221 of 1,131 are left, and most of those were not read. `gofp` itself was not tried this way.
+- **Reviews.** Design, library, answer rule and result were each attacked by a second session of the same AI model ([docs/review](docs/review)). It found real mistakes every time. Most are fixed.
+
+## Known wrong answers
+
+Programs built on purpose, where the tool says "fixed" and the truth is "vulnerable" (`internal/verdict/limits_test.go`):
+
+- a setting that another package reads, or that comes from outside, switches the fix off,
+- two fields of a struct are swapped and half of the fix is missing,
+- a helper in a package outside of the fix was changed,
+- a function of more than 1024 bytes is inlined and computed away. Found after the count. The rule was not changed, so that the code is the one that was measured.
 
 ## What was not tested
 

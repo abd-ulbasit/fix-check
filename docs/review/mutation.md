@@ -8,15 +8,19 @@
 |---|---|---|---|---|---|---|
 | 1 | 604 | 443 | 131 | 27 | 3 | `verdict-1.tsv` |
 | 2: all that was not caught, plus 19 that round 1 had lost | 153 | 23 | 125 | 1 | 4 | `verdict-2.tsv` |
-| 3: part of the survivors against the newest four tests | 55 | 14 | 41 | 0 | 0 | `verdict-3.tsv` |
+| 3: 55 of the survivors, against the four newest tests | 55 | 14 | 41 | 0 | 0 | `verdict-3.tsv` |
+| 4: 28 of the survivors, against three more tests | 28 | 13 | 15 | 0 | 0 | `verdict-4.tsv` |
 
-So 111 survivors are left. All were read by the AI that wrote the code, not by a second one. They are of these kinds:
+Rounds 1 and 2 ran on GitHub with all tests of the package, rounds 3 and 4 on one computer with the new tests alone. The line numbers are those of the code of each round. Seven changes that round 4 caught had been caught in round 3 too.
+
+So 105 survivors are left of 623 different changes. All were read twice: by the AI that wrote the code, and by a second agent ([result.md](result.md)). They are of these kinds:
 
 - **No difference.** A map is filled with `false`, and only its keys are used. A stored result is computed again. A guard for a case that an earlier check has refused.
 - **More careful.** With the change, the rule asks for more or doubts more, so it says "cannot tell" more often.
 - **Only the text or the order of the reasons.**
-- **A limit moved by one,** such as 1025 bytes in place of 1024 for a function that can be inlined.
-- **Bolder, and left as it is: two.** `names.go:46`: if the function around a changed closure is unknown, the rule doubts, and no test shows that this doubt is needed. `copies.go:129`: the digit 9 as the value of a GODEBUG setting is not tried by a test.
+- **A limit moved by one** to the careful side.
+
+The writer had overlooked two that make the rule bolder. The second agent found them and built a program for each: `names.go:45`, where a closure comes into the program inside of a large function, and `copies.go:158`, where a text in a type name hides a doubt. Both have a test now, and so have four more that do harm at the edge (`names.go:46` twice, `names.go:49`, `copies.go:129`).
 
 What reading them brought: tests for holes that could have let a wrong answer through later (`both_test.go`, `survivors_test.go`, `users_test.go`), and one real mistake in the rule, described in `docs/EKSD-PLAN.md` under "a changed function that fits both versions is an open question". It was fixed before the count.
 
@@ -28,7 +32,7 @@ A lesson: the tests of the reviews accept "cannot tell" next to the right answer
 |---|---|---|---|---|---|---|
 | 1 | 1,131 | 782 | 334 | 11 | 4 | `linked-1.tsv` |
 | 2: what was not caught, more tests | 338 | 86 | 248 | 0 | 4 | `linked-2.tsv` |
-| 3: what was not caught, more tests | 279 | 53 | 221 | 1 | 4 | `linked-3.tsv` |
+| 3: what was not caught, and 27 that the script could not tell apart from those | 279 | 53 | 221 | 1 | 4 | `linked-3.tsv` |
 
 42 of the 221 are in the code for jump helpers ("trampolines"). Its test is in the package `gofp`. Against that test 30 of the 42 are caught (`trampolines-from-gofp.tsv`).
 

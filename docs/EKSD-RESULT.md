@@ -67,6 +67,8 @@ Even then, more than four in ten claims would stay "cannot tell".
 - The claims are not independent. In the second set three releases of coredns give 28 of the 47 claims, and they give the same answers for the same CVEs. The CVE count is the fairer number.
 - The first set is not blind. An earlier version of the rule had been run on it before. That version confirmed 18 of 31 claims and 10 of 16 CVEs with no wrong answer there (`lab/eksd/raw/development`, without the Kubernetes program). A review then showed 27 programs, built from planted source, that this rule answered wrongly. The stricter tool confirms 14 of the same 31 claims. The second set was not touched before this count.
 - The upstream fix is the reference, and the vendor's patch is mostly a copy of it. A fix that upstream got wrong would be "fixed" for both.
+- "0 wrong" is about these programs. Four kinds of planted programs are known that the rule wrongly calls "fixed" ([DESIGN.md](DESIGN.md), "What this rule cannot see"). One of them was found after the count.
+- The truth table was corrected several times, each time with a note in the plan. For CVE-2023-45288 an answer of the tool led to the mistake, so that correction is not blind.
 - For flaws that count only on Windows, the truth and the tool both use the Go vulnerability database.
 - All code, and all reviews, are by one AI model. This document was checked against the raw files by a second session of it, which found seven sentences that were wrong or too kind. They are corrected.
 

@@ -72,6 +72,7 @@ The earlier rule looked only at the functions that the fix changes. A second age
 - **Packages outside of the fix are taken as they are.** A vendor who changes a helper in another package so that the fix has no effect is not found out.
 - **Settings.** The program can be told to use the old behaviour from outside (the `GODEBUG` variable), or by a setting that a package outside of the fix reads.
 - **Swapped fields.** If a vendor swaps two fields of a struct and takes half of the fix, the machine code is that of the full fix.
+- **A large function that folds away.** The rule doubts if a changed function of at most 1024 bytes is not in the program, because it may have been inlined and then computed away. A few functions are larger and are inlined all the same, for example one with a `println` of 60 values that is switched off. Found after the count (`docs/review/result.md`).
 
 ## Stop rules
 

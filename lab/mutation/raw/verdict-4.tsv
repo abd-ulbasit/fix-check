@@ -1,0 +1,28 @@
+survived	internal/verdict/copies.go:112	condition always false			if false && (b == nil) {
+survived	internal/verdict/copies.go:117	condition always true			if true || (s.Key == "DefaultGODEBUG") {
+caught	internal/verdict/copies.go:129	<= -> < at 29			for d := '0'; changes && d < '9'; d++ {
+survived	internal/verdict/copies.go:142	true -> false at 17			names[m[1]] = false
+survived	internal/verdict/copies.go:150	left out: eachText(fix, func(name string) { found = found || strings.C			{}
+survived	internal/verdict/copies.go:150	|| -> && at 49			eachText(fix, func(name string) { found = found && strings.Contains(name, text) })
+caught	internal/verdict/copies.go:158	condition always true			if true || (strings.HasPrefix(s.Key.Name, `go:string."`) || strings.HasPrefix(s.Key.Name, `go.string."`)) {
+survived	internal/verdict/names.go:17	1024 -> 1025 at 19			const inlineSize = 1025
+survived	internal/verdict/names.go:28	< -> <= at 27			if least == 0 || s.Size <= least {
+survived	internal/verdict/names.go:38	1 -> 2 at 38			case m != nil && strings.HasSuffix(m[2], ".glob."): // a closure in the start value of a variable stays where it is
+caught	internal/verdict/names.go:41	1 -> 2 at 9			o := m[2]
+caught	internal/verdict/names.go:42	0 -> 1 at 17			for size(o) == 1 && strings.LastIndexByte(o, '.') > strings.LastIndexByte(o, '/') {
+caught	internal/verdict/names.go:42	== -> != at 14			for size(o) != 0 && strings.LastIndexByte(o, '.') > strings.LastIndexByte(o, '/') {
+survived	internal/verdict/names.go:42	> -> >= at 52			for size(o) == 0 && strings.LastIndexByte(o, '.') >= strings.LastIndexByte(o, '/') {
+caught	internal/verdict/names.go:43	left out: o = o[:strings.LastIndexByte(o, '.')]			{}
+caught	internal/verdict/names.go:45	left out: j.outer[name] = o			{}
+caught	internal/verdict/names.go:46	&& -> || at 33			if size(o) == 0 || exported(o) || size(o) <= j.inlining {
+caught	internal/verdict/names.go:46	0 -> 1 at 16			if size(o) == 1 || exported(o) && size(o) <= j.inlining {
+caught	internal/verdict/names.go:46	<= -> < at 44			if size(o) == 0 || exported(o) && size(o) < j.inlining {
+caught	internal/verdict/names.go:46	== -> != at 13			if size(o) != 0 || exported(o) && size(o) <= j.inlining {
+caught	internal/verdict/names.go:46	condition always true			if true || (size(o) == 0 || exported(o) && size(o) <= j.inlining) {
+caught	internal/verdict/names.go:49	<= -> < at 55			case (exported(name) || j.pushed[name]) && size(name) < j.inlining:
+survived	internal/verdict/names.go:71	0 -> 1 at 44			if i := strings.IndexByte(name, '['); i >= 1 {
+survived	internal/verdict/names.go:71	>= -> > at 41			if i := strings.IndexByte(name, '['); i > 0 {
+survived	internal/verdict/names.go:82	0 -> 1 at 8			if i < 1 || j < i {
+survived	internal/verdict/names.go:82	< -> <= at 15			if i < 0 || j <= i {
+survived	internal/verdict/names.go:82	< -> <= at 6			if i <= 0 || j < i {
+survived	internal/verdict/names.go:103	> -> >= at 45			if c := path[i]; c <= ' ' || c == '.' && i >= slash || c == '%' || c == '"' || c >= 0x7f {

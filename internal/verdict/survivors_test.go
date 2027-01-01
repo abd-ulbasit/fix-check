@@ -275,3 +275,56 @@ func TestMatchAmongSeveralDefinitions(t *testing.T) {
 		}
 	}
 }
+
+// A function of exactly inlineSize bytes still leaves a doubt, and so does a closure in a function that nobody knows.
+func TestWhatCanDisappear(t *testing.T) {
+	t.Parallel()
+	for what, c := range map[string]struct {
+		name string
+		size int64 // of the function that can be inlined. 0: no version has it
+		want bool
+	}{
+		"at the limit":                   {"m/lib.F", inlineSize, true},
+		"above it":                       {"m/lib.F", inlineSize + 1, false},
+		"private":                        {"m/lib.f", 1, false},
+		"closure at the limit":           {"m/lib.F.func1", inlineSize, true},
+		"closure above it":               {"m/lib.F.func1", inlineSize + 1, false},
+		"closure in a private function":  {"m/lib.f.func1", 1, false},
+		"closure in an unknown function": {"m/lib.F.func1", 0, true},
+	} {
+		defs := map[string][]*gofp.Sym{c.name: {{Size: 1}}}
+		if outer, _, _ := strings.Cut(c.name, ".func1"); c.size > 0 {
+			defs[outer] = []*gofp.Sym{{Size: c.size}}
+		}
+		j := &job{outer: map[string]string{}, inlining: inlineSize}
+		if why := j.leavesNoTrace(c.name, defs, nil); (why != "") != c.want {
+			t.Errorf("%s: got %q", what, why)
+		}
+	}
+}
+
+// A private function with a changed closure reaches main inside of an exported one that is a bit too large for the rule
+// and is inlined all the same. The function that took it in has to be looked at.
+func TestClosureThroughALargeFunction(t *testing.T) {
+	t.Parallel()
+	ver := func(limit, check string) files {
+		return lib("var Kept func(int) bool\n\nfunc keep() { Kept = func(x int) bool { return x < " + limit + " } }\n\n" +
+			"func Print(n int) {\n\tkeep()\n\tprintln(" + strings.Repeat("n, ", 57) + "n)\n}\n\n" +
+			"//go:noinline\nfunc Check(n int) bool { return n < " + check + " }\n")
+	}
+	main := mainWith("\tlib.Print(n)\n\tprintln(lib.Check(n), lib.Kept(n))")
+	expect(t, "half", one(ver("100", "100"), ver("10", "10"), ver("100", "10"), main), CannotTell, CannotTell)
+}
+
+// The fixed package has the text of a setting in the tag of a struct. That is no text that the code looks for.
+// 9 is the last digit that the rule tries.
+func TestSettingInATypeName(t *testing.T) {
+	t.Parallel()
+	src := func(limit string) files {
+		return lib("import \"syscall\"\n\nvar Table any = struct {\n\tF int \"httpold=9\"\n}{3}\n\n" +
+			"//go:noinline\nfunc Setting() bool {\n\tv, _ := syscall.Getenv(\"GODEBUG\")\n\treturn v == \"httpold=\"+v[1:] || v == name\n}\n\nvar name = \"httpold\"\n\n" +
+			"//go:noinline\nfunc Check(n int) bool { return n < " + limit + " }\n")
+	}
+	main := "package main\n\nimport (\n\t\"syscall\"\n\t\"m/lib\"\n)\n\nfunc main() {\n\tsyscall.Setenv(\"GODEBUG\", \"httpold=9\")\n\tprintln(lib.Check(syscall.Getpid()), lib.Setting())\n}\n"
+	expect(t, "sets it", one(src("100"), src("10"), src("10"), main), CannotTell, CannotTell)
+}
