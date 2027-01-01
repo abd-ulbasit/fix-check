@@ -1,0 +1,33 @@
+# What govulncheck says about the programs of the measurement. See docs/EKSD-PLAN.md, "A comparison with govulncheck".
+name: govulncheck
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    name: ${{ matrix.set.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        set: [{name: first, claims: claims.tsv}, {name: second, claims: claims2.tsv}]
+    env:
+      CLAIMS: ${{ matrix.set.claims }}
+      SET: ${{ matrix.set.name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.26.2
+          cache: false
+      - run: go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
+      - run: lab/eksd/setup.sh programs $(tail -n +2 "lab/eksd/$CLAIMS" | cut -f2 | sort -u)
+      - run: mkdir out && python3 -I lab/eksd/govulncheck.py run "$(go env GOPATH)/bin/govulncheck" "out/$SET.jsonl"
+      - run: python3 -I lab/eksd/govulncheck.py score "out/$SET.jsonl" > "out/$SET.score.txt"; tail -8 "out/$SET.score.txt" | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: govulncheck-${{ matrix.set.name }}
+          path: out
