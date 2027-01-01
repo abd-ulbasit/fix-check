@@ -8,7 +8,7 @@ A vendor says "this CVE is fixed in our build". The program still records the ol
 
 ## The answer
 
-**Sometimes, and not often enough. The command is not built.** The rule was written down before any result: no wrong answer, and at least half of the vendor's fixes confirmed.
+**Sometimes, and not often enough. The command is not built.** The rule was written down before any result: no wrong answer, and at least half of the vendor's fixes confirmed. The plan was on GitHub before both counts. For the early runs on the first set, which are older than the repository on GitHub, the order rests on local commit dates, and nobody outside can check those ([history](docs/HISTORY.md)).
 
 | | First set | Second set, untouched before | Needed |
 |---|---|---|---|
@@ -16,9 +16,9 @@ A vendor says "this CVE is fixed in our build". The program still records the ol
 | Claimed fixes confirmed | 15 of 32 | 17 of 47 | half |
 | CVEs confirmed | 7 of 17 | 8 of 19 | half |
 
-**Two of the 47 claims are wrong in our table.** The last review found it, after the count, and it is confirmed: the vendor lists the fix, and these two programs do not have it. The tool had said "cannot tell" for both. The plan does not allow to change a row by hand, so the tables here keep them. Without them the second set is 17 of 45 claims and 8 of 18 CVEs. The answer stays no. Which fix it is will be written here later: the vendor should be able to hear it first.
+**Two of the 47 rows with claims are wrong in our table.** A review found this after the count, and it is confirmed: the vendor lists a fix, and the program does not have it. The tool had said "cannot tell" for both rows. The plan does not allow to change a row by hand, so the tables here keep them. Without them the second set is 17 of 45 claims and 8 of 18 CVEs. The answer stays no. Which rows they are, and why, is not said here yet, because the vendor has not been told.
 
-**What a team sees today:** `govulncheck`, the scanner of the Go team, goes by the recorded version. It reports every one of the 78 claimed Go fixes in the two sets as an open flaw. For 76 of them that is wrong.
+**What a team sees today:** `govulncheck`, the scanner of the Go team, goes by the recorded version. It reports every one of the 78 claimed Go fixes in the two sets as an open flaw. For 76 of them that is wrong, as far as the vendor's list is right: this tool confirmed 31 of these fixes, and for the other 45 we go by the list, which was wrong for two rows.
 
 A claim is one CVE that the vendor says is fixed in one group of programs. A control is one CVE that a group of programs has.
 
@@ -31,7 +31,7 @@ A claim is one CVE that the vendor says is fixed in one group of programs. A con
 
 The 1 right and the 1 wrong are two Kubernetes programs that record no version. govulncheck is silent about both, and one of them has the flaw. ([Raw](lab/eksd/raw/govulncheck), v1.11.0, database of 16 December 2026. The expectation was in the plan before the run.)
 
-**Where the truth comes from.** The vendor is Amazon's EKS Distro, which builds Kubernetes parts with old Go versions plus backported fixes. Its patch files are public. A program is taken to hold the patches that were current when it was made. For one program in the first set that date is thin. Without its two claims the first set is 13 of 30.
+**Where the truth comes from.** The vendor is Amazon's EKS Distro, which builds Kubernetes parts with old Go versions plus backported fixes. Its patch files are public. A program is taken to hold the patches that were current when it was made. For two rows that was wrong, see above. For one program in the first set that date is thin. Without its two claims the first set is 13 of 30.
 
 **An earlier mistake in the table does not change the answer either.** One correction (CVE-2023-45288) came after an answer of the tool pointed to it: the tool was right and the table was wrong. With that mistake left in, 8 and 2 right answers of the tool would count as wrong. Every correction has a note in the [plan](docs/EKSD-PLAN.md).
 

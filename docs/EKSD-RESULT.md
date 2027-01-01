@@ -2,7 +2,7 @@
 
 **The command is not built. Correcting the row CVE-2023-45288 in the truth table does not change that: the measurement fails the stop rule with the correction and without it.**
 
-1 January 2027. The question, the truth and the rule were written down before ([EKSD-PLAN.md](EKSD-PLAN.md)). The library and the answer rule were frozen before the count (commit `4822b47`). Both sets ran once, on GitHub's machines.
+1 January 2027. The question, the truth and the rule were written down before ([EKSD-PLAN.md](EKSD-PLAN.md)). The library and the answer rule were frozen before the count (commit `4822b47`). Both sets ran once, on GitHub's machines. The plan and the freeze were on GitHub before that. The early runs on the first set are older than the repository on GitHub. That the plan was there before those runs rests on local commit dates, and nobody outside can check those ([HISTORY.md](HISTORY.md)).
 
 ## Numbers
 
@@ -14,7 +14,7 @@
 
 Zero wrong answers is met. The other two conditions are not, in either set. The first set misses by one claim and two CVEs, the second by seven claims and two CVEs.
 
-**Two of the 47 claims in the second set are wrong in the truth table.** The vendor lists the fix, and the two programs do not have it. A reviewer found this after the count by reading the vendor's patch. It was confirmed in both programs, and no other patch of the vendor has the same fault. The tool had said "cannot tell" for both, so there is still no wrong answer. The plan says that a wrong row is not changed by hand and is reported next to the result:
+**Two of the 47 rows with claims in the second set are wrong in the truth table.** The vendor lists a fix, and the program does not have it. A reviewer found this after the count, and it was confirmed for both rows. The tool had said "cannot tell" for both, so there is still no wrong answer. The plan says that a wrong row is not changed by hand and is reported next to the result:
 
 | Second set | As counted | Without the two rows as claims, and with them as controls |
 |---|---|---|
@@ -24,7 +24,7 @@ Zero wrong answers is met. The other two conditions are not, in either set. The 
 | Of these, the hard ones | 5 of 18 | 5 of 20 |
 | govulncheck, claims and controls | 0 of 47, 76 of 76 | 0 of 45, 78 of 78 |
 
-The verdict is the same. All other tables on this page are as counted. Which fix it is, and why it is not there, will be added later: the vendor should be able to hear it first.
+The verdict is the same. All other tables on this page are as counted. Which rows they are, and why, is not said here yet, because the vendor has not been told.
 
 **Two of the 15 confirmed claims in the first set stand on a thin date.** The program of coredns release 12 was built on 9 September 2023, two days after the patched Go came out on the 7th. The plan does not count a claim if there are fewer than three days between the patched Go and the program. For the first set it took the date of publication, 14 September, so these two count. By the date of the build, which the second set uses, they would not, and the first set would be 13 of 30 claims (43%), still 7 of 17 CVEs.
 
@@ -99,7 +99,7 @@ The first cause can be closed. With a series that leaves out CVE-2023-24538, all
 | The control in Kubernetes: right | 0 of 1 | none |
 | Fixes that Go itself has (not counted above): right | 4 of 4 | 3 of 3 |
 
-- **It came out as expected for Go.** govulncheck goes by the Go version that the program records, and the vendor does not change it. So every backported fix is reported as a flaw. This is how the tool is meant to work, and not a mistake in it. For the two claims that are wrong in our table, it is right.
+- **It came out as expected for Go.** govulncheck goes by the Go version that the program records, and the vendor does not change it. So every backported fix is reported as a flaw. This is how the tool is meant to work, and not a mistake in it. For the two claims that are wrong in our table, it is right. That it is wrong for the other 76 holds as far as the vendor's list is right: the tool of this repository confirmed 31 of them, and for the other 45 we go by the list, which was wrong for two rows.
 - **It is silent about both kubelets,** the fixed one and the one with the flaw. Both record the version of Kubernetes as `(devel)`, so there is no version to go by. The one right answer for a claim is right by accident.
 - It lists functions for every CVE it reports. That does not mean that it has seen them: its [source](RIVALS.md) says that for a program without package symbols it goes by the version.
 
