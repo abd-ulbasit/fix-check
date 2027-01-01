@@ -20,7 +20,7 @@ on:
         description: Which of the parts to run. "3+60" leaves out the 60 that part 3 did before
         default: "[1, 2, 3, 4, 5, 6, 7, 8]"
       earlier:
-        description: An earlier result in the repository. What was caught there is not tried again
+        description: Earlier results in the repository, oldest first. What was caught there is not tried again
         default: ""
 permissions:
   contents: read

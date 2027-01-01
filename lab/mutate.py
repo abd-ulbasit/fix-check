@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""mutate.py PACKAGE OUT.tsv [SHARD/SHARDS or SHARD+SKIP/SHARDS [EARLIER.tsv]]: change one thing in the code of a package, run its tests, and see whether a test fails.
+"""mutate.py PACKAGE OUT.tsv [SHARD/SHARDS or SHARD+SKIP/SHARDS [EARLIER.tsv ...]]: change one thing in the code of a package, run its tests, and see whether a test fails.
 
 A change that no test notices is a hole in the tests, or a change that makes no difference. Those are listed as "survived" and have
 to be looked at by a person or a reviewer. The files of the package are never touched: go test reads the changed file through -overlay.
 Changes: swapped comparisons and logic, a condition fixed to true or false, true and false swapped, numbers off by one, and
 single statements left out (continue, break, returns without a value, assignments with = and calls).
-With EARLIER.tsv, a result of this script for the same code, the changes that a test caught there are not tried again."""
+With EARLIER.tsv, results of this script, oldest first, the changes that a test caught there are not tried again. They are found
+again by file, change and text of the line, because line numbers move."""
 import sys, os, re, json, subprocess, tempfile, glob, time, resource
 pkg, out = sys.argv[1].strip('./'), sys.argv[2]; shard, shards = (sys.argv[3] if len(sys.argv) > 3 else '1/1').split('/')
 shard, _, skip = shard.partition('+'); shard, shards, skip = int(shard), int(shards), int(skip or 0)   # SKIP: how many of this shard are done already
@@ -38,8 +39,12 @@ for f in sorted(glob.glob(f'{R}/{pkg}/*.go')):
         if raw or l.count('`') % 2: raw ^= l.count('`') % 2 == 1; continue   # inside of a text over several lines
         jobs += [(f, i, what, lines[:i] + [new] + lines[i + 1:]) for what, new in changes(l)]
 if len(sys.argv) > 4:
-    old = {tuple(l.split('\t')[1:3]): l.split('\t')[0] for l in open(sys.argv[4])}
-    jobs = [j for j in jobs if old.get((f'{os.path.relpath(j[0], R)}:{j[1] + 1}', j[2])) not in ('caught', 'does not compile')]
+    last, words = {}, {}
+    for path in sys.argv[4:]:
+        for l in open(path): a, where, what, _, _, text = l.rstrip('\n').split('\t'); last[where, what] = a, text
+    for (where, what), (a, text) in last.items(): words.setdefault((where.split(':')[0], what, text), set()).add(a)
+    done = {k for k, w in words.items() if w <= {'caught', 'memory', 'does not compile'}}
+    jobs = [j for j in jobs if (os.path.relpath(j[0], R), j[2], j[3][j[1]].strip()) not in done]
 mine = jobs[shard - 1::shards][skip:]; print(f'{len(jobs)} changes, {len(mine)} in this part', flush=True)
 def limit():   # a change can make a loop that asks for memory without an end: that must stop the test, not the machine
     if sys.platform == "linux": resource.setrlimit(resource.RLIMIT_AS, (10 << 30, 10 << 30))
