@@ -1,8 +1,11 @@
 package verdict
 
 import (
+	"path/filepath"
 	"strings"
 	"testing"
+
+	"fixcheck/gofp"
 )
 
 // Each test here catches a planted change of this package that made it bolder and that no other test noticed.
@@ -227,5 +230,48 @@ func TestClosureNamedAfterTwoFunctions(t *testing.T) {
 		old, fixed := ver("100", c.body), ver("10", c.body)
 		expect(t, name+", fixed", one(old, fixed, fixed, c.main), c.fixed, c.fixed)
 		expect(t, name+", old", one(old, fixed, old, c.main), c.before, c.before)
+	}
+}
+
+// A start-up function that the fix removes, and nothing else, is enough for both answers.
+func TestRemovedInitIsEvidence(t *testing.T) {
+	t.Parallel()
+	base := "var debug bool\n\n//go:noinline\nfunc Check(n int) bool { return n > 5 || debug }\n"
+	old, fixed := lib(base+"\nfunc init() { debug = true }\n"), lib(base)
+	expect(t, "fixed", one(old, fixed, fixed, useCheck), Fixed, Fixed)
+	expect(t, "old", one(old, fixed, old, useCheck), Vulnerable, Vulnerable)
+}
+
+// Several packages can bring a function of one name. The program has one of them, wherever it is in the list.
+func TestMatchAmongSeveralDefinitions(t *testing.T) {
+	t.Parallel()
+	ver := func(limit string) files {
+		return lib("import \"io\"\n\n//go:noinline\nfunc Check(n int) bool { return n < " + limit + " && io.EOF != nil }\n")
+	}
+	dir := module(t, ver("10"), useCheck)
+	gocmd(t, dir, "build", "-ldflags=-s -w", "-o", "prog", ".")
+	p, err := gofp.OpenProgram(filepath.Join(dir, "prog"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	const name = "m/lib.Check"
+	pkgs := []string{"m/lib"}
+	def := func(limit string) *gofp.Sym {
+		return archives(t, ver(limit), pkgs, variants[1])[0].Named(name)[0]
+	}
+	right, wrong := def("10"), def("100")
+	f := p.Named(name)[0]
+	for what, c := range map[string]struct {
+		defs []*gofp.Sym
+		want *gofp.Sym
+	}{"right, wrong": {[]*gofp.Sym{right, wrong}, right}, "wrong, right": {[]*gofp.Sym{wrong, right}, right}, "wrong": {[]*gofp.Sym{wrong}, nil}} {
+		j := newJob(p, Fix{ID: "test", Packages: pkgs})
+		m := j.match(f, &side{defs: map[string][]*gofp.Sym{name: c.defs}})
+		if m.certain {
+			t.Errorf("%s: the program does not name io.EOF, so this cannot be certain yet", what)
+		}
+		if m.ok != (c.want != nil) || m.ok && m.sym != c.want {
+			t.Errorf("%s: %+v", what, m)
+		}
 	}
 }
