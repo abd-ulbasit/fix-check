@@ -5,7 +5,9 @@ See docs/EKSD-PLAN.md, "A comparison with govulncheck". The two halves are apart
 programs and never the truth. score reads the truth and asks nobody. The table is claims.tsv, or the file in CLAIMS.
 
 OUT.jsonl has one line per program: group, program, the configuration that govulncheck reports (its version, the date of the
-database, the Go version it saw), the numbers of all entries it looked at, and every finding without the long texts."""
+database), the modules it saw with their versions, and the other numbers of every entry it looked at. For every entry that it
+reports: the module with the version it went by, the version that has the fix, how exact the report is, and how many functions
+it lists."""
 import collections
 import json
 import os
@@ -32,18 +34,32 @@ def messages(text):
 
 def short(group, program, text):
     """what is kept of one run"""
-    line = {'group': group, 'program': program, 'config': None, 'aliases': {}, 'findings': []}
+    line = {'group': group, 'program': program, 'config': None, 'modules': {}, 'aliases': {}, 'findings': {}}
     for m in messages(text):
         if 'config' in m:
             line['config'] = m['config']
+        elif 'SBOM' in m:
+            line['modules'] = {x['path']: x.get('version', '') for x in m['SBOM'].get('modules', [])}
         elif 'osv' in m:
             line['aliases'][m['osv']['id']] = m['osv'].get('aliases', [])
         elif 'finding' in m:
-            f = m['finding']
-            line['findings'].append({'osv': f['osv'], 'fixed': f.get('fixed_version', ''), 'where': f['trace'][0]})
+            add(line['findings'], m['finding'])
     if not line['config']:
         sys.exit(f'{group} {program}: govulncheck gave no configuration: {text[:300]}')
     return line
+
+
+LEVELS = ('module', 'package', 'function')  # from rough to exact
+
+
+def add(findings, f):
+    """govulncheck reports an entry once for the module, once for each package and once for each function"""
+    where = f['trace'][0]
+    level = 'function' if where.get('function') else 'package' if where.get('package') else 'module'
+    known = findings.setdefault(f['osv'], {'module': where['module'], 'version': where.get('version', ''),
+                                           'fixed': f.get('fixed_version', ''), 'level': level, 'functions': 0})
+    known['level'] = max(known['level'], level, key=LEVELS.index)
+    known['functions'] += level == 'function'
 
 
 def run(tool, out, groups):
@@ -57,17 +73,15 @@ def run(tool, out, groups):
                     sys.exit(f'{group} {name}: govulncheck ended with {done.returncode}: {done.stderr[:500]}')
                 line = short(group, name, done.stdout)
                 print(json.dumps(line, sort_keys=True), file=file)
-                print(group, name, line['config'].get('go_version'), len(line['findings']), 'findings')
+                print(group, name, len(line['findings']), 'entries reported')
 
 
 def reported(line):
     """CVE -> how exactly it was found: as a function, a package or only a module"""
     found = {}
-    for f in line['findings']:
-        level = 'function' if f['where'].get('function') else 'package' if f['where'].get('package') else 'module'
-        for cve in line['aliases'].get(f['osv'], []):
-            if found.get(cve) != 'function':
-                found[cve] = level
+    for osv, f in line['findings'].items():
+        for cve in line['aliases'][osv]:
+            found[cve] = max(found.get(cve, 'module'), f['level'], key=LEVELS.index)
     return found
 
 

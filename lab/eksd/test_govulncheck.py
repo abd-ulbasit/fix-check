@@ -10,7 +10,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import govulncheck as g  # noqa: E402
 from score import Row  # noqa: E402
 
-OUTPUT = '''{"config": {"scanner_version": "v1", "go_version": "go1.19.13"}}
+OUTPUT = '''{"config": {"scanner_version": "v1"}}
+{"SBOM": {"go_version": "go1.19.13", "modules": [{"path": "stdlib", "version": "v1.19.13"}, {"path": "example.com/main"}]}}
 {
   "osv": {"id": "GO-1", "aliases": ["CVE-1", "GHSA-1"]}
 }
@@ -32,7 +33,9 @@ def score(rows, runs):
 class Test(unittest.TestCase):
     def test_reads_the_output(self):
         line = g.short('g', 'a', OUTPUT)
-        self.assertEqual(line['config']['go_version'], 'go1.19.13')
+        self.assertEqual(line['config'], {'scanner_version': 'v1'})
+        self.assertEqual(line['modules'], {'stdlib': 'v1.19.13', 'example.com/main': ''})
+        self.assertEqual(line['findings'], {'GO-1': {'module': 'stdlib', 'version': 'v1.19.13', 'fixed': 'v1.20.0', 'level': 'function', 'functions': 1}})
         self.assertEqual(g.reported(line), {'CVE-1': 'function', 'GHSA-1': 'function'})  # CVE-2 was looked at, not found
         json.dumps(line)
 
