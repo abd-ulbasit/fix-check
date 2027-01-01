@@ -12,8 +12,10 @@ Two agents that had not seen how the numbers came about checked the documents ag
 | 2. What was wrong in the truth table | The report says it right now. One correction shares a commit with other changes, against the rule of this repository. That stays, because the history is public |
 | 3, 5, 6, 8, 9. Too kind, or left out | Corrected or added in `REPORT.md` |
 | 4. Two more planted changes that make the rule bolder | Both are caught by new tests, and so are the two at exactly 1024 bytes and the two that the document had named |
-| 7. Fuzz tests without a file | `lab/gofp/raw/fuzz.txt` is new and has every run |
+| 7. Fuzz tests without a file | `lab/gofp/raw/fuzz.txt` is new and has the three runs of 15 minutes on GitHub |
 | 10. Small ones | Corrected |
+
+The same agent then read the corrected text at commit `f3a91a2`. The numbers were right. It found four more sentences that were wrong or too kind, and they are corrected too.
 
 ---
 

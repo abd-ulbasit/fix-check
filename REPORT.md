@@ -16,11 +16,11 @@ A vendor says "this CVE is fixed in our build". The program still records the ol
 | Claimed fixes confirmed | 15 of 32 | 17 of 47 | half |
 | CVEs confirmed | 7 of 17 | 8 of 19 | half |
 
-Vendor: Amazon's EKS Distro, which builds Kubernetes parts with old Go versions plus backported fixes. Its patch files are public, so the truth does not rest on the tool's answers. It rests on dates: a program is taken to hold the patches that were current when it was made.
+Vendor: Amazon's EKS Distro, which builds Kubernetes parts with old Go versions plus backported fixes. Its patch files are public, so the truth does not rest on the tool's answers. It rests on dates: a program is taken to hold the patches that were current when it was made. For one program in the first set that date is thin. Without its two claims the first set is 13 of 30.
 
 **A mistake in the truth table does not change this.** The table was corrected several times, each time with a note in the [plan](docs/EKSD-PLAN.md). One correction (CVE-2023-45288) came after an answer of the tool pointed to it. With that mistake left in, 8 and 2 answers would count as wrong. The rule says no either way.
 
-**"0 wrong" stands on few hard cases.** Of the programs that do have the flaw, the tool called 59 of 101 and 34 of 76 "vulnerable". Where the vendor had changed the same files for another reason, it was 3 of 11 and 5 of 18. The rest is "cannot tell".
+**"0 wrong" stands on few hard cases.** A control is one flaw in one group of programs that has it. The tool called 59 of 101 and 34 of 76 "vulnerable". Where the vendor had changed the same files for another reason, it was 3 of 11 and 5 of 18. The rest is "cannot tell".
 
 **The first set is not blind.** An earlier rule had passed the bar on it (18 of 31 claims, 10 of 16 CVEs, 0 wrong). Then a review built 27 programs that this rule answered wrongly, and it was made stricter. In the second set, three releases of one program give 28 of the 47 claims.
 
@@ -34,18 +34,20 @@ The rest of the answers is "cannot tell". The largest causes: the upstream fix d
   - Test programs held against compiled packages of the same source, 7 Go versions, 1,438 to 2,058 functions each: none "different". With a symbol table at most 10 are "unknown". Without one it is about half, because the names of variables are gone ([raw](lab/gofp/raw/old-go-versions.txt)).
   - 1,200 small planted changes, of which 832 reached a stripped program: all 832 "different" ([raw](lab/gofp/raw/planted)). Of the others, 253 were not in the program and 80 do not compile. For 35 the library saw no change in the compiled package either, and nobody checked those another way.
   - Six fuzz tests for the file readers, 15 minutes each, 238,000 to 65 million inputs each ([raw](lab/gofp/raw/fuzz.txt)). No crash and no endless loop. An earlier run failed: a damaged file of 12 KB makes Go's own `debug/buildinfo` set 20 MB aside. For a small file that is the most it can be, so the limit in the test was raised by that.
-- **The answer rule** (`internal/verdict`), tested with programs built from planted source. On programs built from official source without and with a fix, 64 of 64 answers are right ([raw](lab/eksd/raw/self-check-3)). The tool was improved with these same programs, and fixes that do not apply are left out.
-- **Planted changes in our own code** ([list](docs/review/mutation.md)). Of 623 in the answer rule, 105 are noticed by no test. They were read twice, and none is known to make the rule bolder. In the reader of finished programs 221 of 1,131 are left, and most of those were not read. `gofp` itself was not tried this way.
+- **The answer rule** (`internal/verdict`), tested with programs built from planted source. On programs built from official source without and with a fix, 64 of 64 answers are right ([raw](lab/eksd/raw/self-check-3)). The tool was improved with these same programs, fixes that do not apply are left out, and two of the 64 are about a flaw that counts only on Windows.
+- **Planted changes in our own code** ([list](docs/review/mutation.md)). Of 623 in the answer rule, 105 are noticed by no test. They were read twice, and none is known to make the rule bolder. In the reader of finished programs about 1,130 were tried and 221 are left. 30 of these are caught by a test of `gofp`, and most of the others were not read. `gofp` itself was not tried this way.
 - **Reviews.** Design, library, answer rule and result were each attacked by a second session of the same AI model ([docs/review](docs/review)). It found real mistakes every time. Most are fixed.
 
 ## Known wrong answers
 
 Programs built on purpose, where the tool says "fixed" and the truth is "vulnerable" (`internal/verdict/limits_test.go`):
 
-- a setting that another package reads, or that comes from outside, switches the fix off,
+- a setting that another package reads switches the fix off,
 - two fields of a struct are swapped and half of the fix is missing,
 - a helper in a package outside of the fix was changed,
 - a function of more than 1024 bytes is inlined and computed away. Found after the count. The rule was not changed, so that it is the one that was measured. (The reader got one stricter check after the count, for programs of Go 1.18 and 1.19.)
+
+A setting that comes from outside (the `GODEBUG` variable) cannot be seen either. There is no test program for that.
 
 ## What was not tested
 
