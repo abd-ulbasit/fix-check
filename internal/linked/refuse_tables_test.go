@@ -76,6 +76,38 @@ func TestInlineTreesThatDoNotFit(t *testing.T) {
 	}
 }
 
+// Mentions says that a function was inlined somewhere. "No" is taken as a fact, so nothing that was read may be left out.
+func TestMentionsOfInlinedFunctions(t *testing.T) {
+	const tree = dataOff + gofuncAt
+	pctab := dataOff + pclnAt + headerSize + 0x80 + 0x20
+
+	d := fakeProgram(fakeSpec{19, "amd64", false})
+	d[pctab+7] = 2                                            // call 0, then call 1
+	put(d, tree, 0xffff, 0, 3, 1, 1<<20, 0xffff, 0, 3, 41, 4) // call 0 is outside of the function, call 1 is fine
+	p, err := Parse(d)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if p.InlineUnknown() != 1 || !p.Mentions("main.inlined") {
+		t.Errorf("tree that is not usable: %d unknown, mentioned: %v", p.InlineUnknown(), p.Mentions("main.inlined"))
+	}
+
+	// Before Go 1.20 a record names its parent. The pc table of this program names the inner call and not the outer one.
+	d = fakeProgram(fakeSpec{19, "amd64", false})
+	d[pctab+9] = 4
+	put(d, tree+20, 0, 0, 3, 1, 8) // runtime.systemstack, inside of call 0
+	if p, err = Parse(d); err != nil {
+		t.Fatal(err)
+	}
+	f := p.Funcs()[1]
+	if len(f.Inline) != 1 || len(f.Inline[0].Stack) != 2 || f.Inline[0].Stack[1].Name != "main.inlined" {
+		t.Fatalf("inline %+v, error %v", f.Inline, f.InlineErr)
+	}
+	if !p.Mentions("main.inlined") {
+		t.Error("the outer call is not mentioned")
+	}
+}
+
 func TestInitOrderThatDoesNotFit(t *testing.T) {
 	for name, change := range map[string]func(d []byte){
 		"points at nothing":        func(d []byte) { put64(d, dataOff+tasksAt, 8) },
