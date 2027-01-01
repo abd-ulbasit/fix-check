@@ -106,7 +106,7 @@ So a team that scans these programs today gets every one of the 78 claimed Go fi
 
 ## Where the raw output is
 
-- `lab/eksd/raw/count-first/`, `lab/eksd/raw/count-second/`: every answer with its reason, and the score. Runs [53053292172](https://github.com/abd-ulbasit/fix-check/actions/runs/53053292172) and [53054358837](https://github.com/abd-ulbasit/fix-check/actions/runs/53054358837). The path of GitHub's work folder was cut out. `score.txt` was written before the mistake in the truth table was corrected, so it says 8 and 2 wrong. The commands at the end of this list give the score with the right table. `jobs.txt` is what GitHub says about each job.
+- `lab/eksd/raw/count-first/`, `lab/eksd/raw/count-second/`: every answer with its reason, and the score. Runs [53053292172](https://github.com/abd-ulbasit/fix-check/actions/runs/53053292172) and [53054358837](https://github.com/abd-ulbasit/fix-check/actions/runs/53054358837). The path of GitHub's work folder was cut out. `score.txt` has the score twice: with the right table, and below it with the mistake left in. `jobs.txt` is what GitHub says about each job.
 - `lab/eksd/raw/govulncheck/`: what govulncheck reports for each program, and the score.
 - `lab/eksd/after/`, `lab/eksd/raw/after/`: made after the count. Nothing there counts.
 - `lab/eksd/raw/self-check-3/`: the last test before the count, on programs built here from official source without and with a fix: 64 of 64 right, for 32 pairs of a CVE and a Go version. Fixes that do not apply to the version, or do not compile there, are left out.
